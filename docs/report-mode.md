@@ -91,6 +91,17 @@ The label comes off when one `bench:report` run on the then-current harness, at 
 - **If the suite grows** (it has 9 requests, five of the six open ones over Kovrune's own documents), the bar is the same shares on the larger suite, and the held-out baseline is run again on it first.
 - **Before any planner change is judged against it**, the suite is run once on the current harness: the last run was 0.55.0.
 
+### Measured against the bar (0.114.0, 29 November 2026)
+
+The re-run on the current harness, judged with `npm run bench:reportbar` ([results](../eval/field/README.md#the-report-suite-on-01140-judged-against-the-adoption-bar-29-november-2026)):
+
+| Qwen3.5-4B | B1 coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered |
+| --- | --- | --- | --- | --- |
+| Bar | ≥ 60% | ≥ 6 of 9 | < 10% | ≤ 1 in 5 |
+| 0.114.0 | 9 of 23 (39%) ❌ | 6 of 9 ✅ | 1 of 3 ❌ (by the suite's keyword match; right when read) | 8 of 18 (44%) ❌ |
+
+**Not met: report mode stays experimental.** Coverage is the same as at 0.51.0, because the plan, written before the documents are read, still asks about what they don't hold. This run is the baseline a planner change is judged against, including B2's "not below a baseline on the same harness". Qwen3.5-2B, reported, not gated: 3 of 23, 6 of 9, none labelled, 7 of 22.
+
 ## Slices
 
 Each slice is its own pull request, reviewed and tested on the class 1 laptop.

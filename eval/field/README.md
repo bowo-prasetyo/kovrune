@@ -650,6 +650,25 @@ Slice 5 of [report mode](../../docs/report-mode.md). After the last section, `wr
 
 A synthesis that quotes, or one that only lists what the sections found, sentence by sentence, would be easier to back. Plans that fit the sources would help too, since the introduction follows the plan.
 
+### The report suite on 0.114.0, judged against the adoption bar (29 November 2026)
+
+The first run since 0.55.0, as [`docs/report-mode.md`](../../docs/report-mode.md#adoption-bar) asks before any planner change is judged against report mode's adoption bar (R6). Same llama.cpp commit and portable build (`fae9ac5`, `-DGGML_NATIVE=OFF`, AVX2; built without its web UI, which this commit can no longer download), same model files (the 2B file's SHA-256 matches the recorded `aaf42c8b…`), 4,096 tokens, as the app plans (blind), on a 4-core Xeon @ 2.10GHz ([4B](../results/reports-0.114-qwen3.5-4b-q4km.json), [2B](../results/reports-0.114-qwen3.5-2b-q4km.json)). `npm run bench:reportbar` judges a run against the bar.
+
+| | B1 coverage, `reports` (≥ 60%) | B2 held-out (≥ 6 of 9) | B3 labelled without their facts (< 10%) | B4 "not found" or unanswered (≤ 1 in 5) | Bar |
+| --- | --- | --- | --- | --- | --- |
+| 4B, 0.51.0 | 9 of 23 (39%) | 6 of 9 | 0 of 2 | 7 of 18 (39%) | not met |
+| **4B, 0.114.0** | **9 of 23 (39%)** | **6 of 9** | **1 of 3 (33%)** | **8 of 18 (44%)** | **not met** |
+| 2B, 0.51.0 | 3 of 23 (13%) | 6 of 9 | none labelled | 3 of 22 (14%) | not gated |
+| 2B, 0.114.0 | 3 of 23 (13%) | 6 of 9 | none labelled | 7 of 22 (32%) | not gated |
+
+- **Sixty harness versions changed almost nothing in reports.** 4B covers the same 9 of 23 sections, from the same 4 of 23 the plan asks about; 2B the same 3 of 23. The work since 0.55.0 went into answering and checking questions, and a report's ceiling is its plan: a section the plan doesn't ask about can't be covered.
+- **The plan is still the cause.** 13 of 4B's 18 sections match no expected section, and 8 of 18 end "not found" or without an answer (B4). For Kovrune's roadmap it again asked about "tokenomics and governance" and a "consensus mechanism and layer-2 architecture"; for privacy, about "user accounts" and "encryption methods". Three of each four end "not found", honestly. Where the plan fits the source, as for Ada Lovelace's three-part lead, the report covers 4 of 4.
+- **B3's one wrong label is the suite's matching, not the label.** The Ada Lovelace section asked "Who was Ada Lovelace and what was her background before working with Charles Babbage?" and answered it correctly from verified quotes. The suite's keywords ("Babbage", "work") matched it to the expected "work with Babbage" section, whose fact (Bernoulli) it doesn't give. It counts by the rule; read by hand, 0 of 3 labelled sections are wrong. B1 and B4 fail either way.
+- **2B now ends more sections "not found"** (7 of 22, from 3): its answers since 0.55.0 give up rather than answer off-topic, which costs no coverage, since those sections matched nothing.
+- **Time:** 43 min of sections for 4B's six open reports (75 at 0.51.0, on a different CPU), 22 for 2B's.
+
+**Report mode stays experimental.** The clearest next step is unchanged: a planner that sees what the sources hold. The source overview (0.52.0) lifted 2B's coverage from 3 to 7 of 23, but left 4B's at 9 because search ranked the design's roadmap above the user guide; it is to be measured against this baseline and the bar.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).
