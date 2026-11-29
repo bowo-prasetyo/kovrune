@@ -1,0 +1,185 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-11-29T01:26:28.747Z",
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16
+    },
+    "build": "llama.cpp fae9ac5, -DGGML_NATIVE=OFF, AVX2",
+    "notes": "Report suite on harness 0.114.0 at 4,096 tokens, as the app plans, code 8de97a7; judged against report mode's adoption bar (R6).",
+    "planner": "as the app plans"
+  },
+  "results": [
+    {
+      "suite": "reports",
+      "taskId": "rp01-local-server",
+      "plan": {
+        "title": "Setting Up Kovrune with a Local Model Server",
+        "sections": [
+          "How do I configure the Kovrune client to connect to a local model server?",
+          "What are the specific steps to install and launch a local model server for Kovrune?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How do I configure the Kovrune client to connect to a local model server?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.5177355417028903,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5073804380001108,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the specific steps to install and launch a local model server for Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.4412810613024868,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.4412810613024868,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 13780,
+      "sections": [
+        {
+          "question": "How do I configure the Kovrune client to connect to a local model server?",
+          "answer": "To configure the Kovrune client to connect to a local model server:\n\n1. Start your local model server (e.g., llama-server) with the appropriate model file and port configuration.\n2. In the Kovrune app, navigate to **Use a local model server**.\n3. Keep the address as `http://127.0.0.1:8080/v1`.\n4. Click **Connect**.\n5. Click **Test this model** to verify the connection.\n\nFor switching models, stop the current server with Ctrl+C, start the new model server, then in the app go to **Change setup** → **Use a local model server** → **Connect** (it lists the new model) → **Test this model**.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 156876,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 9624,
+          "cachedTokens": 7000,
+          "promptMs": 75328
+        },
+        {
+          "question": "What are the specific steps to install and launch a local model server for Kovrune?",
+          "answer": "To install and launch a local model server for Kovrune:\n\n1. **Install llama.cpp**:\n   - On Linux/WSL: `sudo apt install build-essential cmake git libssl-dev`, then `git clone https://github.com/ggml-org/llama.cpp.git`, `cd llama.cpp`, `cmake -B build`, `cmake --build build --config Release -j`\n   - Download a model file like Qwen3.5-2B-Q4_K_M.gguf to ~/models\n\n2. **Start the server**:\n   - Run: `./llama-server -m ~/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080`\n   - Wait for \"listening on http://0.0.0.0:8080\" and keep terminal open\n\n3. **Connect in Kovrune**:\n   - Select \"Use a local model server\"\n   - Enter address: http://127.0.0.1:8080/v1\n   - Click Connect, then Test this model\n\nEvidence:\n- From kovrune-user-guide#2: \"llama.cpp server is the supported local server. Ollama works but is experimental\"\n- From kovrune-user-guide#4: \"Start the server: ./llama-server -m ~/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080\"\n- From kovrune-user-guide#4: \"Then, in the app: Use a local model server → keep the address http://127.0.0.1:8080/v1 → Connect → Test this model.\"",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 271792,
+          "evidence": 3,
+          "verified": 2,
+          "cutOffs": 1,
+          "droppedResults": 0,
+          "promptTokens": 8422,
+          "cachedTokens": 6186,
+          "promptMs": 65972
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 2,
+        "covered": 2,
+        "expected": 4,
+        "matched": 2,
+        "right": 2,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 0,
+        "unmatchedLabelled": 0,
+        "calls": 13,
+        "ms": 428668
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report outlines the process of configuring the Kovrune client to connect to a local model server and details the specific steps required to install and launch a local model server for Kovrune. It covers the necessary setup for the Kovrune app, including address configuration and connection testing, as well as the installation and execution of the llama.cpp server.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report outlines the process of configuring the Kovrune client to connect to a local model server and details the specific steps required to install and launch a local model server for Kovrune. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report outlines the process of configuring the Kovrune client to connect to a local model server and details the specific steps required to install and launch a local model server for Kovrune. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It covers the necessary setup for the Kovrune app, including address configuration and connection testing, as well as the installation and execution of the llama.cpp server.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "It covers the necessary setup for the Kovrune app, including address configuration and connection testing, as well as the installation and execution of the llama.cpp server.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that the Kovrune client connects to a local model server by entering the address http://127.0.0.1:8080/v1 and testing the model. The report establishes that the llama.cpp server is the supported local server for Kovrune, with specific commands required to start it and listen on the designated port.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that the Kovrune client connects to a local model server by entering the address http://127.0.0.1:8080/v1 and testing the model. ",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "The sections confirm that the Kovrune client connects to a local model server by entering the address http://127.0.0.1:8080/v1 and testing the model. ",
+                    "evidence": [
+                      {
+                        "docId": "kovrune-user-guide#4",
+                        "quote": "Then, in the app: **Use a local model server** → keep the address `http://127.0.0.1:8080/v1` → **Connect** → **Test this model**."
+                      },
+                      {
+                        "docId": "kovrune-user-guide#4",
+                        "quote": "Then, in the app: Use a local model server → keep the address http://127.0.0.1:8080/v1 → Connect → Test this model."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "The report establishes that the llama.cpp server is the supported local server for Kovrune, with specific commands required to start it and listen on the designated port.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The report establishes that the llama.cpp server is the supported local server for Kovrune, with specific commands required to start it and listen on the designated port.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 4,
+        "backed": 2,
+        "ms": 45050
+      }
+    }
+  ]
+}
