@@ -1,6 +1,6 @@
 {
   "harnessVersion": "0.114.0",
-  "createdAt": "2026-11-29T01:26:28.747Z",
+  "createdAt": "2026-11-29T01:33:15.662Z",
   "environment": {
     "runtime": "local-endpoint",
     "modelId": "qwen3.5-4b-q4km",
@@ -179,6 +179,155 @@
         "judged": 4,
         "backed": 2,
         "ms": 45050
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp02-privacy",
+      "plan": {
+        "title": "Kovrune Data Handling and Network Transmission Report",
+        "sections": [
+          "What specific data does Kovrune collect and store regarding user accounts and device information?",
+          "How does Kovrune process and utilize the collected data for its services and analytics?",
+          "What types of data are transmitted over the network between the user's device and Kovrune's servers?",
+          "What protocols and encryption methods does Kovrune use to secure data in transit and at rest?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What specific data does Kovrune collect and store regarding user accounts and device information?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.304412167242425,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.22596291366335333,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How does Kovrune process and utilize the collected data for its services and analytics?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.1930994805556266,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.2308263745399162,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What types of data are transmitted over the network between the user's device and Kovrune's servers?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5279328887901703,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.38133556875028746,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What protocols and encryption methods does Kovrune use to secure data in transit and at rest?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.1721599499947257,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 20921,
+      "sections": [
+        {
+          "question": "What specific data does Kovrune collect and store regarding user accounts and device information?",
+          "answer": "The provided documents do not contain information about what specific data Kovrune collects and stores regarding user accounts and device information. The document 'kovrune-design-r3#21' mentions that 'No real-world identity, personal information, or cryptocurrency is required' and that 'Each peer has a keypair generated locally and stored in IndexedDB', but it does not list specific data collected or stored about user accounts or device information beyond the local keypair.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 3,
+          "ms": 59805,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1930,
+          "cachedTokens": 868,
+          "promptMs": 30691
+        },
+        {
+          "question": "How does Kovrune process and utilize the collected data for its services and analytics?",
+          "answer": "The provided documents do not contain information about how Kovrune processes and utilizes collected data for its services and analytics. The document 'kovrune-user-guide#9' only states privacy assurances such as 'Nothing is sent to an online AI service' and 'Your documents are read in the browser and never uploaded', but does not describe the internal data processing or analytics mechanisms.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 5,
+          "ms": 94571,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3855,
+          "cachedTokens": 2787,
+          "promptMs": 30940
+        },
+        {
+          "question": "What types of data are transmitted over the network between the user's device and Kovrune's servers?",
+          "answer": "The provided documents do not contain information about the specific types of data transmitted over the network between the user's device and Kovrune's servers. The documents discuss permissions for accessing local servers (like llama.cpp or Ollama) and troubleshooting connection issues, but do not list the data types exchanged.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 4,
+          "ms": 65186,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3247,
+          "cachedTokens": 2031,
+          "promptMs": 37063
+        },
+        {
+          "question": "What protocols and encryption methods does Kovrune use to secure data in transit and at rest?",
+          "answer": "Kovrune uses **WebRTC data channels** (with pluggable signaling like Trystero) for data in transit in its prototype (M3), and plans to use **js-libp2p with WebRTC** for browser-to-browser connections in production (M4). Task contents are **end-to-end encrypted** between peers. For data at rest, it uses **non-extractable WebCrypto keys** stored in **IndexedDB** for peer identity keys.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 166422,
+          "evidence": 4,
+          "verified": 4,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 8110,
+          "cachedTokens": 5846,
+          "promptMs": 72166
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 4,
+        "planCovered": 0,
+        "covered": 1,
+        "expected": 4,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 4,
+        "unmatchedLabelled": 0,
+        "calls": 18,
+        "ms": 385984
       }
     }
   ]
