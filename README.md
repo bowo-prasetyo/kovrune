@@ -14,7 +14,7 @@ Kovrune is an open-source, local-first research app. Ask a question about your o
 - **M0 (benchmark gate): provisional go.** See [`docs/m0-benchmark.md`](docs/m0-benchmark.md#m0-status). Help confirm it by running the benchmark on a 16 GB laptop: [issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9).
 - **M1 (local research agent): in progress.** See [`docs/m1-plan.md`](docs/m1-plan.md). The app runs a model in your browser or on a local model server, and answers questions about your own documents with verified quotes. It can also search Wikipedia, OpenAlex (scholarly papers, abstracts) and arXiv (preprints, read in full) when you choose to.
 - **First release: [v0.1.0](https://github.com/bowo-prasetyo/kovrune/releases/tag/v0.1.0), a technical preview, published 2 November 2026.** It fixes one signed build for the usability test; the browser path is experimental in it ([release notes](docs/release-notes/v0.1.0.md)). Security reports: [`SECURITY.md`](SECURITY.md).
-- **Report mode: experimental.** Long reports built from short, checked answers, one per section ([user guide](docs/user-guide.md#write-a-report), [design](docs/report-mode.md)). A report suite measures them (`npm run bench:report`). On it, Qwen3.5-4B's reports give the facts of 9 of 23 expected sections, mostly because the plan is written without seeing the sources, and the optional introduction and conclusion are off by default ([results](eval/field/README.md#the-report-suite-0510)). It is labelled experimental in the app until it meets a proposed [adoption bar](docs/report-mode.md#adoption-bar).
+- **Report mode: experimental.** Long reports built from short, checked answers, one per section ([user guide](docs/user-guide.md#write-a-report), [design](docs/report-mode.md)). A report suite measures them (`npm run bench:report`). On it, Qwen3.5-4B's reports give the facts of 9 of 23 expected sections, mostly because the plan is written without seeing the sources, and the optional introduction and conclusion are off by default ([results](eval/field/README.md#the-report-suite-0510)). It is labelled experimental in the app until it meets its [adoption bar](docs/report-mode.md#adoption-bar); re-run on harness 0.114.0, it still doesn't ([results](docs/report-mode.md#measured-against-the-bar-01140-29-november-2026)).
 
 ## Running the app
 
@@ -78,6 +78,7 @@ npm run bench:rereview -- --model m a.json   # the model's check of recorded ans
 npm run bench:crosscheck -- --model m a.json # the cross-check of recorded answers: the answer read in the passages, compared
 npm run bench:completeness -- --model m a.json # the completeness check of recorded answers: every part of the question given
 npm run bench:report      # the report suite: reports planned and written as the app does, then scored
+npm run bench:reportbar -- a.json     # a report run judged against report mode's adoption bar (R6)
 npm run bench:plancoverage -- a.json  # whether the plan screen's source check predicts section results, without a model
 npm run pin:browser-models   # re-pin the browser models' files and SHA-256 (a deliberate model update)
 npm run build:redirect    # the page that forwards the old GitHub Pages address
