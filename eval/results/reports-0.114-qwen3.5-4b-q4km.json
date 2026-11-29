@@ -1,6 +1,6 @@
 {
   "harnessVersion": "0.114.0",
-  "createdAt": "2026-11-29T02:18:27.569Z",
+  "createdAt": "2026-11-29T02:26:58.680Z",
   "environment": {
     "runtime": "local-endpoint",
     "modelId": "qwen3.5-4b-q4km",
@@ -1273,6 +1273,160 @@
         "judged": 1,
         "backed": 0,
         "ms": 30485
+      }
+    },
+    {
+      "suite": "reportsholdout",
+      "taskId": "rx03-troubleshooting",
+      "plan": {
+        "title": "Kovrune and llama.cpp Integration Troubleshooting",
+        "sections": [
+          "What are the specific build configuration steps required to compile Kovrune with llama.cpp support?",
+          "How can I resolve common runtime errors related to missing shared libraries or incompatible CUDA versions when running Kovrune?",
+          "What are the known compatibility issues between Kovrune's default settings and specific llama.cpp model architectures?",
+          "How do I troubleshoot memory allocation failures or OOM errors when loading large models in the Kovrune interface?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the specific build configuration steps required to compile Kovrune with llama.cpp support?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.5057142505171895,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5373445992463682,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How can I resolve common runtime errors related to missing shared libraries or incompatible CUDA versions when running Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3111455017911755,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.19443957644516482,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What are the known compatibility issues between Kovrune's default settings and specific llama.cpp model architectures?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3402937027964458,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3682572176375453,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How do I troubleshoot memory allocation failures or OOM errors when loading large models in the Kovrune interface?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.24891310381422957,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.2108921014651887,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 21108,
+      "sections": [
+        {
+          "question": "What are the specific build configuration steps required to compile Kovrune with llama.cpp support?",
+          "answer": "To compile Kovrune with llama.cpp support, you must first build llama.cpp. The specific build configuration steps are:\n\n1. Install prerequisites (on Linux/WSL): `sudo apt install build-essential cmake git libssl-dev`\n2. Clone the repository: `git clone https://github.com/ggml-org/llama.cpp.git`\n3. Navigate to the directory: `cd llama.cpp`\n4. Configure the build: `cmake -B build`\n5. Build the project: `cmake --build build --config Release -j`\n\nAfter building, you can start the server with: `cd ~/llama.cpp/build/bin` and run `./llama-server -m <model-file> -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080`.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 104032,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3029,
+          "cachedTokens": 1610,
+          "promptMs": 38841
+        },
+        {
+          "question": "How can I resolve common runtime errors related to missing shared libraries or incompatible CUDA versions when running Kovrune?",
+          "answer": "The provided documents do not contain information about resolving common runtime errors related to missing shared libraries or incompatible CUDA versions when running Kovrune. The documents describe Kovrune's architecture, model catalog, download workflow, and supported runtimes (WebLLM, MLC, Transformers.js, wllama, local endpoint), but do not address specific error resolution for shared library or CUDA version issues.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 8,
+          "ms": 194931,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 1,
+          "promptTokens": 12818,
+          "cachedTokens": 7856,
+          "promptMs": 136456
+        },
+        {
+          "question": "What are the known compatibility issues between Kovrune's default settings and specific llama.cpp model architectures?",
+          "answer": "The provided documents do not contain information about specific compatibility issues between Kovrune's default settings and specific llama.cpp model architectures. The documents mention that llama.cpp server accepts requests from any site by default, that GGUF models are supported via wllama (llama.cpp compiled to WebAssembly), and that `.gguf` files inside `llama.cpp/models/` are test files, but they do not list any known compatibility issues with specific model architectures.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 8,
+          "ms": 136862,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 10118,
+          "cachedTokens": 7818,
+          "promptMs": 69486
+        },
+        {
+          "question": "How do I troubleshoot memory allocation failures or OOM errors when loading large models in the Kovrune interface?",
+          "answer": "The provided documents do not contain specific troubleshooting steps for memory allocation failures or OOM errors when loading large models in the Kovrune interface. The document [kovrune-design-r3#15] mentions general storage rules such as 'Detect quota errors and offer to remove unused models' and notes that models are loaded in a worker with a smoke test, but it does not detail how to troubleshoot OOM errors specifically.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 3,
+          "ms": 54165,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1963,
+          "cachedTokens": 1089,
+          "promptMs": 24696
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 0,
+        "covered": 2,
+        "expected": 3,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 4,
+        "unmatchedLabelled": 0,
+        "calls": 23,
+        "ms": 489990
       }
     }
   ]
