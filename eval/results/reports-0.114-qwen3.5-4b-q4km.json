@@ -1,6 +1,6 @@
 {
   "harnessVersion": "0.114.0",
-  "createdAt": "2026-11-29T01:33:15.662Z",
+  "createdAt": "2026-11-29T01:38:15.194Z",
   "environment": {
     "runtime": "local-endpoint",
     "modelId": "qwen3.5-4b-q4km",
@@ -328,6 +328,103 @@
         "unmatchedLabelled": 0,
         "calls": 18,
         "ms": 385984
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp03-reading-answers",
+      "plan": {
+        "title": "Verifying Kovrune's Responses",
+        "sections": [
+          "How can a user determine if Kovrune is providing accurate information based on its source documents?",
+          "What specific steps should a user take to cross-reference Kovrune's answers with the original source material?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How can a user determine if Kovrune is providing accurate information based on its source documents?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.40406576858062376,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.31300681422337306,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.1802367379962371,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What specific steps should a user take to cross-reference Kovrune's answers with the original source material?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.37632272018453494,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.21792531249082148,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 15372,
+      "sections": [
+        {
+          "question": "How can a user determine if Kovrune is providing accurate information based on its source documents?",
+          "answer": "A user can determine if Kovrune is providing accurate information by understanding that the system treats all peer results, documents, and tool outputs as untrusted content. The system wraps and labels these as untrusted, ensuring they cannot grant permissions, trigger elevated tool calls, or cause code execution outside a sandbox. Users must validate every message using schemas, size limits, rate limits, timeouts, signature checks, and strict protocol state transitions. Additionally, explicit sharing permissions are required before sending any files, conversation history, code, or task context to peers, and code received from peers is shown to the user and may only run in a sandbox upon the user's request.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 3,
+          "ms": 154114,
+          "evidence": 4,
+          "verified": 4,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1998,
+          "cachedTokens": 892,
+          "promptMs": 33788
+        },
+        {
+          "question": "What specific steps should a user take to cross-reference Kovrune's answers with the original source material?",
+          "answer": "The provided documents do not contain specific steps for cross-referencing Kovrune's answers with original source material. The documents mention that Kovrune saves 'quotes and steps' with answers and that it checks quotes are in sources, but they do not describe the user actions needed to cross-reference with original files.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 8,
+          "ms": 130039,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 11770,
+          "cachedTokens": 9064,
+          "promptMs": 87086
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 0,
+        "planCovered": 0,
+        "covered": 0,
+        "expected": 3,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 2,
+        "unmatchedLabelled": 1,
+        "calls": 11,
+        "ms": 284153
       }
     }
   ]
