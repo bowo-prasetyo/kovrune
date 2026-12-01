@@ -6,7 +6,7 @@ An open-source, local-first research app: answers about the user's own documents
 
 | | |
 | --- | --- |
-| Status | Draft, revision 5.1 (the design brought up to date with what is built, and the order until the first users; see §0) |
+| Status | Draft, revision 5.2 (the freeze until the first users decided, positioning and metrics corrected, milestones shown as built or accepted; see §0) |
 | License | MPL-2.0 (see [`LICENSE`](../LICENSE)) |
 | Scope of this document | Product definition, architecture, security model, and roadmap |
 
@@ -15,6 +15,12 @@ Today, a user opens Kovrune in a browser, picks a compatible model from Hugging 
 ---
 
 ## 0. Revision notes
+
+**Revision 5.2** (1 December 2026) follows a product audit of strategy and roadmap. Its main finding: the roadmap names people as the bottleneck, but its rules for what to build until they are reached were still proposals, and about 210 pull requests were merged while the usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)) and the class 2 run ([issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9)) did not move. It changes no milestone or principle:
+- **The freeze is decided** (§1.4, §12): until three usability sessions are run and written up, no new source, field or mode is added, and work is limited to defects, measurement and review findings. The sessions have a target date, 19 December 2026. The order after M1 is decided too.
+- **Positioning** (§1.5) adds the alternatives a researcher actually compares Kovrune with: local document chat and hosted research assistants.
+- **Success metrics** (§1.6) add a user-value metric, and say which metrics nothing measures yet.
+- **Milestones** (§12) are **accepted** only when their acceptance criteria are met, people's checks included. M1 and M2 are shown as **built, not accepted**.
 
 **Revision 5.1** (28 November 2026) follows up the same day's product audit, and changes no milestone or principle. §1.1 leads with the research product and presents agents cooperating in circles as the later aim. §1.6 adds false reassurance for every suite on today's label rules (`bench:baseline`). §11's measured-change rule now also fails a measurement that is still to come, and a label change that gives no false reassurance figure.
 
@@ -100,7 +106,7 @@ People who won't use a terminal are **not** the first audience. They could use o
 
 **Primary job to be done:** "Help me answer a question, or write a short report, from my own documents and open scholarly sources, using a model I control, with quotes I can check." A report is built from checked answers, one per section ([`report-mode.md`](report-mode.md)).
 
-**Field checks.** The checks behind the labels were first written for general technical text. In November 2026, audits for mathematics, chemistry, the social sciences and materials science, and suites for clinical, engineering, laboratory, physics and computer-science documents, added what those fields need: units and their prefixes, formulas and theorem numbering, chemical names and formulas, statistics written without a leading zero, values tied to their property, and tables kept in columns. These serve the first audience as a whole: a technical researcher's documents are in one field or another, and a check that misses a field's way of writing gives false reassurance there. They are not a decision to specialise. **Until the usability test (§12), no new field or source is added** (proposed; the owner decides): which fields matter next should come from the people who use Kovrune, not from audits.
+**Field checks.** The checks behind the labels were first written for general technical text. In November 2026, audits for mathematics, chemistry, the social sciences and materials science, and suites for clinical, engineering, laboratory, physics and computer-science documents, added what those fields need: units and their prefixes, formulas and theorem numbering, chemical names and formulas, statistics written without a leading zero, values tied to their property, and tables kept in columns. These serve the first audience as a whole: a technical researcher's documents are in one field or another, and a check that misses a field's way of writing gives false reassurance there. They are not a decision to specialise. **Until the usability test (§12), no new field or source is added** (decided by the owner, revision 5.2): which fields matter next should come from the people who use Kovrune, not from audits.
 
 A second job, "help me work on a codebase", is the target of the coding agent (M2.5) and is not part of the current product.
 
@@ -111,6 +117,10 @@ A second job, "help me work on a codebase", is the target of the coding agent (M
 | Hosted assistants (cloud chat products) | Strong models, zero setup | Documents leave the device; vendor lock-in; citations are not checked against the source |
 | WebLLM Chat and similar demos | In-browser chat | No research loop over documents and sources, no quote checking |
 | Ollama + Open WebUI, Jan, LM Studio | Local models with a good UI | General chat rather than a research workflow whose quotes are checked; the app itself needs installing |
+| Local document chat (for example Open WebUI's documents, AnythingLLM, GPT4All LocalDocs) | Questions over the user's own files with a local model, citing the passages retrieved | The closest alternative, and the one a first-audience researcher is most likely to already use. Kovrune's claim to differ is the check itself: every quote is matched word for word against its source, and the verdict says how far the quotes back each sentence of the answer. Not yet compared side by side; ask usability participants which of these they use, and compare on their documents |
+| Hosted research assistants (for example NotebookLM, Elicit) | Answers over uploaded papers or the literature, with citations, strong models, zero setup | Documents leave the device; the model and its checks are not the user's to choose or inspect |
+
+The differentiator is therefore not local models, which several alternatives offer, but **answers whose quotes are checked and whose verdict is honest about how far they back the answer**. It is worth what it costs (setup, speed on laptops, cautious labels) only if researchers say so; the usability test is the first place to find out.
 
 Kovrune's position: **private research over your own documents and open scholarly sources, with every quote checked against its source, from a model on your own machine: in the browser where the GPU allows, or on your own model server.**
 
@@ -128,16 +138,17 @@ Later milestones are compared with different alternatives:
 | Metric | Target for community preview |
 | --- | --- |
 | Task success rate on the Kovrune evaluation set (§11.2) | Published per model and hardware class; no regression between releases |
-| Time from first visit to first useful result | Under 15 minutes on reference hardware, including model download |
-| Model download completion rate | Above 90% of started downloads |
+| **Useful and rightly trusted answers:** of the answers a user gets to their own questions, the share they judge correct and useful, and whether their trust matched correctness | Not yet set: a first figure comes from the usability test (results sheet, task 4: "answer correct?" and "trusts it?"). The false reassurance rate measures the label; this measures what the user gets from it |
+| Time from first visit to first useful result | Under 15 minutes on reference hardware, including model download. **Not measured with any user yet**: the usability test measures it first |
+| Model download completion rate | Above 90% of started downloads. **Not measured**: it needs telemetry, which does not exist; until then, only from usability sessions and voluntary reports |
 | Valid tool-call rate | Above 95% with constrained decoding on catalog models |
 | **False reassurance rate:** the share of answers labelled **Quotes found** that are wrong or only partly right | Under 10% on Qwen3.5-4B, tracked between harness versions. Measured by the benchmark (a labelled answer whose task fails), the usability test, and the live checks. Baseline: 3 of 22 (14%) in the last recorded Qwen3.5-4B report, harness 0.6.0; 6 of 40 (15%) over all suites in harness 0.15.0, 3 of 25 (12%) with those answers re-checked under harness 0.16.0's rules, and 3 of 26 (12%) in a harness 0.16.0 run. Model run, last over the core suites: 5 of 117 (4.3%) over the research, unanswerable, PDF, field and held-out suites, harness 0.38.0. **Every suite, on harness 0.113.0's label rules** (`npm run bench:baseline`: each suite's latest recorded answers re-scored, no model asked again): Qwen3.5-4B 14 of 335 (4.2%) over 25 suites, Qwen3.5-2B 22 of 157 (14.0%) over 17; highest on the multi-passage suites ([table](p0-research-quality.md#false-reassurance-on-todays-rules-28-november-2026)) |
-| 7-day and 30-day retention | Tracked with opt-in, privacy-preserving telemetry only |
+| 7-day and 30-day retention | Tracked with opt-in, privacy-preserving telemetry only. **Not measured**: no telemetry is built, and none is planned before the usability test |
 | Trusted-circle usage (after M4) | Number of circles with at least one delegated task per week |
 
 **Quotes found** is the label a reader is most likely to take as "the answer is right", so the false reassurance rate is the measure of Kovrune's core promise. Since the label tiers, the app heads it with the verdict **Backed by quotes**, one of three (with **Needs checking** and **Not backed**), and shows the precise label under **Why** (`LABEL_TIERS` in `src/app/research/trace.ts`); "Backed by quotes" is exactly **Quotes found**, so the metric is unchanged. The label means every quote is in its source, every judged sentence of the answer is backed by one, and the model, asked whether the quoted passages state what the answer says, replies yes (`src/agent/review.ts`, since harness 0.28.0; a check that gives no readable verdict counts as not confirmed, since 0.34.0). An answer with no sentence long enough to judge, and not backed by the short-answer rule below, is asked about only with Qwen3.5-4B (0.35.0); other models' such answers read **Quotes found, answer too short to check**. Two more checks, each for the model it was measured on, can still withhold the label: with Qwen3.5-4B, the model reads the quoted passages without seeing its answer and must find the same one (`src/agent/crosscheck.ts`, 0.40.0); with Qwen3.5-2B, the model lists the parts the question asks for, and the answer must give each (`src/agent/completeness.ts`, 0.48.0). A judged sentence is backed when it shares at least half of its content words with the verified quotes, each of its numbers is quoted (or in a cited title or the question, or the sum or difference of two quoted numbers), and it says "not" only if a quote does; an answer too short to judge counts as backed when it is word for word in a verified quote that, with its title, shares more than two thirds of the question's content words (`sentenceSupport` in `src/agent/support.ts`). `labelledQuotesFound` there combines these checks; the benchmark and the app use the same rule.
 
-Telemetry is **off by default** and opt-in only. Without it, these metrics come from voluntary reports and the evaluation set.
+Telemetry is **off by default** and opt-in only, and is not built. Without it, these metrics come from voluntary reports, usability sessions and the evaluation set. Today only the evaluation metrics (task success, valid tool calls, false reassurance) have figures; the others are targets with nothing measuring them yet.
 
 ---
 
@@ -691,18 +702,25 @@ A release does not claim that a model, browser, network feature, or security pro
 
 ## 12. Roadmap
 
-### Where things stand (28 November 2026)
+### Where things stand (1 December 2026)
 
 | | Status | Waits on |
 | --- | --- | --- |
 | **M0** | Provisional go (§12, M0) | A class 2 browser run ([issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9)), open since 24 October |
-| **M1** | All four slices built; checked live on the class 1 laptop | The usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)), open since 25 October, and the class 2 run |
-| **M2** | Done: pinned downloads, resume, storage and backup, reproducible signed builds, Cloudflare Pages; v0.1.0 published 2 November | The owner testing a release on the laptop |
+| **M1** | **Built, not accepted.** All four slices built and checked live on the class 1 laptop; acceptance criteria 2 (browser, class 2) and 5 (usability) are not met | The usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)), open since 25 October, and the class 2 run |
+| **M2** | **Built, not accepted:** pinned downloads, resume, storage and backup, reproducible signed builds, Cloudflare Pages; v0.1.0 published 2 November | The owner testing a release on the laptop, open since 2 November |
 | **P0 research quality** ([`p0-research-quality.md`](p0-research-quality.md)) | Five of six acceptance items done | The class 2 run |
 | **Report mode** | Experimental in the app: its reports give the facts of 9 of 23 expected sections. The plan screen's source hint, which did not predict which sections fail, is no longer shown | A planner that sees the sources: re-run on 0.114.0, reports still meet none of B1, B3 and B4 of the agreed [adoption bar](report-mode.md#measured-against-the-bar-01140-29-november-2026) (R6) |
 | **M2.5, M3** | On hold, as planned | M2.5: what usability participants ask for. M3: the Circles interviews, run with the usability sessions |
 
-**Building is not the bottleneck; people are.** Since M1 was built, the harness went from 0.36.0 to 0.110.0 while no one from the first audience used the product. **The next step is the usability test**, with the Circles interview after it. It needs nothing more to be built: the protocol, the results sheet and the invitations are ready ([`usability-test.md`](usability-test.md), [`tester-invitation.md`](tester-invitation.md)). Until it has run, work is limited to fixing defects, measurement and the findings of reviews (proposed; the owner decides).
+**Building is not the bottleneck; people are.** Since M1 was built, the harness went from 0.36.0 to 0.110.0 while no one from the first audience used the product. **The next step is the usability test**, with the Circles interview after it. It needs nothing more to be built: the protocol, the results sheet and the invitations are ready ([`usability-test.md`](usability-test.md), [`tester-invitation.md`](tester-invitation.md)).
+
+**The freeze** (decided by the owner, revision 5.2). Until three usability sessions have run and are written up in [`m1-plan.md`](m1-plan.md#slice-4-open-sources-and-polish-built-usability-test-pending), with a target date of **19 December 2026**:
+- **Allowed:** fixing defects, measurement, the findings of reviews and of the sessions themselves, and work on recruiting and running them.
+- **Not added:** new sources, new fields (checks or suites), new modes, and new work on report mode, which stays experimental ([`report-mode.md`](report-mode.md#adoption-bar)).
+- **If the date passes** without three sessions, the freeze stays, and the owner records in this section why the sessions did not happen and the next date.
+
+**Accepted, not just built.** A milestone is **accepted** only when every acceptance criterion is met, the ones that need people included. Until then it is shown as **built, not accepted**, however complete the build.
 
 Each milestone delivers a usable result and has explicit acceptance criteria. The team is two people: the project owner (decisions, reviews, testing on reference hardware) and Claude (implementation, tests, benchmark runs, documentation), as in [`m1-plan.md`](m1-plan.md).
 
@@ -715,7 +733,7 @@ So each estimate below has two parts. **Build** is Claude's work: implementation
 | Milestone | Build | Waits on | Elapsed |
 | --- | --- | --- | --- |
 | M1 (rest) | Fixes from the usability findings | Recruiting and running 3–5 usability sessions; a class 2 run | 2–4 weeks |
-| M2 | 1–2 weeks. Saved documents and answers, and Stop, came in M1. Done: pinned, verified downloads (slice 1); resuming interrupted questions (slice 2); storage management and backup (slice 3); reproducible builds and CSP (slice 4); Cloudflare Pages hosting and signed releases (slice 5); the first signed release, v0.1.0, published 2 November 2026. Left: the owner testing a release on the laptop | Owner: choosing the hosting (§7.4), holding the signing keys, testing a release on the laptop | 3–5 weeks |
+| M2 | 1–2 weeks. Saved documents and answers, and Stop, came in M1. Built: pinned, verified downloads (slice 1); resuming interrupted questions (slice 2); storage management and backup (slice 3); reproducible builds and CSP (slice 4); Cloudflare Pages hosting and signed releases (slice 5); the first signed release, v0.1.0, published 2 November 2026. Left: the owner testing a release on the laptop | Owner: choosing the hosting (§7.4), holding the signing keys, testing a release on the laptop | 3–5 weeks |
 | M2.5 | 3–5 weeks: Pyodide and QuickJS sandboxes, coding tasks in the evaluation set | A decision to build it (below) | Not scheduled |
 | M3 | 3–4 weeks: identities, invitations, WebRTC transport, signaling | The go/no-go below; then a real circle of 2–5 people to test with, and a signaling server someone runs | 6–10 weeks after a go |
 | M4 | 4–6 weeks | M3 findings; relays operated by the owner or the circles | Re-plan after M3 |
@@ -723,7 +741,7 @@ So each estimate below has two parts. **Build** is Claude's work: implementation
 
 The main risk to these numbers is the wait for people, not the build. Two things reduce it: run several human checks in one session (the usability test also covers the class 2 run and the [Circles interviews](circles-interviews.md)), and give testers the preview site so they need no development setup.
 
-**Order after M1 (proposed; the owner decides):**
+**Order after M1 (decided by the owner, revision 5.2):**
 1. **M2 next.** Every later milestone needs hosting, signed builds and storage that survives.
 2. **M3 only after a go** from the [Circles interviews](circles-interviews.md#m3-go-or-no-go) (below).
 3. **M2.5 on hold.** The product is positioned around research ([issue #28](https://github.com/bowo-prasetyo/kovrune/issues/28), §1.4). Decide on the coding agent after M2, from what usability participants ask for, rather than building it ahead of demand.
