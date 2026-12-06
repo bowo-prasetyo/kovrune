@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { DeviceCapabilities } from "./device.ts";
-import { BUILD, REPO_URL } from "./build-info.ts";
+import { BUILD, INSTRUMENTS_URL, REPO_URL } from "./build-info.ts";
 import { HELP_URL } from "./help.ts";
 import { describeSetup, releaseBrowserModel } from "./models.ts";
 import { ResearchScreen } from "./research/ResearchScreen.tsx";
@@ -254,30 +254,42 @@ export function App() {
           />
         </div>
       )}
-      {BUILD.kind === "preview" && (
-        <footer className="build">
-          Preview build{" "}
-          <a href={`${REPO_URL}/commit/${BUILD.commit}`} target="_blank" rel="noreferrer">
-            {BUILD.commit}
-          </a>{" "}
-          ({BUILD.date}), published from <code>main</code> by GitHub Actions. Not a signed release;{" "}
-          <a href={`${REPO_URL}/releases`} target="_blank" rel="noreferrer">
-            signed releases
-          </a>{" "}
-          are on GitHub.
-        </footer>
-      )}
-      {BUILD.kind === "release" && (
-        <footer className="build">
-          <a href={`${REPO_URL}/releases/tag/${BUILD.version}`} target="_blank" rel="noreferrer">
-            Kovrune {BUILD.version}
+      <footer className="build">
+        {BUILD.kind === "preview" && (
+          <p>
+            Preview build{" "}
+            <a href={`${REPO_URL}/commit/${BUILD.commit}`} target="_blank" rel="noreferrer">
+              {BUILD.commit}
+            </a>{" "}
+            ({BUILD.date}), published from <code>main</code> by GitHub Actions. Not a signed release;{" "}
+            <a href={`${REPO_URL}/releases`} target="_blank" rel="noreferrer">
+              signed releases
+            </a>{" "}
+            are on GitHub.
+          </p>
+        )}
+        {BUILD.kind === "release" && (
+          <p>
+            <a href={`${REPO_URL}/releases/tag/${BUILD.version}`} target="_blank" rel="noreferrer">
+              Kovrune {BUILD.version}
+            </a>
+            , built from commit {BUILD.commit} ({BUILD.date}).{" "}
+            <a href={`${REPO_URL}/blob/main/docs/releases.md#check-a-release-yourself`} target="_blank" rel="noreferrer">
+              Check this release
+            </a>
+          </p>
+        )}
+        <p>
+          <a className="instruments" href={INSTRUMENTS_URL} target="_blank" rel="noreferrer">
+            <svg className="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M12 12 17 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
+            Instruments, all apps by Bowo Prasetyo
           </a>
-          , built from commit {BUILD.commit} ({BUILD.date}).{" "}
-          <a href={`${REPO_URL}/blob/main/docs/releases.md#check-a-release-yourself`} target="_blank" rel="noreferrer">
-            Check this release
-          </a>
-        </footer>
-      )}
+        </p>
+      </footer>
     </main>
   );
 }
