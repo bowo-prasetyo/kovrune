@@ -21,6 +21,9 @@ export const APP_URL = "https://kovrune.pages.dev/";
 /** The repository the preview is built from, for the footer link. */
 export const REPO_URL = "https://github.com/bowo-prasetyo/kovrune";
 
+/** Instruments, the page that lists all of Bowo Prasetyo's apps; the footer links to it. A plain link, with no tracking parameters. */
+export const INSTRUMENTS_URL = "https://bowo-prasetyo.github.io/projects/";
+
 /** Whether the page was opened over HTTPS from a public site, where reaching a local server needs the browser's permission. */
 export function isPublicHttpsPage(location: { protocol: string; hostname: string }): boolean {
   return location.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
