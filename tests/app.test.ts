@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { recommendPath } from "../src/app/device.ts";
-import { isPublicHttpsPage } from "../src/app/build-info.ts";
+import { INSTRUMENTS_URL, isPublicHttpsPage } from "../src/app/build-info.ts";
 import { accessState, addressSpaceOf, describeBlockedAccess } from "../src/app/local-access.ts";
 import { describeConnectionError, describeMissingModel, describeServerTimeout, modelLabel, SERVER_PRESETS } from "../src/app/servers.ts";
 import { CRASH_RECOVERY } from "../src/app/help.ts";
@@ -291,5 +291,13 @@ describe("page shown after a crash", () => {
     assert.doesNotMatch(CRASH_RECOVERY, /adding again/);
     assert.match(CRASH_RECOVERY, /documents and saved answers are kept/);
     assert.match(CRASH_RECOVERY, /can continue where it stopped/);
+  });
+});
+
+describe("the link to Instruments", () => {
+  it("is a plain link to the page of all Bowo Prasetyo's apps, with no tracking parameters", () => {
+    const url = new URL(INSTRUMENTS_URL);
+    assert.equal(url.href, "https://bowo-prasetyo.github.io/projects/");
+    assert.equal(url.search, "");
   });
 });
