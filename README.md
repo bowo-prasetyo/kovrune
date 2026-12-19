@@ -80,6 +80,7 @@ npm run bench:completeness -- --model m a.json # the completeness check of recor
 npm run bench:report      # the report suite: reports planned and written as the app does, then scored
 npm run bench:reportbar -- a.json     # a report run judged against report mode's adoption bar (R6)
 npm run bench:plancoverage -- a.json  # whether the plan screen's source check predicts section results, without a model
+npm run bench:qasper -- --model m --split dev --count 50   # QASPER, a public benchmark: QASPER's F1 scores and Kovrune's own
 npm run pin:browser-models   # re-pin the browser models' files and SHA-256 (a deliberate model update)
 npm run build:redirect    # the page that forwards the old GitHub Pages address
 ```
