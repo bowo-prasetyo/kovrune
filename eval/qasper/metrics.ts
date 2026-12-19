@@ -9,7 +9,11 @@
 //    it was found as an annotator did, give every fact, and have a verified quote. QASPER's facts are its
 //    extractive spans, its yes/no answers, and free-form answers of up to SHORT_FREE_FORM words ("NLG
 //    datasets"); a longer free-form answer has no spelling to check, so a question whose annotators all wrote
-//    one is left out of this score, and the report says how many were.
+//    one is left out of this score, and the report says how many were. A fact is given when the answer holds
+//    its words, in any order, missing at most one in four; S2ORC's placeholders ("SNLI BIBREF22") are dropped
+//    from the facts first, and an answer also matches with its brackets left out ("NLG (Natural Language
+//    Generation) datasets" gives "NLG datasets"). QASPER_SCORING counts changes to this score; reports record
+//    it, and eval/qasper/rescore.ts re-scores a saved report.
 //
 // False reassurance, the share of answers labelled "Backed by quotes" that are wrong, uses the second score.
 
@@ -107,9 +111,44 @@ export function predictedEvidence(result: Pick<ResearchResult, "evidence">, text
   return found;
 }
 
-/** Whether a normalised span is in a normalised answer as whole words. */
-function hasWords(answer: string, span: string): boolean {
-  return span.length > 0 && ` ${answer} `.includes(` ${span} `);
+/**
+ * The version of Kovrune's own score, recorded in every report. Version 1 matched each fact as an exact phrase,
+ * so it marked correct answers wrong: "NLG (Natural Language Generation) datasets" (fact "NLG datasets"),
+ * "SNLI, MultiNLI, Quora Question Pairs" (facts "SNLI BIBREF22 and MultiNLI BIBREF23", "Quora Question Pairs
+ * dataset"). Version 2 drops S2ORC's placeholders from the facts, matches the answer also with its brackets
+ * left out, and takes a fact as given when the answer holds its words in any order, missing at most one word
+ * in four (factGiven).
+ */
+export const QASPER_SCORING = 2;
+
+/** S2ORC's placeholders for citations, references to tables, figures, sections and equations, and formulas. */
+const PLACEHOLDER = /\b(?:BIBREF|TABREF|FIGREF|SECREF|EQREF|INLINEFORM|DISPLAYFORM)\d+\b/g;
+
+/** A fact without S2ORC's placeholders, or as it was when it is nothing but placeholders ("BIBREF33"). */
+export function withoutPlaceholders(fact: string): string {
+  const stripped = fact.replace(PLACEHOLDER, " ").replace(/\s+/g, " ").trim();
+  return normalizeAnswer(stripped) ? stripped : fact;
+}
+
+/** The normalised forms an answer is matched in: as written, and with bracketed asides left out. */
+function answerForms(answer: string): string[] {
+  const forms = [normalizeAnswer(answer), normalizeAnswer(answer.replace(/\s*\([^()]*\)/g, " "))];
+  return [...new Set(forms)];
+}
+
+/**
+ * Whether a normalised answer gives a normalised fact: it holds the fact as whole words, or holds the fact's
+ * words in any order with at most one in four missing, so a fact of up to three words needs every word
+ * ("SNLI and MultiNLI" in "SNLI, MultiNLI and SST") and "Quora Question Pairs dataset" is given by "the
+ * datasets are SNLI and Quora Question Pairs".
+ */
+export function factGiven(answer: string, fact: string): boolean {
+  if (!fact) return false;
+  if (` ${answer} `.includes(` ${fact} `)) return true;
+  const words = new Set(answer.split(" "));
+  const needed = fact.split(" ").filter(Boolean);
+  const missing = needed.filter((word) => !words.has(word)).length;
+  return missing <= Math.floor(needed.length / 4);
 }
 
 /**
@@ -120,7 +159,7 @@ function hasWords(answer: string, span: string): boolean {
 export const SHORT_FREE_FORM = 4;
 
 function shortFreeForm(ref: Reference): boolean {
-  const words = normalizeAnswer(ref.answer).split(" ").filter(Boolean);
+  const words = normalizeAnswer(withoutPlaceholders(ref.answer)).split(" ").filter(Boolean);
   return ref.type === "abstractive" && words.length > 0 && words.length <= SHORT_FREE_FORM && !YES_NO.test(ref.answer);
 }
 
@@ -136,9 +175,10 @@ export interface KovruneCheck {
  * Kovrune's own score, passed if the result matches any annotator, as QASPER takes the best annotator:
  * - unanswerable: Kovrune found no answer;
  * - yes/no: an answer that opens with the annotator's word, with a verified quote;
- * - extractive: an answer that holds every span as whole words (after the SQuAD normalisation), with a
- *   verified quote;
- * - free-form of at most SHORT_FREE_FORM words: an answer that holds it as whole words, with a verified quote.
+ * - extractive: an answer that gives every span (factGiven, after the SQuAD normalisation), with a verified
+ *   quote;
+ * - free-form of at most SHORT_FREE_FORM words: an answer that gives it, with a verified quote.
+ * Facts are matched without S2ORC's placeholders, and the answer as written or with its brackets left out.
  */
 export function kovruneCheck(refs: Reference[], result: Pick<ResearchResult, "final" | "status">): KovruneCheck {
   const scorable = refs.filter((ref) => ref.type !== "abstractive" || shortFreeForm(ref));
@@ -156,9 +196,8 @@ export function kovruneCheck(refs: Reference[], result: Pick<ResearchResult, "fi
       if (word && (word === "yes") === (ref.answer === "Yes")) return { scored: true, passed: true, matched: "boolean" };
       continue;
     }
-    const answer = normalizeAnswer(final.answer);
-    const facts = ref.type === "abstractive" ? [ref.answer] : ref.spans;
-    if (facts.every((fact) => hasWords(answer, normalizeAnswer(fact)))) return { scored: true, passed: true, matched: ref.type };
+    const facts = (ref.type === "abstractive" ? [ref.answer] : ref.spans).map((fact) => normalizeAnswer(withoutPlaceholders(fact)));
+    if (answerForms(final.answer).some((answer) => facts.every((fact) => factGiven(answer, fact)))) return { scored: true, passed: true, matched: ref.type };
   }
   return { scored: true, passed: false };
 }

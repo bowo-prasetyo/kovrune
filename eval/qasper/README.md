@@ -36,15 +36,25 @@ The evaluator comes with the test tarball, so it is in `eval/qasper/data/` once 
 **Kovrune's own**, as every other suite is scored, so QASPER can sit beside them and give a false reassurance figure. It passes if the answer matches any annotator, as QASPER takes the best annotator:
 - **Unanswerable:** Kovrune found no answer.
 - **Yes or no:** the answer opens with the annotator's word, and has a verified quote.
-- **Extractive:** the answer holds every span the annotator marked, as whole words after the evaluator's normalisation, and has a verified quote.
-- **Short free-form:** a free-form answer of up to four words ("NLG datasets", "BLEU") is checked like a span: the answer holds it as whole words, and has a verified quote.
+- **Extractive:** the answer gives every span the annotator marked, and has a verified quote.
+- **Short free-form:** a free-form answer of up to four words ("NLG datasets", "BLEU") is checked like a span: the answer gives it, and has a verified quote.
 - **Longer free-form only:** a longer free-form answer has no spelling to check, so a question whose annotators all wrote one is left out of this score. The report says how many were.
+
+An answer **gives** a span when, after the evaluator's normalisation, it holds the span's words, in any order, with at most one word in four missing: a span of up to three words needs every word. S2ORC's placeholders (`BIBREF22`, `TABREF1`, `INLINEFORM0`) are dropped from the span first, and the answer is also tried with its brackets left out. So "SNLI, MultiNLI and Quora Question Pairs" gives the spans "SNLI BIBREF22 and MultiNLI BIBREF23" and "Quora Question Pairs dataset", and "NLG (Natural Language Generation) datasets" gives "NLG datasets".
+
+**Scoring versions.** Each report records the version of this score (`scoring`, `QASPER_SCORING` in `metrics.ts`). Version 1 matched each span as an exact phrase, and marked correct answers like those above as wrong. Version 2, the rule above, came from reading the wrong answers of the first dev runs (2B and 4B, 50 questions each): it changed 7 verdicts, all from fail to pass, and each was checked by hand against the annotators. A saved report is re-scored, without a model, with:
+
+```bash
+node --experimental-strip-types --no-warnings eval/qasper/rescore.ts qasper.json --out qasper-rescored.json
+```
+
+It prints every changed verdict, for checking by hand. QASPER's own scores do not change.
 
 **False reassurance** is the share of answers labelled **Backed by quotes** (`labelledQuotesFound`) that fail Kovrune's own score. The report also gives the mean answer F1 of labelled and unlabelled answers, which says whether the label tells good answers from poor ones.
 
 ## Rules for using it
 
-- **Develop on dev; report on test once.** Prompts and guards are never tuned on QASPER. The test split is run once, on a frozen harness version, for the figures that get reported.
+- **Develop on dev; report on test once.** Prompts and guards are never tuned on QASPER. The scorer is fixed on dev only, as version 2 was, and frozen before the test run. The test split is run once, on a frozen harness version, for the figures that get reported.
 - **Not a gate suite.** QASPER is run with its own command and reported apart, so M0 and the other suites' comparisons stay as they are.
 - **The licence.** QASPER is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The paper text comes from S2ORC. Neither is committed here; a report quotes only the answers Kovrune gave.
 

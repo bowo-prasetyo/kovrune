@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import type { CheckedEvidence } from "../src/agent/evidence.ts";
 import type { ResearchResult } from "../src/agent/research.ts";
 import { documentId, goldSubset, paperDocument, references, sampleQuestions, type QasperPaper, type QasperQuestion, type QasperSplit } from "../eval/qasper/data.ts";
-import { answerF1, evidenceF1, kovruneCheck, normalizeAnswer, paragraphF1, predictedEvidence, submittedAnswer, summarize, tokenF1 } from "../eval/qasper/metrics.ts";
+import { answerF1, evidenceF1, factGiven, kovruneCheck, normalizeAnswer, paragraphF1, predictedEvidence, submittedAnswer, summarize, tokenF1 } from "../eval/qasper/metrics.ts";
 
 // A made-up paper in QASPER's format; the dataset itself is not committed.
 const intro = "We present Tinybert-X, a compressed encoder for low-resource languages. It is trained on 3,044 sentences in 100 dialogs.";
@@ -127,6 +127,23 @@ describe("QASPER adapter", () => {
     assert.deepEqual(kovruneCheck(longFreeForm, result(true, "They distil the encoder.", quoted)), { scored: false, passed: false });
     const yesFreeForm = references({ ...question, answers: [answer({ free_form_answer: "Yes, on Swahili" })] });
     assert.equal(kovruneCheck(yesFreeForm, result(true, "Yes, on Swahili.", quoted)).scored, false, "a free-form yes is not a spelling");
+  });
+
+  it("gives a fact in any order with one word in four missing, without S2ORC placeholders or the answer's brackets", () => {
+    const n = normalizeAnswer;
+    assert.equal(factGiven(n("SNLI, MultiNLI and SST"), n("SNLI and MultiNLI")), true, "every word of a short fact, in any order");
+    assert.equal(factGiven(n("SNLI and SST"), n("SNLI and MultiNLI")), false, "a short fact needs every word");
+    assert.equal(factGiven(n("the datasets are Quora Question Pairs"), n("Quora Question Pairs dataset")), true, "one word in four may be missing");
+    assert.equal(factGiven(n("the Quora corpus"), n("Quora Question Pairs dataset")), false);
+    assert.equal(factGiven(n("anything"), ""), false);
+    const spans = (...extractive_spans: string[]) => references({ ...question, answers: [answer({ extractive_spans })] });
+    const quoted = [{ quote: "we use SNLI", verified: true }];
+    assert.equal(kovruneCheck(spans("SNLI BIBREF22 and MultiNLI BIBREF23"), result(true, "They use SNLI and MultiNLI.", quoted)).passed, true, "placeholders dropped");
+    assert.equal(kovruneCheck(spans("BIBREF33"), result(true, "They follow BIBREF33.", quoted)).passed, true, "a placeholder-only span stays as it is");
+    assert.equal(kovruneCheck(spans("BIBREF33"), result(true, "They follow Wang et al.", quoted)).passed, false);
+    const shortFree = references({ ...question, answers: [answer({ free_form_answer: "NLG datasets" })] });
+    assert.equal(kovruneCheck(shortFree, result(true, "On NLG (Natural Language Generation) datasets.", quoted)).passed, true, "brackets left out");
+    assert.equal(kovruneCheck(shortFree, result(true, "On dialog datasets.", quoted)).passed, false);
   });
 
   it("samples the same questions for the same seed, whatever the order of the papers", () => {
