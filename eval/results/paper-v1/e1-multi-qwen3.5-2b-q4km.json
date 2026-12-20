@@ -1,0 +1,2109 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-12-20T05:17:02.599Z",
+  "complete": true,
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-2b-q4km",
+    "contextLength": 4096,
+    "hardwareClass": "other",
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "build": "llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); unit multi"
+  },
+  "config": {
+    "suites": [
+      "multi"
+    ],
+    "modes": [
+      "constrained"
+    ],
+    "preset": "full",
+    "taskIds": [
+      "m01-ollama-steps",
+      "m02-wsl-setup",
+      "m03-wikipedia-sent",
+      "m04-stop-server",
+      "m05-larger-work",
+      "m06-context-manager",
+      "m07-webllm-github",
+      "m08-2b-revision",
+      "m09-preview-hosts",
+      "m10-reassurance-eval-set",
+      "m11-class-2-gate",
+      "m12-fuji-prefectures-site",
+      "m13-engine-music"
+    ]
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"lumen-overview\"}}",
+    "seconds": 7.7,
+    "decodeTokensPerSecond": 18.4,
+    "maxResearchTaskMinutes": 4.5,
+    "minutesPerSource": 1
+  },
+  "summary": [
+    {
+      "suite": "multi",
+      "mode": "constrained",
+      "tasks": 13,
+      "passed": 6,
+      "successRate": 0.462,
+      "successInterval": [
+        0.232,
+        0.709
+      ],
+      "validActionRate": 1,
+      "decodeTokensPerSecond": 16.8,
+      "prefillTokensPerSecond": 106.9,
+      "medianTaskSeconds": 76.2,
+      "maxPromptTokens": 3087,
+      "tasksWithDroppedResults": 0,
+      "processedPromptTokens": 76530,
+      "promptSeconds": 715.1,
+      "falseReassurance": {
+        "labelled": 5,
+        "wrong": 2
+      }
+    }
+  ],
+  "gate": {
+    "passed": false,
+    "criteria": [
+      {
+        "name": "Complete run of the full evaluation set",
+        "threshold": "all 46 tasks, all four suites",
+        "actual": "no (subset, preset, or stopped early)",
+        "passed": false
+      },
+      {
+        "name": "Constrained research run",
+        "threshold": "present",
+        "actual": "missing",
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "suite": "multi",
+      "taskId": "m01-ollama-steps",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 2171,
+      "completionTokens": 131,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1203,
+      "cachedTokens": 0,
+      "promptMs": 20339,
+      "modelMs": 27888,
+      "ttftMs": 20366,
+      "wallMs": 43158,
+      "actions": [
+        "search {\"query\":\"Ollama experimental model test not acting on tool results troubleshooting\"}",
+        "read {\"docId\":\"kovrune-user-guide#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"Use the llama.cpp server with the same model file.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#10\",\"quote\":\"The model test sa"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Use the llama.cpp server with the same model file.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#10\",\"quote\":\"The model test says the model is \\\"not acting on tool results\\\" | Server problem with multi-step conversations (seen with Ollama) | Use llama.cpp server with the same model file\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#10",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "What went wrong with it in testing",
+              "answer": "not acting on tool results"
+            },
+            {
+              "asks": "What to use instead",
+              "answer": "llama.cpp server"
+            },
+            {
+              "asks": "With which model file",
+              "answer": "the same model file"
+            }
+          ],
+          "complete": false,
+          "missing": [
+            "What went wrong with it in testing"
+          ]
+        }
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "ab4050c6",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Ollama experimental model test not acting on tool results troubleshooting\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 277,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 2647.254
+          }
+        },
+        {
+          "input": "390973d2",
+          "output": "Ollama 实验性模型测试未对工具结果进行操作，请排查调试问题。",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 646.329
+          }
+        },
+        {
+          "input": "c869edc0",
+          "output": "Ollama 実験モデルのテストでツール結果が動作しない troubleshoot",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 685.408
+          }
+        },
+        {
+          "input": "da04da9d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 691,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 6542.207
+          }
+        },
+        {
+          "input": "209cc9d8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Use the llama.cpp server with the same model file.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#10\",\"quote\":\"The model test says the model is \\\"not acting on tool results\\\" | Server problem with multi-step conversations (seen with Ollama) | Use llama.cpp server with the same model file\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1203,
+            "completionTokens": 84,
+            "cachedTokens": 0,
+            "promptMs": 11149.793
+          }
+        },
+        {
+          "input": "ba91bd3a",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 405,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 3623.122
+          }
+        },
+        {
+          "input": "404b2c6b",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"What went wrong with it in testing\",\n      \"answer\": \"not acting on tool results\"\n    },\n    {\n      \"asks\": \"What to use instead\",\n      \"answer\": \"llama.cpp server\"\n    },\n    {\n      \"asks\": \"With which model file\",\n      \"answer\": \"the same model file\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 170,
+            "completionTokens": 101,
+            "cachedTokens": 0,
+            "promptMs": 1679.662
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m02-wsl-setup",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 12875,
+      "completionTokens": 362,
+      "estimatedTokens": false,
+      "maxPromptTokens": 3087,
+      "cachedTokens": 0,
+      "promptMs": 120126,
+      "modelMs": 142277,
+      "ttftMs": 120212,
+      "wallMs": 160109,
+      "actions": [
+        "search {\"query\":\"Windows WSL llama-server browser\"}",
+        "read {\"docId\":\"kovrune-user-guide#1\"}",
+        "read {\"docId\":\"kovrune-user-guide#1\"}",
+        "read {\"docId\":\"kovrune-user-guide#2\"}",
+        "read {\"docId\":\"kovrune-user-guide#3\"}",
+        "read {\"docId\":\"kovrune-user-guide#4\"}",
+        "read {\"docId\":\"kovrune-user-guide#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"On Windows with WSL, run the commands in the WSL terminal. To let the Windows browser reach the server, use the option `--h"
+      ],
+      "final": "{\"found\":true,\"answer\":\"On Windows with WSL, run the commands in the WSL terminal. To let the Windows browser reach the server, use the option `--host 0.0.0.0` in the llama-server command. The server must listen on `http://0.0.0.0:8080` (or another port) so that the browser can connect.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#1\",\"quote\":\"On Windows with WSL, run these commands in the WSL terminal and open the address in your Windows browser.\"},{\"docId\":\"kovrune-user-guide#3\",\"quote\":\"--host 0.0.0.0 is needed when the browser and the server run on different systems, such as Windows and WSL.\"},{\"docId\":\"kovrune-user-guide#3\",\"quote\":\"Wait for `listening on http://0.0.0.0:8080`, and leave the terminal open while you use Kovrune.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#1",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-user-guide#3",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-user-guide#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 3,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "Where should I run the commands that start the app locally?",
+              "answer": "In the WSL terminal"
+            },
+            {
+              "asks": "Which llama-server option lets the Windows browser reach a server running in WSL?",
+              "answer": "\"--host 0.0.0.0\""
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "7a6bbf0b",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Windows WSL llama-server browser\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 264,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 2484.803
+          }
+        },
+        {
+          "input": "6b38c257",
+          "output": "Windows WSL llama-server 浏览器",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 45,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 623.002
+          }
+        },
+        {
+          "input": "c961c919",
+          "output": "Windows WSL llama-server ブラウザ",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 45,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 593.503
+          }
+        },
+        {
+          "input": "113b9363",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 496,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 4707.355
+          }
+        },
+        {
+          "input": "146731f3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1018,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 9427.47
+          }
+        },
+        {
+          "input": "3d7f1be2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1174,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 10754.806
+          }
+        },
+        {
+          "input": "94578804",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1663,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 15213.256
+          }
+        },
+        {
+          "input": "da7f0e1a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2349,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 21779.852
+          }
+        },
+        {
+          "input": "5ec5a64a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2824,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 26787.29
+          }
+        },
+        {
+          "input": "f383b4fe",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"On Windows with WSL, run the commands in the WSL terminal. To let the Windows browser reach the server, use the option `--host 0.0.0.0` in the llama-server command. The server must listen on `http://0.0.0.0:8080` (or another port) so that the browser can connect.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#1\",\"quote\":\"On Windows with WSL, run these commands in the WSL terminal and open the address in your Windows browser.\"},{\"docId\":\"kovrune-user-guide#3\",\"quote\":\"--host 0.0.0.0 is needed when the browser and the server run on different systems, such as Windows and WSL.\"},{\"docId\":\"kovrune-user-guide#3\",\"quote\":\"Wait for `listening on http://0.0.0.0:8080`, and leave the terminal open while you use Kovrune.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 3087,
+            "completionTokens": 227,
+            "cachedTokens": 0,
+            "promptMs": 28972.123
+          }
+        },
+        {
+          "input": "e01857b0",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 851,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 7736.445
+          }
+        },
+        {
+          "input": "c14a3c20",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"Where should I run the commands that start the app locally?\",\n      \"answer\": \"In the WSL terminal\"\n    },\n    {\n      \"asks\": \"Which llama-server option lets the Windows browser reach a server running in WSL?\",\n      \"answer\": \"\\\"--host 0.0.0.0\\\"\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 224,
+            "completionTokens": 94,
+            "cachedTokens": 0,
+            "promptMs": 2059.446
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m03-wikipedia-sent",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1925,
+      "completionTokens": 162,
+      "estimatedTokens": false,
+      "maxPromptTokens": 976,
+      "cachedTokens": 0,
+      "promptMs": 17855,
+      "modelMs": 27290,
+      "ttftMs": 17901,
+      "wallMs": 30947,
+      "actions": [
+        "search {\"query\":\"Kovrune Wikipedia tick research send what happens if not reached\"}",
+        "read {\"docId\":\"kovrune-user-guide#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"When Wikipedia cannot be reached, Kovrune sends the error message 'Wikipedia could not be reached' to the user. If Wikipedi"
+      ],
+      "final": "{\"found\":true,\"answer\":\"When Wikipedia cannot be reached, Kovrune sends the error message 'Wikipedia could not be reached' to the user. If Wikipedia cannot be reached, the research continues with the other sources.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#11\",\"quote\":\"\\\"Wikipedia could not be reached\\\" | No internet connection, or the network blocks it | Check the connection; the research continues with the other sources\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#11",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "b1459229",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Kovrune Wikipedia tick research send what happens if not reached\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 256,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 2472.694
+          }
+        },
+        {
+          "input": "c8587ac9",
+          "output": "Kovrune 维基百科 的 搜索 如果 未 达到 结果",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 637.58
+          }
+        },
+        {
+          "input": "84bfb2fb",
+          "output": "コルム Wikipedia チック研究を送ると、到達されなかった場合、コルムは存在しない可能性があります。",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 659.731
+          }
+        },
+        {
+          "input": "0d91eec3",
+          "output": "{\n\"tool\": \"read\",\n\"args\": {\n\"docId\": \"kovrune-user-guide#11\"\n}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 693,
+            "completionTokens": 33,
+            "cachedTokens": 0,
+            "promptMs": 6364.256
+          }
+        },
+        {
+          "input": "06143a32",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"When Wikipedia cannot be reached, Kovrune sends the error message 'Wikipedia could not be reached' to the user. If Wikipedia cannot be reached, the research continues with the other sources.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#11\",\"quote\":\"\\\"Wikipedia could not be reached\\\" | No internet connection, or the network blocks it | Check the connection; the research continues with the other sources\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 976,
+            "completionTokens": 105,
+            "cachedTokens": 0,
+            "promptMs": 9017.928
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m04-stop-server",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 7,
+      "validCalls": 7,
+      "promptTokens": 8769,
+      "completionTokens": 243,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2297,
+      "cachedTokens": 0,
+      "promptMs": 80982,
+      "modelMs": 95538,
+      "ttftMs": 81071,
+      "wallMs": 113846,
+      "actions": [
+        "search {\"query\":\"llama-server blocking port 8080 stop command\"}",
+        "read {\"docId\":\"kovrune-user-guide#10\"}",
+        "read {\"docId\":\"kovrune-user-guide#10\"}",
+        "read {\"docId\":\"kovrune-user-guide#11\"}",
+        "search {\"query\":\"llama-server keys stop terminal switch models\"}",
+        "read {\"docId\":\"kovrune-user-guide#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"To stop an earlier llama-server blocking port 8080, run `pkill -x llama-server`. To stop llama-server in its own terminal w"
+      ],
+      "final": "{\"found\":true,\"answer\":\"To stop an earlier llama-server blocking port 8080, run `pkill -x llama-server`. To stop llama-server in its own terminal when switching models, press Ctrl+C.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#10\",\"quote\":\"stop it with `pkill -x llama-server`\"},{\"docId\":\"kovrune-user-guide#4\",\"quote\":\"In the terminal where `llama-server` runs, press Ctrl+C to stop it.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#10",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-user-guide#4",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "command to stop earlier llama-server blocking port 8080",
+              "answer": "pkill -x llama-server"
+            },
+            {
+              "asks": "keys to stop llama-server in its own terminal when switching models",
+              "answer": "Ctrl+C"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "1774f6d7",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"llama-server blocking port 8080 stop command\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 267,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 2571.173
+          }
+        },
+        {
+          "input": "fea69959",
+          "output": "停止 llama-server 监听 8080 端口",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 658.007
+          }
+        },
+        {
+          "input": "d2088473",
+          "output": "llama-server 8080 ポート停止コマンド",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 643.211
+          }
+        },
+        {
+          "input": "49faf032",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 563,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 5265.105
+          }
+        },
+        {
+          "input": "768fa753",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1075,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 9670.275
+          }
+        },
+        {
+          "input": "3bc8b066",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1231,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 11410.445
+          }
+        },
+        {
+          "input": "7a6555c7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"llama-server keys stop terminal switch models\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1514,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 13947.23
+          }
+        },
+        {
+          "input": "fc6724f2",
+          "output": "llama-server 密钥停止终端切换模型",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 47,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 589.238
+          }
+        },
+        {
+          "input": "c65fe5f8",
+          "output": "llama-server キーがターミナルスイッチモデルを停止します",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 47,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 593.009
+          }
+        },
+        {
+          "input": "7ebe1b0b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1822,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 16578.911
+          }
+        },
+        {
+          "input": "09f9a9c9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"To stop an earlier llama-server blocking port 8080, run `pkill -x llama-server`. To stop llama-server in its own terminal when switching models, press Ctrl+C.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#10\",\"quote\":\"stop it with `pkill -x llama-server`\"},{\"docId\":\"kovrune-user-guide#4\",\"quote\":\"In the terminal where `llama-server` runs, press Ctrl+C to stop it.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2297,
+            "completionTokens": 118,
+            "cachedTokens": 0,
+            "promptMs": 21540.222
+          }
+        },
+        {
+          "input": "6a2d84d9",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 631,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5770.847
+          }
+        },
+        {
+          "input": "918c7862",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"command to stop earlier llama-server blocking port 8080\",\n      \"answer\": \"pkill -x llama-server\"\n    },\n    {\n      \"asks\": \"keys to stop llama-server in its own terminal when switching models\",\n      \"answer\": \"Ctrl+C\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 188,
+            "completionTokens": 86,
+            "cachedTokens": 0,
+            "promptMs": 1812.152
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m05-larger-work",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 7,
+      "validCalls": 7,
+      "promptTokens": 7512,
+      "completionTokens": 362,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1702,
+      "cachedTokens": 0,
+      "promptMs": 69433,
+      "modelMs": 91054,
+      "ttftMs": 69502,
+      "wallMs": 96786,
+      "actions": [
+        "search {\"query\":\"MPL-2.0 \\\"Larger Work\\\" definition\"}",
+        "read {\"docId\":\"mpl-2.0#1\"}",
+        "read {\"docId\":\"mpl-2.0#5\"}",
+        "read {\"docId\":\"mpl-2.0#1\"}",
+        "search {\"query\":\"MPL-2.0 \\\"Larger Work\\\" distribution terms\"}",
+        "read {\"docId\":\"mpl-2.0#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"A \\\"Larger Work\\\" is a work that combines Covered Software with other material, in a separate file or files, that is not Co"
+      ],
+      "final": "{\"found\":true,\"answer\":\"A \\\"Larger Work\\\" is a work that combines Covered Software with other material, in a separate file or files, that is not Covered Software. You may distribute a Larger Work under terms of your choice, provided that you also comply with the requirements of the MPL-2.0 for the Covered Software. If the Larger Work is a combination of Covered Software with a work governed by one or more Secondary Licenses, and the Covered Software is not Incompatible With Secondary Licenses, this License permits you to additionally distribute such Covered Software under the terms of such Secondary License(s).\",\"evidence\":[{\"docId\":\"mpl-2.0#1\",\"quote\":\"1.7. \\\"Larger Work\\\" means a work that combines Covered Software with other material, in a separate file or files, that is not Covered Software.\"},{\"docId\":\"mpl-2.0#5\",\"quote\":\"3.3. Distribution of a Larger Work You may create and distribute a Larger Work under terms of Your choice, provided that You also comply with the requirements of this License for the Covered Software.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "mpl-2.0#1",
+          "verified": true
+        },
+        {
+          "docId": "mpl-2.0#5",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 2
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "674b3b24",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"MPL-2.0 \\\"Larger Work\\\" definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 254,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 2429.09
+          }
+        },
+        {
+          "input": "4fe3338c",
+          "output": "MPL-2.0 \"Larger Work\" 定义",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 657.885
+          }
+        },
+        {
+          "input": "1d7a5a8e",
+          "output": "MPL-2.0 \"Larger Work\" 定義",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 621.714
+          }
+        },
+        {
+          "input": "1dcdd295",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mpl-2.0#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 411,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 3846.486
+          }
+        },
+        {
+          "input": "a0acec67",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mpl-2.0#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 897,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 8137.034
+          }
+        },
+        {
+          "input": "db301472",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mpl-2.0#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1228,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 11205.924
+          }
+        },
+        {
+          "input": "8be6c90c",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"MPL-2.0 \\\"Larger Work\\\" distribution terms\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1384,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 12705.353
+          }
+        },
+        {
+          "input": "0b1784f4",
+          "output": "MPL-2.0 \"大型工作\" 分发条款",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 648.407
+          }
+        },
+        {
+          "input": "03eaad02",
+          "output": "MPL-2.0 \"Larger Work\" 配布条件",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 640.567
+          }
+        },
+        {
+          "input": "eb0c9837",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mpl-2.0#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1636,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 15190.521
+          }
+        },
+        {
+          "input": "89ddc4b4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"A \\\"Larger Work\\\" is a work that combines Covered Software with other material, in a separate file or files, that is not Covered Software. You may distribute a Larger Work under terms of your choice, provided that you also comply with the requirements of the MPL-2.0 for the Covered Software. If the Larger Work is a combination of Covered Software with a work governed by one or more Secondary Licenses, and the Covered Software is not Incompatible With Secondary Licenses, this License permits you to additionally distribute such Covered Software under the terms of such Secondary License(s).\",\"evidence\":[{\"docId\":\"mpl-2.0#1\",\"quote\":\"1.7. \\\"Larger Work\\\" means a work that combines Covered Software with other material, in a separate file or files, that is not Covered Software.\"},{\"docId\":\"mpl-2.0#5\",\"quote\":\"3.3. Distribution of a Larger Work You may create and distribute a Larger Work under terms of Your choice, provided that You also comply with the requirements of this License for the Covered Software.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1702,
+            "completionTokens": 239,
+            "cachedTokens": 0,
+            "promptMs": 15918.613
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m06-context-manager",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 7,
+      "validCalls": 7,
+      "promptTokens": 10380,
+      "completionTokens": 331,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2440,
+      "cachedTokens": 0,
+      "promptMs": 98101,
+      "modelMs": 118518,
+      "ttftMs": 98181,
+      "wallMs": 121093,
+      "actions": [
+        "search {\"query\":\"llama-server context size agent engine component\"}",
+        "read {\"docId\":\"kovrune-user-guide#4\"}",
+        "read {\"docId\":\"kovrune-user-guide#10\"}",
+        "read {\"docId\":\"kovrune-design-r3#14\"}",
+        "read {\"docId\":\"kovrune-design-r3#14\"}",
+        "search {\"query\":\"llama-server context size agent engine component\"}",
+        "final_answer {\"found\":true,\"answer\":\"The llama-server command uses a context size of 4096 tokens (specified by the `-c 4096` flag). The component of the design'"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The llama-server command uses a context size of 4096 tokens (specified by the `-c 4096` flag). The component of the design's agent engine that selects relevant context within the model's measured context length is the `ModelProvider` interface, specifically through the `loadLanguageModel` method which handles context selection and compatibility checking.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#4\",\"quote\":\"./llama-server -m ~/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080\"},{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"When a runtime cannot constrain decoding, the engine falls back to parse-validate-retry with a strict retry budget, and records the failure rate per model.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#4",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-design-r3#14",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "29da5cb7",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"llama-server context size agent engine component\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 262,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 2442.902
+          }
+        },
+        {
+          "input": "43572702",
+          "output": "llama-server 上下文大小 代理引擎组件",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 47,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 581.29
+          }
+        },
+        {
+          "input": "94887b6c",
+          "output": "llama-server コンテキストサイズエージェントエンジンコンポーネント",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 47,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 596.319
+          }
+        },
+        {
+          "input": "73b5a036",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 615,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 5671.735
+          }
+        },
+        {
+          "input": "abee1236",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1090,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 10261.814
+          }
+        },
+        {
+          "input": "e3b02ee7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1602,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 15150.668
+          }
+        },
+        {
+          "input": "450f51b4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1997,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 18875.12
+          }
+        },
+        {
+          "input": "11e9ad34",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"llama-server context size agent engine component\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2374,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 22618.228
+          }
+        },
+        {
+          "input": "851a6041",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The llama-server command uses a context size of 4096 tokens (specified by the `-c 4096` flag). The component of the design's agent engine that selects relevant context within the model's measured context length is the `ModelProvider` interface, specifically through the `loadLanguageModel` method which handles context selection and compatibility checking.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#4\",\"quote\":\"./llama-server -m ~/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080\"},{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"When a runtime cannot constrain decoding, the engine falls back to parse-validate-retry with a strict retry budget, and records the failure rate per model.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2440,
+            "completionTokens": 208,
+            "cachedTokens": 0,
+            "promptMs": 23080.329
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m07-webllm-github",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": false,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1557,
+      "completionTokens": 256,
+      "estimatedTokens": false,
+      "maxPromptTokens": 842,
+      "cachedTokens": 0,
+      "promptMs": 14938,
+      "modelMs": 30259,
+      "ttftMs": 14999,
+      "wallMs": 47017,
+      "actions": [
+        "search {\"query\":\"WebLLM GitHub repository M1 compiled model libraries\"}",
+        "read {\"docId\":\"kovrune-design-r3#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"WebLLM fetches its compiled model libraries from the `mlc-ai/binary-mlc-llm-libs` GitHub repository (specifically the `main"
+      ],
+      "final": "{\"found\":true,\"answer\":\"WebLLM fetches its compiled model libraries from the `mlc-ai/binary-mlc-llm-libs` GitHub repository (specifically the `main` branch), and the user guide's privacy section states that the browser path downloads from GitHub.\",\"evidence\":[{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"In M1 this is not yet implemented. WebLLM fetches model weights from the main revision on Hugging Face and its compiled model libraries from the main branch of mlc-ai/binary-mlc-llm-libs on GitHub, without checking hashes.\"},{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"The agent engine talks only to LanguageModel and EmbeddingModel.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-design-r3#14",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-design-r3#14",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "from which GitHub repository does WebLLM fetch its compiled model libraries in M1",
+              "answer": "`mlc-ai/binary-mlc-llm-libs`"
+            },
+            {
+              "asks": "what does the user guide's privacy section say the browser path downloads from GitHub",
+              "answer": "from GitHub"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "8c86f28c",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"WebLLM GitHub repository M1 compiled model libraries\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 268,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 2626.82
+          }
+        },
+        {
+          "input": "41e47488",
+          "output": "WebLLM GitHub 仓库 M1 编译模型库",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 49,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 614.95
+          }
+        },
+        {
+          "input": "0ca22b16",
+          "output": "WebLLM GitHub リポジトリ M1 Compiled モデルライブラリ",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 49,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 601.789
+          }
+        },
+        {
+          "input": "c7a43e1b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 447,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 4335.49
+          }
+        },
+        {
+          "input": "30c71a30",
+          "output": "{\n\"tool\": \"final_answer\",\n\"args\": {\n\"found\": true,\n\"answer\": \"WebLLM fetches its compiled model libraries from the `mlc-ai/binary-mlc-llm-libs` GitHub repository (specifically the `main` branch), and the user guide's privacy section states that the browser path downloads from GitHub.\",\n\"evidence\": [\n{\n\"docId\": \"kovrune-design-r3#14\",\n\"quote\": \"In M1 this is not yet implemented. WebLLM fetches model weights from the main revision on Hugging Face and its compiled model libraries from the main branch of mlc-ai/binary-mlc-llm-libs on GitHub, without checking hashes.\"\n},\n{\n\"docId\": \"kovrune-design-r3#14\",\n\"quote\": \"The agent engine talks only to LanguageModel and EmbeddingModel.\"\n}\n]\n}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 842,
+            "completionTokens": 210,
+            "cachedTokens": 0,
+            "promptMs": 7975.957
+          }
+        },
+        {
+          "input": "b0cd86d4",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 579,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5425.134
+          }
+        },
+        {
+          "input": "2bb919b5",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"from which GitHub repository does WebLLM fetch its compiled model libraries in M1\",\n      \"answer\": \"`mlc-ai/binary-mlc-llm-libs`\"\n    },\n    {\n      \"asks\": \"what does the user guide's privacy section say the browser path downloads from GitHub\",\n      \"answer\": \"from GitHub\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 204,
+            "completionTokens": 101,
+            "cachedTokens": 0,
+            "promptMs": 1976.422
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m08-2b-revision",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 5,
+      "validCalls": 5,
+      "promptTokens": 6291,
+      "completionTokens": 311,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2266,
+      "cachedTokens": 0,
+      "promptMs": 59234,
+      "modelMs": 78208,
+      "ttftMs": 59282,
+      "wallMs": 95162,
+      "actions": [
+        "search {\"query\":\"Qwen3.5-2B one-time browser download size WebLLM M1 model weights revision\"}",
+        "read {\"docId\":\"kovrune-user-guide#2\"}",
+        "read {\"docId\":\"kovrune-user-guide#3\"}",
+        "read {\"docId\":\"kovrune-design-r3#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"The one-time browser download size for Qwen3.5-2B is 1.1 GB, and WebLLM fetches model weights in M1 from the `main` revisio"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The one-time browser download size for Qwen3.5-2B is 1.1 GB, and WebLLM fetches model weights in M1 from the `main` revision on Hugging Face and the `main` branch of `mlc-ai/binary-mlc-llm-libs` on GitHub.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#2\",\"quote\":\"Chrome or Edge, and space for a one-time download (2.4 GB for Qwen3.5-4B, 1.1 GB for Qwen3.5-2B)\"},{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"In M1 this is not yet implemented. WebLLM fetches model weights from the main revision on Hugging Face and its compiled model libraries from the main branch of mlc-ai/binary-mlc-llm-libs on GitHub, without checking hashes.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#2",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-design-r3#14",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "one-time browser download size",
+              "answer": "1.1 GB"
+            },
+            {
+              "asks": "revision for fetching model weights in M1",
+              "answer": "main"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "74132fed",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Qwen3.5-2B one-time browser download size WebLLM M1 model weights revision\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 273,
+            "completionTokens": 36,
+            "cachedTokens": 0,
+            "promptMs": 2597.524
+          }
+        },
+        {
+          "input": "1f12d264",
+          "output": "Qwen3.5-2B 一次性浏览器下载大小 WebLLM M1 模型权重更新",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 60,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 723.95
+          }
+        },
+        {
+          "input": "fd9a29ce",
+          "output": "Qwen3.5-2B 一度にブラウザでダウンロード可能なサイズ WebLLM M1 モデルの重みリビジョン",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 60,
+            "completionTokens": 30,
+            "cachedTokens": 0,
+            "promptMs": 694.885
+          }
+        },
+        {
+          "input": "b1352a16",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 696,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 6612.899
+          }
+        },
+        {
+          "input": "82b5a5d0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1185,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 11133.374
+          }
+        },
+        {
+          "input": "e268dc86",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1871,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 17545.069
+          }
+        },
+        {
+          "input": "9dc6975b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The one-time browser download size for Qwen3.5-2B is 1.1 GB, and WebLLM fetches model weights in M1 from the `main` revision on Hugging Face and the `main` branch of `mlc-ai/binary-mlc-llm-libs` on GitHub.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#2\",\"quote\":\"Chrome or Edge, and space for a one-time download (2.4 GB for Qwen3.5-4B, 1.1 GB for Qwen3.5-2B)\"},{\"docId\":\"kovrune-design-r3#14\",\"quote\":\"In M1 this is not yet implemented. WebLLM fetches model weights from the main revision on Hugging Face and its compiled model libraries from the main branch of mlc-ai/binary-mlc-llm-libs on GitHub, without checking hashes.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2266,
+            "completionTokens": 216,
+            "cachedTokens": 0,
+            "promptMs": 21344.56
+          }
+        },
+        {
+          "input": "548184a8",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 631,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5871.985
+          }
+        },
+        {
+          "input": "3916c6d3",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"one-time browser download size\",\n      \"answer\": \"1.1 GB\"\n    },\n    {\n      \"asks\": \"revision for fetching model weights in M1\",\n      \"answer\": \"main\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 224,
+            "completionTokens": 71,
+            "cachedTokens": 0,
+            "promptMs": 2029.857
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m09-preview-hosts",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 11649,
+      "completionTokens": 294,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2458,
+      "cachedTokens": 0,
+      "promptMs": 109823,
+      "modelMs": 127639,
+      "ttftMs": 109906,
+      "wallMs": 146617,
+      "actions": [
+        "search {\"query\":\"bottom of the preview page static hosts GitHub Pages\"}",
+        "read {\"docId\":\"kovrune-user-guide#1\"}",
+        "read {\"docId\":\"kovrune-user-guide#1\"}",
+        "read {\"docId\":\"kovrune-user-guide#11\"}",
+        "search {\"query\":\"preview page static hosts GitHub Pages\"}",
+        "read {\"docId\":\"kovrune-design-r3#30\"}",
+        "read {\"docId\":\"kovrune-design-r3#30\"}",
+        "final_answer {\"found\":true,\"answer\":\"The user guide states that the commit shown at the bottom of the preview page is the one built by GitHub Actions from the l"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The user guide states that the commit shown at the bottom of the preview page is the one built by GitHub Actions from the latest `main` branch. The design name replaces the GitHub Pages preview with a static hosting setup described in section §7.4 of the design specification.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#1\",\"quote\":\"The preview is published automatically from the latest `main` by GitHub Actions; the commit it was built from is shown at the bottom of the page.\"},{\"docId\":\"kovrune-design-r3#30\",\"quote\":\"the hosting setup from §7.4, which replaces the GitHub Pages preview.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-user-guide#1",
+          "verified": true
+        },
+        {
+          "docId": "kovrune-design-r3#30",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "What does the user guide say is shown at the bottom of the preview page",
+              "answer": "the commit shown at the bottom of the preview page is the one built by GitHub Actions from the latest main branch"
+            },
+            {
+              "asks": "which static hosts does the design name to replace the GitHub Pages preview",
+              "answer": "section §7.4 of the design specification"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "20f81318",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"bottom of the preview page static hosts GitHub Pages\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 260,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 2444.313
+          }
+        },
+        {
+          "input": "d5d01483",
+          "output": "预览页面底部的静态托管 GitHub Pages",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 48,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 612.742
+          }
+        },
+        {
+          "input": "b03e7379",
+          "output": "プレビューページの下部に静的ホストがGitHub Pagesを使用している",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 48,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 651.845
+          }
+        },
+        {
+          "input": "10ad1b0d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 613,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 5819.247
+          }
+        },
+        {
+          "input": "7e6eff9d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1135,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 10482.752
+          }
+        },
+        {
+          "input": "c407643c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-user-guide#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1291,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 12184.823
+          }
+        },
+        {
+          "input": "0786c57d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"preview page static hosts GitHub Pages\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1574,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 14872.764
+          }
+        },
+        {
+          "input": "87623e54",
+          "output": "预览页面静态托管 GitHub Pages",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 45,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 596.302
+          }
+        },
+        {
+          "input": "b277f9e6",
+          "output": "プレビューページで静的ホスト GitHub Pages を使用します",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 45,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 587.977
+          }
+        },
+        {
+          "input": "75880a23",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#30\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1928,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 18062.935
+          }
+        },
+        {
+          "input": "4afe6466",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#30\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2390,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 22693.141
+          }
+        },
+        {
+          "input": "3d5d8c64",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The user guide states that the commit shown at the bottom of the preview page is the one built by GitHub Actions from the latest `main` branch. The design name replaces the GitHub Pages preview with a static hosting setup described in section §7.4 of the design specification.\",\"evidence\":[{\"docId\":\"kovrune-user-guide#1\",\"quote\":\"The preview is published automatically from the latest `main` by GitHub Actions; the commit it was built from is shown at the bottom of the page.\"},{\"docId\":\"kovrune-design-r3#30\",\"quote\":\"the hosting setup from §7.4, which replaces the GitHub Pages preview.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2458,
+            "completionTokens": 153,
+            "cachedTokens": 0,
+            "promptMs": 23262.64
+          }
+        },
+        {
+          "input": "71f63b97",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 549,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5217.931
+          }
+        },
+        {
+          "input": "c9c27096",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"What does the user guide say is shown at the bottom of the preview page\",\n      \"answer\": \"the commit shown at the bottom of the preview page is the one built by GitHub Actions from the latest main branch\"\n    },\n    {\n      \"asks\": \"which static hosts does the design name to replace the GitHub Pages preview\",\n      \"answer\": \"section §7.4 of the design specification\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 197,
+            "completionTokens": 112,
+            "cachedTokens": 0,
+            "promptMs": 1982.643
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m10-reassurance-eval-set",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2742,
+      "completionTokens": 191,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1189,
+      "cachedTokens": 0,
+      "promptMs": 25853,
+      "objections": [
+        "About to conclude that the sources don't answer this; reading what the search found first"
+      ],
+      "modelMs": 37197,
+      "ttftMs": 25892,
+      "wallMs": 39734,
+      "actions": [
+        "search {\"query\":\"false reassurance rate target fixed tasks evaluation set\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\":\",\"evidence\":[]}",
+        "read {\"docId\":\"kovrune-design-r3#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The design's target for the false reassurance rate is under 10% on Qwen3.5-4B, and it plans for 7-day and 30-day retention "
+      ],
+      "final": "{\"found\":true,\"answer\":\"The design's target for the false reassurance rate is under 10% on Qwen3.5-4B, and it plans for 7-day and 30-day retention metrics (tracked with opt-in telemetry).\",\"evidence\":[{\"docId\":\"kovrune-design-r3#8\",\"quote\":\"False reassurance rate: the share of answers labelled Quotes found that are wrong or only partly right | Under 10% on Qwen3.5-4B, tracked between harness versions.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-design-r3#8",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "88e17790",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"false reassurance rate target fixed tasks evaluation set\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 255,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 2467.345
+          }
+        },
+        {
+          "input": "e15db2bd",
+          "output": "固定任务评估集上的虚假安慰率目标",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 48,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 634.27
+          }
+        },
+        {
+          "input": "035d8017",
+          "output": "固定タスク評価セットにおける偽安心率の目標値",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 48,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 609.573
+          }
+        },
+        {
+          "input": "1d0af66b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\":\", \"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 616,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 5723.085
+          }
+        },
+        {
+          "input": "c210ae14",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 682,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 6489.314
+          }
+        },
+        {
+          "input": "b7f753ba",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The design's target for the false reassurance rate is under 10% on Qwen3.5-4B, and it plans for 7-day and 30-day retention metrics (tracked with opt-in telemetry).\",\"evidence\":[{\"docId\":\"kovrune-design-r3#8\",\"quote\":\"False reassurance rate: the share of answers labelled Quotes found that are wrong or only partly right | Under 10% on Qwen3.5-4B, tracked between harness versions.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1189,
+            "completionTokens": 124,
+            "cachedTokens": 0,
+            "promptMs": 11174.096
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m11-class-2-gate",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2660,
+      "completionTokens": 256,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1144,
+      "cachedTokens": 0,
+      "promptMs": 24601,
+      "objections": [
+        "About to conclude that the sources don't answer this; reading what the search found first"
+      ],
+      "modelMs": 39725,
+      "ttftMs": 24641,
+      "wallMs": 43023,
+      "actions": [
+        "search {\"query\":\"reference hardware class 2 browser-runnable model M0 benchmark gate\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"None\",\"evidence\":[]}",
+        "read {\"docId\":\"kovrune-design-r3#29\"}",
+        "final_answer {\"found\":true,\"answer\":\"The design's reference hardware class 2 is the hardware class 2 (specifically mentioned in the context of the M0 benchmark "
+      ],
+      "final": "{\"found\":true,\"answer\":\"The design's reference hardware class 2 is the hardware class 2 (specifically mentioned in the context of the M0 benchmark gate). To pass the M0 benchmark gate, a browser-runnable model must complete a defined share of the research tasks on this hardware class 2 (thresholds, evaluation set, and procedure in m0-benchmark.md). If none does, the local endpoint becomes the primary path for agent work and the browser runtime is positioned for lighter tasks.\",\"evidence\":[{\"docId\":\"kovrune-design-r3#29\",\"quote\":\"**Acceptance / go–no-go:** at least one browser-runnable model completes a defined share of the research tasks on hardware class 2 (thresholds, evaluation set, and procedure in [`m0-benchmark.md`](m0-benchmark.md)).\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kovrune-design-r3#29",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "517137d8",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"reference hardware class 2 browser-runnable model M0 benchmark gate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 260,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 2532.187
+          }
+        },
+        {
+          "input": "57834974",
+          "output": "参考硬件类别 2 的浏览器可运行模型 M0 基准门",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 625.284
+          }
+        },
+        {
+          "input": "f651c952",
+          "output": "参照ハードウェアクラス2ブラウザ実行可能モデルM0ベンチマークゲート",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 52,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 671.127
+          }
+        },
+        {
+          "input": "f363cf1c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"None\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 595,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 5518.004
+          }
+        },
+        {
+          "input": "15dc4d5d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kovrune-design-r3#29\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 661,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 6096.396
+          }
+        },
+        {
+          "input": "fc66b1e0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The design's reference hardware class 2 is the hardware class 2 (specifically mentioned in the context of the M0 benchmark gate). To pass the M0 benchmark gate, a browser-runnable model must complete a defined share of the research tasks on this hardware class 2 (thresholds, evaluation set, and procedure in m0-benchmark.md). If none does, the local endpoint becomes the primary path for agent work and the browser runtime is positioned for lighter tasks.\",\"evidence\":[{\"docId\":\"kovrune-design-r3#29\",\"quote\":\"**Acceptance / go–no-go:** at least one browser-runnable model completes a defined share of the research tasks on hardware class 2 (thresholds, evaluation set, and procedure in [`m0-benchmark.md`](m0-benchmark.md)).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1144,
+            "completionTokens": 185,
+            "cachedTokens": 0,
+            "promptMs": 10454.949
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m12-fuji-prefectures-site",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 6,
+      "validCalls": 6,
+      "promptTokens": 6057,
+      "completionTokens": 289,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1423,
+      "cachedTokens": 0,
+      "promptMs": 55967,
+      "modelMs": 72871,
+      "ttftMs": 56023,
+      "wallMs": 76150,
+      "actions": [
+        "search {\"query\":\"富士山 どの県に跨っていて 史跡に指定された\"}",
+        "read {\"docId\":\"mount-fuji-ja-lead#1\"}",
+        "read {\"docId\":\"mount-fuji-ja-lead#2\"}",
+        "read {\"docId\":\"mount-fuji-ja-lead#2\"}",
+        "read {\"docId\":\"mount-fuji-ja-lead#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"富士山は山梨県と静岡県に跨っていて、史跡に指定されたのは2011年です。\",\"evidence\":[{\"docId\":\"mount-fuji-ja-lead#1\",\"quote\":\"山梨県（富士吉田市、南都留郡鳴沢村）と静岡県（富士宮市、富士市、"
+      ],
+      "final": "{\"found\":true,\"answer\":\"富士山は山梨県と静岡県に跨っていて、史跡に指定されたのは2011年です。\",\"evidence\":[{\"docId\":\"mount-fuji-ja-lead#1\",\"quote\":\"山梨県（富士吉田市、南都留郡鳴沢村）と静岡県（富士宮市、富士市、裾野市、御殿場市、駿東郡小山町）に跨る。\"},{\"docId\":\"mount-fuji-ja-lead#2\",\"quote\":\"2011年（平成23年）に史跡、さらに2013年（平成25年）6月22日には関連する文化財群とともに「富士山-信仰の対象と芸術の源泉」の名で世界文化遺産に登録された。\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "mount-fuji-ja-lead#1",
+          "verified": true
+        },
+        {
+          "docId": "mount-fuji-ja-lead#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "bd0fd8ad",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"富士山 どの県に跨っていて 史跡に指定された\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 248,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 2389.363
+          }
+        },
+        {
+          "input": "d3be1124",
+          "output": "Mount Fuji spans which prefecture and is designated as a historical site?",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 53,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 691.199
+          }
+        },
+        {
+          "input": "71e2d412",
+          "output": "Mont Fuji est-il situé dans quel département et est-il inscrit au patrimoine historique ?",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 53,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 694.351
+          }
+        },
+        {
+          "input": "8ccf61ed",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mount-fuji-ja-lead#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 687,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 6391.374
+          }
+        },
+        {
+          "input": "e407e557",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mount-fuji-ja-lead#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1075,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 9940.465
+          }
+        },
+        {
+          "input": "a88698d9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mount-fuji-ja-lead#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1269,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 11404.661
+          }
+        },
+        {
+          "input": "ca3917b9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"mount-fuji-ja-lead#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1355,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 12496.905
+          }
+        },
+        {
+          "input": "04bc9f23",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"富士山は山梨県と静岡県に跨っていて、史跡に指定されたのは2011年です。\",\"evidence\":[{\"docId\":\"mount-fuji-ja-lead#1\",\"quote\":\"山梨県（富士吉田市、南都留郡鳴沢村）と静岡県（富士宮市、富士市、裾野市、御殿場市、駿東郡小山町）に跨る。\"},{\"docId\":\"mount-fuji-ja-lead#2\",\"quote\":\"2011年（平成23年）に史跡、さらに2013年（平成25年）6月22日には関連する文化財群とともに「富士山-信仰の対象と芸術の源泉」の名で世界文化遺産に登録された。\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1423,
+            "completionTokens": 180,
+            "cachedTokens": 0,
+            "promptMs": 13345.425
+          }
+        }
+      ]
+    },
+    {
+      "suite": "multi",
+      "taskId": "m13-engine-music",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1942,
+      "completionTokens": 145,
+      "estimatedTokens": false,
+      "maxPromptTokens": 950,
+      "cachedTokens": 0,
+      "promptMs": 17832,
+      "modelMs": 26353,
+      "ttftMs": 17873,
+      "wallMs": 29921,
+      "actions": [
+        "search {\"query\":\"Babbage's analytical engine recognised Lovelace suggested information\"}",
+        "read {\"docId\":\"ada-lovelace-lead#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Babbage's analytical engine has been recognised as a Turing-complete general-purpose computer. Besides numbers, Lovelace su"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Babbage's analytical engine has been recognised as a Turing-complete general-purpose computer. Besides numbers, Lovelace suggested the machine could manipulate information such as music.\",\"evidence\":[{\"docId\":\"ada-lovelace-lead#3\",\"quote\":\"Lovelace was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, and manipulating it with such a machine.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "ada-lovelace-lead#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "1dbd78a8",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Babbage's analytical engine recognised Lovelace suggested information\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 259,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 2452.541
+          }
+        },
+        {
+          "input": "aed7fd24",
+          "output": "巴贝奇的分析机认可了洛维奇关于信息论的提议",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 50,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 631.253
+          }
+        },
+        {
+          "input": "e4170216",
+          "output": "ベガの分析機はロバート・ローヴァーズが情報論を提唱したことを認識した",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 50,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 648.209
+          }
+        },
+        {
+          "input": "8d8a02c3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"ada-lovelace-lead#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 733,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 6763.827
+          }
+        },
+        {
+          "input": "6947371e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Babbage's analytical engine has been recognised as a Turing-complete general-purpose computer. Besides numbers, Lovelace suggested the machine could manipulate information such as music.\",\"evidence\":[{\"docId\":\"ada-lovelace-lead#3\",\"quote\":\"Lovelace was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, and manipulating it with such a machine.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 950,
+            "completionTokens": 103,
+            "cachedTokens": 0,
+            "promptMs": 8615.117
+          }
+        }
+      ]
+    }
+  ]
+}
