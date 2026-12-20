@@ -10,6 +10,10 @@
 //
 //   python3 eval/qasper/data/qasper_evaluator.py --predictions p.jsonl --gold g.json
 //
+// A saved report is re-scored after a change to Kovrune's own score (QASPER_SCORING), with no model:
+//
+//   node --experimental-strip-types --no-warnings eval/qasper/rescore.ts qasper.json --out qasper-rescored.json
+//
 // Develop on the dev split. The test split is for the paper's final numbers: run it once, on a frozen harness.
 // The prompt cache is off unless --prompt-cache, as in bench:endpoint. Ctrl+C stops after the current
 // question; the finished ones are still written.
@@ -26,7 +30,7 @@ import { HARNESS_VERSION } from "./harness/benchmark.ts";
 import { benchExtraBody } from "./harness/request.ts";
 import { corpus } from "./tasks/corpus.ts";
 import { ensureSplit, goldSubset, paperDocument, QASPER_VERSION, references, sampleQuestions, type QasperSplitName } from "./qasper/data.ts";
-import { answerF1, evidenceF1, kovruneCheck, predictedEvidence, submittedAnswer, summarize, type QasperResultScores } from "./qasper/metrics.ts";
+import { answerF1, evidenceF1, kovruneCheck, predictedEvidence, QASPER_SCORING, submittedAnswer, summarize, type QasperResultScores } from "./qasper/metrics.ts";
 
 const { values } = parseArgs({
   options: {
@@ -84,7 +88,7 @@ if (!selfCheck.passed && !values["ignore-self-check"]) {
   process.exit(1);
 }
 
-interface QasperResult extends QasperResultScores {
+export interface QasperResult extends QasperResultScores {
   questionId: string;
   paperId: string;
   question: string;
@@ -148,6 +152,7 @@ console.log(`False reassurance: ${summary.falseReassurance.wrong} of ${summary.f
 if (values.out) {
   const report = {
     harnessVersion: HARNESS_VERSION,
+    scoring: QASPER_SCORING,
     createdAt: new Date().toISOString(),
     complete: results.length === sampled.length,
     qasper: { version: QASPER_VERSION, split, seed: Number(values.seed), count: Number(values.count), textEvidenceOnly: values["text-evidence-only"] },
