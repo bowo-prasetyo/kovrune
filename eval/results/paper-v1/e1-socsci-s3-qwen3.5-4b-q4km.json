@@ -1,0 +1,1223 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-12-21T22:25:23.071Z",
+  "complete": true,
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardwareClass": "other",
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "build": "llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); unit socsci-s3"
+  },
+  "config": {
+    "suites": [
+      "socsci"
+    ],
+    "modes": [
+      "constrained"
+    ],
+    "preset": "full",
+    "taskIds": [
+      "s25-onco-bathroom-who",
+      "s26-mltc-acquaintances",
+      "s27-rosa-excluded",
+      "s28-rosa-noticeboard-turn",
+      "s29-daniel-excluded",
+      "s30-daniel-work-social-turn",
+      "s31-daniel-tiredness",
+      "s33-transcripts-compared",
+      "s32-cash-no-enrolment",
+      "s34-daniel-no-years-on-street"
+    ]
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 33.9,
+    "decodeTokensPerSecond": 6.3,
+    "maxResearchTaskMinutes": 13.1,
+    "minutesPerSource": 3.1
+  },
+  "summary": [
+    {
+      "suite": "socsci",
+      "mode": "constrained",
+      "tasks": 10,
+      "passed": 9,
+      "successRate": 0.9,
+      "successInterval": [
+        0.596,
+        0.982
+      ],
+      "validActionRate": 1,
+      "decodeTokensPerSecond": 6.8,
+      "prefillTokensPerSecond": 31.5,
+      "medianTaskSeconds": 148.9,
+      "maxPromptTokens": 2675,
+      "tasksWithDroppedResults": 0,
+      "processedPromptTokens": 40742,
+      "promptSeconds": 1293.9,
+      "falseReassurance": {
+        "labelled": 4,
+        "wrong": 0
+      }
+    }
+  ],
+  "gate": {
+    "passed": false,
+    "criteria": [
+      {
+        "name": "Complete run of the full evaluation set",
+        "threshold": "all 46 tasks, all four suites",
+        "actual": "no (subset, preset, or stopped early)",
+        "passed": false
+      },
+      {
+        "name": "Constrained research run",
+        "threshold": "present",
+        "actual": "missing",
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "suite": "socsci",
+      "taskId": "s25-onco-bathroom-who",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2621,
+      "completionTokens": 181,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1083,
+      "cachedTokens": 0,
+      "promptMs": 93680,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 122823,
+      "ttftMs": 93737,
+      "wallMs": 149856,
+      "actions": [
+        "search {\"query\":\"psycho-oncologist interview study bathroom sad indignant\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Interview 16\",\"evidence\":[{\"docId\":\"psycho-oncologists-patient-deaths#13\",\"quote\":\"“And the only place you could",
+        "read {\"docId\":\"psycho-oncologists-patient-deaths#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"Interview 16\",\"evidence\":[{\"docId\":\"psycho-oncologists-patient-deaths#13\",\"quote\":\"And the only place you could go to be sa"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Interview 16\",\"evidence\":[{\"docId\":\"psycho-oncologists-patient-deaths#13\",\"quote\":\"And the only place you could go to be sad or indignant was the bathroom.” (Interview 16)\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "psycho-oncologists-patient-deaths#13",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "Interview 16",
+          "agrees": true,
+          "reply": "{\"answer\":\"Interview 16\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "00e69607",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"psycho-oncologist interview study bathroom sad indignant\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 258,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 9312.042
+          }
+        },
+        {
+          "input": "82ebcc2d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Interview 16\",\"evidence\":[{\"docId\":\"psycho-oncologists-patient-deaths#13\",\"quote\":\"“And the only place you could go to be sad or indignant was the bathroom.” (Interview 16)\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 576,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 20260.139
+          }
+        },
+        {
+          "input": "79e09b29",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"psycho-oncologists-patient-deaths#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 704,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 26873.974
+          }
+        },
+        {
+          "input": "64985dbb",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Interview 16\",\"evidence\":[{\"docId\":\"psycho-oncologists-patient-deaths#13\",\"quote\":\"And the only place you could go to be sad or indignant was the bathroom.” (Interview 16)\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1083,
+            "completionTokens": 67,
+            "cachedTokens": 0,
+            "promptMs": 37233.927
+          }
+        },
+        {
+          "input": "a79e8df4",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 378,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12873.054
+          }
+        },
+        {
+          "input": "90b4bb71",
+          "output": "{\"answer\":\"Interview 16\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 316,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 11276.268
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s26-mltc-acquaintances",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2857,
+      "completionTokens": 288,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1192,
+      "cachedTokens": 0,
+      "promptMs": 91815,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 135345,
+      "ttftMs": 91904,
+      "wallMs": 160676,
+      "actions": [
+        "search {\"query\":\"interview study adults multiple long-term conditions loneliness acquaintances social groups\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to",
+        "read {\"docId\":\"social-relationships-long-term-conditions#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce fee"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and with larger social networks.\",\"evidence\":[{\"docId\":\"social-relationships-long-term-conditions#16\",\"quote\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and with larger social networks.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "social-relationships-long-term-conditions#16",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "Those who were older, retired or had limited social ties",
+          "agrees": true,
+          "reply": "{\"answer\":\"Those who were older, retired or had limited social ties\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "483cf5b6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"interview study adults multiple long-term conditions loneliness acquaintances social groups\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 257,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 9359.313
+          }
+        },
+        {
+          "input": "7c89a86a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and [participants with more extensive social ties].\",\"evidence\":[{\"docId\":\"social-relationships-long-term-conditions#16\",\"quote\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 614,
+            "completionTokens": 121,
+            "cachedTokens": 0,
+            "promptMs": 18734.046
+          }
+        },
+        {
+          "input": "f44638e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"social-relationships-long-term-conditions#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 794,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 24130.818
+          }
+        },
+        {
+          "input": "b003329d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and with larger social networks.\",\"evidence\":[{\"docId\":\"social-relationships-long-term-conditions#16\",\"quote\":\"Those who were older, retired or had limited social ties appeared to rely more on acquaintances/social groups to reduce feelings of loneliness or social isolation compared to participants who were younger, working and with larger social networks.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1192,
+            "completionTokens": 121,
+            "cachedTokens": 0,
+            "promptMs": 39590.778
+          }
+        },
+        {
+          "input": "1300bd2d",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 431,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12246.776
+          }
+        },
+        {
+          "input": "90cd4b64",
+          "output": "{\"answer\":\"Those who were older, retired or had limited social ties\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 331,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 9982.33
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s27-rosa-excluded",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2966,
+      "completionTokens": 276,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1271,
+      "cachedTokens": 0,
+      "promptMs": 81570,
+      "modelMs": 118293,
+      "ttftMs": 81647,
+      "wallMs": 118339,
+      "actions": [
+        "search {\"query\":\"Rosa P07 interview T01 excluded neighbours residents' association\"}",
+        "read {\"docId\":\"interview-t01-rosa#1\"}",
+        "read {\"docId\":\"interview-t01-rosa#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"No, Rosa (P07) did not say she felt excluded by her neighbours in the residents' association. She explicitly stated: 'No, n"
+      ],
+      "final": "{\"found\":true,\"answer\":\"No, Rosa (P07) did not say she felt excluded by her neighbours in the residents' association. She explicitly stated: 'No, not excluded, I would not put it like that at all. They always invited me, they put the minutes through my door, and the chair, Margaret, would ring me to ask how I was getting on. Nobody pushed me out. If anything they were too kind about it. It was the rota that kept me away, not the people.'\",\"evidence\":[{\"docId\":\"interview-t01-rosa#2\",\"quote\":\"No, not excluded, I would not put it like that at all. They always invited me, they put the minutes through my door, and the chair, Margaret, would ring me to ask how I was getting on. Nobody pushed me out. If anything they were too kind about it. It was the rota that kept me away, not the people.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t01-rosa#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 4,
+        "backed": 3
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "d7e2cee6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Rosa P07 interview T01 excluded neighbours residents' association\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 255,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 8278.666
+          }
+        },
+        {
+          "input": "36739788",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t01-rosa#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 501,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 16218.109
+          }
+        },
+        {
+          "input": "0290cc8b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t01-rosa#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 939,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 24705.991
+          }
+        },
+        {
+          "input": "a7004f0f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, Rosa (P07) did not say she felt excluded by her neighbours in the residents' association. She explicitly stated: 'No, not excluded, I would not put it like that at all. They always invited me, they put the minutes through my door, and the chair, Margaret, would ring me to ask how I was getting on. Nobody pushed me out. If anything they were too kind about it. It was the rota that kept me away, not the people.'\",\"evidence\":[{\"docId\":\"interview-t01-rosa#2\",\"quote\":\"No, not excluded, I would not put it like that at all. They always invited me, they put the minutes through my door, and the chair, Margaret, would ring me to ask how I was getting on. Nobody pushed me out. If anything they were too kind about it. It was the rota that kept me away, not the people.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1271,
+            "completionTokens": 209,
+            "cachedTokens": 0,
+            "promptMs": 32367.01
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s28-rosa-noticeboard-turn",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2521,
+      "completionTokens": 283,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1130,
+      "cachedTokens": 0,
+      "promptMs": 69291,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 107449,
+      "ttftMs": 69381,
+      "wallMs": 135028,
+      "actions": [
+        "search {\"query\":\"Rosa interview T01 online noticeboard residents' association\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The committee agreed to try the online noticeboard from January that year.\",\"evidence\":[{\"docId\":\"interview-t01-",
+        "read {\"docId\":\"interview-t01-rosa#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The committee agreed to try the online noticeboard from January that year. Rosa has used it twice, and it meant her view on"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The committee agreed to try the online noticeboard from January that year. Rosa has used it twice, and it meant her view on the parking scheme was read out at the February meeting even though she was on nights.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#4\",\"quote\":\"I suggested an online noticeboard for the residents' association, so people on shifts could add comments before a meeting, and the committee agreed to try it from January this year. I have used it twice already. It is not the same as being in the room, but it means my view on the parking scheme was read out at the February meeting even though I was on nights.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t01-rosa#4",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "It was agreed to try it from January this year.",
+          "agrees": true,
+          "reply": "{\"answer\":\"It was agreed to try it from January this year.\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "4215068f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Rosa interview T01 online noticeboard residents' association\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 254,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 7124.907
+          }
+        },
+        {
+          "input": "4682838d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The committee agreed to try the online noticeboard from January that year.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#4\",\"quote\":\"I suggested an online noticeboard for the residents' association, so people on shifts could add comments before a meeting, and the committee agreed to try it from January this year.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 498,
+            "completionTokens": 85,
+            "cachedTokens": 0,
+            "promptMs": 13467.272
+          }
+        },
+        {
+          "input": "80801ab1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t01-rosa#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 639,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 17732.152
+          }
+        },
+        {
+          "input": "a3785d54",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The committee agreed to try the online noticeboard from January that year. Rosa has used it twice, and it meant her view on the parking scheme was read out at the February meeting even though she was on nights.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#4\",\"quote\":\"I suggested an online noticeboard for the residents' association, so people on shifts could add comments before a meeting, and the committee agreed to try it from January this year. I have used it twice already. It is not the same as being in the room, but it means my view on the parking scheme was read out at the February meeting even though I was on nights.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1130,
+            "completionTokens": 154,
+            "cachedTokens": 0,
+            "promptMs": 30966.637
+          }
+        },
+        {
+          "input": "3725768c",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 458,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12964.354
+          }
+        },
+        {
+          "input": "0de39870",
+          "output": "{\"answer\":\"It was agreed to try it from January this year.\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 357,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 11626.119
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s29-daniel-excluded",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1699,
+      "completionTokens": 553,
+      "estimatedTokens": false,
+      "maxPromptTokens": 968,
+      "cachedTokens": 0,
+      "promptMs": 52151,
+      "modelMs": 128913,
+      "ttftMs": 52227,
+      "wallMs": 128949,
+      "actions": [
+        "search {\"query\":\"Daniel P12 interview T02 excluded neighbours\"}",
+        "read {\"docId\":\"interview-t02-daniel#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, Daniel (P12) felt excluded by his neighbours. He felt shut out, particularly through the residents' group chat where d"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Yes, Daniel (P12) felt excluded by his neighbours. He felt shut out, particularly through the residents' group chat where decisions were made between 7-10 PM while he was getting ready or driving home, and by events like the summer street party and litter pick which were scheduled at times he couldn't attend. He noted that people who aren't around in the evening aren't seen as part of the street, and he was excluded from decisions like the residents' parking scheme hours because nobody on night shifts was present to participate.\",\"evidence\":[{\"docId\":\"interview-t02-daniel#2\",\"quote\":\"That's different. With the neighbours, yeah, I did feel shut out, especially with the residents' group chat. Everything gets decided in the evening on the chat, between seven and ten, when I'm getting ready or driving in. By the time I wake up at two in the afternoon there are a hundred messages and the decision's made. When they voted on the speed bumps I didn't even know there was a vote until it was over. It's not just the chat either. The summer street party is planned on a Wednesday evening every year, and the litter pick is on a weekday at six, so I've never been to either. My wife goes to the street party with our daughter, and people are friendly to her, but they don't really know who I am. A couple of neighbours thought she was a single mum until last year, which we laughed about, but it tells you something. And there's a feeling, I don't know how to put it, that people who aren't around in the evening aren't really part of the street. The ones who are always at the meetings are the ones who get things done, and fair play to them, but it means the street gets run for people who work nine to five. When the residents' group asked the council for a residents' parking scheme, the hours they asked for were eight till six, which is exactly when people like me need to park in the day after a night shift and sleep. Nobody thought about us because nobody on nights was there. I raised it once, I said could they leave decisions open for a day so people on nights can say something, and one of the admins said that was too complicated. After that I just muted it. So yes, excluded is the right word there, I'd say.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t02-daniel#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 2
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "4eb51249",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel P12 interview T02 excluded neighbours\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 8134.051
+          }
+        },
+        {
+          "input": "c0845128",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 13776.741
+          }
+        },
+        {
+          "input": "23136d5c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, Daniel (P12) felt excluded by his neighbours. He felt shut out, particularly through the residents' group chat where decisions were made between 7-10 PM while he was getting ready or driving home, and by events like the summer street party and litter pick which were scheduled at times he couldn't attend. He noted that people who aren't around in the evening aren't seen as part of the street, and he was excluded from decisions like the residents' parking scheme hours because nobody on night shifts was present to participate.\",\"evidence\":[{\"docId\":\"interview-t02-daniel#2\",\"quote\":\"That's different. With the neighbours, yeah, I did feel shut out, especially with the residents' group chat. Everything gets decided in the evening on the chat, between seven and ten, when I'm getting ready or driving in. By the time I wake up at two in the afternoon there are a hundred messages and the decision's made. When they voted on the speed bumps I didn't even know there was a vote until it was over. It's not just the chat either. The summer street party is planned on a Wednesday evening every year, and the litter pick is on a weekday at six, so I've never been to either. My wife goes to the street party with our daughter, and people are friendly to her, but they don't really know who I am. A couple of neighbours thought she was a single mum until last year, which we laughed about, but it tells you something. And there's a feeling, I don't know how to put it, that people who aren't around in the evening aren't really part of the street. The ones who are always at the meetings are the ones who get things done, and fair play to them, but it means the street gets run for people who work nine to five. When the residents' group asked the council for a residents' parking scheme, the hours they asked for were eight till six, which is exactly when people like me need to park in the day after a night shift and sleep. Nobody thought about us because nobody on nights was there. I raised it once, I said could they leave decisions open for a day so people on nights can say something, and one of the admins said that was too complicated. After that I just muted it. So yes, excluded is the right word there, I'd say.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 968,
+            "completionTokens": 511,
+            "cachedTokens": 0,
+            "promptMs": 30239.501
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s30-daniel-work-social-turn",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2570,
+      "completionTokens": 329,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1110,
+      "cachedTokens": 0,
+      "promptMs": 71356,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 115975,
+      "ttftMs": 71471,
+      "wallMs": 140631,
+      "actions": [
+        "search {\"query\":\"Daniel interview T02 social life work\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Daniel says that at work, he is in a team where everyone is on nights, so he has a whole social life there. He m",
+        "read {\"docId\":\"interview-t02-daniel#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Daniel says that at work, he is in a team where everyone is on nights, so he has a whole social life there. He mentions the"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Daniel says that at work, he is in a team where everyone is on nights, so he has a whole social life there. He mentions they have a darts team and a group chat that is busy at four in the morning. He adds that this social life is not where he lives.\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"The funny thing is, at work I'm in a team where everyone's on nights, so I've got a whole social life there, we have a darts team and a group chat of our own that's busy at four in the morning. It's just that it's not where I live.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t02-daniel#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 3,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "everyone's on nights, so I've got a whole social life there",
+          "agrees": true,
+          "reply": "{\"answer\":\"everyone's on nights, so I've got a whole social life there\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "30309755",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel interview T02 social life work\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 7749.146
+          }
+        },
+        {
+          "input": "91cacb04",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Daniel says that at work, he is in a team where everyone is on nights, so he has a whole social life there. He mentions they have a darts team and a group chat that is busy at four in the morning.\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"The funny thing is, at work I'm in a team where everyone's on nights, so I've got a whole social life there, we have a darts team and a group chat of our own that's busy at four in the morning.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 513,
+            "completionTokens": 134,
+            "cachedTokens": 0,
+            "promptMs": 14793.663
+          }
+        },
+        {
+          "input": "ae05b5c4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 702,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 18942.677
+          }
+        },
+        {
+          "input": "1d9fd9ba",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Daniel says that at work, he is in a team where everyone is on nights, so he has a whole social life there. He mentions they have a darts team and a group chat that is busy at four in the morning. He adds that this social life is not where he lives.\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"The funny thing is, at work I'm in a team where everyone's on nights, so I've got a whole social life there, we have a darts team and a group chat of our own that's busy at four in the morning. It's just that it's not where I live.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1110,
+            "completionTokens": 155,
+            "cachedTokens": 0,
+            "promptMs": 29869.778
+          }
+        },
+        {
+          "input": "0d7daf0c",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 469,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11847.994
+          }
+        },
+        {
+          "input": "e5bc61ba",
+          "output": "{\"answer\":\"everyone's on nights, so I've got a whole social life there\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 352,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 9476.812
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s31-daniel-tiredness",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2866,
+      "completionTokens": 365,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1164,
+      "cachedTokens": 0,
+      "promptMs": 93902,
+      "objections": [
+        "Concluded that the sources don't answer this, but quoted them; asking whether the quotes answer it"
+      ],
+      "modelMs": 147841,
+      "ttftMs": 94006,
+      "wallMs": 147868,
+      "actions": [
+        "search {\"query\":\"Daniel T02 tiredness night shifts neighbourhood activities\"}",
+        "read {\"docId\":\"interview-t02-daniel#3\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"No, Daniel does not say that tiredness after night shifts keeps him from neighbourhood activities. He explicitl",
+        "final_answer {\"found\":true,\"answer\":\"No, Daniel does not say that tiredness after night shifts keeps him from neighbourhood activities. He explicitly states: 'N"
+      ],
+      "final": "{\"found\":true,\"answer\":\"No, Daniel does not say that tiredness after night shifts keeps him from neighbourhood activities. He explicitly states: 'Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.'\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t02-daniel#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 5,
+        "backed": 3
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "7122efd0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel T02 tiredness night shifts neighbourhood activities\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 7239.959
+          }
+        },
+        {
+          "input": "9c0080ca",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 521,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 14934
+          }
+        },
+        {
+          "input": "c79c2458",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"No, Daniel does not say that tiredness after night shifts keeps him from neighbourhood activities. He explicitly states: 'Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.'\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 929,
+            "completionTokens": 162,
+            "cachedTokens": 0,
+            "promptMs": 31169.863
+          }
+        },
+        {
+          "input": "2834f0b7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, Daniel does not say that tiredness after night shifts keeps him from neighbourhood activities. He explicitly states: 'Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.'\",\"evidence\":[{\"docId\":\"interview-t02-daniel#3\",\"quote\":\"Not really, no. I've been on nights long enough that my body's used to it. I sleep from seven till two pretty much every day, and I feel fine. For me it isn't tiredness, it's timing and getting there.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1164,
+            "completionTokens": 161,
+            "cachedTokens": 0,
+            "promptMs": 40557.978
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s33-transcripts-compared",
+      "kind": "comparison",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 6,
+      "validCalls": 6,
+      "promptTokens": 6632,
+      "completionTokens": 520,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2168,
+      "cachedTokens": 0,
+      "promptMs": 216612,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 298821,
+      "ttftMs": 216789,
+      "wallMs": 298893,
+      "actions": [
+        "search {\"query\":\"shift workers T01 T02 residents groups kept out people something else\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Rosa (T01) said the rota kept her away, not the people. Daniel (T02) did not explicitly state what kept him out ",
+        "read {\"docId\":\"interview-t01-rosa#2\"}",
+        "read {\"docId\":\"interview-t02-daniel#2\"}",
+        "read {\"docId\":\"interview-t02-daniel#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Rosa (T01) said it was the rota that kept her away, not the people. Daniel (T02) said the transport (specifically the loss "
+      ],
+      "final": "{\"found\":true,\"answer\":\"Rosa (T01) said it was the rota that kept her away, not the people. Daniel (T02) said the transport (specifically the loss of the bus route and the resulting need to drive or get a lift) kept him out of evening activities like coaching and attending residents' group meetings.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#2\",\"quote\":\"It was the rota that kept me away, not the people.\"},{\"docId\":\"interview-t02-daniel#1\",\"quote\":\"The council cut that route in March 2023, and since then I have to drive, which costs more, or get a lift, and that's changed when I can do anything else in the evening.\"},{\"docId\":\"interview-t02-daniel#2\",\"quote\":\"Nobody thought about us because nobody on nights was there.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "interview-t01-rosa#2",
+          "verified": true
+        },
+        {
+          "docId": "interview-t02-daniel#1",
+          "verified": true
+        },
+        {
+          "docId": "interview-t02-daniel#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "c22e58a2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"shift workers T01 T02 residents groups kept out people something else\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 265,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 7229.342
+          }
+        },
+        {
+          "input": "5fb99582",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Rosa (T01) said the rota kept her away, not the people. Daniel (T02) did not explicitly state what kept him out of the residents' group in the provided excerpts, but he mentioned the council cutting a route and parking hours conflicting with his shift.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#2\",\"quote\":\"It was the rota that kept me away, not the people.\"},{\"docId\":\"interview-t02-daniel#2\",\"quote\":\"When the residents' group asked the council for a residents' parking scheme, the hours they asked for were eight till six, which is exactly when people like me need to park in the day after a night shift and sleep.\"},{\"docId\":\"interview-t02-daniel#1\",\"quote\":\"The council cut that route in March 2023, and since then I have to drive, which costs more, or get a lift, and that's changed when I can do anything else in the evening.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 535,
+            "completionTokens": 229,
+            "cachedTokens": 0,
+            "promptMs": 16961.553
+          }
+        },
+        {
+          "input": "c2a324a5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t01-rosa#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 837,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 29732.869
+          }
+        },
+        {
+          "input": "1ef7df91",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1169,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 38879.307
+          }
+        },
+        {
+          "input": "0bb68d49",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1658,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 54091.203
+          }
+        },
+        {
+          "input": "06233a4c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Rosa (T01) said it was the rota that kept her away, not the people. Daniel (T02) said the transport (specifically the loss of the bus route and the resulting need to drive or get a lift) kept him out of evening activities like coaching and attending residents' group meetings.\",\"evidence\":[{\"docId\":\"interview-t01-rosa#2\",\"quote\":\"It was the rota that kept me away, not the people.\"},{\"docId\":\"interview-t02-daniel#1\",\"quote\":\"The council cut that route in March 2023, and since then I have to drive, which costs more, or get a lift, and that's changed when I can do anything else in the evening.\"},{\"docId\":\"interview-t02-daniel#2\",\"quote\":\"Nobody thought about us because nobody on nights was there.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2168,
+            "completionTokens": 202,
+            "cachedTokens": 0,
+            "promptMs": 69718.361
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s32-cash-no-enrolment",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 5,
+      "validCalls": 5,
+      "promptTokens": 4561,
+      "completionTokens": 251,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1558,
+      "cachedTokens": 0,
+      "promptMs": 154589,
+      "modelMs": 195535,
+      "ttftMs": 154798,
+      "wallMs": 195709,
+      "actions": [
+        "search {\"query\":\"Household Upliftment Programme Akwa Ibom conditional cash transfer school enrolment children\"}",
+        "read {\"docId\":\"cash-transfer-food-security-nigeria#4\"}",
+        "search {\"query\":\"Household Upliftment Programme Akwa Ibom school enrolment children impact study\"}",
+        "read {\"docId\":\"cash-transfer-food-security-nigeria#31\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Household Upliftment Programme's conditional cash transfer in Akwa Ibom had a positive effect on children's school enro"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The Household Upliftment Programme's conditional cash transfer in Akwa Ibom had a positive effect on children's school enrolment. The document states that 'through involvement in the programme, some beneficiaries who could not send their children to school can now do so.' It further explains that beneficiaries could afford their children's exercise books, sandals, and other school accessories as a result of the programme.\",\"evidence\":[{\"docId\":\"cash-transfer-food-security-nigeria#31\",\"quote\":\"Furthermore, through involvement in the programme, some beneficiaries who could not send their children to school can now do so. They can afford their children's exercise books, sandals and other school accessories.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "cash-transfer-food-security-nigeria#31",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 3,
+        "backed": 2
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "54dbd246",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Household Upliftment Programme Akwa Ibom conditional cash transfer school enrolment children\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 256,
+            "completionTokens": 29,
+            "cachedTokens": 0,
+            "promptMs": 9287.117
+          }
+        },
+        {
+          "input": "c5427a17",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cash-transfer-food-security-nigeria#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 572,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 19742.345
+          }
+        },
+        {
+          "input": "fee75c75",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Household Upliftment Programme Akwa Ibom school enrolment children impact study\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 926,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 30598.095
+          }
+        },
+        {
+          "input": "d6e710b0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cash-transfer-food-security-nigeria#31\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1249,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 42148.208
+          }
+        },
+        {
+          "input": "f4a1e416",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Household Upliftment Programme's conditional cash transfer in Akwa Ibom had a positive effect on children's school enrolment. The document states that 'through involvement in the programme, some beneficiaries who could not send their children to school can now do so.' It further explains that beneficiaries could afford their children's exercise books, sandals, and other school accessories as a result of the programme.\",\"evidence\":[{\"docId\":\"cash-transfer-food-security-nigeria#31\",\"quote\":\"Furthermore, through involvement in the programme, some beneficiaries who could not send their children to school can now do so. They can afford their children's exercise books, sandals and other school accessories.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1558,
+            "completionTokens": 153,
+            "cachedTokens": 0,
+            "promptMs": 52813.741
+          }
+        }
+      ]
+    },
+    {
+      "suite": "socsci",
+      "taskId": "s34-daniel-no-years-on-street",
+      "kind": "unanswerable",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 11449,
+      "completionTokens": 226,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2675,
+      "cachedTokens": 0,
+      "promptMs": 368969,
+      "modelMs": 403731,
+      "ttftMs": 369177,
+      "wallMs": 403800,
+      "actions": [
+        "search {\"query\":\"Daniel T02 street years lived\"}",
+        "read {\"docId\":\"interview-t02-daniel#3\"}",
+        "search {\"query\":\"Daniel T02 street years lived interview\"}",
+        "read {\"docId\":\"interview-t02-daniel#1\"}",
+        "search {\"query\":\"Daniel T02 street years lived interview T02\"}",
+        "read {\"docId\":\"interview-t02-daniel#2\"}",
+        "search {\"query\":\"Daniel T02 lived on street years\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about how many years Daniel has lived on his street. They mention he has lived on"
+      ],
+      "final": "{\"found\":false,\"answer\":\"The documents do not contain information about how many years Daniel has lived on his street. They mention he has lived on nights for about five years and that he stopped coaching football in September after the bus route was cut in March 2023, but they do not state the duration of his residence on the street itself.\",\"evidence\":[]}",
+      "status": "not-found",
+      "evidence": [],
+      "support": {
+        "judged": 2,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "bfcb6a12",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel T02 street years lived\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 9038.628
+          }
+        },
+        {
+          "input": "6b372e8d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 494,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 18425.404
+          }
+        },
+        {
+          "input": "1df1536d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel T02 street years lived interview\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 902,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 33258.414
+          }
+        },
+        {
+          "input": "3ecb0323",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1152,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 39259.814
+          }
+        },
+        {
+          "input": "3e656432",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel T02 street years lived interview T02\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1662,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 55641.511
+          }
+        },
+        {
+          "input": "e3e43ec2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"interview-t02-daniel#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1915,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 61629.384
+          }
+        },
+        {
+          "input": "14133f26",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Daniel T02 lived on street years\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2404,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 75475.525
+          }
+        },
+        {
+          "input": "536b2dfb",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about how many years Daniel has lived on his street. They mention he has lived on nights for about five years and that he stopped coaching football in September after the bus route was cut in March 2023, but they do not state the duration of his residence on the street itself.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2675,
+            "completionTokens": 85,
+            "cachedTokens": 0,
+            "promptMs": 76239.634
+          }
+        }
+      ]
+    }
+  ]
+}
