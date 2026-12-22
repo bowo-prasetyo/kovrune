@@ -1,0 +1,1560 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T09:46:20.285Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c5-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 37.6,
+    "decodeTokensPerSecond": 6,
+    "maxResearchTaskMinutes": 13.9,
+    "minutesPerSource": 3.3
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.476,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 6,
+        "mean": 0.345
+      },
+      "abstractive": {
+        "questions": 3,
+        "mean": 0.025
+      },
+      "boolean": {
+        "questions": 4,
+        "mean": 0.75
+      },
+      "none": {
+        "questions": 2,
+        "mean": 1
+      }
+    },
+    "evidenceF1": 0.6,
+    "kovrune": {
+      "scored": 14,
+      "passed": 9,
+      "successRate": 0.643,
+      "successInterval": [
+        0.388,
+        0.837
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 6,
+      "wrong": 2,
+      "rate": 0.333,
+      "interval": [
+        0.097,
+        0.7
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 7,
+        "mean": 0.295
+      },
+      "unlabelled": {
+        "questions": 8,
+        "mean": 0.635
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "70abb108c3170e81f8725ddc1a3f2357be5a4959",
+      "paperId": "1708.09025",
+      "question": "How do they measure the usefulness of obtained ontologies compared to domain expert ones?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The study measures the usefulness of obtained ontologies compared to domain expert ones by showing that ontologies extracted from hrLDA are 'very competitive with the ontologies created by domain experts' through a series of experiments.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The study measures the usefulness of obtained ontologies compared to domain expert ones by showing that ontologies extracted from hrLDA are 'very competitive with the ontologies created by domain experts' through a series of experiments.",
+      "evidence": [
+        "In this paper, we present hierarchical relationbased latent Dirichlet allocation (hrLDA), a data-driven hierarchical topic model for extracting terminological ontologies from a large number of heterogeneous documents. In contrast to traditional topic models, hrLDA relies on noun phrases instead of unigrams, considers syntax and document structures, and enriches topic hierarchies with topic relations. Through a series of experiments, we demonstrate the superiority of hrLDA over existing topic models, especially for building hierarchies. Furthermore, we illustrate the robustness of hrLDA in the settings of noisy data sets, which are likely to occur in many practical scenarios. Our ontology evaluation results show that ontologies extracted from hrLDA are very competitive with the ontologies created by domain experts."
+      ],
+      "quotes": [
+        {
+          "quote": "Our ontology evaluation results show that ontologies extracted from hrLDA are very competitive with the ontologies created by domain experts.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.16494845360824742,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 122343,
+      "actions": [
+        "search {\"query\":\"measure usefulness obtained ontologies compared domain expert ontologies\"}",
+        "read {\"docId\":\"qasper-1708-09025#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The study measures the usefulness of obtained ontologies compared to domain expert ones by showing that ontologies extracte"
+      ],
+      "replies": [
+        {
+          "input": "af533ccc",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"measure usefulness obtained ontologies compared domain expert ontologies\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 10518.247
+          }
+        },
+        {
+          "input": "31f923e6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-09025#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 496,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20718.111
+          }
+        },
+        {
+          "input": "f3fed291",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The study measures the usefulness of obtained ontologies compared to domain expert ones by showing that ontologies extracted from hrLDA are 'very competitive with the ontologies created by domain experts' through a series of experiments.\",\"evidence\":[{\"docId\":\"qasper-1708-09025#1\",\"quote\":\"Our ontology evaluation results show that ontologies extracted from hrLDA are very competitive with the ontologies created by domain experts.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 922,
+            "completionTokens": 110,
+            "cachedTokens": 0,
+            "promptMs": 37238.835
+          }
+        },
+        {
+          "input": "69f254ed",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 385,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14699.905
+          }
+        },
+        {
+          "input": "b6c3e326",
+          "output": "{\"answer\":\"very competitive\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 284,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11223.658
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0dc9050c832a6091bc9db3f7fa7be72139f51177",
+      "paperId": "1902.08830",
+      "question": "do language share categories?",
+      "referenceTypes": [
+        "boolean"
+      ],
+      "answer": "Yes, language shares categories. The document states that 'Categories exist across cultures' and that 'members of a community strongly agree on their nature, revealing a shared mental representation.' It further notes that the work investigates whether models of categorization generalize 'across languages and cultures' and shows that 'meaningful categories comprising hundreds of concepts and richly structured featural representations emerge across languages.'",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Categories such as animal or furniture are acquired at an early age and play an important role in processing, organizing, and communicating world knowledge. Categories exist across cultures: they allow to efficiently represent the complexity of the world, and members of a community strongly agree on their nature, revealing a shared mental representation. Models of category learning and representation, however, are typically tested on data from small-scale experiments involving small sets of concepts with artificially restricted features; and experiments predominantly involve participants of selected cultural and socio-economical groups (very often involving western native speakers of English such as U.S. college students) . This work investigates whether models of categorization generalize (a) to rich and noisy data approximating the environment humans live in; and (b) across languages and cultures. We present a Bayesian cognitive model designed to jointly learn categories and their structured representation from natural language text which allows us to (a) evaluate performance on a large scale, and (b) apply our model to a diverse set of languages. We show that meaningful categories comprising hundreds of concepts and richly structured featural representations emerge across languages. Our work illustrates the potential of recent advances in computational modeling and large scale naturalistic datasets for cognitive science research."
+      ],
+      "quotes": [
+        {
+          "quote": "Categories exist across cultures: they allow to efficiently represent the complexity of the world, and members of a community strongly agree on their nature, revealing a shared mental representation.",
+          "verified": true
+        },
+        {
+          "quote": "We show that meaningful categories comprising hundreds of concepts and richly structured featural representations emerge across languages.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 96340,
+      "actions": [
+        "search {\"query\":\"language share categories\"}",
+        "read {\"docId\":\"qasper-1902-08830#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, language shares categories. The document states that 'Categories exist across cultures' and that 'members of a communi"
+      ],
+      "replies": [
+        {
+          "input": "f2a433dc",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"language share categories\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9235.166
+          }
+        },
+        {
+          "input": "53c08321",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1902-08830#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 482,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18259.938
+          }
+        },
+        {
+          "input": "88d086cf",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, language shares categories. The document states that 'Categories exist across cultures' and that 'members of a community strongly agree on their nature, revealing a shared mental representation.' It further notes that the work investigates whether models of categorization generalize 'across languages and cultures' and shows that 'meaningful categories comprising hundreds of concepts and richly structured featural representations emerge across languages.'\",\"evidence\":[{\"docId\":\"qasper-1902-08830#1\",\"quote\":\"Categories exist across cultures: they allow to efficiently represent the complexity of the world, and members of a community strongly agree on their nature, revealing a shared mental representation.\"},{\"docId\":\"qasper-1902-08830#1\",\"quote\":\"We show that meaningful categories comprising hundreds of concepts and richly structured featural representations emerge across languages.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 835,
+            "completionTokens": 196,
+            "cachedTokens": 0,
+            "promptMs": 30985.132
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "b783ec5cb9ad595da7db2c0ddf871152ae382c5f",
+      "paperId": "1805.04833",
+      "question": "Where are the stories collected from?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The stories are collected from Reddit's WritingPrompts forum.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The stories are collected from Reddit's WritingPrompts forum.",
+      "evidence": [
+        "We collect a hierarchical story generation dataset from Reddit's WritingPrompts forum. WritingPrompts is a community where online users inspire each other to write by submitting story premises, or prompts, and other users freely respond. Each prompt can have multiple story responses. The prompts have a large diversity of topic, length, and detail. The stories must be at least 30 words, avoid general profanity and inappropriate content, and should be inspired by the prompt (but do not necessarily have to fulfill every requirement). Figure FIGREF1 shows an example."
+      ],
+      "quotes": [
+        {
+          "quote": "We collect a hierarchical story generation dataset from Reddit's WritingPrompts forum.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.6,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 139674,
+      "actions": [
+        "search {\"query\":\"Where are the stories collected from\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The stories are collected from Reddit's WritingPrompts forum.\",\"evidence\":[{\"docId\":\"qasper-1805-04833#3\",\"quote",
+        "read {\"docId\":\"qasper-1805-04833#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The stories are collected from Reddit's WritingPrompts forum.\",\"evidence\":[{\"docId\":\"qasper-1805-04833#3\",\"quote\":\"We colle"
+      ],
+      "replies": [
+        {
+          "input": "db225e4e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Where are the stories collected from\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9454.001
+          }
+        },
+        {
+          "input": "716c6a61",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The stories are collected from Reddit's WritingPrompts forum.\",\"evidence\":[{\"docId\":\"qasper-1805-04833#3\",\"quote\":\"We collect a hierarchical story generation dataset from Reddit's WritingPrompts forum.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 424,
+            "completionTokens": 69,
+            "cachedTokens": 0,
+            "promptMs": 17620.173
+          }
+        },
+        {
+          "input": "4ed93803",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-04833#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 556,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20059.909
+          }
+        },
+        {
+          "input": "1121912a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The stories are collected from Reddit's WritingPrompts forum.\",\"evidence\":[{\"docId\":\"qasper-1805-04833#3\",\"quote\":\"We collect a hierarchical story generation dataset from Reddit's WritingPrompts forum.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 918,
+            "completionTokens": 69,
+            "cachedTokens": 0,
+            "promptMs": 35985.431
+          }
+        },
+        {
+          "input": "ebba87c9",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 311,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13395.232
+          }
+        },
+        {
+          "input": "04afad23",
+          "output": "{\"answer\":\"Reddit's WritingPrompts forum\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 10522.411
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4e0df856b39055a9ba801cc9c8e56d5b069bda11",
+      "paperId": "1711.11118",
+      "question": "How many of the attribute-value pairs are found in semi-structured text?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "The documents do not contain the answer to how many attribute-value pairs are found in semi-structured text. They mention that attribute-value pairs are extracted from semi-structured data (like HTML tables and lists) and that this is a well-studied problem, but they do not provide a specific count or number of such pairs.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 85947,
+      "actions": [
+        "search {\"query\":\"attribute-value pairs semi-structured text\"}",
+        "read {\"docId\":\"qasper-1711-11118#10\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the answer to how many attribute-value pairs are found in semi-structured text. They mention "
+      ],
+      "replies": [
+        {
+          "input": "ebc00996",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"attribute-value pairs semi-structured text\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 244,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 10233.915
+          }
+        },
+        {
+          "input": "fd56dee5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-11118#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17822.411
+          }
+        },
+        {
+          "input": "3eb7e4e6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the answer to how many attribute-value pairs are found in semi-structured text. They mention that attribute-value pairs are extracted from semi-structured data (like HTML tables and lists) and that this is a well-studied problem, but they do not provide a specific count or number of such pairs.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 834,
+            "completionTokens": 86,
+            "cachedTokens": 0,
+            "promptMs": 36132.046
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8641156c4d67e143ebbabbd79860349242a11451",
+      "paperId": "1803.05160",
+      "question": "Which European languages are targeted?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "13 European languages",
+      "found": true,
+      "status": "verified",
+      "submitted": "13 European languages",
+      "evidence": [
+        "We collected a large corpus of nearly 1.5 million Twitter posts written in 13 European languages. This is, to the best of our knowledge, by far the largest set of sentiment labeled tweets publicly available. We engaged native speakers to label the tweets based on the sentiment expressed in them. The sentiment label has three possible values: negative, neutral or positive. It turned out that the human annotators perceived the values as ordered. The quality of annotations varies though, and is estimated from the self- and inter-annotator agreements. All the details about the datasets, the annotator agreements, and the ordering of sentiment values are in our previous study BIBREF22 . The sentiment distribution and quality of individual language datasets is in Table TABREF2 . The tweets in the datasets are ordered by tweet ids, which corresponds to ordering by the time of posting."
+      ],
+      "quotes": [
+        {
+          "quote": "We collected a large corpus of nearly 1.5 million Twitter posts written in 13 European languages.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 166002,
+      "actions": [
+        "search {\"query\":\"European languages targeted\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"13 European languages\",\"evidence\":[{\"docId\":\"qasper-1803-05160#11\",\"quote\":\"We collected a large corpus of nearl",
+        "read {\"docId\":\"qasper-1803-05160#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"13 European languages\",\"evidence\":[{\"docId\":\"qasper-1803-05160#11\",\"quote\":\"We collected a large corpus of nearly 1.5 milli"
+      ],
+      "replies": [
+        {
+          "input": "1c5ce2f5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"European languages targeted\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9854.062
+          }
+        },
+        {
+          "input": "13645e99",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"13 European languages\",\"evidence\":[{\"docId\":\"qasper-1803-05160#11\",\"quote\":\"We collected a large corpus of nearly 1.5 million Twitter posts written in 13 European languages.\"},{\"docId\":\"qasper-1803-05160#10\",\"quote\":\"We emulate this scenario by exploring a large collection of nearly 1.5 million manually labeled tweets in 13 European languages (see subsection sec:data).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 506,
+            "completionTokens": 124,
+            "cachedTokens": 0,
+            "promptMs": 20544.097
+          }
+        },
+        {
+          "input": "050b5205",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-05160#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 712,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 27905.354
+          }
+        },
+        {
+          "input": "c49afb56",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"13 European languages\",\"evidence\":[{\"docId\":\"qasper-1803-05160#11\",\"quote\":\"We collected a large corpus of nearly 1.5 million Twitter posts written in 13 European languages.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1123,
+            "completionTokens": 70,
+            "cachedTokens": 0,
+            "promptMs": 42501.324
+          }
+        },
+        {
+          "input": "76ba0456",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 323,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10677.167
+          }
+        },
+        {
+          "input": "9b537809",
+          "output": "{\"answer\":\"13 European languages\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 260,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 10530.842
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c8f8ecac23a991bceb8387e68b3b3f2a5d8cf029",
+      "paperId": "2003.12660",
+      "question": "What metrics are used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The metrics used are BLEU scores. Specifically, the model with the highest test BLEU score is selected as the best, and results are reported as BLEU scores for both English to Pidgin and Pidgin to English translations.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The metrics used are BLEU scores. Specifically, the model with the highest test BLEU score is selected as the best, and results are reported as BLEU scores for both English to Pidgin and Pidgin to English translations.",
+      "evidence": [
+        "The dataset used for the supervised was obtained from the JW300 large-scale, parallel corpus for Machine Translation (MT) by BIBREF8. The train set contained 20214 sentence pairs, while the validation contained 1000 sentence pairs. Both the supervised and unsupervised models were evaluated on a test set of 2101 sentences preprocessed by the Masakhane group. The model with the highest test BLEU score is selected as the best.",
+        "For the word-level tokenization English to Pidgin models, the supervised model outperforms the unsupervised model, achieving a BLEU score of 17.73 in comparison to the BLEU score of 5.18 achieved by the unsupervised model. The supervised model trained with byte pair encoding tokenization outperforms both word-level tokenization models, achieving a BLEU score of 24.29."
+      ],
+      "quotes": [
+        {
+          "quote": "The model with the highest test BLEU score is selected as the best.",
+          "verified": true
+        },
+        {
+          "quote": "For the word-level tokenization English to Pidgin models, the supervised model outperforms the unsupervised model, achieving a BLEU score of 17.73 in comparison to the BLEU score of 5.18 achieved by the unsupervised model.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1142857142857143,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 167715,
+      "actions": [
+        "search {\"query\":\"metrics used\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The documents do not specify which metrics are used. They mention that future work includes establishing qualit",
+        "read {\"docId\":\"qasper-2003-12660#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The metrics used are BLEU scores. Specifically, the model with the highest test BLEU score is selected as the best, and res"
+      ],
+      "replies": [
+        {
+          "input": "e9dd200e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"metrics used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9804.353
+          }
+        },
+        {
+          "input": "2eedef1c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which metrics are used. They mention that future work includes establishing qualitative metrics, but they do not list the specific metrics currently used in the study.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 399,
+            "completionTokens": 54,
+            "cachedTokens": 0,
+            "promptMs": 15263.045
+          }
+        },
+        {
+          "input": "ee0c932e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12660#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 497,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19193.998
+          }
+        },
+        {
+          "input": "dcee82d3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The metrics used are BLEU scores. Specifically, the model with the highest test BLEU score is selected as the best, and results are reported as BLEU scores for both English to Pidgin and Pidgin to English translations.\",\"evidence\":[{\"docId\":\"qasper-2003-12660#3\",\"quote\":\"The model with the highest test BLEU score is selected as the best.\"},{\"docId\":\"qasper-2003-12660#3\",\"quote\":\"For the word-level tokenization English to Pidgin models, the supervised model outperforms the unsupervised model, achieving a BLEU score of 17.73 in comparison to the BLEU score of 5.18 achieved by the unsupervised model.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 981,
+            "completionTokens": 183,
+            "cachedTokens": 0,
+            "promptMs": 37708.049
+          }
+        },
+        {
+          "input": "eb73acd6",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 572,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 18674.595
+          }
+        },
+        {
+          "input": "cc505a3a",
+          "output": "{\"answer\":\"BLEU score\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 468,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 16388.725
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "806fefe0e331ddb3c17245d6a9fa7433798e367f",
+      "paperId": "1910.14589",
+      "question": "what are the existing online systems?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The documents do not specify the names of the existing online systems. They only mention that outputs from 'an online MT system' are used for illustration and comparison, without naming it.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 77184,
+      "actions": [
+        "search {\"query\":\"existing online systems\"}",
+        "read {\"docId\":\"qasper-1910-14589#5\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify the names of the existing online systems. They only mention that outputs from 'an online MT s"
+      ],
+      "replies": [
+        {
+          "input": "7b1025cb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"existing online systems\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9537.088
+          }
+        },
+        {
+          "input": "f31a2a29",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 467,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17337.122
+          }
+        },
+        {
+          "input": "aa81ba21",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify the names of the existing online systems. They only mention that outputs from 'an online MT system' are used for illustration and comparison, without naming it.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 843,
+            "completionTokens": 56,
+            "cachedTokens": 0,
+            "promptMs": 33804.355
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "44435fbd4087fa711835d267036b6a1f82336a22",
+      "paperId": "1906.01749",
+      "question": "What results are obtained by their model?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The model outperforms PG-MMR when trained and tested on the Multi-News dataset. Much-improved model performances are seen when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1, while Hi-MAP outperforms it on R-2 and R-SU. There is a drop in performance between PG-original and PG-MMR. The PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The model outperforms PG-MMR when trained and tested on the Multi-News dataset. Much-improved model performances are seen when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1, while Hi-MAP outperforms it on R-2 and R-SU. There is a drop in performance between PG-original and PG-MMR. The PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds.",
+      "evidence": [
+        "Our model outperforms PG-MMR when trained and tested on the Multi-News dataset. We see much-improved model performances when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1 while Hi-MAP outperforms it on R-2 and R-SU. Also, we notice a drop in performance between PG-original, and PG-MMR (which takes the pre-trained PG-original and applies MMR on top of the model). Our PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds. We trained their sentence regression model on Multi-News data and leave the investigation of transferring regression models from SDS to Multi-News for future work."
+      ],
+      "quotes": [
+        {
+          "quote": "Our model outperforms PG-MMR when trained and tested on the Multi-News dataset. We see much-improved model performances when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1 while Hi-MAP outperforms it on R-2 and R-SU. Also, we notice a drop in performance between PG-original, and PG-MMR (which takes the pre-trained PG-original and applies MMR on top of the model). Our PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.6024096385542169,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 185794,
+      "actions": [
+        "search {\"query\":\"results obtained by their model\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The documents do not contain specific results obtained by their model. They mention that a sentence regression ",
+        "read {\"docId\":\"qasper-1906-01749#18\"}",
+        "final_answer {\"found\":true,\"answer\":\"The model outperforms PG-MMR when trained and tested on the Multi-News dataset. Much-improved model performances are seen w"
+      ],
+      "replies": [
+        {
+          "input": "bffa43ac",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"results obtained by their model\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 9028.078
+          }
+        },
+        {
+          "input": "99482355",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain specific results obtained by their model. They mention that a sentence regression model was trained on Multi-News data and that investigating the transfer of regression models from SDS to Multi-News is left for future work, but no specific results (such as performance metrics or outcomes) are provided.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 511,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 18784.472
+          }
+        },
+        {
+          "input": "8924369a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01749#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 636,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 23443.12
+          }
+        },
+        {
+          "input": "d675ed21",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model outperforms PG-MMR when trained and tested on the Multi-News dataset. Much-improved model performances are seen when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1, while Hi-MAP outperforms it on R-2 and R-SU. There is a drop in performance between PG-original and PG-MMR. The PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds.\",\"evidence\":[{\"docId\":\"qasper-1906-01749#18\",\"quote\":\"Our model outperforms PG-MMR when trained and tested on the Multi-News dataset. We see much-improved model performances when trained and tested on in-domain Multi-News data. The Transformer performs best in terms of R-1 while Hi-MAP outperforms it on R-2 and R-SU. Also, we notice a drop in performance between PG-original, and PG-MMR (which takes the pre-trained PG-original and applies MMR on top of the model). Our PG-MMR results correspond to PG-MMR w Cosine reported in lebanoff18mds.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 885,
+            "completionTokens": 269,
+            "cachedTokens": 0,
+            "promptMs": 33956.237
+          }
+        },
+        {
+          "input": "9b5ec73a",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 529,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 18303.909
+          }
+        },
+        {
+          "input": "082c02e2",
+          "output": "{\"answer\":\"Multi-News dataset\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 368,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 12450.288
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "7e906dc00e92088a25df3719104d1750e5a27485",
+      "paperId": "1909.13184",
+      "question": "What type of health-related research takes place in social media?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Social media is used for various types of health-related research including adverse drug reaction detection, syndromic surveillance, subject recruitment for cancer trials, characterizing drug abuse, and longitudinal data analysis at the user level (e.g., mining health-related information from cohorts of pregnant women).",
+      "found": true,
+      "status": "verified",
+      "submitted": "Social media is used for various types of health-related research including adverse drug reaction detection, syndromic surveillance, subject recruitment for cancer trials, characterizing drug abuse, and longitudinal data analysis at the user level (e.g., mining health-related information from cohorts of pregnant women).",
+      "evidence": [
+        "In recent years, social media has evolved into an important source of information for various types of health-related research. Social networks encapsulate large volumes of data associated with diverse health topics, generated by active user bases in continuous growth. Twitter, for example, has 330 million monthly active users worldwide that generate almost 500 million micro-blogs (tweets) per day. For some years, the use of the platform to share personal health information has been growing, particularly amongst people living with one or more chronic conditions and those living with disability. Twenty percent of social network site users living with chronic conditions gather and share health information on the sites, compared with 12% of social network site users who report no chronic conditions. Social media data is thus being widely used for health-related research, for tasks such as adverse drug reaction detection BIBREF0, syndromic surveillance BIBREF1, subject recruitment for cancer trials BIBREF2, and characterizing drug abuse BIBREF3, to name a few. Twitter is particularly popular in research due to the availability of the public streaming API, which releases a sample of publicly posted data in real time. While early health-related research from social media focused almost exclusively on population-level studies, some very recent research tasks have focused on performing longitudinal data analysis at the user level, such as mining health-related information from cohorts of pregnant women BIBREF4."
+      ],
+      "quotes": [
+        {
+          "quote": "Social media data is thus being widely used for health-related research, for tasks such as adverse drug reaction detection BIBREF0, syndromic surveillance BIBREF1, subject recruitment for cancer trials BIBREF2, and characterizing drug abuse BIBREF3, to name a few.",
+          "verified": true
+        },
+        {
+          "quote": "While early health-related research from social media focused almost exclusively on population-level studies, some very recent research tasks have focused on performing longitudinal data analysis at the user level, such as mining health-related information from cohorts of pregnant women BIBREF4.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5102040816326531,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 309081,
+      "actions": [
+        "search {\"query\":\"health-related research social media\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Social media is used as an important source of information for various types of health-related research, includi",
+        "read {\"docId\":\"qasper-1909-13184#2\"}",
+        "read {\"docId\":\"qasper-1909-13184#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Social media is used for various types of health-related research including adverse drug reaction detection, syndromic surv"
+      ],
+      "replies": [
+        {
+          "input": "f2dc8fa9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"health-related research social media\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8406.229
+          }
+        },
+        {
+          "input": "9a3ff970",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Social media is used as an important source of information for various types of health-related research, including the analysis of posts from automated accounts or 'bots' to validate data credibility before making conclusions.\",\"evidence\":[{\"docId\":\"qasper-1909-13184#2\",\"quote\":\"In recent years, social media has evolved into an important source of information for various types of health-related research.\"},{\"docId\":\"qasper-1909-13184#1\",\"quote\":\"With the increasing use of social media data for health-related research, the credibility of the information from this source has been questioned as the posts may originate from automated accounts or 'bots'.\"},{\"docId\":\"qasper-1909-13184#10\",\"quote\":\"As the use of social networks, such as Twitter, in health research is increasing, there is a growing need to validate the credibility of the data prior to making conclusions.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 481,
+            "completionTokens": 218,
+            "cachedTokens": 0,
+            "promptMs": 16383.905
+          }
+        },
+        {
+          "input": "91bf3ec5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-13184#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 795,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30893.522
+          }
+        },
+        {
+          "input": "63744add",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-13184#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1161,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 49923.513
+          }
+        },
+        {
+          "input": "d497e4b0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Social media is used for various types of health-related research including adverse drug reaction detection, syndromic surveillance, subject recruitment for cancer trials, characterizing drug abuse, and longitudinal data analysis at the user level (e.g., mining health-related information from cohorts of pregnant women).\",\"evidence\":[{\"docId\":\"qasper-1909-13184#2\",\"quote\":\"Social media data is thus being widely used for health-related research, for tasks such as adverse drug reaction detection BIBREF0, syndromic surveillance BIBREF1, subject recruitment for cancer trials BIBREF2, and characterizing drug abuse BIBREF3, to name a few.\"},{\"docId\":\"qasper-1909-13184#2\",\"quote\":\"While early health-related research from social media focused almost exclusively on population-level studies, some very recent research tasks have focused on performing longitudinal data analysis at the user level, such as mining health-related information from cohorts of pregnant women BIBREF4.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1435,
+            "completionTokens": 225,
+            "cachedTokens": 0,
+            "promptMs": 59056.187
+          }
+        },
+        {
+          "input": "c081b3a1",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 556,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 23938.313
+          }
+        },
+        {
+          "input": "c7a65f52",
+          "output": "{\"answer\":\"adverse drug reaction detection, syndromic surveillance, subject recruitment for cancer trials, characterizing drug abuse, longitudinal data analysis\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 443,
+            "completionTokens": 30,
+            "cachedTokens": 0,
+            "promptMs": 19492.501
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "7fba61426737394304e307cdc7537225f6253150",
+      "paperId": "1809.08935",
+      "question": "what was the baseline?",
+      "referenceTypes": [
+        "none",
+        "none",
+        "none"
+      ],
+      "answer": "The search for documents containing the term 'baseline' returned no matching documents. Therefore, the information regarding the baseline is missing from the provided context.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 52768,
+      "actions": [
+        "search {\"query\":\"baseline\"}",
+        "search {\"query\":\"baseline\"}",
+        "final_answer {\"found\":false,\"answer\":\"The search for documents containing the term 'baseline' returned no matching documents. Therefore, the information regardi"
+      ],
+      "replies": [
+        {
+          "input": "f6bbe7f7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 10707.792
+          }
+        },
+        {
+          "input": "ea6d41c8",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 270,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 12060.941
+          }
+        },
+        {
+          "input": "54036def",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The search for documents containing the term 'baseline' returned no matching documents. Therefore, the information regarding the baseline is missing from the provided context.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 337,
+            "completionTokens": 49,
+            "cachedTokens": 0,
+            "promptMs": 15713.572
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0a3a7e412682ce951329c37b06343d2114acad9d",
+      "paperId": "1909.06502",
+      "question": "Does the paper evaluate the dataset for smaller NE tag tests?",
+      "referenceTypes": [
+        "boolean"
+      ],
+      "answer": "The provided documents do not contain information about evaluating the dataset for smaller NE tag tests. The documents discuss the Shinra Dataset, its statistics, and evaluation results for the full dataset, but there is no mention of testing with smaller subsets of named entity tags.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 212637,
+      "actions": [
+        "search {\"query\":\"smaller NE tag tests dataset evaluation\"}",
+        "read {\"docId\":\"qasper-1909-06502#10\"}",
+        "read {\"docId\":\"qasper-1909-06502#8\"}",
+        "read {\"docId\":\"qasper-1909-06502#9\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about evaluating the dataset for smaller NE tag tests. The documents dis"
+      ],
+      "replies": [
+        {
+          "input": "4db8ed5b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"smaller NE tag tests dataset evaluation\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 11093.824
+          }
+        },
+        {
+          "input": "4c684a8e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-06502#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 480,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 21000.697
+          }
+        },
+        {
+          "input": "5b93cbdc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-06502#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 741,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32130.561
+          }
+        },
+        {
+          "input": "634bbbc8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-06502#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1124,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 48797.803
+          }
+        },
+        {
+          "input": "dee529cc",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about evaluating the dataset for smaller NE tag tests. The documents discuss the Shinra Dataset, its statistics, and evaluation results for the full dataset, but there is no mention of testing with smaller subsets of named entity tags.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1589,
+            "completionTokens": 71,
+            "cachedTokens": 0,
+            "promptMs": 68549.787
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "311f9971d61b91c7d76bba1ad6f038390977a8be",
+      "paperId": "1910.02677",
+      "question": "What does SARI measure?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "SARI is a metric used for evaluating sentence simplification systems, specifically to measure the amount of simplification while preserving meaning. The document states that ACCESS (the proposed model) achieves a score of 41.87 SARI on the WikiLarge test set, indicating it is a performance metric for simplification benchmarks.",
+      "found": true,
+      "status": "verified",
+      "submitted": "SARI is a metric used for evaluating sentence simplification systems, specifically to measure the amount of simplification while preserving meaning. The document states that ACCESS (the proposed model) achieves a score of 41.87 SARI on the WikiLarge test set, indicating it is a performance metric for simplification benchmarks.",
+      "evidence": [
+        "Text simplification aims at making a text easier to read and understand by simplifying grammar and structure while keeping the underlying information identical. It is often considered an all-purpose generic task where the same simplification is suitable for all; however multiple audiences can benefit from simplified text in different ways. We adapt a discrete parametrization mechanism that provides explicit control on simplification systems based on Sequence-to-Sequence models. As a result, users can condition the simplifications returned by a model on parameters such as length, amount of paraphrasing, lexical complexity and syntactic complexity. We also show that carefully chosen values of these parameters allow out-of-the-box Sequence-to-Sequence models to outperform their standard counterparts on simplification benchmarks. Our model, which we call ACCESS (as shorthand for AudienCe-CEntric Sentence Simplification), increases the state of the art to 41.87 SARI on the WikiLarge test set, a +1.42 gain over previously reported scores.",
+        "We compute FKGL and SARI using the EASSE python package for SS BIBREF31. We do not use BLEU because it is not suitable for evaluating SS systems BIBREF32, and favors models that do not modify the source sentence BIBREF9."
+      ],
+      "quotes": [
+        {
+          "quote": "Our model, which we call ACCESS (as shorthand for AudienCe-CEntric Sentence Simplification), increases the state of the art to 41.87 SARI on the WikiLarge test set, a +1.42 gain over previously reported scores.",
+          "verified": true
+        },
+        {
+          "quote": "We compute FKGL and SARI using the EASSE python package for SS BIBREF31.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.07843137254901962,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 524200,
+      "actions": [
+        "search {\"query\":\"SARI measure definition\"}",
+        "read {\"docId\":\"qasper-1910-02677#9\"}",
+        "search {\"query\":\"SARI measure definition sentence simplification\"}",
+        "read {\"docId\":\"qasper-1910-02677#7\"}",
+        "search {\"query\":\"SARI definition sentence simplification paper\"}",
+        "read {\"docId\":\"qasper-1910-02677#9\"}",
+        "read {\"docId\":\"qasper-1910-02677#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"SARI is a metric used for evaluating sentence simplification systems, specifically to measure the amount of simplification "
+      ],
+      "replies": [
+        {
+          "input": "d4fea6e2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"SARI measure definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 10044.838
+          }
+        },
+        {
+          "input": "aff96363",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-02677#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 465,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21264.106
+          }
+        },
+        {
+          "input": "dd4b3bc9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"SARI measure definition sentence simplification\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 941,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 41848.161
+          }
+        },
+        {
+          "input": "5d240a4c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-02677#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1174,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 52331.509
+          }
+        },
+        {
+          "input": "1f9a9371",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"SARI definition sentence simplification paper\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1585,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 66335.06
+          }
+        },
+        {
+          "input": "632164ef",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-02677#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1803,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 73625.028
+          }
+        },
+        {
+          "input": "d2c0a2a1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-02677#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2149,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 91548.869
+          }
+        },
+        {
+          "input": "2c4f8f85",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"SARI is a metric used for evaluating sentence simplification systems, specifically to measure the amount of simplification while preserving meaning. The document states that ACCESS (the proposed model) achieves a score of 41.87 SARI on the WikiLarge test set, indicating it is a performance metric for simplification benchmarks.\",\"evidence\":[{\"docId\":\"qasper-1910-02677#1\",\"quote\":\"Our model, which we call ACCESS (as shorthand for AudienCe-CEntric Sentence Simplification), increases the state of the art to 41.87 SARI on the WikiLarge test set, a +1.42 gain over previously reported scores.\"},{\"docId\":\"qasper-1910-02677#9\",\"quote\":\"We compute FKGL and SARI using the EASSE python package for SS BIBREF31.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2456,
+            "completionTokens": 205,
+            "cachedTokens": 0,
+            "promptMs": 100352.7
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "aa7c5386aedfb13a361a2629b67cb54277e208d2",
+      "paperId": "1911.04128",
+      "question": "What models do they compare to?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The models compared are: 1) the proposed configuration (Model 1); 2) replacing word2vec with BERT; 3) replacing padding with 1's to 0's; 4) replacing the context window length of 30 with maximum sentence length; 5) replacing the loss with Cross Entropy (CE) loss; 6) removing the mask; 7) applying data expansion.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The models compared are: 1) the proposed configuration (Model 1); 2) replacing word2vec with BERT; 3) replacing padding with 1's to 0's; 4) replacing the context window length of 30 with maximum sentence length; 5) replacing the loss with Cross Entropy (CE) loss; 6) removing the mask; 7) applying data expansion.",
+      "evidence": [
+        "Table TABREF12 compares the highest pattern accuracy on the test set of 7 different neural model setups. Model 2-7's configuration differences are compared with Model 1: 1) proposed configuration; 2) replace w2v with BERT; 3) replace padding with 1's to 0's; 4) replace the context window length of 30 with maximum sentence length; 5) replace the loss with Cross Entropy (CE) loss; 6) remove mask; 7) apply data expansion."
+      ],
+      "quotes": [
+        {
+          "quote": "Model 2-7's configuration differences are compared with Model 1: 1) proposed configuration; 2) replace w2v with BERT; 3) replace padding with 1's to 0's; 4) replace the context window length of 30 with maximum sentence length; 5) replace the loss with Cross Entropy (CE) loss; 6) remove mask; 7) apply data expansion.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.07407407407407408,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 150249,
+      "actions": [
+        "search {\"query\":\"compare models\"}",
+        "read {\"docId\":\"qasper-1911-04128#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The models compared are: 1) the proposed configuration (Model 1); 2) replacing word2vec with BERT; 3) replacing padding wit"
+      ],
+      "replies": [
+        {
+          "input": "89562b95",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"compare models\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 10191.413
+          }
+        },
+        {
+          "input": "d4a48bf5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04128#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 466,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17459.438
+          }
+        },
+        {
+          "input": "e3006546",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The models compared are: 1) the proposed configuration (Model 1); 2) replacing word2vec with BERT; 3) replacing padding with 1's to 0's; 4) replacing the context window length of 30 with maximum sentence length; 5) replacing the loss with Cross Entropy (CE) loss; 6) removing the mask; 7) applying data expansion.\",\"evidence\":[{\"docId\":\"qasper-1911-04128#10\",\"quote\":\"Model 2-7's configuration differences are compared with Model 1: 1) proposed configuration; 2) replace w2v with BERT; 3) replace padding with 1's to 0's; 4) replace the context window length of 30 with maximum sentence length; 5) replace the loss with Cross Entropy (CE) loss; 6) remove mask; 7) apply data expansion.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 879,
+            "completionTokens": 222,
+            "cachedTokens": 0,
+            "promptMs": 37725.874
+          }
+        },
+        {
+          "input": "6a8fbf7a",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 21102.905
+          }
+        },
+        {
+          "input": "8bccbbb7",
+          "output": "{\"answer\":\"Model 1\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 334,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 14645.306
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8d14dd9c67d71494b4468000ff9683afdd11af7e",
+      "paperId": "2004.01820",
+      "question": "Do they report the annotation agreement?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, they report the annotation agreement. They computed reliability metrics using Fleiss's Kappa for inter-annotator agreement and noted that MTurk workers exhibited only moderate inter-annotator agreement.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "We successfully recruited 170 workers to label all 6,897 available threads in our dataset. They labeled an average of 121.7 threads and a median of 7 threads each. They spent an average time of 3 minutes 50 seconds, and a median time of 61 seconds per thread. For each thread, we collected annotations from three different workers, and from this data we computed our reliability metrics using Fleiss's Kappa for inter-annotator agreement as shown in Table TABREF17.",
+        "Our study focuses on the Twitter ecosystem and a small part of its network. The initial sampling of tweets was based on a machine learning classifier of aggressive English language. This classifier has an F1 score of 0.90 BIBREF35. Even with this filter, only 0.7% of tweets were deemed by a majority of MTurk workers as cyberbullying (Table TABREF17). This extreme class imbalance can disadvantage a wide range of machine learning models. Moreover, the MTurk workers exhibited only moderate inter-annotator agreement (Table TABREF17). We also acknowledge that notions of harmful intent and power imbalance can be subjective, since they may depend on the particular conventions or social structure of a given community. For these reasons, we recognize that cyberbullying still has not been unambiguously defined. Moreover, their underlying constructs are difficult to identify. In this study, we did not train workers to recognize subtle cues for interpersonal popularity, nor the role of anonymity in creating a power imbalance."
+      ],
+      "quotes": [
+        {
+          "quote": "For each thread, we collected annotations from three different workers, and from this data we computed our reliability metrics using Fleiss's Kappa for inter-annotator agreement as shown in Table TABREF17.",
+          "verified": true
+        },
+        {
+          "quote": "Moreover, the MTurk workers exhibited only moderate inter-annotator agreement (Table TABREF17).",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 412951,
+      "actions": [
+        "search {\"query\":\"annotation agreement\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, they report the annotation agreement. They computed reliability metrics using Fleiss's Kappa for inter-anno",
+        "read {\"docId\":\"qasper-2004-01820#13\"}",
+        "read {\"docId\":\"qasper-2004-01820#26\"}",
+        "read {\"docId\":\"qasper-2004-01820#29\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, they report the annotation agreement. They computed reliability metrics using Fleiss's Kappa for inter-annotator agree"
+      ],
+      "replies": [
+        {
+          "input": "23aad46b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"annotation agreement\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9879.926
+          }
+        },
+        {
+          "input": "d28846e9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, they report the annotation agreement. They computed reliability metrics using Fleiss's Kappa for inter-annotator agreement and noted that MTurk workers exhibited only moderate inter-annotator agreement.\",\"evidence\":[{\"docId\":\"qasper-2004-01820#13\",\"quote\":\"For each thread, we collected annotations from three different workers, and from this data we computed our reliability metrics using Fleiss's Kappa for inter-annotator agreement as shown in Table TABREF17.\"},{\"docId\":\"qasper-2004-01820#29\",\"quote\":\"For each dataset, we report the size, positive class balance, inter-annotator agreement, and whether the study incorporated social context in the annotation process.\"},{\"docId\":\"qasper-2004-01820#26\",\"quote\":\"Moreover, the MTurk workers exhibited only moderate inter-annotator agreement (Table TABREF17).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 528,
+            "completionTokens": 224,
+            "cachedTokens": 0,
+            "promptMs": 22295.299
+          }
+        },
+        {
+          "input": "15ae4a20",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01820#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 851,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 38303.21
+          }
+        },
+        {
+          "input": "51c949a7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01820#26\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1334,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 55143.521
+          }
+        },
+        {
+          "input": "977a24b5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01820#29\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1751,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 66212.41
+          }
+        },
+        {
+          "input": "c56e82d9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, they report the annotation agreement. They computed reliability metrics using Fleiss's Kappa for inter-annotator agreement and noted that MTurk workers exhibited only moderate inter-annotator agreement.\",\"evidence\":[{\"docId\":\"qasper-2004-01820#13\",\"quote\":\"For each thread, we collected annotations from three different workers, and from this data we computed our reliability metrics using Fleiss's Kappa for inter-annotator agreement as shown in Table TABREF17.\"},{\"docId\":\"qasper-2004-01820#26\",\"quote\":\"Moreover, the MTurk workers exhibited only moderate inter-annotator agreement (Table TABREF17).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2208,
+            "completionTokens": 170,
+            "cachedTokens": 0,
+            "promptMs": 83291.394
+          }
+        },
+        {
+          "input": "baf356ce",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 584,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 24156.583
+          }
+        },
+        {
+          "input": "9e39aac9",
+          "output": "{\"answer\":\"Table TABREF17\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 486,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 20446.678
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4f57ac24f3f4689a2f885715cd84b7d867fe3f12",
+      "paperId": "1908.06893",
+      "question": "Do they compare to previous work?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the document compares the system's output against a small set of automatically generated emails provided by the authors of BIBREF6. This set consists of 12 emails: 6 masquerading as Hillary Clinton emails and 6 masquerading as emails from Sarah Palin, generated using the Dada Engine and manually generated grammar rules.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Evaluation dataset. We compared our system's output against a small set of automatically generated emails provided by the authors of BIBREF6. The provided set consists of 12 emails automatically generated using the Dada Engine and manually generated grammar rules. The set consists of 6 emails masquerading as Hillary Clinton emails and 6 emails masquerading as emails from Sarah Palin."
+      ],
+      "quotes": [
+        {
+          "quote": "We compared our system's output against a small set of automatically generated emails provided by the authors of BIBREF6. The provided set consists of 12 emails automatically generated using the Dada Engine and manually generated grammar rules. The set consists of 6 emails masquerading as Hillary Clinton emails and 6 emails masquerading as emails from Sarah Palin.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 167909,
+      "actions": [
+        "search {\"query\":\"compare previous work\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, the document compares the system's output against a small set of automatically generated emails provided by",
+        "read {\"docId\":\"qasper-1908-06893#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the document compares the system's output against a small set of automatically generated emails provided by the author"
+      ],
+      "replies": [
+        {
+          "input": "1924762b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"compare previous work\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9533.94
+          }
+        },
+        {
+          "input": "df2147a5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the document compares the system's output against a small set of automatically generated emails provided by the authors of BIBREF6.\",\"evidence\":[{\"docId\":\"qasper-1908-06893#8\",\"quote\":\"We compared our system's output against a small set of automatically generated emails provided by the authors of BIBREF6.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 476,
+            "completionTokens": 91,
+            "cachedTokens": 0,
+            "promptMs": 20872.163
+          }
+        },
+        {
+          "input": "53f1e3f6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06893#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 630,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 25857.833
+          }
+        },
+        {
+          "input": "cb52cc44",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the document compares the system's output against a small set of automatically generated emails provided by the authors of BIBREF6. This set consists of 12 emails: 6 masquerading as Hillary Clinton emails and 6 masquerading as emails from Sarah Palin, generated using the Dada Engine and manually generated grammar rules.\",\"evidence\":[{\"docId\":\"qasper-1908-06893#8\",\"quote\":\"We compared our system's output against a small set of automatically generated emails provided by the authors of BIBREF6. The provided set consists of 12 emails automatically generated using the Dada Engine and manually generated grammar rules. The set consists of 6 emails masquerading as Hillary Clinton emails and 6 emails masquerading as emails from Sarah Palin.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1059,
+            "completionTokens": 181,
+            "cachedTokens": 0,
+            "promptMs": 42243.657
+          }
+        },
+        {
+          "input": "cab51ad3",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 16594.909
+          }
+        }
+      ]
+    }
+  ]
+}
