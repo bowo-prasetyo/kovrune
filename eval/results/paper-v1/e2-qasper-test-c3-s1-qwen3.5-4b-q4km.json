@@ -1,0 +1,1608 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T05:40:12.341Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c3-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 35.6,
+    "decodeTokensPerSecond": 6.4,
+    "maxResearchTaskMinutes": 12.9,
+    "minutesPerSource": 3.1
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.348,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 11,
+        "mean": 0.318
+      },
+      "abstractive": {
+        "questions": 2,
+        "mean": 0.357
+      },
+      "boolean": {
+        "questions": 2,
+        "mean": 0.5
+      },
+      "none": {
+        "questions": 0,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.347,
+    "kovrune": {
+      "scored": 14,
+      "passed": 8,
+      "successRate": 0.571,
+      "successInterval": [
+        0.326,
+        0.786
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 5,
+      "wrong": 1,
+      "rate": 0.2,
+      "interval": [
+        0.036,
+        0.624
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 6,
+        "mean": 0.664
+      },
+      "unlabelled": {
+        "questions": 9,
+        "mean": 0.137
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "1d047286ac63e5dca1ab811172b89d7d125679e5",
+      "paperId": "1910.03943",
+      "question": "what dataset was used for training?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The dataset used for training contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. The sessions were randomly split into training, validation, and test sets with a ratio of 8:1:1.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used for training contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. The sessions were randomly split into training, validation, and test sets with a ratio of 8:1:1.",
+      "evidence": [
+        "Our dataset contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. A click session is defined as a span of clicks performed by a user with no gap of more than 7 days. We randomly split the sessions into training, validation, and test with a ratio of 8:1:1."
+      ],
+      "quotes": [
+        {
+          "quote": "Our dataset contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. A click session is defined as a span of clicks performed by a user with no gap of more than 7 days. We randomly split the sessions into training, validation, and test with a ratio of 8:1:1.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.653061224489796,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 120787,
+      "actions": [
+        "search {\"query\":\"training dataset\"}",
+        "read {\"docId\":\"qasper-1910-03943#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used for training contains more than 40M user click sessions, which includes more than 1.1 million unique hotel"
+      ],
+      "replies": [
+        {
+          "input": "63497a69",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"training dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 7506.656
+          }
+        },
+        {
+          "input": "25a23bc4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-03943#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 498,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15936.412
+          }
+        },
+        {
+          "input": "d570877a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used for training contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. The sessions were randomly split into training, validation, and test sets with a ratio of 8:1:1.\",\"evidence\":[{\"docId\":\"qasper-1910-03943#11\",\"quote\":\"Our dataset contains more than 40M user click sessions, which includes more than 1.1 million unique hotels. A click session is defined as a span of clicks performed by a user with no gap of more than 7 days. We randomly split the sessions into training, validation, and test with a ratio of 8:1:1.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 987,
+            "completionTokens": 168,
+            "cachedTokens": 0,
+            "promptMs": 32493.116
+          }
+        },
+        {
+          "input": "2222c572",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 429,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16431.041
+          }
+        },
+        {
+          "input": "3866ee27",
+          "output": "{\"answer\":\"more than 40M user click sessions\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 319,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 12598.014
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f54e19f7ecece1bb0ef3171403ae322ad572ff00",
+      "paperId": "1708.05521",
+      "question": "did they experiment with lexicons?",
+      "referenceTypes": [
+        "none",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "No, the authors did not experiment with lexicons. They explicitly state that while their model structure allows for the inclusion of such features, they chose not to add them because their focus was on studying sentence representation for emotion intensity.",
+      "found": true,
+      "status": "verified",
+      "submitted": "No",
+      "evidence": [
+        "While the structure of our introduced model allows us to easily include more linguistic features that could potentially improve our predictive power, such as lexicons, since our focus is to study sentence representation for emotion intensity, we do not experiment adding any additional sources of information as input."
+      ],
+      "quotes": [
+        {
+          "quote": "While the structure of our introduced model allows us to easily include more linguistic features that could potentially improve our predictive power, such as lexicons, since our focus is to study sentence representation for emotion intensity, we do not experiment adding any additional sources of information as input.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 205886,
+      "actions": [
+        "search {\"query\":\"lexicons experiment\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The document states that while the model structure allows for the inclusion of linguistic features like lexicons",
+        "read {\"docId\":\"qasper-1708-05521#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"No, the authors did not experiment with lexicons. They explicitly state that while their model structure allows for the inc"
+      ],
+      "replies": [
+        {
+          "input": "1589e4b1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"lexicons experiment\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9594.026
+          }
+        },
+        {
+          "input": "40fb6f9b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document states that while the model structure allows for the inclusion of linguistic features like lexicons to potentially improve predictive power, the authors did not experiment with them in their study. They explicitly mention that their focus was on studying sentence representation, and they suggest that using additional features from emotion or sentiment lexicons could boost model capabilities, implying this was a consideration but not an experiment conducted.\",\"evidence\":[{\"docId\":\"qasper-1708-05521#5\",\"quote\":\"While the structure of our introduced model allows us to easily include more linguistic features that could potentially improve our predictive power, such as lexicons, since our focus is to study sentence representation […]\"},{\"docId\":\"qasper-1708-05521#7\",\"quote\":\"In this sense, we think the usage of additional features, such as the ones derived from emotion or sentiment lexicons could indeed boost our model capabilities.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 532,
+            "completionTokens": 208,
+            "cachedTokens": 0,
+            "promptMs": 20553.201
+          }
+        },
+        {
+          "input": "fd131cf1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-05521#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 818,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32652.775
+          }
+        },
+        {
+          "input": "3fd65c67",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, the authors did not experiment with lexicons. They explicitly state that while their model structure allows for the inclusion of such features, they chose not to add them because their focus was on studying sentence representation for emotion intensity.\",\"evidence\":[{\"docId\":\"qasper-1708-05521#5\",\"quote\":\"While the structure of our introduced model allows us to easily include more linguistic features that could potentially improve our predictive power, such as lexicons, since our focus is to study sentence representation for emotion intensity, we do not experiment adding any additional sources of information as input.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1264,
+            "completionTokens": 141,
+            "cachedTokens": 0,
+            "promptMs": 48066.91
+          }
+        },
+        {
+          "input": "2cc2c142",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 408,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15210.088
+          }
+        },
+        {
+          "input": "568a4fef",
+          "output": "{\"answer\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 305,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 12049.191
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "79258cea30cd6c0662df4bb712bf667589498a1f",
+      "paperId": "1707.07568",
+      "question": "What method did the highest scoring team use?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The documents do not contain the answer. While they describe the CAp 2017 challenge and mention that the highest scoring team used a standard CRF approach (BIBREF4), they do not explicitly name the team or provide the specific method details beyond 'standard CRF approach' and 'high quality features'.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 509131,
+      "actions": [
+        "search {\"query\":\"highest scoring team method\"}",
+        "read {\"docId\":\"qasper-1707-07568#9\"}",
+        "read {\"docId\":\"qasper-1707-07568#1\"}",
+        "read {\"docId\":\"qasper-1707-07568#10\"}",
+        "read {\"docId\":\"qasper-1707-07568#7\"}",
+        "read {\"docId\":\"qasper-1707-07568#3\"}",
+        "read {\"docId\":\"qasper-1707-07568#2\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the answer. While they describe the CAp 2017 challenge and mention that the highest scoring t"
+      ],
+      "replies": [
+        {
+          "input": "db8d1a44",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"highest scoring team method\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7883.676
+          }
+        },
+        {
+          "input": "3d7f543b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 469,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15348.941
+          }
+        },
+        {
+          "input": "0e4bdab6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 886,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 31604.538
+          }
+        },
+        {
+          "input": "35b9086a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1304,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 48683.949
+          }
+        },
+        {
+          "input": "84c93c24",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1687,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 64877.968
+          }
+        },
+        {
+          "input": "6670c665",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2199,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 90332.511
+          }
+        },
+        {
+          "input": "f02d588e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2568,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 96879.562
+          }
+        },
+        {
+          "input": "86362d23",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the answer. While they describe the CAp 2017 challenge and mention that the highest scoring team used a standard CRF approach (BIBREF4), they do not explicitly name the team or provide the specific method details beyond 'standard CRF approach' and 'high quality features'.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2752,
+            "completionTokens": 86,
+            "cachedTokens": 0,
+            "promptMs": 107980.541
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a82a12a22a45d9507bc359635ffe9574f15e0810",
+      "paperId": "1702.02584",
+      "question": "What linguistic model does the conventional method use?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "Random Forest",
+      "found": true,
+      "status": "verified",
+      "submitted": "Random Forest",
+      "evidence": [
+        "When building conventional models, we developed our own feature extraction scripts and used the SKLL python package for building Random Forest models. When implementing CNN, we used the Keras Python package. Regarding hyper-parameter tweaking, we utilized the Tree Parzen Estimation (TPE) method as detailed in TPE. After running 200 iterations of tweaking, we ended up with the following selection: INLINEFORM0 is 6 (entailing that the various filter sizes are INLINEFORM1 ), INLINEFORM2 is 100, INLINEFORM3 is INLINEFORM4 and INLINEFORM5 is INLINEFORM6 , optimization uses Adam BIBREF13 . When training the CNN model, we randomly selected INLINEFORM7 of the training data as the validation set for using early stopping to avoid over-fitting."
+      ],
+      "quotes": [
+        {
+          "quote": "When building conventional models, we developed our own feature extraction scripts and used the SKLL python package for building Random Forest models.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.8,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 98765,
+      "actions": [
+        "search {\"query\":\"conventional method linguistic model\"}",
+        "read {\"docId\":\"qasper-1702-02584#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"Random Forest\",\"evidence\":[{\"docId\":\"qasper-1702-02584#8\",\"quote\":\"When building conventional models, we developed our own "
+      ],
+      "replies": [
+        {
+          "input": "b636ef76",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"conventional method linguistic model\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8753.622
+          }
+        },
+        {
+          "input": "fa1e9100",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1702-02584#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17417.257
+          }
+        },
+        {
+          "input": "5569461f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Random Forest\",\"evidence\":[{\"docId\":\"qasper-1702-02584#8\",\"quote\":\"When building conventional models, we developed our own feature extraction scripts and used the SKLL python package for building Random Forest models.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 745,
+            "completionTokens": 70,
+            "cachedTokens": 0,
+            "promptMs": 28610.416
+          }
+        },
+        {
+          "input": "808d097f",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 330,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12601.755
+          }
+        },
+        {
+          "input": "108874ac",
+          "output": "{\"answer\":\"Random Forest\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 270,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10647.166
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a4b77a20e067789691e0ab246bc5b11913d77ae1",
+      "paperId": "1703.04009",
+      "question": "What is their definition of hate speech?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech.",
+      "evidence": [
+        "Drawing upon these definitions, we define hate speech as language that is used to expresses hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech. Importantly, our definition does not include all instances of offensive language because people often use terms that are highly offensive to certain groups but in a qualitatively different manner. For example some African Americans often use the term n*gga in everyday language online BIBREF2 , people use terms like h*e and b*tch when quoting rap lyrics, and teenagers use homophobic slurs like f*g as they play video games. Such language is prevalent on social media BIBREF3 , making this boundary condition crucial for any usable hate speech detection system ."
+      ],
+      "quotes": [
+        {
+          "quote": "Drawing upon these definitions, we define hate speech as language that is used to expresses hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5679012345679012,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 189378,
+      "actions": [
+        "search {\"query\":\"definition of hate speech\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be ",
+        "read {\"docId\":\"qasper-1703-04009#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be derogatory,"
+      ],
+      "replies": [
+        {
+          "input": "5d1713c2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"definition of hate speech\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8676.09
+          }
+        },
+        {
+          "input": "bada95f1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group.\",\"evidence\":[{\"docId\":\"qasper-1703-04009#3\",\"quote\":\"Drawing upon these definitions, we define hate speech as language that is used to expresses hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 122,
+            "cachedTokens": 0,
+            "promptMs": 19390.957
+          }
+        },
+        {
+          "input": "e4260c7a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-04009#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 672,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 26434.216
+          }
+        },
+        {
+          "input": "1713c76f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Hate speech is defined as language that is used to express hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech.\",\"evidence\":[{\"docId\":\"qasper-1703-04009#3\",\"quote\":\"Drawing upon these definitions, we define hate speech as language that is used to expresses hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group. In extreme cases this may also be language that threatens or incites violence, but limiting our definition only to such cases would exclude a large proportion of hate speech.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1053,
+            "completionTokens": 185,
+            "cachedTokens": 0,
+            "promptMs": 40654.34
+          }
+        },
+        {
+          "input": "3257ec34",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 430,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16538.075
+          }
+        },
+        {
+          "input": "6a959929",
+          "output": "{\"answer\":\"language that is used to expresses hatred towards a targeted group or is intended to be derogatory, to humiliate, or to insult the members of the group\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 303,
+            "completionTokens": 36,
+            "cachedTokens": 0,
+            "promptMs": 12387.059
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "740cc392c0c8bfadfe6b3a60c0be635c03e17f2a",
+      "paperId": "2004.00809",
+      "question": "What social media platforms are represented?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Twitter is the social media platform represented.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Twitter is the social media platform represented.",
+      "evidence": [
+        "The distribution of language data in Figures 2 and 3 raises an important distinction between types of users: locals vs. non-locals. For example, from internet usage statistics we know that many countries in Africa have less access to web-sites and thus produce much less web-crawled data. This is reflected in Figure 3. But many African countries are over-represented in Twitter data. Are these Twitter users members of the local populations or do they represent visitors? Note that Figure 2 does not reflect the popularity of Twitter as a platform because we start by normalizing the Twitter output for each country against the total Twitter usage. The over-represented countries in Figure 2, then, represent places where Twitter data is produced at a higher rate than expected. It has nothing to do with the relative popularity of the platform (e.g., Twitter vs. web pages)."
+      ],
+      "quotes": [
+        {
+          "quote": "Note that Figure 2 does not reflect the popularity of Twitter as a platform because we start by normalizing the Twitter output for each country against the total Twitter usage.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2857142857142857,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 84510,
+      "actions": [
+        "search {\"query\":\"social media platforms represented\"}",
+        "read {\"docId\":\"qasper-2004-00809#15\"}",
+        "final_answer {\"found\":true,\"answer\":\"Twitter is the social media platform represented.\",\"evidence\":[{\"docId\":\"qasper-2004-00809#15\",\"quote\":\"Note that Figure 2 "
+      ],
+      "replies": [
+        {
+          "input": "a8f6deea",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"social media platforms represented\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9599.011
+          }
+        },
+        {
+          "input": "2abc2bfb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-00809#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 502,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 20564.851
+          }
+        },
+        {
+          "input": "47fb3348",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Twitter is the social media platform represented.\",\"evidence\":[{\"docId\":\"qasper-2004-00809#15\",\"quote\":\"Note that Figure 2 does not reflect the popularity of Twitter as a platform because we start by normalizing the Twitter output for each country against the total Twitter usage.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 965,
+            "completionTokens": 84,
+            "cachedTokens": 0,
+            "promptMs": 35959.068
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "bc6ad5964f444cf414b661a4b942dafb7640c564",
+      "paperId": "1809.03680",
+      "question": "Which datasets do they evaluate on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not contain the specific names of the datasets used for evaluation. They only mention that the algorithm was evaluated on 'a number of natural datasets' and 'many natural datasets' without listing them.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 351269,
+      "actions": [
+        "search {\"query\":\"datasets evaluate\"}",
+        "read {\"docId\":\"qasper-1809-03680#1\"}",
+        "search {\"query\":\"natural datasets specific names\"}",
+        "read {\"docId\":\"qasper-1809-03680#4\"}",
+        "search {\"query\":\"natural datasets specific names scripts HMM\"}",
+        "read {\"docId\":\"qasper-1809-03680#9\"}",
+        "search {\"query\":\"BIBREF4 BIBREF12 datasets scripts\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the specific names of the datasets used for evaluation. They only mention that the algorithm "
+      ],
+      "replies": [
+        {
+          "input": "6810a899",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets evaluate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 6838.257
+          }
+        },
+        {
+          "input": "527d60ea",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03680#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 437,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12687.614
+          }
+        },
+        {
+          "input": "448fd0e7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"natural datasets specific names\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 774,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 22664.817
+          }
+        },
+        {
+          "input": "02343845",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03680#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 974,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 35685.669
+          }
+        },
+        {
+          "input": "d0a21af8",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"natural datasets specific names scripts HMM\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1399,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 47087.431
+          }
+        },
+        {
+          "input": "00aa4af2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03680#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1602,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 44284.427
+          }
+        },
+        {
+          "input": "c23ce0c7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"BIBREF4 BIBREF12 datasets scripts\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1979,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 69819.797
+          }
+        },
+        {
+          "input": "698772e9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the specific names of the datasets used for evaluation. They only mention that the algorithm was evaluated on 'a number of natural datasets' and 'many natural datasets' without listing them.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2238,
+            "completionTokens": 61,
+            "cachedTokens": 0,
+            "promptMs": 80547.955
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a064d01d45a33814947161ff208abb88d4353b26",
+      "paperId": "1711.03759",
+      "question": "what are the existing annotation tools?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Based on the provided documents, the existing annotation tools mentioned are:\n1. Stanford manual annotation tool: A lightweight tool that does not support result analysis or system recommendation.\n2. Knowtator: A general-task annotation tool that links to a biomedical ontology to help identify named entities and relations. It supports quality control via inter-annotator evaluation but cannot figure out detailed disagreed labels.\n3. WordFreak: Adds a system recommendation function and integrates active learning to rank unannotated sentences based on confidence, but does not support post-annotation analysis.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Based on the provided documents, the existing annotation tools mentioned are:\n1. Stanford manual annotation tool: A lightweight tool that does not support result analysis or system recommendation.\n2. Knowtator: A general-task annotation tool that links to a biomedical ontology to help identify named entities and relations. It supports quality control via inter-annotator evaluation but cannot figure out detailed disagreed labels.\n3. WordFreak: Adds a system recommendation function and integrates active learning to rank unannotated sentences based on confidence, but does not support post-annotation analysis.",
+      "evidence": [
+        "There exists a range of text span annotation tools which focus on different aspects of the annotation process. Stanford manual annotation tool is a lightweight tool but does not support result analysis and system recommendation. Knowtator BIBREF6 is a general-task annotation tool which links to a biomedical onto ontology to help identify named entities and relations. It supports quality control during the annotation process by integrating simple inter-annotator evaluation, while it cannot figure out the detailed disagreed labels. WordFreak BIBREF3 adds a system recommendation function and integrates active learning to rank the unannotated sentences based on the recommend confidence, while the post-annotation analysis is not supported."
+      ],
+      "quotes": [
+        {
+          "quote": "Stanford manual annotation tool is a lightweight tool but does not support result analysis and system recommendation.",
+          "verified": true
+        },
+        {
+          "quote": "Knowtator BIBREF6 is a general-task annotation tool which links to a biomedical onto ontology to help identify named entities and relations. It supports quality control during the annotation process by integrating simple inter-annotator evaluation, while it cannot figure out the detailed disagreed labels.",
+          "verified": true
+        },
+        {
+          "quote": "WordFreak BIBREF3 adds a system recommendation function and integrates active learning to rank the unannotated sentences based on the recommend confidence, while the post-annotation analysis is not supported.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.07142857142857144,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 111534,
+      "actions": [
+        "search {\"query\":\"existing annotation tools\"}",
+        "read {\"docId\":\"qasper-1711-03759#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Based on the provided documents, the existing annotation tools mentioned are:\\n1. Stanford manual annotation tool: A lightw"
+      ],
+      "replies": [
+        {
+          "input": "8fe14098",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"existing annotation tools\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 7923.286
+          }
+        },
+        {
+          "input": "e0e63d04",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-03759#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 470,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15156.894
+          }
+        },
+        {
+          "input": "137a7a8e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Based on the provided documents, the existing annotation tools mentioned are:\\n1. Stanford manual annotation tool: A lightweight tool that does not support result analysis or system recommendation.\\n2. Knowtator: A general-task annotation tool that links to a biomedical ontology to help identify named entities and relations. It supports quality control via inter-annotator evaluation but cannot figure out detailed disagreed labels.\\n3. WordFreak: Adds a system recommendation function and integrates active learning to rank unannotated sentences based on confidence, but does not support post-annotation analysis.\",\"evidence\":[{\"docId\":\"qasper-1711-03759#3\",\"quote\":\"Stanford manual annotation tool is a lightweight tool but does not support result analysis and system recommendation.\"},{\"docId\":\"qasper-1711-03759#3\",\"quote\":\"Knowtator BIBREF6 is a general-task annotation tool which links to a biomedical onto ontology to help identify named entities and relations. It supports quality control during the annotation process by integrating simple inter-annotator evaluation, while it cannot figure out the detailed disagreed labels.\"},{\"docId\":\"qasper-1711-03759#3\",\"quote\":\"WordFreak BIBREF3 adds a system recommendation function and integrates active learning to rank the unannotated sentences based on the recommend confidence, while the post-annotation analysis is not supported.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 830,
+            "completionTokens": 311,
+            "cachedTokens": 0,
+            "promptMs": 31670.268
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "08561f6ba578ce8f8d284abf90f5b24eb1f804d3",
+      "paperId": "1901.03253",
+      "question": "Did they use Amazon Mechanical Turk to collect data?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "The documents do not contain information about using Amazon Mechanical Turk to collect data. They mention collecting data via 'Unfun.me' and generating data by actively creating new data rather than compiling existing texts.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 85257,
+      "actions": [
+        "search {\"query\":\"Amazon Mechanical Turk collect data\"}",
+        "read {\"docId\":\"qasper-1901-03253#9\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about using Amazon Mechanical Turk to collect data. They mention collecting data "
+      ],
+      "replies": [
+        {
+          "input": "9154dda6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Amazon Mechanical Turk collect data\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8994.214
+          }
+        },
+        {
+          "input": "70e2127b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-03253#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20492.336
+          }
+        },
+        {
+          "input": "641ce082",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about using Amazon Mechanical Turk to collect data. They mention collecting data via 'Unfun.me' and generating data by actively creating new data rather than compiling existing texts.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1042,
+            "completionTokens": 59,
+            "cachedTokens": 0,
+            "promptMs": 39856.92
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "65c9aee2051ff7c47112b2aee0d928d9b6a8c2fe",
+      "paperId": "2003.04978",
+      "question": "Which datasets do they use?",
+      "referenceTypes": [
+        "none",
+        "extractive",
+        "none"
+      ],
+      "answer": "The dataset used is the Fake News Dataset, available at https://github.com/Sairamvinay/Fake-News-Dataset.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used is the Fake News Dataset, available at https://github.com/Sairamvinay/Fake-News-Dataset.",
+      "evidence": [
+        "This is a paper for exploring various different models aiming at developing fake news detection models and we had used certain machine learning algorithms and we had used pretrained algorithms such as TFIDF and CV and W2V as features for processing textual data."
+      ],
+      "quotes": [
+        {
+          "quote": "https://github.com/Sairamvinay/Fake-News-Dataset",
+          "verified": false
+        },
+        {
+          "quote": "we had used certain machine learning algorithms and we had used pretrained algorithms such as TFIDF and CV and W2V as features for processing textual data.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.19999999999999998,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 506983,
+      "actions": [
+        "search {\"query\":\"datasets\"}",
+        "read {\"docId\":\"qasper-2003-04978#22\"}",
+        "read {\"docId\":\"qasper-2003-04978#20\"}",
+        "read {\"docId\":\"qasper-2003-04978#21\"}",
+        "read {\"docId\":\"qasper-2003-04978#23\"}",
+        "read {\"docId\":\"qasper-2003-04978#24\"}",
+        "read {\"docId\":\"qasper-2003-04978#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used is the Fake News Dataset, available at https://github.com/Sairamvinay/Fake-News-Dataset.\",\"evidence\":[{\"do"
+      ],
+      "replies": [
+        {
+          "input": "36c692e6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 8549.632
+          }
+        },
+        {
+          "input": "399188b6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#22\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 458,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14385.756
+          }
+        },
+        {
+          "input": "a7f84393",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#20\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 912,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 33490.416
+          }
+        },
+        {
+          "input": "9fe37deb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#21\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1366,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 48388.078
+          }
+        },
+        {
+          "input": "bfc920d4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#23\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1801,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 64361.386
+          }
+        },
+        {
+          "input": "84476f8e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#24\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2386,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 85524.512
+          }
+        },
+        {
+          "input": "41ddea02",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-04978#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2896,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 97419.86
+          }
+        },
+        {
+          "input": "aaafaa0d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is the Fake News Dataset, available at https://github.com/Sairamvinay/Fake-News-Dataset.\",\"evidence\":[{\"docId\":\"qasper-2003-04978#22\",\"quote\":\"https://github.com/Sairamvinay/Fake-News-Dataset\"},{\"docId\":\"qasper-2003-04978#1\",\"quote\":\"we had used certain machine learning algorithms and we had used pretrained algorithms such as TFIDF and CV and W2V as features for processing textual data.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2968,
+            "completionTokens": 138,
+            "cachedTokens": 0,
+            "promptMs": 102185.105
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d68cc9aaf0466b97354600a5646c3be4512fc096",
+      "paperId": "2004.03090",
+      "question": "What dialog tasks was it experimented on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The dialog tasks experimented on were: 1. Role Modeling (Task 1) and 2. Role Change Detection (Task 2).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dialog tasks experimented on were: 1. Role Modeling (Task 1) and 2. Role Change Detection (Task 2).",
+      "evidence": [
+        "Tasks and Experiments ::: Task 1: Role Modeling ::: Qualitative Analysis",
+        "Tasks and Experiments ::: Task 2: Role Change Detection"
+      ],
+      "quotes": [
+        {
+          "quote": "## Tasks and Experiments ::: Task 1: Role Modeling ::: Qualitative Analysis",
+          "verified": true
+        },
+        {
+          "quote": "## Tasks and Experiments ::: Task 2: Role Change Detection",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5714285714285714,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 92242,
+      "actions": [
+        "search {\"query\":\"dialog tasks experimented on\"}",
+        "read {\"docId\":\"qasper-2004-03090#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dialog tasks experimented on were: 1. Role Modeling (Task 1) and 2. Role Change Detection (Task 2).\",\"evidence\":[{\"docI"
+      ],
+      "replies": [
+        {
+          "input": "aded779b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dialog tasks experimented on\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8643.269
+          }
+        },
+        {
+          "input": "745ac997",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-03090#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 411,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15318.884
+          }
+        },
+        {
+          "input": "7b347b7f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dialog tasks experimented on were: 1. Role Modeling (Task 1) and 2. Role Change Detection (Task 2).\",\"evidence\":[{\"docId\":\"qasper-2004-03090#10\",\"quote\":\"## Tasks and Experiments ::: Task 1: Role Modeling ::: Qualitative Analysis\"},{\"docId\":\"qasper-2004-03090#10\",\"quote\":\"## Tasks and Experiments ::: Task 2: Role Change Detection\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 797,
+            "completionTokens": 125,
+            "cachedTokens": 0,
+            "promptMs": 28863.009
+          }
+        },
+        {
+          "input": "4678db03",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 468,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12125.001
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "7ef34b4996ada33a4965f164a8f96e20af7470c0",
+      "paperId": "1910.12203",
+      "question": "What was their state of the art accuracy score?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The state of the art accuracy score reported for the RPN dataset is 91% (achieved via 5-fold cross-validation in the SoTA paper BIBREF10).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The state of the art accuracy score reported for the RPN dataset is 91% (achieved via 5-fold cross-validation in the SoTA paper BIBREF10).",
+      "evidence": [
+        "Table TABREF20 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we don't experiment with it for the 4-way classification scenario. Given that we use SLN as an out of domain test set (just one overlapping source, no overlap in articles), whereas the SoTA paper BIBREF2 reports a 10-fold cross validation number on SLN. We believe that our results are quite strong, the GAT + 2 Attn Heads model achieves an accuracy of 87% on the entire RPN dataset when used as an out-of-domain test set. The SoTA paper BIBREF10 on RPN reports a 5-fold cross validation accuracy of 91%. These results indicate the generalizability of our proposed model across datasets. We also present results of four way classification in Table TABREF21. All of our proposed methods outperform SoTA on both the in-domain and out of domain test set."
+      ],
+      "quotes": [
+        {
+          "quote": "The SoTA paper BIBREF10 on RPN reports a 5-fold cross validation accuracy of 91%.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.25,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 99141,
+      "actions": [
+        "search {\"query\":\"state of the art accuracy score\"}",
+        "read {\"docId\":\"qasper-1910-12203#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The state of the art accuracy score reported for the RPN dataset is 91% (achieved via 5-fold cross-validation in the SoTA p"
+      ],
+      "replies": [
+        {
+          "input": "4135e0ae",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state of the art accuracy score\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 6565.028
+          }
+        },
+        {
+          "input": "d50b175e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12203#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14198.177
+          }
+        },
+        {
+          "input": "df294f0b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state of the art accuracy score reported for the RPN dataset is 91% (achieved via 5-fold cross-validation in the SoTA paper BIBREF10).\",\"evidence\":[{\"docId\":\"qasper-1910-12203#8\",\"quote\":\"The SoTA paper BIBREF10 on RPN reports a 5-fold cross validation accuracy of 91%.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 822,
+            "completionTokens": 104,
+            "cachedTokens": 0,
+            "promptMs": 30700.598
+          }
+        },
+        {
+          "input": "6bab3cc1",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 384,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13024.046
+          }
+        },
+        {
+          "input": "43a38ff1",
+          "output": "{\"answer\":\"91%\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 289,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 10354.983
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "dd81f58c782169886235c48b8f9a08e0954dd3ae",
+      "paperId": "2003.12660",
+      "question": "What baselines do they propose?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The authors propose two types of baselines: supervised and unsupervised neural machine translation (NMT) models. They implement these using the Transformer architecture. For the supervised models, they experiment with both word-level tokenization and Byte Pair Encoding (BPE) subword-level tokenization. For the unsupervised model, they use only word-level tokenization. The models are trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors propose two types of baselines: supervised and unsupervised neural machine translation (NMT) models. They implement these using the Transformer architecture. For the supervised models, they experiment with both word-level tokenization and Byte Pair Encoding (BPE) subword-level tokenization. For the unsupervised model, they use only word-level tokenization. The models are trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.",
+      "evidence": [
+        "Nigerian Pidgin is arguably the most widely spoken language in Nigeria. Variants of this language are also spoken across West and Central Africa, making it a very important language. This work aims to establish supervised and unsupervised neural machine translation (NMT) baselines between English and Nigerian Pidgin. We implement and compare NMT models with different tokenization methods, creating a solid foundation for future works.",
+        "This work is a first attempt towards using contemporary neural machine translation (NMT) techniques to perform machine translation for Nigerian Pidgin, establishing solid baselines that will ease and spur future work. We evaluate the performance of supervised and unsupervised neural machine translation models using word-level and the subword-level tokenization of BIBREF3.",
+        "All baseline models were trained using the Transformer architecture of BIBREF7. We experiment with both word-level and Byte Pair Encoding (BPE) subword-level tokenization methods for the supervised models. We learned 4000 byte pair encoding tokens, following the findings of BIBREF5. For the unuspervised model, we experiment with only word-level tokenization.",
+        "Supervised model training was performed with the open-source machine translation toolkit JoeyNMT by BIBREF9. For the byte pair encoding, embedding dimension was set to 256, while the embedding dimension was set to 300 for the word-level tokenization. The Transformer used for the byte pair encoding model had 6 encoder and 6 decoder layers, with 4 attention heads. For word-level, the encoder and decoder each had 4 layers with 10 attention heads for fair comparison to the unsupervised model. The models were each trained for 200 epochs on an Amazon EC2 p3.2xlarge instance."
+      ],
+      "quotes": [
+        {
+          "quote": "This work aims to establish supervised and unsupervised neural machine translation (NMT) baselines between English and Nigerian Pidgin.",
+          "verified": true
+        },
+        {
+          "quote": "We evaluate the performance of supervised and unsupervised neural machine translation models using word-level and the subword-level tokenization of BIBREF3.",
+          "verified": true
+        },
+        {
+          "quote": "All baseline models were trained using the Transformer architecture of BIBREF7. We experiment with both word-level and Byte Pair Encoding (BPE) subword-level tokenization methods for the supervised models. We learned 4000 byte pair encoding tokens, following the findings of BIBREF5. For the unuspervised model, we experiment with only word-level tokenization.",
+          "verified": true
+        },
+        {
+          "quote": "Supervised model training was performed with the open-source machine translation toolkit JoeyNMT by BIBREF9.",
+          "verified": true
+        },
+        {
+          "quote": "The models were each trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10344827586206896,
+      "answerType": "extractive",
+      "evidenceF1": 0.4,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 343488,
+      "actions": [
+        "search {\"query\":\"baselines propose\"}",
+        "read {\"docId\":\"qasper-2003-12660#1\"}",
+        "read {\"docId\":\"qasper-2003-12660#2\"}",
+        "read {\"docId\":\"qasper-2003-12660#3\"}",
+        "read {\"docId\":\"qasper-2003-12660#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors propose two types of baselines: supervised and unsupervised neural machine translation (NMT) models. They imple"
+      ],
+      "replies": [
+        {
+          "input": "199e21bf",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baselines propose\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 7758.65
+          }
+        },
+        {
+          "input": "43c0a46f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12660#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 477,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15710.475
+          }
+        },
+        {
+          "input": "174efa6f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12660#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 883,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 33732.239
+          }
+        },
+        {
+          "input": "1b272ba6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12660#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1277,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 43054.653
+          }
+        },
+        {
+          "input": "dc95f0ab",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12660#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1761,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 67372.74
+          }
+        },
+        {
+          "input": "d4deee61",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors propose two types of baselines: supervised and unsupervised neural machine translation (NMT) models. They implement these using the Transformer architecture. For the supervised models, they experiment with both word-level tokenization and Byte Pair Encoding (BPE) subword-level tokenization. For the unsupervised model, they use only word-level tokenization. The models are trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.\",\"evidence\":[{\"docId\":\"qasper-2003-12660#1\",\"quote\":\"This work aims to establish supervised and unsupervised neural machine translation (NMT) baselines between English and Nigerian Pidgin.\"},{\"docId\":\"qasper-2003-12660#2\",\"quote\":\"We evaluate the performance of supervised and unsupervised neural machine translation models using word-level and the subword-level tokenization of BIBREF3.\"},{\"docId\":\"qasper-2003-12660#2\",\"quote\":\"All baseline models were trained using the Transformer architecture of BIBREF7. We experiment with both word-level and Byte Pair Encoding (BPE) subword-level tokenization methods for the supervised models. We learned 4000 byte pair encoding tokens, following the findings of BIBREF5. For the unuspervised model, we experiment with only word-level tokenization.\"},{\"docId\":\"qasper-2003-12660#2\",\"quote\":\"Supervised model training was performed with the open-source machine translation toolkit JoeyNMT by BIBREF9.\"},{\"docId\":\"qasper-2003-12660#2\",\"quote\":\"The models were each trained for 200 epochs on an Amazon EC2 p3.2xlarge instance.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2152,
+            "completionTokens": 402,
+            "cachedTokens": 0,
+            "promptMs": 84557.592
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0c247a04f235a4375dd3b0fd0ce8d0ec72ef2256",
+      "paperId": "1910.12203",
+      "question": "What other evaluation metrics are reported?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The document reports n-fold cross validation using precision and recall for 2-way classification, and F1-score for 4-way classification.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The document reports n-fold cross validation using precision and recall for 2-way classification, and F1-score for 4-way classification.",
+      "evidence": [
+        "FLOAT SELECTED: Table 2: 2-way classification results on SLN. *n-fold cross validation (precision, recall) as reported in SoTA.",
+        "FLOAT SELECTED: Table 3: 4-way classification results for different models. We only report F1-score following the SoTA paper."
+      ],
+      "quotes": [
+        {
+          "quote": "Table 2: 2-way classification results on SLN. *n-fold cross validation (precision, recall) as reported in SoTA.",
+          "verified": true
+        },
+        {
+          "quote": "Table 3: 4-way classification results for different models. We only report F1-score following the SoTA paper.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.7142857142857143,
+      "answerType": "abstractive",
+      "evidenceF1": 0.8,
+      "labelled": true,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 166650,
+      "actions": [
+        "search {\"query\":\"evaluation metrics reported\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The document reports n-fold cross validation using precision and recall as the evaluation metrics.\",\"evidence\":[",
+        "read {\"docId\":\"qasper-1910-12203#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The document reports n-fold cross validation using precision and recall for 2-way classification, and F1-score for 4-way cl"
+      ],
+      "replies": [
+        {
+          "input": "b83d3242",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics reported\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9474.165
+          }
+        },
+        {
+          "input": "015c307f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document reports n-fold cross validation using precision and recall as the evaluation metrics.\",\"evidence\":[{\"docId\":\"qasper-1910-12203#10\",\"quote\":\"*n-fold cross validation (precision, recall) as reported in SoTA.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 483,
+            "completionTokens": 75,
+            "cachedTokens": 0,
+            "promptMs": 20696.831
+          }
+        },
+        {
+          "input": "0bc67dd3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12203#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 622,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 23790.002
+          }
+        },
+        {
+          "input": "4e5359db",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document reports n-fold cross validation using precision and recall for 2-way classification, and F1-score for 4-way classification.\",\"evidence\":[{\"docId\":\"qasper-1910-12203#10\",\"quote\":\"Table 2: 2-way classification results on SLN. *n-fold cross validation (precision, recall) as reported in SoTA.\"},{\"docId\":\"qasper-1910-12203#10\",\"quote\":\"Table 3: 4-way classification results for different models. We only report F1-score following the SoTA paper.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 933,
+            "completionTokens": 148,
+            "cachedTokens": 0,
+            "promptMs": 35388.083
+          }
+        },
+        {
+          "input": "32cd3d29",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 449,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 17702.318
+          }
+        },
+        {
+          "input": "eb6eaafd",
+          "output": "{\"answer\":\"F1-score\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 364,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 14046.353
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d5e716c1386b6485e63075e980f80d44564d0aa2",
+      "paperId": "1709.05295",
+      "question": "What patterns were extracted which were correlated with factual arguments?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The provided documents do not list the specific patterns that were extracted and correlated with factual arguments. They only describe the methodology used (AutoSlog-TS system) and the general goal of extracting patterns from annotated debate forum posts.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 199128,
+      "actions": [
+        "search {\"query\":\"patterns extracted correlated with factual arguments\"}",
+        "read {\"docId\":\"qasper-1709-05295#1\"}",
+        "read {\"docId\":\"qasper-1709-05295#7\"}",
+        "read {\"docId\":\"qasper-1709-05295#17\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not list the specific patterns that were extracted and correlated with factual arguments. They o"
+      ],
+      "replies": [
+        {
+          "input": "141aa905",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"patterns extracted correlated with factual arguments\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9131.055
+          }
+        },
+        {
+          "input": "a399bae1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 515,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19756.096
+          }
+        },
+        {
+          "input": "b9a5c04d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 874,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 33754.258
+          }
+        },
+        {
+          "input": "c2db34b3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1246,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 49530.659
+          }
+        },
+        {
+          "input": "9811a000",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not list the specific patterns that were extracted and correlated with factual arguments. They only describe the methodology used (AutoSlog-TS system) and the general goal of extracting patterns from annotated debate forum posts.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1698,
+            "completionTokens": 65,
+            "cachedTokens": 0,
+            "promptMs": 61853.96
+          }
+        }
+      ]
+    }
+  ]
+}
