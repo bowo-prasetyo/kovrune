@@ -1,0 +1,1506 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T17:38:49.963Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c10-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 40,
+    "decodeTokensPerSecond": 5.7,
+    "maxResearchTaskMinutes": 14.6,
+    "minutesPerSource": 3.5
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.361,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 9,
+        "mean": 0.257
+      },
+      "abstractive": {
+        "questions": 3,
+        "mean": 0.034
+      },
+      "boolean": {
+        "questions": 1,
+        "mean": 1
+      },
+      "none": {
+        "questions": 2,
+        "mean": 1
+      }
+    },
+    "evidenceF1": 0.426,
+    "kovrune": {
+      "scored": 14,
+      "passed": 8,
+      "successRate": 0.571,
+      "successInterval": [
+        0.326,
+        0.786
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 2,
+      "wrong": 1,
+      "rate": 0.5,
+      "interval": [
+        0.095,
+        0.905
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 3,
+        "mean": 0.229
+      },
+      "unlabelled": {
+        "questions": 12,
+        "mean": 0.394
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "363a24ecb8ab45215134935e7e8165fff72ff90f",
+      "paperId": "2004.01970",
+      "question": "which models is their approach compared to?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The approach is compared to prior work including gradient-based approaches, generator model-based approaches, character-level error introduction methods, and word addition/deletion methods. Specifically, it is compared to TextFooler (a black-box attack using rule-based synonym replacement) and the original baseline models.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The approach is compared to prior work including gradient-based approaches, generator model-based approaches, character-level error introduction methods, and word addition/deletion methods. Specifically, it is compared to TextFooler (a black-box attack using rule-based synonym replacement) and the original baseline models.",
+      "evidence": [
+        "Modern text classification models are susceptible to adversarial examples, perturbed versions of the original text indiscernible by humans but which get misclassified by the model. We present BAE, a powerful black box attack for generating grammatically correct and semantically coherent adversarial examples. BAE replaces and inserts tokens in the original text by masking a portion of the text and leveraging a language model to generate alternatives for the masked tokens. Compared to prior work, we show that BAE performs a stronger attack on three widely used models for seven text classification datasets.",
+        "TextFooler BIBREF11 is a black-box attack, that uses rule based synonym replacement from a fixed word embedding space to generate adversarial examples. These adversarial examples do not account for the overall semantics of the sentence, and consider only the token level similarity using word embeddings. This can lead to out-of-context and unnaturally complex replacements (see Table ), which can be easily identifiable by humans.",
+        "Recent works for attacking text models rely on introducing errors at the character level in words BIBREF6, BIBREF7 or adding and deleting words BIBREF8, BIBREF9, BIBREF10, etc. for creating adversarial examples. These techniques often result in adversarial examples which are unnatural looking and lack grammatical correctness, and thus can be easily identified by humans.",
+        "The recent advent of powerful language models BIBREF12, BIBREF13 in NLP has paved the way for using them in various downstream applications. In this paper, we present a simple yet novel technique: BAE (BERT-based Adversarial Examples), which uses a language model (LM) for token replacement to best fit the overall context. We perturb an input sentence by either replacing a token or inserting a new token in the sentence, by means of masking a part of the input and using a LM to fill in the mask (See Figure FIGREF1). BAE relies on the powerful BERT masked LM for ensuring grammatical correctness of the adversarial examples. Our attack beats the previous baselines by a large margin and confirms the inherent vulnerabilities of modern text classification models to adversarial attacks. Moreover, BAE produces more richer and natural looking adversarial examples as it uses the semantics learned by a LM."
+      ],
+      "quotes": [
+        {
+          "quote": "Compared to prior work, we show that BAE performs a stronger attack on three widely used models for seven text classification datasets.",
+          "verified": true
+        },
+        {
+          "quote": "TextFooler BIBREF11 is a black-box attack, that uses rule based synonym replacement from a fixed word embedding space to generate adversarial examples.",
+          "verified": true
+        },
+        {
+          "quote": "Recent works for attacking text models rely on introducing errors at the character level in words BIBREF6, BIBREF7 or adding and deleting words BIBREF8, BIBREF9, BIBREF10, etc. for creating adversarial examples.",
+          "verified": true
+        },
+        {
+          "quote": "Our attack beats the previous baselines by a large margin and confirms the inherent vulnerabilities of modern text classification models to adversarial attacks.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.05405405405405406,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 576382,
+      "actions": [
+        "search {\"query\":\"compared to models approach\"}",
+        "read {\"docId\":\"qasper-2004-01970#8\"}",
+        "read {\"docId\":\"qasper-2004-01970#1\"}",
+        "read {\"docId\":\"qasper-2004-01970#9\"}",
+        "read {\"docId\":\"qasper-2004-01970#1\"}",
+        "read {\"docId\":\"qasper-2004-01970#2\"}",
+        "read {\"docId\":\"qasper-2004-01970#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The approach is compared to prior work including gradient-based approaches, generator model-based approaches, character-lev"
+      ],
+      "replies": [
+        {
+          "input": "9db788b5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"compared to models approach\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 9125.332
+          }
+        },
+        {
+          "input": "02b5afaf",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 482,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18240.233
+          }
+        },
+        {
+          "input": "b43e6a9f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 884,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 31456.274
+          }
+        },
+        {
+          "input": "3e30bcae",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1300,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 46727.624
+          }
+        },
+        {
+          "input": "a0a7ae23",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1720,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 63255.082
+          }
+        },
+        {
+          "input": "edcb8343",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1930,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 75667.515
+          }
+        },
+        {
+          "input": "f04411c2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01970#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2363,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 91819.396
+          }
+        },
+        {
+          "input": "223fb116",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The approach is compared to prior work including gradient-based approaches, generator model-based approaches, character-level error introduction methods, and word addition/deletion methods. Specifically, it is compared to TextFooler (a black-box attack using rule-based synonym replacement) and the original baseline models.\",\"evidence\":[{\"docId\":\"qasper-2004-01970#1\",\"quote\":\"Compared to prior work, we show that BAE performs a stronger attack on three widely used models for seven text classification datasets.\"},{\"docId\":\"qasper-2004-01970#2\",\"quote\":\"TextFooler BIBREF11 is a black-box attack, that uses rule based synonym replacement from a fixed word embedding space to generate adversarial examples.\"},{\"docId\":\"qasper-2004-01970#2\",\"quote\":\"Recent works for attacking text models rely on introducing errors at the character level in words BIBREF6, BIBREF7 or adding and deleting words BIBREF8, BIBREF9, BIBREF10, etc. for creating adversarial examples.\"},{\"docId\":\"qasper-2004-01970#2\",\"quote\":\"Our attack beats the previous baselines by a large margin and confirms the inherent vulnerabilities of modern text classification models to adversarial attacks.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2885,
+            "completionTokens": 299,
+            "cachedTokens": 0,
+            "promptMs": 116342.85
+          }
+        },
+        {
+          "input": "77098a3e",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 829,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 33633.391
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "b78bb6fe817c2d4bc69236df998f546e94c3ee21",
+      "paperId": "1704.06851",
+      "question": "Is the performance improvement (with and without affect attributes) statistically significant?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the performance improvement (with affect attributes) is statistically significant. The multivariate results for all tested affect categories (angry, sad, anxious, negative emotion) were significant (p < .0001 or p < .0005), indicating that affective valence and specific affect dimensions were successfully manipulated. Additionally, grammatical correctness was significantly influenced by the affect strength parameter β for most categories, showing deterioration with increasing β.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Angry Sentences. The multivariate result was significant for angry generated sentences (Pillai's Trace $=$ .199, F(4,433) $=$ 3.76, p $<$ .0001). Follow up ANOVAs revealed significant results for affective valence, happy, and angry DVs with p $<$ .0001, indicating that both affective valence and angry DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (c). Grammatical correctness was not significantly influenced by the affect strength parameter $\\beta $ , which indicates that angry sentences are highly stable across a wide range of $\\beta $ (see Figure 3 ). However, it seems that human raters could not successfully distinguish between angry, sad, and anxious affect categories, indicating that the generated sentences likely follow a general negative affect dimension.",
+        "Sad Sentences. The multivariate result was significant for sad generated sentences (Pillai's Trace $=$ .377, F(4,425) $=$ 7.33, p $<$ .0001). Follow up ANOVAs revealed significant results only for the sad DV with p $<$ .0001, indicating that while the sad DV can be successfully manipulated with $\\beta $ , as seen in Figure 2 (d). The grammatical correctness deteriorates significantly with $\\beta $ . Specifically, a post-hoc Tukey test revealed that only the two highest $\\beta $ values show a significant drop in grammatical correctness at p $<$ .05 (see Figure 3 ). A post-hoc Tukey test for sad reveals that $\\beta =3$ is optimal for this DV, since it leads to a significant jump in the perceived sadness scores at p $<$ .005 for $=$0 .",
+        "Anxious Sentences. The multivariate result was significant for anxious generated sentences (Pillai's Trace $=$ .289, F(4,421) $=$ 6.44, p $<$ .0001). Follow up ANOVAs revealed significant results for affective valence, happy and anxious DVs with p $<$ .0001, indicating that both affective valence and anxiety DVs were successfully manipulated with $\\beta $ , as seen in Figure 2 (e). Grammatical correctness was also significantly influenced by the affect strength parameter $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ . Similarly for sad, a post-hoc Tukey test revealed that only the two highest $\\beta $ values show a significant drop in grammatical correctness at p $<$ .05 (see Figure 3 ). Again, a post-hoc Tukey test for anxious reveals that $\\beta =3$ is optimal for this DV, since it leads to a",
+        "Negative Emotion Sentences. The multivariate result was significant for negative emotion generated sentences (Pillai's Trace $=$ .130, F(4,413) $=$ 2.30, p $<$ .0005). Follow up ANOVAs revealed significant results for affective valence and happy DVs with p $<$ .0005, indicating that the affective valence DV was successfully manipulated with $\\beta $ , as seen in Figure 2 (b). Further, as intended there were no significant differences for DVs angry, sad and anxious, indicating that the negative emotion DV refers to a more general affect related concept rather than a specific negative emotion. This finding is in concordance with the intended LIWC category of negative affect that forms a parent category above the more specific emotions, such as angry, sad, and anxious BIBREF11 . Grammatical correctness was also significantly influenced by the affect strength $\\beta $ and results show that the correctness deteriorates with increasing $\\beta $ (see Figure 3 ). As for positive emotion, a post-hoc Tukey test revealed that only the highest $\\beta $ value shows a significant drop in grammatical correctness at p $<$ .05."
+      ],
+      "quotes": [
+        {
+          "quote": "The multivariate result was significant for angry generated sentences (Pillai's Trace = .199, F(4,433) = 3.76, p < .0001).",
+          "verified": true
+        },
+        {
+          "quote": "The multivariate result was significant for sad generated sentences (Pillai's Trace = .377, F(4,425) = 7.33, p < .0001).",
+          "verified": true
+        },
+        {
+          "quote": "The multivariate result was significant for anxious generated sentences (Pillai's Trace = .289, F(4,421) = 6.44, p < .0001).",
+          "verified": true
+        },
+        {
+          "quote": "Negative Emotion Sentences. The multivariate result was significant for negative emotion generated sentences (Pillai's Trace = .130, F(4,413) = 2.30, p < .0005).",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0.888888888888889,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 583001,
+      "actions": [
+        "search {\"query\":\"performance improvement statistically significant affect attributes\"}",
+        "read {\"docId\":\"qasper-1704-06851#22\"}",
+        "read {\"docId\":\"qasper-1704-06851#24\"}",
+        "read {\"docId\":\"qasper-1704-06851#17\"}",
+        "read {\"docId\":\"qasper-1704-06851#20\"}",
+        "read {\"docId\":\"qasper-1704-06851#21\"}",
+        "read {\"docId\":\"qasper-1704-06851#19\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the performance improvement (with affect attributes) is statistically significant. The multivariate results for all te"
+      ],
+      "replies": [
+        {
+          "input": "73b77d16",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"performance improvement statistically significant affect attributes\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9933.469
+          }
+        },
+        {
+          "input": "195bd6e8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#22\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 556,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 24091.297
+          }
+        },
+        {
+          "input": "fa43caaa",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#24\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 930,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 37960.814
+          }
+        },
+        {
+          "input": "5dd22f10",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1438,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 56091.113
+          }
+        },
+        {
+          "input": "ca6d61e1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#20\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1824,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 67756.393
+          }
+        },
+        {
+          "input": "621b023a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#21\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2300,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 84428.162
+          }
+        },
+        {
+          "input": "f12b2644",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-06851#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2636,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 94672.097
+          }
+        },
+        {
+          "input": "076878a6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the performance improvement (with affect attributes) is statistically significant. The multivariate results for all tested affect categories (angry, sad, anxious, negative emotion) were significant (p < .0001 or p < .0005), indicating that affective valence and specific affect dimensions were successfully manipulated. Additionally, grammatical correctness was significantly influenced by the affect strength parameter β for most categories, showing deterioration with increasing β.\",\"evidence\":[{\"docId\":\"qasper-1704-06851#20\",\"quote\":\"The multivariate result was significant for angry generated sentences (Pillai's Trace = .199, F(4,433) = 3.76, p < .0001).\"},{\"docId\":\"qasper-1704-06851#20\",\"quote\":\"The multivariate result was significant for sad generated sentences (Pillai's Trace = .377, F(4,425) = 7.33, p < .0001).\"},{\"docId\":\"qasper-1704-06851#21\",\"quote\":\"The multivariate result was significant for anxious generated sentences (Pillai's Trace = .289, F(4,421) = 6.44, p < .0001).\"},{\"docId\":\"qasper-1704-06851#19\",\"quote\":\"Negative Emotion Sentences. The multivariate result was significant for negative emotion generated sentences (Pillai's Trace = .130, F(4,413) = 2.30, p < .0005).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 3005,
+            "completionTokens": 393,
+            "cachedTokens": 0,
+            "promptMs": 110280.062
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "143409d16125790c8db9ed38590a0796e0b2b2e2",
+      "paperId": "1805.06648",
+      "question": "What dimensions do the considered embeddings have?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The documents do not contain information about the dimensions of the considered embeddings.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 38783,
+      "actions": [
+        "search {\"query\":\"embedding dimensions\"}",
+        "search {\"query\":\"embedding dimensions\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about the dimensions of the considered embeddings.\",\"evidence\":[]}"
+      ],
+      "replies": [
+        {
+          "input": "ba229713",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"embedding dimensions\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 7832.93
+          }
+        },
+        {
+          "input": "483d1003",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"embedding dimensions\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 274,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9414.886
+          }
+        },
+        {
+          "input": "c7aa6b45",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about the dimensions of the considered embeddings.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 342,
+            "completionTokens": 34,
+            "cachedTokens": 0,
+            "promptMs": 13024.06
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "1cc394bdfdfd187fc0af28500ad47a0a764d5645",
+      "paperId": "1907.08540",
+      "question": "who annotated the datset?",
+      "referenceTypes": [
+        "none",
+        "abstractive"
+      ],
+      "answer": "The documents do not specify who annotated the dataset. They mention that a random subset of 100 tweets was 'manually annotated for validity' but do not name the annotators or the organization responsible for the annotation.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 126385,
+      "actions": [
+        "search {\"query\":\"who annotated the dataset\"}",
+        "read {\"docId\":\"qasper-1907-08540#6\"}",
+        "read {\"docId\":\"qasper-1907-08540#23\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify who annotated the dataset. They mention that a random subset of 100 tweets was 'manually anno"
+      ],
+      "replies": [
+        {
+          "input": "f224d9f8",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"who annotated the dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8280.607
+          }
+        },
+        {
+          "input": "3b428dff",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1907-08540#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 431,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13908.725
+          }
+        },
+        {
+          "input": "39aa57f2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1907-08540#23\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 860,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 33406.461
+          }
+        },
+        {
+          "input": "d5e91695",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify who annotated the dataset. They mention that a random subset of 100 tweets was 'manually annotated for validity' but do not name the annotators or the organization responsible for the annotation.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1311,
+            "completionTokens": 65,
+            "cachedTokens": 0,
+            "promptMs": 49168.715
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a0fd0c0fe042ad045b8d5095c81643ef3a352b81",
+      "paperId": "1604.02038",
+      "question": "Which tasks are explored in this paper?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task.",
+      "evidence": [
+        "We report our experimental results in this section. Our experiments include two parts: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task."
+      ],
+      "quotes": [
+        {
+          "quote": "Our experiments include two parts: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.36,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 151334,
+      "actions": [
+        "search {\"query\":\"tasks explored in this paper\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation",
+        "read {\"docId\":\"qasper-1604-02038#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation task and a"
+      ],
+      "replies": [
+        {
+          "input": "45082e5f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"tasks explored in this paper\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10733.972
+          }
+        },
+        {
+          "input": "fc308f35",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under the model.\",\"evidence\":[{\"docId\":\"qasper-1604-02038#10\",\"quote\":\"(1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 498,
+            "completionTokens": 128,
+            "cachedTokens": 0,
+            "promptMs": 19308.095
+          }
+        },
+        {
+          "input": "f33e5e5a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1604-02038#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 691,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 26036.011
+          }
+        },
+        {
+          "input": "295930a4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The paper explores the following tasks: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task.\",\"evidence\":[{\"docId\":\"qasper-1604-02038#10\",\"quote\":\"Our experiments include two parts: (1) quantitative experiments, including a generative document evaluation task and a document classification task, on two datasets; (2) qualitative inspection, including the examination of the sentences generated under each topic, in order to test whether SLRTM performs well in the topic2sentence task.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1135,
+            "completionTokens": 170,
+            "cachedTokens": 0,
+            "promptMs": 41496.406
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "97abc2e7b39869f660986b91fc68be4ba196805c",
+      "paperId": "2003.00864",
+      "question": "How better does x-vectors perform than knowlege-based features in same-language corpora?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The document states that 'Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora.'",
+      "found": true,
+      "status": "verified",
+      "submitted": "The document states that 'Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora.'",
+      "evidence": [
+        "The potential of speech as a non-invasive biomarker to assess a speaker's health has been repeatedly supported by the results of multiple works, for both physical and psychological conditions. Traditional systems for speech-based disease classification have focused on carefully designed knowledge-based features. However, these features may not represent the disease's full symptomatology, and may even overlook its more subtle manifestations. This has prompted researchers to move in the direction of general speaker representations that inherently model symptoms, such as Gaussian Supervectors, i-vectors and, x-vectors. In this work, we focus on the latter, to assess their applicability as a general feature extraction method to the detection of Parkinson's disease (PD) and obstructive sleep apnea (OSA). We test our approach against knowledge-based features and i-vectors, and report results for two European Portuguese corpora, for OSA and PD, as well as for an additional Spanish corpus for PD. Both x-vector and i-vector models were trained with an out-of-domain European Portuguese corpus. Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora. Moreover, while x-vectors performed similarly to i-vectors in matched conditions, they significantly outperform them when domain-mismatch occurs."
+      ],
+      "quotes": [
+        {
+          "quote": "Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10256410256410256,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 102459,
+      "actions": [
+        "search {\"query\":\"x-vectors knowledge-based features same-language corpora performance\"}",
+        "read {\"docId\":\"qasper-2003-00864#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The document states that 'Our results show that x-vectors are able to perform better than knowledge-based features in same-"
+      ],
+      "replies": [
+        {
+          "input": "cd5e55db",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"x-vectors knowledge-based features same-language corpora performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 247,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 9655.393
+          }
+        },
+        {
+          "input": "2eeb4c16",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-00864#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 446,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16655.253
+          }
+        },
+        {
+          "input": "d861ed7c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document states that 'Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora.'\",\"evidence\":[{\"docId\":\"qasper-2003-00864#1\",\"quote\":\"Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 794,
+            "completionTokens": 92,
+            "cachedTokens": 0,
+            "promptMs": 29326.746
+          }
+        },
+        {
+          "input": "596b6ebc",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 356,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12501.262
+          }
+        },
+        {
+          "input": "73eb1a07",
+          "output": "{\"answer\":\"better\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 271,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 10448.625
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "138ad61b43c85d5db166ea9bd3d3b19bb2e2bbfb",
+      "paperId": "1909.13184",
+      "question": "How can an existing bot detection system by customized for health-related research?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "To customize an existing bot detection system for health-related research, one should extend the system and incorporate additional features and a statistical machine learning classifier. This approach improves performance, as demonstrated by achieving F_1 scores of 0.7 for the 'bot' class with improvements of 0.339 compared to the original system designed for political bot detection.",
+      "found": true,
+      "status": "verified",
+      "submitted": "To customize an existing bot detection system for health-related research, one should extend the system and incorporate additional features and a statistical machine learning classifier. This approach improves performance, as demonstrated by achieving F_1 scores of 0.7 for the 'bot' class with improvements of 0.339 compared to the original system designed for political bot detection.",
+      "evidence": [
+        "With the increasing use of social media data for health-related research, the credibility of the information from this source has been questioned as the posts may originate from automated accounts or \"bots\". While automatic bot detection approaches have been proposed, there are none that have been evaluated on users posting health-related information. In this paper, we extend an existing bot detection system and customize it for health-related research. Using a dataset of Twitter users, we first show that the system, which was designed for political bot detection, underperforms when applied to health-related Twitter users. We then incorporate additional features and a statistical machine learning classifier to significantly improve bot detection performance. Our approach obtains F_1 scores of 0.7 for the \"bot\" class, representing improvements of 0.339. Our approach is customizable and generalizable for bot detection in other health-related social media cohorts."
+      ],
+      "quotes": [
+        {
+          "quote": "In this paper, we extend an existing bot detection system and customize it for health-related research. Using a dataset of Twitter users, we first show that the system, which was designed for political bot detection, underperforms when applied to health-related Twitter users. We then incorporate additional features and a statistical machine learning classifier to significantly improve bot detection performance.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.379746835443038,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 92170,
+      "actions": [
+        "search {\"query\":\"customized bot detection system health-related research\"}",
+        "read {\"docId\":\"qasper-1909-13184#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"To customize an existing bot detection system for health-related research, one should extend the system and incorporate add"
+      ],
+      "replies": [
+        {
+          "input": "4f3d64f9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"customized bot detection system health-related research\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 9614.766
+          }
+        },
+        {
+          "input": "0f914583",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-13184#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 492,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17941.334
+          }
+        },
+        {
+          "input": "1e1adb4a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"To customize an existing bot detection system for health-related research, one should extend the system and incorporate additional features and a statistical machine learning classifier. This approach improves performance, as demonstrated by achieving F_1 scores of 0.7 for the 'bot' class with improvements of 0.339 compared to the original system designed for political bot detection.\",\"evidence\":[{\"docId\":\"qasper-1909-13184#1\",\"quote\":\"In this paper, we extend an existing bot detection system and customize it for health-related research. Using a dataset of Twitter users, we first show that the system, which was designed for political bot detection, underperforms when applied to health-related Twitter users. We then incorporate additional features and a statistical machine learning classifier to significantly improve bot detection performance.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 766,
+            "completionTokens": 185,
+            "cachedTokens": 0,
+            "promptMs": 29890.654
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "079e654c97508c521c07ab4d24cdaaede5602c61",
+      "paperId": "1605.05156",
+      "question": "who labelled the tweets?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The tweets were manually labelled (or manually annotated).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The tweets were manually labelled (or manually annotated).",
+      "evidence": [
+        "Speech acts are a way to conceptualize speech as action. This holds true for communication on any platform, including social media platforms such as Twitter. In this paper, we explored speech act recognition on Twitter by treating it as a multi-class classification problem. We created a taxonomy of six speech acts for Twitter and proposed a set of semantic and syntactic features. We trained and tested a logistic regression classifier using a data set of manually labelled tweets. Our method achieved a state-of-the-art performance with an average F1 score of more than $0.70$. We also explored classifiers with three different granularities (Twitter-wide, type-specific and topic-specific) in order to find the right balance between generalization and overfitting for our task.",
+        "There has been extensive research done on speech act (also known as dialogue act) classification in computational linguistics, e.g., BIBREF4 . Unfortunately, these methods do not map well to Twitter, given the noisy and unconventional nature of the language used on the platform. In this work, we created a supervised speech act classifier for Twitter, using a manually annotated dataset of a few thousand tweets, in order to be better understand the meaning and intention behind tweets and uncover the rich interactions between the users of Twitter. Knowing the speech acts behind a tweet can help improve analysis of tweets and give us a better understanding of the state of mind of the users. Moreover, ws we have shown in our previous works BIBREF5 , BIBREF6 , speech act classification is essential for detection of rumors on Twitter. Finally, knowing the distribution of speech acts of tweets about a particular topic can reveal a lot about the general attitude of users about that topic (e.g., are they confused and are asking a lot of questions? Are they outraged and demanding action? Etc)."
+      ],
+      "quotes": [
+        {
+          "quote": "We trained and tested a logistic regression classifier using a data set of manually labelled tweets.",
+          "verified": true
+        },
+        {
+          "quote": "In this work, we created a supervised speech act classifier for Twitter, using a manually annotated dataset of a few thousand tweets",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 197645,
+      "actions": [
+        "search {\"query\":\"who labelled the tweets\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The tweets were manually labelled (or manually annotated).\",\"evidence\":[{\"docId\":\"qasper-1605-05156#1\",\"quote\":\"",
+        "read {\"docId\":\"qasper-1605-05156#1\"}",
+        "read {\"docId\":\"qasper-1605-05156#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The tweets were manually labelled (or manually annotated).\",\"evidence\":[{\"docId\":\"qasper-1605-05156#1\",\"quote\":\"We trained "
+      ],
+      "replies": [
+        {
+          "input": "b52cde3a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"who labelled the tweets\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8345.365
+          }
+        },
+        {
+          "input": "5521757e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The tweets were manually labelled (or manually annotated).\",\"evidence\":[{\"docId\":\"qasper-1605-05156#1\",\"quote\":\"We trained and tested a logistic regression classifier using a data set of manually labelled tweets.\"},{\"docId\":\"qasper-1605-05156#3\",\"quote\":\"In this work, we created a supervised speech act classifier for Twitter, using a manually annotated dataset of a few thousand tweets\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 448,
+            "completionTokens": 116,
+            "cachedTokens": 0,
+            "promptMs": 15072.899
+          }
+        },
+        {
+          "input": "70c3f8cd",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1605-05156#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 644,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 24017.957
+          }
+        },
+        {
+          "input": "18a865b5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1605-05156#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 890,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30854.542
+          }
+        },
+        {
+          "input": "a1b1b150",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The tweets were manually labelled (or manually annotated).\",\"evidence\":[{\"docId\":\"qasper-1605-05156#1\",\"quote\":\"We trained and tested a logistic regression classifier using a data set of manually labelled tweets.\"},{\"docId\":\"qasper-1605-05156#3\",\"quote\":\"In this work, we created a supervised speech act classifier for Twitter, using a manually annotated dataset of a few thousand tweets\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1184,
+            "completionTokens": 116,
+            "cachedTokens": 0,
+            "promptMs": 41881.191
+          }
+        },
+        {
+          "input": "01f094c3",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13466.577
+          }
+        },
+        {
+          "input": "673e130b",
+          "output": "{\"answer\":\"manually\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 387,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13583.892
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "eaae11ffd4ff955de2cd6389b888f5fd2c660a32",
+      "paperId": "1910.14589",
+      "question": "what are the human evaluation metrics?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The human evaluation metrics mentioned in the documents include: 1) Human evaluation, 2) Translation accuracy of polysemous words, and 3) Indirect evaluation with sentiment analysis.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The human evaluation metrics mentioned in the documents include: 1) Human evaluation, 2) Translation accuracy of polysemous words, and 3) Indirect evaluation with sentiment analysis.",
+      "evidence": [
+        "Addressing the technical issues of robustness and adaptation of an NMT system is decisive for real-world deployment, but evaluation is also critical. This aspect is stressed by BIBREF13 (NMT of curated hotel descriptions), who point out that automatic metrics like BLEU tend to neglect semantic differences that have a small textual footprint, but may be seriously misleading in practice, for instance by interpreting available parking as if it meant free parking. To mitigate this, we conduct additional evaluations of our models: human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis."
+      ],
+      "quotes": [
+        {
+          "quote": "To mitigate this, we conduct additional evaluations of our models: human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1176470588235294,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 206751,
+      "actions": [
+        "search {\"query\":\"human evaluation metrics\"}",
+        "read {\"docId\":\"qasper-1910-14589#2\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The human evaluation metrics mentioned in the documents include: 1) Human evaluation conducted by professionals ",
+        "read {\"docId\":\"qasper-1910-14589#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The human evaluation metrics mentioned in the documents include: 1) Human evaluation, 2) Translation accuracy of polysemous"
+      ],
+      "replies": [
+        {
+          "input": "eb5f721d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"human evaluation metrics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8709.195
+          }
+        },
+        {
+          "input": "56c86e2a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 482,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14528.049
+          }
+        },
+        {
+          "input": "5c1058f6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The human evaluation metrics mentioned in the documents include: 1) Human evaluation conducted by professionals to translate reviews, 2) Translation accuracy of polysemous words, and 3) Indirect evaluation with sentiment analysis to measure how well sentiments expressed in the original review can still be recovered from its translation.\",\"evidence\":[{\"docId\":\"qasper-1910-14589#2\",\"quote\":\"In addition to BLEU evaluation and human evaluation, we use targeted metrics that measure how well polysemous words are translated, or how well sentiments expressed in the original review can still be recovered from its […]\"},{\"docId\":\"qasper-1910-14589#3\",\"quote\":\"human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 922,
+            "completionTokens": 185,
+            "cachedTokens": 0,
+            "promptMs": 30965.678
+          }
+        },
+        {
+          "input": "dc20bf24",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1169,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 44051.263
+          }
+        },
+        {
+          "input": "38bc1c74",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The human evaluation metrics mentioned in the documents include: 1) Human evaluation, 2) Translation accuracy of polysemous words, and 3) Indirect evaluation with sentiment analysis.\",\"evidence\":[{\"docId\":\"qasper-1910-14589#3\",\"quote\":\"To mitigate this, we conduct additional evaluations of our models: human evaluation, translation accuracy of polysemous words, and indirect evaluation with sentiment analysis.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1546,
+            "completionTokens": 111,
+            "cachedTokens": 0,
+            "promptMs": 53699.84
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "051034cc94f2c02d3041575c53f969b3311c9ea1",
+      "paperId": "1804.07445",
+      "question": "which automatic metrics were used in evaluation?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The automatic metrics used in evaluation were BLEU and SARI.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The automatic metrics used in evaluation were BLEU and SARI.",
+      "evidence": [
+        "We measured BLEU, and SARI at corpus-level following BIBREF15 . In addition, we also evaluated system output by eliciting human judgments. Specifically, we randomly selected 40 sentences from each test set, and included human reference simplifications and corresponding simplifications from the systems above. We then asked three volunteers to rate simplifications with respect to Fluency (the extent to which the output is grammatical English), Adequacy (the extent to which the output has the same meaning as the input sentence), and Simplicity (the extent to which the output is simpler than the input sentence) using a five point Likert scale."
+      ],
+      "quotes": [
+        {
+          "quote": "We measured BLEU, and SARI at corpus-level following BIBREF15.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.3636363636363636,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 69351,
+      "actions": [
+        "search {\"query\":\"automatic metrics evaluation\"}",
+        "read {\"docId\":\"qasper-1804-07445#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The automatic metrics used in evaluation were BLEU and SARI.\",\"evidence\":[{\"docId\":\"qasper-1804-07445#9\",\"quote\":\"We measur"
+      ],
+      "replies": [
+        {
+          "input": "08000002",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"automatic metrics evaluation\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 7510.363
+          }
+        },
+        {
+          "input": "815a9a29",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1804-07445#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 419,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14706.908
+          }
+        },
+        {
+          "input": "7d68942d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The automatic metrics used in evaluation were BLEU and SARI.\",\"evidence\":[{\"docId\":\"qasper-1804-07445#9\",\"quote\":\"We measured BLEU, and SARI at corpus-level following BIBREF15.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 945,
+            "completionTokens": 72,
+            "cachedTokens": 0,
+            "promptMs": 30971.754
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "cfc73e0c82cf1630b923681c450a541a964688b9",
+      "paperId": "1804.01155",
+      "question": "How do they operationalize socioeconomic status from twitter user data?",
+      "referenceTypes": [
+        "extractive",
+        "none"
+      ],
+      "answer": "They operationalize socioeconomic status (SES) by combining Twitter data with socioeconomic maps from INSEE (Institut National de la Statistique et des Études Économiques). Specifically, they assign each geolocated Twitter user to a patch closest to their estimated home location (within 1 km) and then use the SES indicators from the INSEE dataset corresponding to that patch. This process yields a set of SES indicators for the geolocated Twitter users.",
+      "found": true,
+      "status": "verified",
+      "submitted": "They operationalize socioeconomic status (SES) by combining Twitter data with socioeconomic maps from INSEE (Institut National de la Statistique et des Études Économiques). Specifically, they assign each geolocated Twitter user to a patch closest to their estimated home location (within 1 km) and then use the SES indicators from the INSEE dataset corresponding to that patch. This process yields a set of SES indicators for the geolocated Twitter users.",
+      "evidence": [
+        "To overcome this limitation we combined our Twitter data with the socioeconomic maps of INSEE by assigning each geolocated Twitter user to a patch closest to their estimated home location (within 1 km). This way we obtained for all $110,369$ geolocated users their dynamical linguistic data, their egocentric social network as well as a set of SES indicators."
+      ],
+      "quotes": [
+        {
+          "quote": "To overcome this limitation we combined our Twitter data with the socioeconomic maps of INSEE by assigning each geolocated Twitter user to a patch closest to their estimated home location (within 1 km). This way we obtained for all $110,369$ geolocated users their dynamical linguistic data, their egocentric social network as well as a set of SES indicators.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.45454545454545453,
+      "answerType": "extractive",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 100144,
+      "actions": [
+        "search {\"query\":\"operationalize socioeconomic status twitter user data\"}",
+        "read {\"docId\":\"qasper-1804-01155#17\"}",
+        "final_answer {\"found\":true,\"answer\":\"They operationalize socioeconomic status (SES) by combining Twitter data with socioeconomic maps from INSEE (Institut Natio"
+      ],
+      "replies": [
+        {
+          "input": "513f87c3",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"operationalize socioeconomic status twitter user data\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 8300.69
+          }
+        },
+        {
+          "input": "e9dd81ed",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1804-01155#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 496,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18147.642
+          }
+        },
+        {
+          "input": "f9e5625e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They operationalize socioeconomic status (SES) by combining Twitter data with socioeconomic maps from INSEE (Institut National de la Statistique et des Études Économiques). Specifically, they assign each geolocated Twitter user to a patch closest to their estimated home location (within 1 km) and then use the SES indicators from the INSEE dataset corresponding to that patch. This process yields a set of SES indicators for the geolocated Twitter users.\",\"evidence\":[{\"docId\":\"qasper-1804-01155#17\",\"quote\":\"To overcome this limitation we combined our Twitter data with the socioeconomic maps of INSEE by assigning each geolocated Twitter user to a patch closest to their estimated home location (within 1 km). This way we obtained for all $110,369$ geolocated users their dynamical linguistic data, their egocentric social network as well as a set of SES indicators.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 854,
+            "completionTokens": 213,
+            "cachedTokens": 0,
+            "promptMs": 32026.051
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "cf68906b7d96ca0c13952a6597d1f23e5184c304",
+      "paperId": "1710.10380",
+      "question": "How long are the two unlabelled corpora?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The documents do not contain the specific lengths (in tokens, words, or characters) of the two unlabelled corpora used for training. They mention that one corpus is 'Amazon Book Review dataset' with 142 million sentences and is 'about twice as large as BookCorpus', but they do not provide the exact size of BookCorpus or the total token/word count for either corpus.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 463907,
+      "actions": [
+        "search {\"query\":\"unlabelled corpora length duration\"}",
+        "read {\"docId\":\"qasper-1710-10380#1\"}",
+        "search {\"query\":\"unlabelled corpora size tokens words length\"}",
+        "read {\"docId\":\"qasper-1710-10380#20\"}",
+        "search {\"query\":\"unlabelled corpora specific names size tokens\"}",
+        "read {\"docId\":\"qasper-1710-10380#12\"}",
+        "search {\"query\":\"BookCorpus size tokens sentences\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the specific lengths (in tokens, words, or characters) of the two unlabelled corpora used for"
+      ],
+      "replies": [
+        {
+          "input": "f9c9daf1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"unlabelled corpora length duration\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 8087.973
+          }
+        },
+        {
+          "input": "f413d63f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-10380#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 511,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18168.749
+          }
+        },
+        {
+          "input": "aac0e4ee",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"unlabelled corpora size tokens words length\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 871,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 29105.786
+          }
+        },
+        {
+          "input": "00f96d6e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-10380#20\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1144,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 43862.509
+          }
+        },
+        {
+          "input": "fe409f00",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"unlabelled corpora specific names size tokens\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1548,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 57159.002
+          }
+        },
+        {
+          "input": "d919e888",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-10380#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1839,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 71659.719
+          }
+        },
+        {
+          "input": "aa5f7643",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"BookCorpus size tokens sentences\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2302,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 83811.637
+          }
+        },
+        {
+          "input": "ed15a168",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the specific lengths (in tokens, words, or characters) of the two unlabelled corpora used for training. They mention that one corpus is 'Amazon Book Review dataset' with 142 million sentences and is 'about twice as large as BookCorpus', but they do not provide the exact size of BookCorpus or the total token/word count for either corpus.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2629,
+            "completionTokens": 103,
+            "cachedTokens": 0,
+            "promptMs": 107698.398
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "37b0ee4a9d0df3ae3493e3b9114c3f385746da5c",
+      "paperId": "1905.08392",
+      "question": "Do they report results only on English data?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "The documents do not contain information about whether the results are reported only on English data. The study mentions gathering data from ted.com and analyzing transcripts, but it does not specify the language of the TED Talks included in the dataset or the results.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 76447,
+      "actions": [
+        "search {\"query\":\"English data results report\"}",
+        "read {\"docId\":\"qasper-1905-08392#5\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about whether the results are reported only on English data. The study mentions g"
+      ],
+      "replies": [
+        {
+          "input": "cdeceb30",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"English data results report\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9015.862
+          }
+        },
+        {
+          "input": "2bb280ea",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-08392#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 485,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18403.505
+          }
+        },
+        {
+          "input": "96ce346c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about whether the results are reported only on English data. The study mentions gathering data from ted.com and analyzing transcripts, but it does not specify the language of the TED Talks included in the dataset or the results.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 960,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 31807.635
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "fcb0ac1934e2fd9f58f4b459e6853999a27844f9",
+      "paperId": "2004.02214",
+      "question": "On what two languages is experimented on?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The documents state that experiments were conducted on three benchmark datasets from two languages, but they do not specify which two languages these are.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 73853,
+      "actions": [
+        "search {\"query\":\"experimented on two languages\"}",
+        "read {\"docId\":\"qasper-2004-02214#17\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents state that experiments were conducted on three benchmark datasets from two languages, but they do not specif"
+      ],
+      "replies": [
+        {
+          "input": "d9904d99",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"experimented on two languages\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8239.272
+          }
+        },
+        {
+          "input": "8cc60cb4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-02214#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 463,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18374.912
+          }
+        },
+        {
+          "input": "da7d88e8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents state that experiments were conducted on three benchmark datasets from two languages, but they do not specify which two languages these are.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 864,
+            "completionTokens": 46,
+            "cachedTokens": 0,
+            "promptMs": 31907.533
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "863b3f29f8c59f224b4cbdb5f1097b45a25f1d88",
+      "paperId": "2001.04346",
+      "question": "What kind of baseline model do they compare against?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The authors compare their model against conventional approaches (Factorization Machines, SVD, Probabilistic Matrix Factorization, Nonnegative Matrix Factorization) and state-of-the-art approaches (DeepCoNN, D-ATT, MPCN, HUITA).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors compare their model against conventional approaches (Factorization Machines, SVD, Probabilistic Matrix Factorization, Nonnegative Matrix Factorization) and state-of-the-art approaches (DeepCoNN, D-ATT, MPCN, HUITA).",
+      "evidence": [
+        "We compare our model with both conventional approaches and state-of-the-art approaches, including Factorization Machines (FM) BIBREF5, SVD BIBREF0, Probabilistic Matrix Factorization (PMF) BIBREF24, Nonnegative Matrix Factorization (NMF) BIBREF25, DeepCoNN BIBREF1, D-ATT BIBREF3, MPCN BIBREF17, and HUITA BIBREF16."
+      ],
+      "quotes": [
+        {
+          "quote": "We compare our model with both conventional approaches and state-of-the-art approaches, including Factorization Machines (FM) BIBREF5, SVD BIBREF0, Probabilistic Matrix Factorization (PMF) BIBREF24, Nonnegative Matrix Factorization (NMF) BIBREF25, DeepCoNN BIBREF1, D-ATT BIBREF3, MPCN BIBREF17, and HUITA BIBREF16.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5833333333333334,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 135293,
+      "actions": [
+        "search {\"query\":\"baseline model compare against\"}",
+        "read {\"docId\":\"qasper-2001-04346#17\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors compare their model against conventional approaches (Factorization Machines, SVD, Probabilistic Matrix Factoriz"
+      ],
+      "replies": [
+        {
+          "input": "42154b4c",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline model compare against\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 10067.278
+          }
+        },
+        {
+          "input": "df8d256c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2001-04346#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 513,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18604.293
+          }
+        },
+        {
+          "input": "88e56f0c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors compare their model against conventional approaches (Factorization Machines, SVD, Probabilistic Matrix Factorization, Nonnegative Matrix Factorization) and state-of-the-art approaches (DeepCoNN, D-ATT, MPCN, HUITA).\",\"evidence\":[{\"docId\":\"qasper-2001-04346#17\",\"quote\":\"We compare our model with both conventional approaches and state-of-the-art approaches, including Factorization Machines (FM) BIBREF5, SVD BIBREF0, Probabilistic Matrix Factorization (PMF) BIBREF24, Nonnegative Matrix Factorization (NMF) BIBREF25, DeepCoNN BIBREF1, D-ATT BIBREF3, MPCN BIBREF17, and HUITA BIBREF16.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 949,
+            "completionTokens": 186,
+            "cachedTokens": 0,
+            "promptMs": 37282.867
+          }
+        },
+        {
+          "input": "5cc706c1",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16703.693
+          }
+        },
+        {
+          "input": "0a7f3c3e",
+          "output": "{\"answer\":\"conventional approaches and state-of-the-art approaches\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 346,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 13750.691
+          }
+        }
+      ]
+    }
+  ]
+}
