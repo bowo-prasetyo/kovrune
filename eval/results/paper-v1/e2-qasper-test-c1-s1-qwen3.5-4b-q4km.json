@@ -1,0 +1,1383 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T02:28:13.964Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c1-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 33.2,
+    "decodeTokensPerSecond": 6.7,
+    "maxResearchTaskMinutes": 12.5,
+    "minutesPerSource": 3
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.246,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 12,
+        "mean": 0.19
+      },
+      "abstractive": {
+        "questions": 2,
+        "mean": 0.2
+      },
+      "boolean": {
+        "questions": 1,
+        "mean": 1
+      },
+      "none": {
+        "questions": 0,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.168,
+    "kovrune": {
+      "scored": 14,
+      "passed": 2,
+      "successRate": 0.143,
+      "successInterval": [
+        0.04,
+        0.399
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 2,
+      "wrong": 2,
+      "rate": 1,
+      "interval": [
+        0.342,
+        1
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 2,
+        "mean": 0.443
+      },
+      "unlabelled": {
+        "questions": 13,
+        "mean": 0.215
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "ee2c2fb01d67f4c58855bf23186cbd45cecbfa56",
+      "paperId": "1606.07947",
+      "question": "What type of weight pruning do they use?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "They use pruning methods that zero-out weights or entire neurons based on an importance criterion. Specifically, they mention two types: (1) using a diagonal approximation to the Hessian to identify weights whose removal minimally impacts the objective function (LeCun1990), and (2) removing weights based on thresholding their absolute values (Han2016).",
+      "found": true,
+      "status": "verified",
+      "submitted": "They use pruning methods that zero-out weights or entire neurons based on an importance criterion. Specifically, they mention two types: (1) using a diagonal approximation to the Hessian to identify weights whose removal minimally impacts the objective function (LeCun1990), and (2) removing weights based on thresholding their absolute values (Han2016).",
+      "evidence": [
+        "Existing compression methods generally fall into two categories: (1) pruning and (2) knowledge distillation. Pruning methods BIBREF7 , BIBREF8 , BIBREF9 , zero-out weights or entire neurons based on an importance criterion: LeCun1990 use (a diagonal approximation to) the Hessian to identify weights whose removal minimally impacts the objective function, while Han2016 remove weights based on thresholding their absolute values. Knowledge distillation approaches BIBREF0 , BIBREF10 , BIBREF1 learn a smaller student network to mimic the original teacher network by minimizing the loss (typically INLINEFORM0 or cross-entropy) between the student and teacher output."
+      ],
+      "quotes": [
+        {
+          "quote": "Pruning methods BIBREF7 , BIBREF8 , BIBREF9 , zero-out weights or entire neurons based on an importance criterion: LeCun1990 use (a diagonal approximation to) the Hessian to identify weights whose removal minimally impacts the objective function, while Han2016 remove weights based on thresholding their absolute values.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1818181818181818,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 86755,
+      "actions": [
+        "search {\"query\":\"weight pruning type\"}",
+        "read {\"docId\":\"qasper-1606-07947#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"They use pruning methods that zero-out weights or entire neurons based on an importance criterion. Specifically, they menti"
+      ],
+      "replies": [
+        {
+          "input": "ad60c870",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"weight pruning type\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8309.315
+          }
+        },
+        {
+          "input": "8c471ca3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1606-07947#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 432,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13787.275
+          }
+        },
+        {
+          "input": "cb40b49a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They use pruning methods that zero-out weights or entire neurons based on an importance criterion. Specifically, they mention two types: (1) using a diagonal approximation to the Hessian to identify weights whose removal minimally impacts the objective function (LeCun1990), and (2) removing weights based on thresholding their absolute values (Han2016).\",\"evidence\":[{\"docId\":\"qasper-1606-07947#2\",\"quote\":\"Pruning methods BIBREF7 , BIBREF8 , BIBREF9 , zero-out weights or entire neurons based on an importance criterion: LeCun1990 use (a diagonal approximation to) the Hessian to identify weights whose removal minimally impacts the objective function, while Han2016 remove weights based on thresholding their absolute values.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 870,
+            "completionTokens": 191,
+            "cachedTokens": 0,
+            "promptMs": 29416.459
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3e5162e6399c7d03ecc7007efd21d06c04cf2843",
+      "paperId": "1911.11025",
+      "question": "Do the authors report only on English data?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the authors report only on English data. They explicitly state: 'We limit the streaming to English as our text analysis models are trained on English language corpora.'",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "We collect tweets from Twitter's real-time streaming API. The stream listener uses the open-source Python library Tweepy BIBREF8. The listener analyses tweets in real-time by firing an asynchronous tweet analysis and storage function for each English tweet mentioning one or more candidate usernames of interest. We limit the streaming to English as our text analysis models are trained on English language corpora. We do not track or store retweets to avoid biasing the analysis by counting the same content multiple times. Twitter data is collected and used in accordance with the acceptable terms of use BIBREF9."
+      ],
+      "quotes": [
+        {
+          "quote": "We limit the streaming to English as our text analysis models are trained on English language corpora.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 70096,
+      "actions": [
+        "search {\"query\":\"English data only authors report\"}",
+        "read {\"docId\":\"qasper-1911-11025#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the authors report only on English data. They explicitly state: 'We limit the streaming to English as our text analysi"
+      ],
+      "replies": [
+        {
+          "input": "edb0139b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"English data only authors report\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8546.942
+          }
+        },
+        {
+          "input": "71983b31",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-11025#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 448,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15146.496
+          }
+        },
+        {
+          "input": "000d6ad3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the authors report only on English data. They explicitly state: 'We limit the streaming to English as our text analysis models are trained on English language corpora.'\",\"evidence\":[{\"docId\":\"qasper-1911-11025#3\",\"quote\":\"We limit the streaming to English as our text analysis models are trained on English language corpora.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 866,
+            "completionTokens": 96,
+            "cachedTokens": 0,
+            "promptMs": 25848.183
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "77a331d4d909d92fab9552b429adde5379b2ae69",
+      "paperId": "1706.02222",
+      "question": "How significant is the performance compared to LSTM model?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The proposed models (GRURNTN and LSTMRNTN) significantly improved their performance compared to the baseline models (GRURNN and LSTMRNN) on word-level and character-level language modeling tasks.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The proposed models (GRURNTN and LSTMRNTN) significantly improved their performance compared to the baseline models (GRURNN and LSTMRNN) on word-level and character-level language modeling tasks.",
+      "evidence": [
+        "Recurrent Neural Networks (RNNs), which are a powerful scheme for modeling temporal and sequential data need to capture long-term dependencies on datasets and represent them in hidden layers with a powerful model to capture more information from inputs. For modeling long-term dependencies in a dataset, the gating mechanism concept can help RNNs remember and forget previous information. Representing the hidden layers of an RNN with more expressive operations (i.e., tensor products) helps it learn a more complex relationship between the current input and the previous hidden layer information. These ideas can generally improve RNN performances. In this paper, we proposed a novel RNN architecture that combine the concepts of gating mechanism and the tensor product into a single model. By combining these two concepts into a single RNN, our proposed models learn long-term dependencies by modeling with gating units and obtain more expressive and direct interaction between input and hidden layers using a tensor product on 3-dimensional array (tensor) weight parameters. We use Long Short Term Memory (LSTM) RNN and Gated Recurrent Unit (GRU) RNN and combine them with a tensor product inside their formulations. Our proposed RNNs, which are called a Long-Short Term Memory Recurrent Neural Tensor Network (LSTMRNTN) and Gated Recurrent Unit Recurrent Neural Tensor Network (GRURNTN), are made by combining the LSTM and GRU RNN models with the tensor product. We conducted experiments with our proposed models on word-level and character-level language modeling tasks and revealed that our proposed models significantly improved their performance compared to our baseline models."
+      ],
+      "quotes": [
+        {
+          "quote": "We conducted experiments with our proposed models on word-level and character-level language modeling tasks and revealed that our proposed models significantly improved their performance compared to our baseline models.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2727272727272727,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 153548,
+      "actions": [
+        "search {\"query\":\"performance compared to LSTM model\"}",
+        "read {\"docId\":\"qasper-1706-02222#18\"}",
+        "read {\"docId\":\"qasper-1706-02222#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The proposed models (GRURNTN and LSTMRNTN) significantly improved their performance compared to the baseline models (GRURNN"
+      ],
+      "replies": [
+        {
+          "input": "795808cb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"performance compared to LSTM model\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8056.304
+          }
+        },
+        {
+          "input": "8407230d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1706-02222#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 507,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15432.273
+          }
+        },
+        {
+          "input": "c2f0a21c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1706-02222#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1041,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 34085.384
+          }
+        },
+        {
+          "input": "5e6ef6ac",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The proposed models (GRURNTN and LSTMRNTN) significantly improved their performance compared to the baseline models (GRURNN and LSTMRNN) on word-level and character-level language modeling tasks.\",\"evidence\":[{\"docId\":\"qasper-1706-02222#1\",\"quote\":\"We conducted experiments with our proposed models on word-level and character-level language modeling tasks and revealed that our proposed models significantly improved their performance compared to our baseline models.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1454,
+            "completionTokens": 119,
+            "cachedTokens": 0,
+            "promptMs": 44341.152
+          }
+        },
+        {
+          "input": "113d155f",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12415.335
+          }
+        },
+        {
+          "input": "ddf3ba21",
+          "output": "{\"answer\":\"significantly improved\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 280,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 8851.856
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "bd191d95806cee4cf80295e9ce1cd227aba100ab",
+      "paperId": "1912.07076",
+      "question": "What was the new Finnish model trained on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The new Finnish model (FinBERT) was trained on pretraining material that included informal Finnish from online discussions, in addition to formal Finnish resembling Wikipedia texts. This contrasts with multilingual models like M-BERT which were trained on Wikipedia texts only.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The new Finnish model (FinBERT) was trained on pretraining material that included informal Finnish from online discussions, in addition to formal Finnish resembling Wikipedia texts. This contrasts with multilingual models like M-BERT which were trained on Wikipedia texts only.",
+      "evidence": [
+        "These contrasting results for the news and discussion corpora may be explained in part by domain mismatch: while the news texts are written in formal Finnish resembling the Wikipedia texts included as pretraining data for all BERT models as well as the FastText word vectors, only FinBERT pretraining material included informal Finnish from online discussions. This suggests that in pretraining BERT models care should be taken to assure that not only the targeted language but also the targeted text domains are sufficiently represented in the data."
+      ],
+      "quotes": [
+        {
+          "quote": "only FinBERT pretraining material included informal Finnish from online discussions.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.0784313725490196,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 73259,
+      "actions": [
+        "search {\"query\":\"Finnish model trained on\"}",
+        "read {\"docId\":\"qasper-1912-07076#21\"}",
+        "final_answer {\"found\":true,\"answer\":\"The new Finnish model (FinBERT) was trained on pretraining material that included informal Finnish from online discussions,"
+      ],
+      "replies": [
+        {
+          "input": "fa0e5dc4",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Finnish model trained on\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 7815.979
+          }
+        },
+        {
+          "input": "1cb22365",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1912-07076#21\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 474,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15490.953
+          }
+        },
+        {
+          "input": "ea0a39e5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The new Finnish model (FinBERT) was trained on pretraining material that included informal Finnish from online discussions, in addition to formal Finnish resembling Wikipedia texts. This contrasts with multilingual models like M-BERT which were trained on Wikipedia texts only.\",\"evidence\":[{\"docId\":\"qasper-1912-07076#21\",\"quote\":\"only FinBERT pretraining material included informal Finnish from online discussions.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 859,
+            "completionTokens": 105,
+            "cachedTokens": 0,
+            "promptMs": 27913.771
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "fe52b093735bb456d7e699aa9a2b806d2b498ba0",
+      "paperId": "1905.00840",
+      "question": "What are the state-of-the-art systems?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The provided documents do not contain the names of the specific state-of-the-art systems. They only state that KALM and KALM-QA achieve superior accuracy compared to 'the state-of-the-art systems' without listing what those systems are.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 254332,
+      "actions": [
+        "search {\"query\":\"state-of-the-art systems\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The state-of-the-art systems are not explicitly named in the provided documents. The documents only state that K",
+        "read {\"docId\":\"qasper-1905-00840#1\"}",
+        "read {\"docId\":\"qasper-1905-00840#4\"}",
+        "read {\"docId\":\"qasper-1905-00840#10\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain the names of the specific state-of-the-art systems. They only state that KALM and KA"
+      ],
+      "replies": [
+        {
+          "input": "227db940",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state-of-the-art systems\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 7391.455
+          }
+        },
+        {
+          "input": "5425633d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state-of-the-art systems are not explicitly named in the provided documents. The documents only state that KALM and KALM-QA achieve superior accuracy compared to the state-of-the-art systems.\",\"evidence\":[{\"docId\":\"qasper-1905-00840#10\",\"quote\":\"Experimental results show that both KALM and KALM-QA achieve superior accuracy as compared to the state-of-the-art systems.\"},{\"docId\":\"qasper-1905-00840#4\",\"quote\":\"Experiment results show that KALM achieves superior accuracy in knowledge authoring and question answering as compared to the state-of-the-art systems.\"},{\"docId\":\"qasper-1905-00840#1\",\"quote\":\"The experimental results show that KALM achieved superior accuracy in knowledge authoring and question answering as compared to the state-of-the-art systems.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 471,
+            "completionTokens": 211,
+            "cachedTokens": 0,
+            "promptMs": 16593.504
+          }
+        },
+        {
+          "input": "697b6d4b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00840#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 777,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 26389.549
+          }
+        },
+        {
+          "input": "1a7e1e68",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00840#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1116,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 38540.835
+          }
+        },
+        {
+          "input": "f7c83c9e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00840#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1434,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 51147.372
+          }
+        },
+        {
+          "input": "667126a0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain the names of the specific state-of-the-art systems. They only state that KALM and KALM-QA achieve superior accuracy compared to 'the state-of-the-art systems' without listing what those systems are.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1617,
+            "completionTokens": 70,
+            "cachedTokens": 0,
+            "promptMs": 56188.187
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d211a37830c59aeab4970fdb2e03d9b7368b421c",
+      "paperId": "1805.04558",
+      "question": "what surface-form features were used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The surface-form features used include: INLINEFORM0 -grams (word INLINEFORM1 -grams, non-contiguous word INLINEFORM3 -grams, character INLINEFORM5 -grams, unigram stems with Porter stemming), general-domain word embeddings (word2vec, ConceptNet 5.5), general-domain word clusters (Brown clustering), negation features, Twitter-specific features (uppercase tokens, hashtags, emoticons, elongated words), punctuation features, and domain-specific features based on a medication list from RxNorm.",
+      "found": true,
+      "status": "unverified",
+      "submitted": "The surface-form features used include: INLINEFORM0 -grams (word INLINEFORM1 -grams, non-contiguous word INLINEFORM3 -grams, character INLINEFORM5 -grams, unigram stems with Porter stemming), general-domain word embeddings (word2vec, ConceptNet 5.5), general-domain word clusters (Brown clustering), negation features, Twitter-specific features (uppercase tokens, hashtags, emoticons, elongated words), punctuation features, and domain-specific features based on a medication list from RxNorm.",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "The following surface-form features were used:\n\nINLINEFORMFORM0 -grams: word INLINEFORM1 -grams (contiguous sequences of INLINEFORM2 tokens), non-contiguous word INLINEFORM3 -grams ( INLINEFORM4 -grams with one token replaced by *), character INLINEFORM5 -grams (contiguous sequences of INLINEFORM6 characters), unigram stems obtained with the Porter stemming algorithm;\n\nGeneral-domain word embeddings:\n\ndense word representations generated with word2vec on ten million English-language tweets, summed over all tokens in the tweet,\n\nword embeddings distributed as part of ConceptNet 5.5 BIBREF15 , summed over all tokens in the tweet;\n\nGeneral-domain word clusters: presence of tokens from the word clusters generated with the Brown clustering algorithm on 56 million English-language tweets; BIBREF11\n\nNegation: presence of simple negators (e.g., not, never); negation also affects the INLINEFORM0 -gram features—a term INLINEFORM1 becomes INLINEFORM2 if it occurs after a negator and before a punctuation mark;\n\nTwitter-specific features: the number of tokens with all characters in upper case, the number of hashtags, presence of positive and negative emoticons, whether the last token is a positive or negative emoticon, the number of elongated words (e.g., soooo);\n\nPunctuation: presence of exclamation and question marks, whether the last token contains an exclamation or question mark.",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.36923076923076925,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 195804,
+      "actions": [
+        "search {\"query\":\"surface-form features used\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The document does not specify the exact surface-form features used, only that 'a variety of surface-form feature",
+        "read {\"docId\":\"qasper-1805-04558#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The surface-form features used include: INLINEFORM0 -grams (word INLINEFORM1 -grams, non-contiguous word INLINEFORM3 -grams"
+      ],
+      "replies": [
+        {
+          "input": "a9cd2915",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"surface-form features used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8728.222
+          }
+        },
+        {
+          "input": "a260637b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document does not specify the exact surface-form features used, only that 'a variety of surface-form features' were used.\",\"evidence\":[{\"docId\":\"qasper-1805-04558#1\",\"quote\":\"For both tasks, we trained Support Vector Machine classifiers using a variety of surface-form, sentiment, and domain-specific features.\"},{\"docId\":\"qasper-1805-04558#4\",\"quote\":\"For both tasks, we trained Support Vector Machine classifiers using a variety of surface-form, sentiment, and domain-specific features.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 490,
+            "completionTokens": 137,
+            "cachedTokens": 0,
+            "promptMs": 17007.516
+          }
+        },
+        {
+          "input": "86331c9a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-04558#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 706,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 24526.886
+          }
+        },
+        {
+          "input": "81a755c9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The surface-form features used include: INLINEFORM0 -grams (word INLINEFORM1 -grams, non-contiguous word INLINEFORM3 -grams, character INLINEFORM5 -grams, unigram stems with Porter stemming), general-domain word embeddings (word2vec, ConceptNet 5.5), general-domain word clusters (Brown clustering), negation features, Twitter-specific features (uppercase tokens, hashtags, emoticons, elongated words), punctuation features, and domain-specific features based on a medication list from RxNorm.\",\"evidence\":[{\"docId\":\"qasper-1805-04558#10\",\"quote\":\"The following surface-form features were used:\\n\\nINLINEFORMFORM0 -grams: word INLINEFORM1 -grams (contiguous sequences of INLINEFORM2 tokens), non-contiguous word INLINEFORM3 -grams ( INLINEFORM4 -grams with one token replaced by *), character INLINEFORM5 -grams (contiguous sequences of INLINEFORM6 characters), unigram stems obtained with the Porter stemming algorithm;\\n\\nGeneral-domain word embeddings:\\n\\ndense word representations generated with word2vec on ten million English-language tweets, summed over all tokens in the tweet,\\n\\nword embeddings distributed as part of ConceptNet 5.5 BIBREF15 , summed over all tokens in the tweet;\\n\\nGeneral-domain word clusters: presence of tokens from the word clusters generated with the Brown clustering algorithm on 56 million English-language tweets; BIBREF11\\n\\nNegation: presence of simple negators (e.g., not, never); negation also affects the INLINEFORM0 -gram features—a term INLINEFORM1 becomes INLINEFORM2 if it occurs after a negator and before a punctuation mark;\\n\\nTwitter-specific features: the number of tokens with all characters in upper case, the number of hashtags, presence of positive and negative emoticons, whether the last token is a positive or negative emoticon, the number of elongated words (e.g., soooo);\\n\\nPunctuation: presence of exclamation and question marks, whether the last token contains an exclamation or question mark.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1180,
+            "completionTokens": 453,
+            "cachedTokens": 0,
+            "promptMs": 39986.384
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "de4e949c6917ff6933f5fa2a3062ba703aba014c",
+      "paperId": "1909.08250",
+      "question": "What are two use cases that demonstrate capability of created system?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "1. Generating natural language descriptions for computational results (atoms in a logical language) for non-expert users who are not proficient in computer programming or logical representation.\n2. Addressing the challenge of creating an abstract Wikipedia.",
+      "found": true,
+      "status": "verified",
+      "submitted": "1. Generating natural language descriptions for computational results (atoms in a logical language) for non-expert users who are not proficient in computer programming or logical representation.\n2. Addressing the challenge of creating an abstract Wikipedia.",
+      "evidence": [
+        "Motivated by the difficulty in presenting computational results, especially when the results are a collection of atoms in a logical language, to users, who are not proficient in computer programming and/or the logical representation of the results, we propose a system for automatic generation of natural language descriptions for applications targeting mainstream users. Differently from many earlier systems with the same aim, the proposed system does not employ templates for the generation task. It assumes that there exist some natural language sentences in the application domain and uses this repository for the natural language description. It does not require, however, a large corpus as it is often required in machine learning approaches. The systems consist of two main components. The first one aims at analyzing the sentences and constructs a Grammatical Framework (GF) for given sentences and is implemented using the Stanford parser and an answer set program. The second component is for sentence construction and relies on GF Library. The paper includes two use cases to demostrate the capability of the system. As the sentence construction is done via GF, the paper includes a use case evaluation showing that the proposed system could also be utilized in addressing a challenge to create an abstract Wikipedia, which is recently discussed in the BlueSky session of the 2018 International Semantic Web Conference."
+      ],
+      "quotes": [
+        {
+          "quote": "The paper includes two use cases to demostrate the capability of the system. As the sentence construction is done via GF, the paper includes a use case evaluation showing that the proposed system could also be utilized in addressing a challenge to create an abstract Wikipedia, which is recently discussed in the BlueSky session of the 2018 International Semantic Web Conference.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.27272727272727276,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 88219,
+      "actions": [
+        "search {\"query\":\"use cases capability created system\"}",
+        "read {\"docId\":\"qasper-1909-08250#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"1. Generating natural language descriptions for computational results (atoms in a logical language) for non-expert users wh"
+      ],
+      "replies": [
+        {
+          "input": "71bdd5ab",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"use cases capability created system\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 9020.903
+          }
+        },
+        {
+          "input": "28493219",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-08250#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 462,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17825.681
+          }
+        },
+        {
+          "input": "80b2831a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"1. Generating natural language descriptions for computational results (atoms in a logical language) for non-expert users who are not proficient in computer programming or logical representation.\\n2. Addressing the challenge of creating an abstract Wikipedia.\",\"evidence\":[{\"docId\":\"qasper-1909-08250#1\",\"quote\":\"The paper includes two use cases to demostrate the capability of the system. As the sentence construction is done via GF, the paper includes a use case evaluation showing that the proposed system could also be utilized in addressing a challenge to create an abstract Wikipedia, which is recently discussed in the BlueSky session of the 2018 International Semantic Web Conference.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 808,
+            "completionTokens": 159,
+            "cachedTokens": 0,
+            "promptMs": 28274.938
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "991ea04072b3412928be5e6e903cfa54eeac3951",
+      "paperId": "1808.10006",
+      "question": "Why does wider beam search hurt NMT?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "In neural machine translation (NMT), increasing the beam size in beam search has been shown to degrade performance, even though a wider beam should in principle help translation. This phenomenon is referred to as the 'beam problem' and is argued to be closely related to and rooted in 'label bias'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "In neural machine translation (NMT), increasing the beam size in beam search has been shown to degrade performance, even though a wider beam should in principle help translation. This phenomenon is referred to as the 'beam problem' and is argued to be closely related to and rooted in 'label bias'.",
+      "evidence": [
+        "First, machine translation systems rely on heuristics to search through the intractably large space of possible translations. Most commonly, beam search is used during the decoding process. Traditional statistical machine translation systems often rely on large beams to find good translations. However, in neural machine translation, increasing the beam size has been shown to degrade performance. This is the last of the six challenges identified by BIBREF0 ."
+      ],
+      "quotes": [
+        {
+          "quote": "However, in neural machine translation, increasing the beam size has been shown to degrade performance.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2191780821917808,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 76545,
+      "actions": [
+        "search {\"query\":\"wider beam search hurt NMT\"}",
+        "read {\"docId\":\"qasper-1808-10006#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"In neural machine translation (NMT), increasing the beam size in beam search has been shown to degrade performance, even th"
+      ],
+      "replies": [
+        {
+          "input": "309fc139",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"wider beam search hurt NMT\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 7826.397
+          }
+        },
+        {
+          "input": "e6e6c27a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1808-10006#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 447,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15189.678
+          }
+        },
+        {
+          "input": "29d6c727",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"In neural machine translation (NMT), increasing the beam size in beam search has been shown to degrade performance, even though a wider beam should in principle help translation. This phenomenon is referred to as the 'beam problem' and is argued to be closely related to and rooted in 'label bias'.\",\"evidence\":[{\"docId\":\"qasper-1808-10006#1\",\"quote\":\"However, in neural machine translation, increasing the beam size has been shown to degrade performance.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 783,
+            "completionTokens": 121,
+            "cachedTokens": 0,
+            "promptMs": 27565.486
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "cd82bdaa0c94330f8cccfb1c59b4e6761a5a4f4d",
+      "paperId": "1911.01214",
+      "question": "what crowdsourcing platform did they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Snopes",
+      "found": true,
+      "status": "verified",
+      "submitted": "Snopes",
+      "evidence": [
+        "Snopes is a large-scale fact-checking platform that employs human fact-checkers to validate claims. A simple fact-checking instance from the Snopes website is shown in Figure FIGREF14. At the top of the page, the claim and the verdict (rating) are given. The fact-checkers additionally provide a resolution (origin), which backs up the verdict. Evidence in the resolution, which we call evidence text snippets (ETSs), is marked with a yellow bar. As additional validation support, Snopes fact-checkers provide URLs for original documents (ODCs) from which the ETSs have been extracted or which provide additional information."
+      ],
+      "quotes": [
+        {
+          "quote": "Snopes is a large-scale fact-checking platform that employs human fact-checkers to validate claims.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 116456,
+      "actions": [
+        "search {\"query\":\"crowdsourcing platform\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Snopes\",\"evidence\":[{\"docId\":\"qasper-1911-01214#9\",\"quote\":\"Snopes is a large-scale fact-checking platform that ",
+        "read {\"docId\":\"qasper-1911-01214#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"Snopes\",\"evidence\":[{\"docId\":\"qasper-1911-01214#9\",\"quote\":\"Snopes is a large-scale fact-checking platform that employs hum"
+      ],
+      "replies": [
+        {
+          "input": "42b934f0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"crowdsourcing platform\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8235.294
+          }
+        },
+        {
+          "input": "45899767",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Snopes\",\"evidence\":[{\"docId\":\"qasper-1911-01214#9\",\"quote\":\"Snopes is a large-scale fact-checking platform that employs human fact-checkers to validate claims.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 396,
+            "completionTokens": 65,
+            "cachedTokens": 0,
+            "promptMs": 13435.181
+          }
+        },
+        {
+          "input": "9a01afec",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-01214#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 524,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19549.637
+          }
+        },
+        {
+          "input": "339d492c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Snopes\",\"evidence\":[{\"docId\":\"qasper-1911-01214#9\",\"quote\":\"Snopes is a large-scale fact-checking platform that employs human fact-checkers to validate claims.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 954,
+            "completionTokens": 64,
+            "cachedTokens": 0,
+            "promptMs": 35247.385
+          }
+        },
+        {
+          "input": "f445b720",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 323,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11715.99
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "45aab23790161cbc55f78e16fdf5678a3f5b4b92",
+      "paperId": "1610.06510",
+      "question": "Which other units of text do they experiment with (apart from BPE and ortographic syllables)?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The document mentions that BPE units may represent linguistic units such as syllables, morphemes, and affixes. It also notes that BPE can be applied to text in any writing system, unlike orthographic syllables which are limited to writing systems representing vowels (alphabets and abugidas).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The document mentions that BPE units may represent linguistic units such as syllables, morphemes, and affixes. It also notes that BPE can be applied to text in any writing system, unlike orthographic syllables which are limited to writing systems representing vowels (alphabets and abugidas).",
+      "evidence": [
+        "Both OS and BPE units are variable length units which provide longer and more relevant context for translation compared to character n-grams. In contrast to orthographic syllables, the BPE units are highly frequent character sequences reflecting the underlying statistical properties of the text. Some of the character sequences discovered by the BPE algorithm may be different linguistic units like syllables, morphemes and affixes. Moreover, BPE can be applied to text in any writing system."
+      ],
+      "quotes": [
+        {
+          "quote": "Some of the character sequences discovered by the BPE algorithm may be different linguistic units like syllables, morphemes and affixes.",
+          "verified": true
+        },
+        {
+          "quote": "Moreover, BPE can be applied to text in any writing system.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 96195,
+      "actions": [
+        "search {\"query\":\"units of text experiment BPE ortographic syllables\"}",
+        "read {\"docId\":\"qasper-1610-06510#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"The document mentions that BPE units may represent linguistic units such as syllables, morphemes, and affixes. It also note"
+      ],
+      "replies": [
+        {
+          "input": "1604a0bc",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"units of text experiment BPE ortographic syllables\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 250,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 9475.597
+          }
+        },
+        {
+          "input": "6a769caa",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-06510#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 515,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17996.561
+          }
+        },
+        {
+          "input": "7a136180",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document mentions that BPE units may represent linguistic units such as syllables, morphemes, and affixes. It also notes that BPE can be applied to text in any writing system, unlike orthographic syllables which are limited to writing systems representing vowels (alphabets and abugidas).\",\"evidence\":[{\"docId\":\"qasper-1610-06510#6\",\"quote\":\"Some of the character sequences discovered by the BPE algorithm may be different linguistic units like syllables, morphemes and affixes.\"},{\"docId\":\"qasper-1610-06510#6\",\"quote\":\"Moreover, BPE can be applied to text in any writing system.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 952,
+            "completionTokens": 169,
+            "cachedTokens": 0,
+            "promptMs": 33704.004
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d2d9c7177728987d9e8b0c44549bbe03c8c00ef2",
+      "paperId": "1906.05685",
+      "question": "What evaluation metrics did they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not contain specific evaluation metrics used in the paper. They mention that results were presented quantitatively and qualitatively, and that Google Translate was tested to determine its performance, but they do not list the specific metrics (e.g., BLEU, TER, etc.).",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 325432,
+      "actions": [
+        "search {\"query\":\"evaluation metrics\"}",
+        "search {\"query\":\"evaluation metrics used\"}",
+        "read {\"docId\":\"qasper-1906-05685#5\"}",
+        "search {\"query\":\"evaluation metrics neural machine translation african languages\"}",
+        "read {\"docId\":\"qasper-1906-05685#2\"}",
+        "search {\"query\":\"evaluation metrics used in this paper\"}",
+        "read {\"docId\":\"qasper-1906-05685#14\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain specific evaluation metrics used in the paper. They mention that results were presented quant"
+      ],
+      "replies": [
+        {
+          "input": "2b321393",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 8404.448
+          }
+        },
+        {
+          "input": "238686bc",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 273,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9810.584
+          }
+        },
+        {
+          "input": "ff30c5be",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-05685#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 477,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16757.863
+          }
+        },
+        {
+          "input": "b3b3bfb9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics neural machine translation african languages\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 871,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 29729.615
+          }
+        },
+        {
+          "input": "be114c6a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-05685#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1128,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 41240.206
+          }
+        },
+        {
+          "input": "d1bef27d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics used in this paper\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1495,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 52044.713
+          }
+        },
+        {
+          "input": "78681e7b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-05685#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1705,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 59701.589
+          }
+        },
+        {
+          "input": "218619ad",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain specific evaluation metrics used in the paper. They mention that results were presented quantitatively and qualitatively, and that Google Translate was tested to determine its performance, but they do not list the specific metrics (e.g., BLEU, TER, etc.).\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2074,
+            "completionTokens": 76,
+            "cachedTokens": 0,
+            "promptMs": 72326.135
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8cf5abf0126f19253930478b02f0839af28e4093",
+      "paperId": "1805.04558",
+      "question": "what are the sentiment features used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The sentiment features used were generated using scores from the following lexicons: Hu and Liu Lexicon, Norms of Valence/Arousal/Dominance, labMT, and NRC Emoticon Lexicon. For each lexicon and tweet, the following features were calculated: the number of tokens with a score, the total score, the maximal score, and the score of the last token in the tweet.",
+      "found": true,
+      "status": "unverified",
+      "submitted": "The sentiment features used were generated using scores from the following lexicons: Hu and Liu Lexicon, Norms of Valence/Arousal/Dominance, labMT, and NRC Emoticon Lexicon. For each lexicon and tweet, the following features were calculated: the number of tokens with a score, the total score, the maximal score, and the score of the last token in the tweet.",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "We generated features using the sentiment scores provided in the following lexicons: Hu and Liu Lexicon BIBREF17 , Norms of Valence, Arousal, and Dominance BIBREF18 , labMT BIBREF19 , and NRC Emoticon Lexicon BIBREF20 . The following set of features were calculated separately for each tweet and each lexicon: the number of tokens with INLINEFORM0 ; the total score = INLINEFORM0 ; the maximal score = INLINEFORM0 ; the score of the last token in the tweet.",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.6233766233766233,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 148315,
+      "actions": [
+        "search {\"query\":\"sentiment features used\"}",
+        "read {\"docId\":\"qasper-1805-04558#9\"}",
+        "read {\"docId\":\"qasper-1805-04558#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"The sentiment features used were generated using scores from the following lexicons: Hu and Liu Lexicon, Norms of Valence/A"
+      ],
+      "replies": [
+        {
+          "input": "53f85978",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"sentiment features used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8491.128
+          }
+        },
+        {
+          "input": "b957e318",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-04558#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 521,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18868.713
+          }
+        },
+        {
+          "input": "fdad1c1a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-04558#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 929,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 31780.952
+          }
+        },
+        {
+          "input": "b2f5a26b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The sentiment features used were generated using scores from the following lexicons: Hu and Liu Lexicon, Norms of Valence/Arousal/Dominance, labMT, and NRC Emoticon Lexicon. For each lexicon and tweet, the following features were calculated: the number of tokens with a score, the total score, the maximal score, and the score of the last token in the tweet.\",\"evidence\":[{\"docId\":\"qasper-1805-04558#12\",\"quote\":\"We generated features using the sentiment scores provided in the following lexicons: Hu and Liu Lexicon BIBREF17 , Norms of Valence, Arousal, and Dominance BIBREF18 , labMT BIBREF19 , and NRC Emoticon Lexicon BIBREF20 . The following set of features were calculated separately for each tweet and each lexicon: the number of tokens with INLINEFORM0 ; the total score = INLINEFORM0 ; the maximal score = INLINEFORM0 ; the score of the last token in the tweet.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1343,
+            "completionTokens": 241,
+            "cachedTokens": 0,
+            "promptMs": 41619.889
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "5f6c1513cbda9ae711bc38df08fe72e3d3028af2",
+      "paperId": "1802.06053",
+      "question": "What low resource languages are considered?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not specify which low resource languages are considered. They only mention 'a real low-resource language scenario' and 'artificial examples' without naming specific languages.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 91757,
+      "actions": [
+        "search {\"query\":\"low resource languages considered\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The documents do not specify which low resource languages are considered. They only mention 'a very low resourc",
+        "read {\"docId\":\"qasper-1802-06053#1\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify which low resource languages are considered. They only mention 'a real low-resource language "
+      ],
+      "replies": [
+        {
+          "input": "249fe557",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"low resource languages considered\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7484.313
+          }
+        },
+        {
+          "input": "d5199ab7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which low resource languages are considered. They only mention 'a very low resource language' in the titles and snippets without naming specific languages.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 478,
+            "completionTokens": 52,
+            "cachedTokens": 0,
+            "promptMs": 16020.88
+          }
+        },
+        {
+          "input": "ca587098",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 574,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19918.561
+          }
+        },
+        {
+          "input": "cd755263",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which low resource languages are considered. They only mention 'a real low-resource language scenario' and 'artificial examples' without naming specific languages.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 818,
+            "completionTokens": 54,
+            "cachedTokens": 0,
+            "promptMs": 27179.463
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "649e77ac2ecce42ab2efa821882675b5a0c993cb",
+      "paperId": "1606.02601",
+      "question": "What languages do they apply the model to?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The model is applied to English, but the authors state it is language-agnostic and easy to port across different languages, expecting it to perform even better for languages with richer morphology than English, such as Turkish and German.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The model is applied to English, but the authors state it is language-agnostic and easy to port across different languages, expecting it to perform even better for languages with richer morphology than English, such as Turkish and German.",
+      "evidence": [
+        "We only report results for English. However, English is a morphologically impoverished language, with little inflection and relatively few productive patterns of derivation. Our morphology test set reflects this, with over half the words consisting of a simple morpheme, and over 90% having at most 2 morphemes.",
+        "This is unfortunate for our model, as it performs better on words with richer morphology. It gives consistently more accurate morphological analyses for these words compared to standard baselines, and matches word-level models for semantic similarity on rare words with rich morphology. In addition, it seems to learn morphosyntactic features to help solve the syntactic analogy task. Most of all, it is language-agnostic, and easy to port across different languages. We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German."
+      ],
+      "quotes": [
+        {
+          "quote": "We only report results for English.",
+          "verified": true
+        },
+        {
+          "quote": "Most of all, it is language-agnostic, and easy to port across different languages.",
+          "verified": true
+        },
+        {
+          "quote": "We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.05405405405405406,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 110082,
+      "actions": [
+        "search {\"query\":\"languages model apply\"}",
+        "read {\"docId\":\"qasper-1606-02601#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"The model is applied to English, but the authors state it is language-agnostic and easy to port across different languages,"
+      ],
+      "replies": [
+        {
+          "input": "5e36874b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"languages model apply\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8481.708
+          }
+        },
+        {
+          "input": "e2ea1dfe",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1606-02601#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16084.604
+          }
+        },
+        {
+          "input": "76de65d2",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model is applied to English, but the authors state it is language-agnostic and easy to port across different languages, expecting it to perform even better for languages with richer morphology than English, such as Turkish and German.\",\"evidence\":[{\"docId\":\"qasper-1606-02601#16\",\"quote\":\"We only report results for English.\"},{\"docId\":\"qasper-1606-02601#16\",\"quote\":\"Most of all, it is language-agnostic, and easy to port across different languages.\"},{\"docId\":\"qasper-1606-02601#16\",\"quote\":\"We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 867,
+            "completionTokens": 183,
+            "cachedTokens": 0,
+            "promptMs": 29563.183
+          }
+        },
+        {
+          "input": "ea0ad4de",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 606,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 20171.384
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "919681faa9731057b3fae5052b7da598abd3e04b",
+      "paperId": "2004.04498",
+      "question": "What metrics are used to measure bias reduction?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The metrics used to measure bias reduction in the WinoMT challenge set are: Accuracy (percentage of hypotheses with the correctly gendered primary entity), ΔG (difference in F1 score between sentences with masculine entities and those with feminine entities), and ΔS (difference in accuracy between sentences with pro-stereotypical and anti-stereotypical entities).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The metrics used to measure bias reduction in the WinoMT challenge set are: Accuracy (percentage of hypotheses with the correctly gendered primary entity), ΔG (difference in F1 score between sentences with masculine entities and those with feminine entities), and ΔS (difference in accuracy between sentences with pro-stereotypical and anti-stereotypical entities).",
+      "evidence": [
+        "WinoMT evaluation extracts the grammatical gender of the primary entity from each translation hypothesis by automatic word alignment followed by morphological analysis. WinoMT then compares the translated primary entity with the gold gender, with the objective being a correctly gendered translation. The authors emphasise the following metrics over the challenge set:",
+        "Accuracy – percentage of hypotheses with the correctly gendered primary entity.",
+        "$\\mathbf {\\Delta G}$ – difference in $F_1$ score between the set of sentences with masculine entities and the set with feminine entities.",
+        "$\\mathbf {\\Delta S}$ – difference in accuracy between the set of sentences with pro-stereotypical (`pro') entities and those with anti-stereotypical (`anti') entities, as determined by BIBREF5 using US labour statistics. For example, the `pro' set contains male doctors and female nurses, while `anti' contains female doctors and male nurses."
+      ],
+      "quotes": [
+        {
+          "quote": "The authors emphasise the following metrics over the challenge set:\n\nAccuracy – percentage of hypotheses with the correctly gendered primary entity.\n\n$\\\\mathbf {\\\\Delta G}$ – difference in $F_1$ score between the set of sentences with masculine entities and the set with feminine entities.\n\n$\\\\mathbf {\\\\Delta S}$ – difference in accuracy between the set of sentences with pro-stereotypical (`pro') entities and those with anti-stereotypical (`anti') entities, as determined by BIBREF5 using US labour statistics.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.6136363636363638,
+      "answerType": "extractive",
+      "evidenceF1": 0.8571428571428571,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 124092,
+      "actions": [
+        "search {\"query\":\"metrics bias reduction\"}",
+        "read {\"docId\":\"qasper-2004-04498#7\"}",
+        "final_answer {\"found\":true,\"answer\":\"The metrics used to measure bias reduction in the WinoMT challenge set are: Accuracy (percentage of hypotheses with the cor"
+      ],
+      "replies": [
+        {
+          "input": "31172359",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"metrics bias reduction\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8318.641
+          }
+        },
+        {
+          "input": "50783be2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-04498#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 450,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14818.137
+          }
+        },
+        {
+          "input": "d9cd8cc9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The metrics used to measure bias reduction in the WinoMT challenge set are: Accuracy (percentage of hypotheses with the correctly gendered primary entity), ΔG (difference in F1 score between sentences with masculine entities and those with feminine entities), and ΔS (difference in accuracy between sentences with pro-stereotypical and anti-stereotypical entities).\",\"evidence\":[{\"docId\":\"qasper-2004-04498#7\",\"quote\":\"The authors emphasise the following metrics over the challenge set:\\n\\nAccuracy – percentage of hypotheses with the correctly gendered primary entity.\\n\\n$\\\\\\\\mathbf {\\\\\\\\Delta G}$ – difference in $F_1$ score between the set of sentences with masculine entities and the set with feminine entities.\\n\\n$\\\\\\\\mathbf {\\\\\\\\Delta S}$ – difference in accuracy between the set of sentences with pro-stereotypical (`pro') entities and those with anti-stereotypical (`anti') entities, as determined by BIBREF5 using US labour statistics.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 880,
+            "completionTokens": 226,
+            "cachedTokens": 0,
+            "promptMs": 29096.094
+          }
+        },
+        {
+          "input": "239a66ff",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 473,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14769.746
+          }
+        },
+        {
+          "input": "85662e5f",
+          "output": "{\"answer\":\"Accuracy, \\u0394G, \\u0394S\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 346,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 11371.641
+          }
+        }
+      ]
+    }
+  ]
+}
