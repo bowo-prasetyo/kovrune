@@ -1,0 +1,1603 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T11:15:03.090Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c6-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 31.3,
+    "decodeTokensPerSecond": 6.2,
+    "maxResearchTaskMinutes": 12.9,
+    "minutesPerSource": 3.1
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.25,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 8,
+        "mean": 0.269
+      },
+      "abstractive": {
+        "questions": 6,
+        "mean": 0.1
+      },
+      "boolean": {
+        "questions": 1,
+        "mean": 1
+      },
+      "none": {
+        "questions": 0,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.358,
+    "kovrune": {
+      "scored": 14,
+      "passed": 5,
+      "successRate": 0.357,
+      "successInterval": [
+        0.163,
+        0.612
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 8,
+      "wrong": 4,
+      "rate": 0.5,
+      "interval": [
+        0.215,
+        0.785
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 8,
+        "mean": 0.325
+      },
+      "unlabelled": {
+        "questions": 7,
+        "mean": 0.164
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "e8fa4303b36a47a5c87f862458442941bbdff7d9",
+      "paperId": "1910.03355",
+      "question": "What machine learning techniques are used in the model architecture?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The model architecture uses an encoder-decoder structure featuring recurrent networks, convolutional networks, and attention mechanisms. Model parameters are estimated using stochastic gradient descent, and decoding uses beam search.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The model architecture uses an encoder-decoder structure featuring recurrent networks, convolutional networks, and attention mechanisms. Model parameters are estimated using stochastic gradient descent, and decoding uses beam search.",
+      "evidence": [
+        "This neural network usually follows an encoder-decoder architecture, featuring recurrent networks BIBREF23, BIBREF24, convolutional networks BIBREF25 or attention mechanisms BIBREF26. Model parameters are jointly estimated on large parallel corpora, using stochastic gradient descent BIBREF27, BIBREF28. At decoding time, the system obtains the most likely translation using a beam search method."
+      ],
+      "quotes": [
+        {
+          "quote": "This neural network usually follows an encoder-decoder architecture, featuring recurrent networks BIBREF23, BIBREF24, convolutional networks BIBREF25 or attention mechanisms BIBREF26.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.058823529411764705,
+      "answerType": "abstractive",
+      "evidenceF1": 0.19999999999999998,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 116891,
+      "actions": [
+        "search {\"query\":\"machine learning techniques model architecture\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The model architecture uses recurrent networks, convolutional networks, and attention mechanisms within an encod",
+        "read {\"docId\":\"qasper-1910-03355#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"The model architecture uses an encoder-decoder structure featuring recurrent networks, convolutional networks, and attentio"
+      ],
+      "replies": [
+        {
+          "input": "68f327b1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"machine learning techniques model architecture\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 7349.755
+          }
+        },
+        {
+          "input": "86a3750d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model architecture uses recurrent networks, convolutional networks, and attention mechanisms within an encoder-decoder structure.\",\"evidence\":[{\"docId\":\"qasper-1910-03355#5\",\"quote\":\"This neural network usually follows an encoder-decoder architecture, featuring recurrent networks BIBREF23, BIBREF24, convolutional networks BIBREF25 or attention mechanisms BIBREF26.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 478,
+            "completionTokens": 102,
+            "cachedTokens": 0,
+            "promptMs": 15475.551
+          }
+        },
+        {
+          "input": "7c600804",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-03355#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 643,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18117.286
+          }
+        },
+        {
+          "input": "deb5c6af",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model architecture uses an encoder-decoder structure featuring recurrent networks, convolutional networks, and attention mechanisms. Model parameters are estimated using stochastic gradient descent, and decoding uses beam search.\",\"evidence\":[{\"docId\":\"qasper-1910-03355#5\",\"quote\":\"This neural network usually follows an encoder-decoder architecture, featuring recurrent networks BIBREF23, BIBREF24, convolutional networks BIBREF25 or attention mechanisms BIBREF26.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1064,
+            "completionTokens": 117,
+            "cachedTokens": 0,
+            "promptMs": 34797.434
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9eec16e560f9ccafd7ba6f1e0db742b330b42ba9",
+      "paperId": "1710.11334",
+      "question": "Which dataset to they train and evaluate on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The dataset used for training and evaluation is the PDTB (Penn Discourse Treebank). Specifically, Section 02-21 was used as the training set and Section 22 was used as the testing set.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used for training and evaluation is the PDTB (Penn Discourse Treebank). Specifically, Section 02-21 was used as the training set and Section 22 was used as the testing set.",
+      "evidence": [
+        "In our experiments, we make use of the Section 02-21 in the PDTB as training set, Section 22 as testing set. All of components adopt maximum entropy model. In order to evaluate the performance of the discourse parser, we compare it with other approaches: (1) Baseline_1, which applies the probability information. The connective identifier predicts the connective according the frequency of the connec-tive in the train set. The arguments identifier takes the immediately previous sentence in which the connective appears as Arg1 and the text span after the connective but in the same sentence with connective as Arg2. The non-explicit identifier labels the ad-jacent sentences according to the frequency of the non-explicit relation. (2) Base-line_2, which is the parser using the Support Vector Maching as the train and predic-tion model with numeric type feature from the hashcode of the textual type feature."
+      ],
+      "quotes": [
+        {
+          "quote": "In our experiments, we make use of the Section 02-21 in the PDTB as training set, Section 22 as testing set.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 75612,
+      "actions": [
+        "search {\"query\":\"dataset train evaluate\"}",
+        "read {\"docId\":\"qasper-1710-11334#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used for training and evaluation is the PDTB (Penn Discourse Treebank). Specifically, Section 02-21 was used as"
+      ],
+      "replies": [
+        {
+          "input": "0abd34f7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset train evaluate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9190.829
+          }
+        },
+        {
+          "input": "648b1663",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 375,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14037.82
+          }
+        },
+        {
+          "input": "072993c4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used for training and evaluation is the PDTB (Penn Discourse Treebank). Specifically, Section 02-21 was used as the training set and Section 22 was used as the testing set.\",\"evidence\":[{\"docId\":\"qasper-1710-11334#9\",\"quote\":\"In our experiments, we make use of the Section 02-21 in the PDTB as training set, Section 22 as testing set.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 749,
+            "completionTokens": 119,
+            "cachedTokens": 0,
+            "promptMs": 27204.41
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6c1614991647705265fb348d28ba60dd3b63b799",
+      "paperId": "1908.10090",
+      "question": "what is the test set size?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "2,169 sentences",
+      "found": true,
+      "status": "verified",
+      "submitted": "2,169 sentences",
+      "evidence": [
+        "We conduct all our experiments in this section on the entire English-German WMT news-test2015 test set (2,169 sentences) with a Transformer base BIBREF13 model trained with Tensor2Tensor BIBREF14 on parallel WMT18 data excluding ParaCrawl. Our pre-processing is as described by BIBREF15 and includes joint subword segmentation using byte pair encoding BIBREF16 with 32K merges. We report cased BLEU scores. An open-source implementation of our exact inference scheme is available in the SGNMT decoder BIBREF17 , BIBREF4 ."
+      ],
+      "quotes": [
+        {
+          "quote": "We conduct all our experiments in this section on the entire English-German WMT news-test2015 test set (2,169 sentences) with a Transformer base BIBREF13 model trained with Tensor2Tensor BIBREF14 on parallel WMT18 data excluding ParaCrawl.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 146305,
+      "actions": [
+        "search {\"query\":\"test set size\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"2,169 sentences\",\"evidence\":[{\"docId\":\"qasper-1908-10090#5\",\"quote\":\"We conduct all our experiments in this sect",
+        "read {\"docId\":\"qasper-1908-10090#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"2,169 sentences\",\"evidence\":[{\"docId\":\"qasper-1908-10090#5\",\"quote\":\"We conduct all our experiments in this section on the "
+      ],
+      "replies": [
+        {
+          "input": "6685fb44",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"test set size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9019.454
+          }
+        },
+        {
+          "input": "1e484fb1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"2,169 sentences\",\"evidence\":[{\"docId\":\"qasper-1908-10090#5\",\"quote\":\"We conduct all our experiments in this section on the entire English-German WMT news-test2015 test set (2,169 sentences) with a Transformer base BIBREF13 model trained with Tensor2Tensor BIBREF14 on parallel WMT18 data […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 494,
+            "completionTokens": 107,
+            "cachedTokens": 0,
+            "promptMs": 14863.054
+          }
+        },
+        {
+          "input": "a695f866",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-10090#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 665,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 23307.59
+          }
+        },
+        {
+          "input": "94a0a667",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"2,169 sentences\",\"evidence\":[{\"docId\":\"qasper-1908-10090#5\",\"quote\":\"We conduct all our experiments in this section on the entire English-German WMT news-test2015 test set (2,169 sentences) with a Transformer base BIBREF13 model trained with Tensor2Tensor BIBREF14 on parallel WMT18 data excluding ParaCrawl.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1133,
+            "completionTokens": 111,
+            "cachedTokens": 0,
+            "promptMs": 33688.659
+          }
+        },
+        {
+          "input": "8340b436",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 373,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11097.537
+          }
+        },
+        {
+          "input": "c7d2280f",
+          "output": "{\"answer\":\"2,169 sentences\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 308,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 11500.013
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6da1320fa25b2b6768358d3233a5ecf99cc73db5",
+      "paperId": "1810.12897",
+      "question": "What set topics are looked at?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The set of topics looked at includes political issues such as nationalization, state control of public services (like healthcare), privatization, and immigration, which reflect positions on the left-right political spectrum.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The set of topics looked at includes political issues such as nationalization, state control of public services (like healthcare), privatization, and immigration, which reflect positions on the left-right political spectrum.",
+      "evidence": [
+        "The ideological leanings of a person within the left-right political spectrum are often reflected by how one feels about different topics and by means of preferences among various choices on particular issues. For example, a left-leaning person would prefer nationalization and state control of public services (such as healthcare) where privatization would be often preferred by people that lean towards the right. Likewise, a left-leaning person would often be supportive of immigration and will often talk about immigration in a positive manner citing examples of benefits of immigration on a country's economy. A right-leaning person, on the other hand, will often have a negative opinion about immigration."
+      ],
+      "quotes": [
+        {
+          "quote": "For example, a left-leaning person would prefer nationalization and state control of public services (such as healthcare) where privatization would be often preferred by people that lean towards the right. Likewise, a left-leaning person would often be supportive of immigration and will often talk about immigration in a positive manner citing examples of benefits of immigration on a country's economy. A right-leaning person, on the other hand, will often have a negative opinion about immigration.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.23255813953488372,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 123269,
+      "actions": [
+        "search {\"query\":\"set topics looked at\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The set of topics looked at includes political topics, as the framework represents a political ideology as a dis",
+        "read {\"docId\":\"qasper-1810-12897#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The set of topics looked at includes political issues such as nationalization, state control of public services (like healt"
+      ],
+      "replies": [
+        {
+          "input": "eacff51b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"set topics looked at\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 6843.605
+          }
+        },
+        {
+          "input": "09752146",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The set of topics looked at includes political topics, as the framework represents a political ideology as a distribution of sentiment polarities towards a set of topics.\",\"evidence\":[{\"docId\":\"qasper-1810-12897#1\",\"quote\":\"We propose a simple framework that represents a political ideology as a distribution of sentiment polarities towards a set of topics.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 95,
+            "cachedTokens": 0,
+            "promptMs": 14371.428
+          }
+        },
+        {
+          "input": "353e0914",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1810-12897#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 637,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21467.684
+          }
+        },
+        {
+          "input": "317fa8f4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The set of topics looked at includes political issues such as nationalization, state control of public services (like healthcare), privatization, and immigration, which reflect positions on the left-right political spectrum.\",\"evidence\":[{\"docId\":\"qasper-1810-12897#1\",\"quote\":\"For example, a left-leaning person would prefer nationalization and state control of public services (such as healthcare) where privatization would be often preferred by people that lean towards the right. Likewise, a left-leaning person would often be supportive of immigration and will often talk about immigration in a positive manner citing examples of benefits of immigration on a country's economy. A right-leaning person, on the other hand, will often have a negative opinion about immigration.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 975,
+            "completionTokens": 171,
+            "cachedTokens": 0,
+            "promptMs": 33453.814
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "654fe0109502f2ed2dc8dad359dbbce4393e03dc",
+      "paperId": "1908.09892",
+      "question": "What types of agreement relations do they explore?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The authors explore all four types of agreement relations.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors explore all four types of agreement relations.",
+      "evidence": [
+        "Previous work using agreement relations to assess knowledge of syntactic structure in modern neural networks has focussed on subject-verb agreement in number BIBREF17, BIBREF11, BIBREF13. In our work, we study all four types of agreement relations and all four features discussed above. Moreover, previous work using any method to assess BERT's knowledge of syntactic structure has focussed exclusively on the single-language English model BIBREF23, BIBREF17, BIBREF24, BIBREF25, BIBREF26, BIBREF27. We expand this line of work to 26 languages. Not all languages in our sample exhibit all four types of agreement nor use all four features examined, but they all exhibit at least one of the agreement types involving at least one of the features."
+      ],
+      "quotes": [
+        {
+          "quote": "In our work, we study all four types of agreement relations and all four features discussed above.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 100042,
+      "actions": [
+        "search {\"query\":\"agreement relations types explore\"}",
+        "read {\"docId\":\"qasper-1908-09892#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors explore all four types of agreement relations.\",\"evidence\":[{\"docId\":\"qasper-1908-09892#6\",\"quote\":\"In our work"
+      ],
+      "replies": [
+        {
+          "input": "7e7558f3",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"agreement relations types explore\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 7759.467
+          }
+        },
+        {
+          "input": "e9d56e2c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-09892#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 464,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16212.473
+          }
+        },
+        {
+          "input": "a7e6813d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors explore all four types of agreement relations.\",\"evidence\":[{\"docId\":\"qasper-1908-09892#6\",\"quote\":\"In our work, we study all four types of agreement relations and all four features discussed above.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 892,
+            "completionTokens": 71,
+            "cachedTokens": 0,
+            "promptMs": 30473.372
+          }
+        },
+        {
+          "input": "28f734cb",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 354,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14152.211
+          }
+        },
+        {
+          "input": "94ee6dce",
+          "output": "{\"answer\":\"all four types\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 286,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 11717.48
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3f8a42eb0e904ce84c3fded2103f674e9cbc893d",
+      "paperId": "1911.00202",
+      "question": "What is the training objective in the method introduced in this paper?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The training objective for the BERT model introduced in the paper is to predict the position of the starting and ending indices of the answer words in the context for the reading comprehension task. Additionally, the BERT model itself was pre-trained using a masked language model and next-sentence prediction objective.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The training objective for the BERT model introduced in the paper is to predict the position of the starting and ending indices of the answer words in the context for the reading comprehension task. Additionally, the BERT model itself was pre-trained using a masked language model and next-sentence prediction objective.",
+      "evidence": [
+        "We explore 3 modern RC models in our experiments: QANet BIBREF10; decaNLP BIBREF11; and BERT BIBREF12. QANet is a Transformer-based BIBREF26 comprehension model, where the encoder consists of stacked convolution and self-attention layers. The objective of the model is to predict the position of the starting and ending indices of the answer words in the context. decaNLP is a recurrent network-based comprehension model trained on ten NLP tasks simultaneously, all casted as a question-answer problem. Much of decaNLP's flexibility is due to its pointer-generator network, which allows it to generate words by extracting them from the question or context passages, or by drawing them from a vocabulary. BERT is a deep bi-directional encoder model based on Transformers. It is pre-trained on a large corpus in an unsupervised fashion using a masked language model and next-sentence prediction objective. To apply BERT to a specific task, the standard practice is to add additional output layers on top of the pre-trained BERT and fine-tune the whole model for the task. In our case for RC, 2 output layers are added: one for predicting the start index and another the end index. BIBREF12 demonstrates that this transfer learning strategy produces state-of-the-art performance on a range of NLP tasks. For RC specifically, BERT (BERT-Large) achieved an F1 score of 93.2 on squad, outperforming human performance by 2 points."
+      ],
+      "quotes": [
+        {
+          "quote": "The objective of the model is to predict the position of the starting and ending indices of the answer words in the context.",
+          "verified": true
+        },
+        {
+          "quote": "It is pre-trained on a large corpus in an unsupervised fashion using a masked language model and next-sentence prediction objective.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.12987012987012989,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 183653,
+      "actions": [
+        "search {\"query\":\"training objective method introduced paper\"}",
+        "read {\"docId\":\"qasper-1911-00202#5\"}",
+        "read {\"docId\":\"qasper-1911-00202#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The training objective for the BERT model introduced in the paper is to predict the position of the starting and ending ind"
+      ],
+      "replies": [
+        {
+          "input": "ba4382a5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"training objective method introduced paper\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8778.657
+          }
+        },
+        {
+          "input": "6c87e91d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-00202#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17694.866
+          }
+        },
+        {
+          "input": "3b1cfa2e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-00202#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 857,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32300.376
+          }
+        },
+        {
+          "input": "ad1759a3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The training objective for the BERT model introduced in the paper is to predict the position of the starting and ending indices of the answer words in the context for the reading comprehension task. Additionally, the BERT model itself was pre-trained using a masked language model and next-sentence prediction objective.\",\"evidence\":[{\"docId\":\"qasper-1911-00202#8\",\"quote\":\"The objective of the model is to predict the position of the starting and ending indices of the answer words in the context.\"},{\"docId\":\"qasper-1911-00202#8\",\"quote\":\"It is pre-trained on a large corpus in an unsupervised fashion using a masked language model and next-sentence prediction objective.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1266,
+            "completionTokens": 173,
+            "cachedTokens": 0,
+            "promptMs": 41945.989
+          }
+        },
+        {
+          "input": "ce5ae4e8",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 569,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 20286.179
+          }
+        },
+        {
+          "input": "c6c565ff",
+          "output": "{\"answer\":\"predict the position of the starting and ending indices of the answer words in the context\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 453,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 15821.07
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f64449a21c452bc5395a0f0a49fb49825e6385f4",
+      "paperId": "1909.04387",
+      "question": "How much data did they gather from crowdsourcing?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "They gathered abusive utterances from 600K conversations with US-based customers.",
+      "found": true,
+      "status": "verified",
+      "submitted": "They gathered abusive utterances from 600K conversations with US-based customers.",
+      "evidence": [
+        "We first gather abusive utterances from 600K conversations with US-based customers. We search for relevant utterances by simple keyword spotting and find that about 5% of the corpus includes abuse, with mostly sexually explicit utterances. Previous research reports even higher levels of abuse between 11% BIBREF2 and 30% BIBREF6. Since we are not allowed to directly quote from our corpus in order to protect customer rights, we summarise the data to a total of 109 “prototypical\" utterances - substantially extending the previous dataset of 35 utterances from Amanda:EthicsNLP2018 - and categorise these utterances based on the Linguistic Society's definition of sexual harassment BIBREF7:"
+      ],
+      "quotes": [
+        {
+          "quote": "We first gather abusive utterances from 600K conversations with US-based customers.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.18181818181818182,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 110793,
+      "actions": [
+        "search {\"query\":\"crowdsourcing data gathered amount\"}",
+        "read {\"docId\":\"qasper-1909-04387#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"They gathered abusive utterances from 600K conversations with US-based customers.\",\"evidence\":[{\"docId\":\"qasper-1909-04387#"
+      ],
+      "replies": [
+        {
+          "input": "16ec151e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"crowdsourcing data gathered amount\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 8960.252
+          }
+        },
+        {
+          "input": "a0731792",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-04387#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 462,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17077.175
+          }
+        },
+        {
+          "input": "1925256e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They gathered abusive utterances from 600K conversations with US-based customers.\",\"evidence\":[{\"docId\":\"qasper-1909-04387#2\",\"quote\":\"We first gather abusive utterances from 600K conversations with US-based customers.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1015,
+            "completionTokens": 77,
+            "cachedTokens": 0,
+            "promptMs": 38934.328
+          }
+        },
+        {
+          "input": "c774024c",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 339,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13948.172
+          }
+        },
+        {
+          "input": "a0b45d06",
+          "output": "{\"answer\":\"600K conversations\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 264,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 10053.216
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "2ee4ecf98ef7d02c9e4d103968098fe35f067bbb",
+      "paperId": "1908.07491",
+      "question": "what are the existing datasets for this task?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The existing dataset mentioned is Wikipedia's metadata and content analysis of articles pertaining to a concept. The new dataset described in the document is significantly larger than existing datasets and grades concepts on a 0-10 scale rather than treating controversiality as a binary label.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The existing dataset mentioned is Wikipedia's metadata and content analysis of articles pertaining to a concept. The new dataset described in the document is significantly larger than existing datasets and grades concepts on a 0-10 scale rather than treating controversiality as a binary label.",
+      "evidence": [
+        "With the growing interest in social applications of Natural Language Processing and Computational Argumentation, a natural question is how controversial a given concept is. Prior works relied on Wikipedia's metadata and on content analysis of the articles pertaining to a concept in question. Here we show that the immediate textual context of a concept is strongly indicative of this property, and, using simple and language-independent machine-learning tools, we leverage this observation to achieve state-of-the-art results in controversiality prediction. In addition, we analyze and make available a new dataset of concepts labeled for controversiality. It is significantly larger than existing datasets, and grades concepts on a 0-10 scale, rather than treating controversiality as a binary label."
+      ],
+      "quotes": [
+        {
+          "quote": "Prior works relied on Wikipedia's metadata and on content analysis of the articles pertaining to a concept in question.",
+          "verified": true
+        },
+        {
+          "quote": "In addition, we analyze and make available a new dataset of concepts labeled for controversiality. It is significantly larger than existing datasets, and grades concepts on a 0-10 scale, rather than treating controversiality as a binary label.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.19642857142857142,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 112298,
+      "actions": [
+        "search {\"query\":\"existing datasets for this task\"}",
+        "read {\"docId\":\"qasper-1908-07491#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The existing dataset mentioned is Wikipedia's metadata and content analysis of articles pertaining to a concept. The new da"
+      ],
+      "replies": [
+        {
+          "input": "848b94c1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"existing datasets for this task\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8574.611
+          }
+        },
+        {
+          "input": "2484b1b8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07491#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 432,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13320.769
+          }
+        },
+        {
+          "input": "b8f15ee4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The existing dataset mentioned is Wikipedia's metadata and content analysis of articles pertaining to a concept. The new dataset described in the document is significantly larger than existing datasets and grades concepts on a 0-10 scale rather than treating controversiality as a binary label.\",\"evidence\":[{\"docId\":\"qasper-1908-07491#1\",\"quote\":\"Prior works relied on Wikipedia's metadata and on content analysis of the articles pertaining to a concept in question.\"},{\"docId\":\"qasper-1908-07491#1\",\"quote\":\"In addition, we analyze and make available a new dataset of concepts labeled for controversiality. It is significantly larger than existing datasets, and grades concepts on a 0-10 scale, rather than treating controversiality as a binary label.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 796,
+            "completionTokens": 186,
+            "cachedTokens": 0,
+            "promptMs": 29654.398
+          }
+        },
+        {
+          "input": "871a697b",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 20285.112
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "dfaeb8faf04505a4178945c933ba217e472979d8",
+      "paperId": "1708.01065",
+      "question": "what is the source of their dataset?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The dataset source is news documents from different sources and reader comments. The dataset was collected by experts who conducted data collection, aspect annotation, summary writing, and scrutiny.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset source is news documents from different sources and reader comments. The dataset was collected by experts who conducted data collection, aspect annotation, summary writing, and scrutiny.",
+      "evidence": [
+        "Topic: A topic refers to an event and it is composed of a set of news documents from different sources.",
+        "There is a lack of high-quality dataset suitable for RA-MDS. Existing datasets from DUC and TAC are not appropriate. Therefore, we introduce a new dataset for RA-MDS. We employed some experts to conduct the tasks of data collection, aspect annotation, and summary writing as well as scrutinizing. To our best knowledge, this is the first dataset for RA-MDS."
+      ],
+      "quotes": [
+        {
+          "quote": "A topic refers to an event and it is composed of a set of news documents from different sources.",
+          "verified": true
+        },
+        {
+          "quote": "We employed some experts to conduct the tasks of data collection, aspect annotation, and summary writing as well as scrutinizing.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.08163265306122448,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 237255,
+      "actions": [
+        "search {\"query\":\"dataset source\"}",
+        "read {\"docId\":\"qasper-1708-01065#1\"}",
+        "read {\"docId\":\"qasper-1708-01065#9\"}",
+        "read {\"docId\":\"qasper-1708-01065#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset source is news documents from different sources and reader comments. The dataset was collected by experts who c"
+      ],
+      "replies": [
+        {
+          "input": "664ebfaf",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset source\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9847.944
+          }
+        },
+        {
+          "input": "5c1ac1d4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-01065#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 473,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20217.877
+          }
+        },
+        {
+          "input": "40bd9322",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-01065#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 826,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32384.242
+          }
+        },
+        {
+          "input": "c63cb871",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-01065#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1274,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 48920.002
+          }
+        },
+        {
+          "input": "7a24c032",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset source is news documents from different sources and reader comments. The dataset was collected by experts who conducted data collection, aspect annotation, summary writing, and scrutiny.\",\"evidence\":[{\"docId\":\"qasper-1708-01065#1\",\"quote\":\"A topic refers to an event and it is composed of a set of news documents from different sources.\"},{\"docId\":\"qasper-1708-01065#4\",\"quote\":\"We employed some experts to conduct the tasks of data collection, aspect annotation, and summary writing as well as scrutinizing.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1730,
+            "completionTokens": 142,
+            "cachedTokens": 0,
+            "promptMs": 66520.443
+          }
+        },
+        {
+          "input": "00d9d16e",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 509,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 16022.191
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a7a433de17d0ee4dd7442d7df7de17e508baf169",
+      "paperId": "2002.04815",
+      "question": "What aspects are considered?",
+      "referenceTypes": [
+        "none",
+        "extractive"
+      ],
+      "answer": "The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning for aspect-based sentiment analysis (ABSA), 2) Applying this approach to a natural language inference task to demonstrate its generality, and 3) Addressing the challenge of shortage of training data in ABSA tasks by leveraging pre-trained language models like BERT. The paper notes that existing methods often ignore the rich semantic knowledge in intermediate layers and focus only on the last output layer.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning for aspect-based sentiment analysis (ABSA), 2) Applying this approach to a natural language inference task to demonstrate its generality, and 3) Addressing the challenge of shortage of training data in ABSA tasks by leveraging pre-trained language models like BERT. The paper notes that existing methods often ignore the rich semantic knowledge in intermediate layers and focus only on the last output layer.",
+      "evidence": [
+        "Aspect based sentiment analysis aims to identify the sentimental tendency towards a given aspect in text. Fine-tuning of pretrained BERT performs excellent on this task and achieves state-of-the-art performances. Existing BERT-based works only utilize the last output layer of BERT and ignore the semantic knowledge in the intermediate layers. This paper explores the potential of utilizing BERT intermediate layers to enhance the performance of fine-tuning of BERT. To the best of our knowledge, no existing work has been done on this research. To show the generality, we also apply this approach to a natural language inference task. Experimental results demonstrate the effectiveness and generality of the proposed approach.",
+        "Most of existing methods focus on designing sophisticated deep learning models to mining the relation between context and the targeted aspect. Majumder et al., majumder2018iarm adopt a memory network architecture to incorporate the related information of neighboring aspects. Fan et al., fan2018multi combine the fine-grained and coarse-grained attention to make LSTM treasure the aspect-level interactions. However, the biggest challenge in ABSA task is the shortage of training data, and these complex models did not lead to significant improvements in outcomes.",
+        "Pre-trained language models can leverage large amounts of unlabeled data to learn the universal language representations, which provide an effective solution for the above problem. Some of the most prominent examples are ELMo BIBREF2, GPT BIBREF3 and BERT BIBREF4. BERT is based on a multi-layer bidirectional Transformer, and is trained on plain text for masked word prediction and next sentence prediction tasks. The pre-trained BERT model can then be fine-tuned on downstream task with task-specific training data. Sun et al., sun2019utilizing utilize BERT for ABSA task by constructing a auxiliary sentences, Xu et al., xu2019bert propose a post-training approach for ABSA task, and Liu et al., liu2019multi combine multi-task learning and pre-trained BERT to improve the performance of various NLP tasks. However, these BERT-based studies follow the canonical way of fine-tuning: append just an additional output layer after BERT structure. This fine-tuning approach ignores the rich semantic knowledge contained in the intermediate layers. Due to the multi-layer structure of BERT, different layers capture different levels of representations for the specific task after fine-tuning."
+      ],
+      "quotes": [
+        {
+          "quote": "Aspect based sentiment analysis aims to identify the sentimental tendency towards a given aspect in text.",
+          "verified": true
+        },
+        {
+          "quote": "Existing BERT-based works only utilize the last output layer of BERT and ignore the semantic knowledge in the intermediate layers. This paper explores the potential of utilizing BERT intermediate layers to enhance the performance of fine-tuning of BERT.",
+          "verified": true
+        },
+        {
+          "quote": "To show the generality, we also apply this approach to a natural language inference task.",
+          "verified": true
+        },
+        {
+          "quote": "However, the biggest challenge in ABSA task is the shortage of training data, and these complex models did not lead to significant improvements in outcomes.",
+          "verified": true
+        },
+        {
+          "quote": "This fine-tuning approach ignores the rich semantic knowledge contained in the intermediate layers.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.02564102564102564,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 353956,
+      "actions": [
+        "search {\"query\":\"aspects considered\"}",
+        "read {\"docId\":\"qasper-2002-04815#1\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning of B",
+        "read {\"docId\":\"qasper-2002-04815#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning for aspect-base"
+      ],
+      "replies": [
+        {
+          "input": "692fc1a1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"aspects considered\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 7967.803
+          }
+        },
+        {
+          "input": "a9657de2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2002-04815#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 467,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13293.65
+          }
+        },
+        {
+          "input": "7ae4c2de",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning of BERT for aspect-based sentiment analysis (ABSA), and 2) Applying this approach to a natural language inference task to show its generality. The paper also mentions that existing methods focus on designing deep learning models to mine the relation between context and the targeted aspect.\", \"evidence\":[{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"Aspect based sentiment analysis aims to identify the sentimental tendency towards a given aspect in text.\"},{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"Existing BERT-based works only utilize the last output layer of BERT and ignore the semantic knowledge in the intermediate layers. This paper explores the potential of utilizing BERT intermediate layers to enhance the performance of fine-tuning of BERT.\"},{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"To show the generality, we also apply this approach to a natural language inference task.\"},{\"docId\":\"qasper-2002-04815#2\",\"quote\":\"Most of existing methods focus on designing sophisticated deep learning models to mining the relation between context and the targeted aspect.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 845,
+            "completionTokens": 291,
+            "cachedTokens": 0,
+            "promptMs": 29536.53
+          }
+        },
+        {
+          "input": "1cb08ae0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2002-04815#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1197,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 48080.365
+          }
+        },
+        {
+          "input": "97b5f4d3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The aspects considered are: 1) Utilizing BERT intermediate layers to enhance the performance of fine-tuning for aspect-based sentiment analysis (ABSA), 2) Applying this approach to a natural language inference task to demonstrate its generality, and 3) Addressing the challenge of shortage of training data in ABSA tasks by leveraging pre-trained language models like BERT. The paper notes that existing methods often ignore the rich semantic knowledge in intermediate layers and focus only on the last output layer.\",\"evidence\":[{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"Aspect based sentiment analysis aims to identify the sentimental tendency towards a given aspect in text.\"},{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"Existing BERT-based works only utilize the last output layer of BERT and ignore the semantic knowledge in the intermediate layers. This paper explores the potential of utilizing BERT intermediate layers to enhance the performance of fine-tuning of BERT.\"},{\"docId\":\"qasper-2002-04815#1\",\"quote\":\"To show the generality, we also apply this approach to a natural language inference task.\"},{\"docId\":\"qasper-2002-04815#2\",\"quote\":\"However, the biggest challenge in ABSA task is the shortage of training data, and these complex models did not lead to significant improvements in outcomes.\"},{\"docId\":\"qasper-2002-04815#2\",\"quote\":\"This fine-tuning approach ignores the rich semantic knowledge contained in the intermediate layers.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1644,
+            "completionTokens": 358,
+            "cachedTokens": 0,
+            "promptMs": 65777.235
+          }
+        },
+        {
+          "input": "bb711a0e",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 942,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 36966.63
+          }
+        },
+        {
+          "input": "59280cea",
+          "output": "{\"answer\":\"semantic knowledge\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 784,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 29308.953
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d1d37dec9053d465c8b6f0470e06316bccf344b3",
+      "paperId": "1603.00957",
+      "question": "How much improvement they get from the previous state-of-the-art?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.",
+      "evidence": [
+        "Table 1 summarizes the results on the test data along with the results from the literature. We can see that joint EL and RE performs better than the default pipelined approach, and outperforms most semantic parsing based models, except BIBREF24 which searches partial logical forms in strategic order by combining imitation learning and agenda-based parsing. In addition, inference on unstructured data helps the default model. The joint EL and RE combined with inference on unstructured data further improves the default pipelined model by 9.2% (from 44.1% to 53.3%), and achieves a new state-of-the-art result beating the previous reported best result of yih-EtAl:2015:ACL-IJCNLP (with one-tailed t-test significance of $p < 0.05$ ).",
+        "Existing knowledge-based question answering systems often rely on small annotated training data. While shallow methods like relation extraction are robust to data scarcity, they are less expressive than the deep meaning representation methods like semantic parsing, thereby failing at answering questions involving multiple constraints. Here we alleviate this problem by empowering a relation extraction method with additional evidence from Wikipedia. We first present a neural network based relation extractor to retrieve the candidate answers from Freebase, and then infer over Wikipedia to validate these answers. Experiments on the WebQuestions question answering dataset show that our method achieves an F_1 of 53.3%, a substantial improvement over the state-of-the-art."
+      ],
+      "quotes": [
+        {
+          "quote": "The joint EL and RE combined with inference on unstructured data further improves the default pipelined model by 9.2% (from 44.1% to 53.3%), and achieves a new state-of-the-art result beating the previous reported best result of yih-EtAl:2015:ACL-IJCNLP (with one-tailed t-test significance of $p < 0.05$ ).",
+          "verified": true
+        },
+        {
+          "quote": "Experiments on the WebQuestions question answering dataset show that our method achieves an F_1 of 53.3%, a substantial improvement over the state-of-the-art.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.125,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 318772,
+      "actions": [
+        "search {\"query\":\"improvement previous state-of-the-art\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.\",\"evid",
+        "read {\"docId\":\"qasper-1603-00957#15\"}",
+        "read {\"docId\":\"qasper-1603-00957#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.\",\"evidence\":[{\"do"
+      ],
+      "replies": [
+        {
+          "input": "94da4518",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"improvement previous state-of-the-art\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 8846.097
+          }
+        },
+        {
+          "input": "015b3265",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.\",\"evidence\":[{\"docId\":\"qasper-1603-00957#15\",\"quote\":\"The joint EL and RE combined with inference on unstructured data further improves the default pipelined model by 9.2% (from 44.1% to 53.3%), and achieves a new state-of-the-art result beating the previous reported best […]\"},{\"docId\":\"qasper-1603-00957#1\",\"quote\":\"Experiments on the WebQuestions question answering dataset show that our method achieves an F_1 of 53.3%, a substantial improvement over the state-of-the-art.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 539,
+            "completionTokens": 191,
+            "cachedTokens": 0,
+            "promptMs": 21771.843
+          }
+        },
+        {
+          "input": "fe701215",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1603-00957#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 810,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 31164.726
+          }
+        },
+        {
+          "input": "f6acf2b1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1603-00957#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1297,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 53421.16
+          }
+        },
+        {
+          "input": "ac844c2d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The method achieves an improvement of 9.2% from the previous state-of-the-art, going from 44.1% to 53.3%.\",\"evidence\":[{\"docId\":\"qasper-1603-00957#15\",\"quote\":\"The joint EL and RE combined with inference on unstructured data further improves the default pipelined model by 9.2% (from 44.1% to 53.3%), and achieves a new state-of-the-art result beating the previous reported best result of yih-EtAl:2015:ACL-IJCNLP (with one-tailed t-test significance of $p < 0.05$ ).\"},{\"docId\":\"qasper-1603-00957#1\",\"quote\":\"Experiments on the WebQuestions question answering dataset show that our method achieves an F_1 of 53.3%, a substantial improvement over the state-of-the-art.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1603,
+            "completionTokens": 228,
+            "cachedTokens": 0,
+            "promptMs": 64070.273
+          }
+        },
+        {
+          "input": "bbd1b32b",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 586,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 25334.941
+          }
+        },
+        {
+          "input": "159e7218",
+          "output": "{\"answer\":\"9.2%\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 494,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 22080.958
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "667dce60255d8ab959869eaf8671312df8c0004b",
+      "paperId": "1709.05295",
+      "question": "What patterns were extracted which were correlated with emotional arguments?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The provided documents do not list the specific patterns that were extracted and correlated with emotional arguments. They only describe the methodology used (AutoSlog-TS system) and the general goal of extracting patterns from annotated debate forum posts.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 204740,
+      "actions": [
+        "search {\"query\":\"patterns extracted correlated emotional arguments\"}",
+        "read {\"docId\":\"qasper-1709-05295#1\"}",
+        "read {\"docId\":\"qasper-1709-05295#7\"}",
+        "read {\"docId\":\"qasper-1709-05295#17\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not list the specific patterns that were extracted and correlated with emotional arguments. They"
+      ],
+      "replies": [
+        {
+          "input": "ad4411d5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"patterns extracted correlated emotional arguments\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 11236.937
+          }
+        },
+        {
+          "input": "47aa7ec7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 514,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21253.456
+          }
+        },
+        {
+          "input": "7aab8a4f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 873,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 33247.025
+          }
+        },
+        {
+          "input": "dfd35f49",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1245,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 45246.935
+          }
+        },
+        {
+          "input": "ae96df86",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not list the specific patterns that were extracted and correlated with emotional arguments. They only describe the methodology used (AutoSlog-TS system) and the general goal of extracting patterns from annotated debate forum posts.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1697,
+            "completionTokens": 65,
+            "cachedTokens": 0,
+            "promptMs": 65036.48
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "74a17eb3bf1d4f36e2db1459a342c529b9785f6e",
+      "paperId": "1805.09960",
+      "question": "what were the evaluation metrics?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluation and a subjective evaluation for translation faithfulness. The subjective evaluation involved five human evaluators (native Chinese and experts in English) scoring 500 randomly sampled source sentences on a scale from 0 to 5, where higher scores indicated greater faithfulness of the translation results.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluation and a subjective evaluation for translation faithfulness. The subjective evaluation involved five human evaluators (native Chinese and experts in English) scoring 500 randomly sampled source sentences on a scale from 0 to 5, where higher scores indicated greater faithfulness of the translation results.",
+      "evidence": [
+        "We use the Zoph_RNN toolkit to implement all our described methods. In all experiments, the encoder and decoder include two stacked LSTM layers. The word embedding dimension and the size of hidden layers are both set to 1,000. The minibatch size is set to 128. We limit the vocabulary to 30K most frequent words for both the source and target languages. Other words are replaced by a special symbol “UNK”. At test time, we employ beam search and beam size is set to 12. We use case-insensitive 4-gram BLEU score as the automatic metric BIBREF21 for translation quality evaluation.",
+        "Besides the BLEU score, we also conduct a subjective evaluation to validate the benefit of incorporating a phrase table in NMT. The subjective evaluation is conducted on CH-EN translation. As our method tries to solve the problem that NMT system cannot reflect the true meaning of the source sentence, the criterion of the subjective evaluation is the faithfulness of translation results. Specifically, five human evaluators, who are native Chinese and expert in English, are asked to evaluate the translations of 500 source sentences randomly sampled from the test sets without knowing which system a translation is selected from. The score ranges from 0 to 5. For a translation result, the higher its score is, the more faithful it is. Table 2 shows the average results of five subjective evaluations on CH-EN translation. As shown in Table 2，the faithfulness of translation results produced by our method is better than Arthur and baseline NMT system.",
+        "FLOAT SELECTED: Table 2: Subjective evaluation of translation faithfulness."
+      ],
+      "quotes": [
+        {
+          "quote": "We use case-insensitive 4-gram BLEU score as the automatic metric BIBREF21 for translation quality evaluation.",
+          "verified": true
+        },
+        {
+          "quote": "Besides the BLEU score, we also conduct a subjective evaluation to validate the benefit of incorporating a phrase table in NMT. The subjective evaluation is conducted on CH-EN translation. As our method tries to solve the problem that NMT system cannot reflect the true meaning of the source sentence, the criterion of the subjective evaluation is the faithfulness of translation results. Specifically, five human evaluators, who are native Chinese and expert in English, are asked to evaluate the translations of 500 source sentences randomly sampled from the test sets without knowing which system a translation is selected from. The score ranges from 0 to 5. For a translation result, the higher its score is, the more faithful it is.",
+          "verified": true
+        },
+        {
+          "quote": "Table 2: Subjective evaluation of translation faithfulness.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.038461538461538464,
+      "answerType": "extractive",
+      "evidenceF1": 0.5,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 418534,
+      "actions": [
+        "search {\"query\":\"evaluation metrics\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluatio",
+        "read {\"docId\":\"qasper-1805-09960#11\"}",
+        "read {\"docId\":\"qasper-1805-09960#14\"}",
+        "read {\"docId\":\"qasper-1805-09960#18\"}",
+        "final_answer {\"found\":true,\"answer\":\"The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluation and a sub"
+      ],
+      "replies": [
+        {
+          "input": "c8795c1d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 10373.462
+          }
+        },
+        {
+          "input": "4467ccf8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluation and a subjective evaluation for translation faithfulness.\",\"evidence\":[{\"docId\":\"qasper-1805-09960#11\",\"quote\":\"We use case-insensitive 4-gram BLEU score as the automatic metric BIBREF21 for translation quality evaluation.\"},{\"docId\":\"qasper-1805-09960#14\",\"quote\":\"Besides the BLEU score, we also conduct a subjective evaluation to validate the benefit of incorporating a phrase table in NMT.\"},{\"docId\":\"qasper-1805-09960#18\",\"quote\":\"Subjective evaluation of translation faithfulness.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 439,
+            "completionTokens": 177,
+            "cachedTokens": 0,
+            "promptMs": 16635.44
+          }
+        },
+        {
+          "input": "8c6498c8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-09960#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 713,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 27420.004
+          }
+        },
+        {
+          "input": "bd802088",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-09960#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1232,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 44179.044
+          }
+        },
+        {
+          "input": "df22a52d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-09960#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1698,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 66805.993
+          }
+        },
+        {
+          "input": "61dcc717",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The evaluation metrics included a case-insensitive 4-gram BLEU score for automatic translation quality evaluation and a subjective evaluation for translation faithfulness. The subjective evaluation involved five human evaluators (native Chinese and experts in English) scoring 500 randomly sampled source sentences on a scale from 0 to 5, where higher scores indicated greater faithfulness of the translation results.\",\"evidence\":[{\"docId\":\"qasper-1805-09960#11\",\"quote\":\"We use case-insensitive 4-gram BLEU score as the automatic metric BIBREF21 for translation quality evaluation.\"},{\"docId\":\"qasper-1805-09960#14\",\"quote\":\"Besides the BLEU score, we also conduct a subjective evaluation to validate the benefit of incorporating a phrase table in NMT. The subjective evaluation is conducted on CH-EN translation. As our method tries to solve the problem that NMT system cannot reflect the true meaning of the source sentence, the criterion of the subjective evaluation is the faithfulness of translation results. Specifically, five human evaluators, who are native Chinese and expert in English, are asked to evaluate the translations of 500 source sentences randomly sampled from the test sets without knowing which system a translation is selected from. The score ranges from 0 to 5. For a translation result, the higher its score is, the more faithful it is.\"},{\"docId\":\"qasper-1805-09960#18\",\"quote\":\"Table 2: Subjective evaluation of translation faithfulness.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1996,
+            "completionTokens": 347,
+            "cachedTokens": 0,
+            "promptMs": 76511.762
+          }
+        },
+        {
+          "input": "a1db1350",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 799,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 28963.348
+          }
+        },
+        {
+          "input": "cf1bd6ef",
+          "output": "{\"answer\":\"case-insensitive 4-gram BLEU score and subjective evaluation\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 665,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 27704.922
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9c2cacf77041e02d38f92a4c490df1e04552f96f",
+      "paperId": "1905.00472",
+      "question": "Did they pre-train on existing sentiment corpora?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean",
+        "abstractive"
+      ],
+      "answer": "Yes, the models were pre-trained on larger corpora.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "We now describe the models used for this work. Our models can be broken down into two groups: our first approach explores state-of-the-art models in targeted and untargeted sentiment analysis to evaluate their performance in the context of the SEC task. These models were pre-trained on larger corpora and evaluated directly on the task without any further adaptation. In a second approach we explore a data augmentation technique based on a proposed simplification of the task. In this approach, traditional machine learning classifiers were trained to identify which segments contain sentiment towards a SF regardless of sentiment polarity. For the classifiers, we explored the use of Support Vector Machines and Random Forests. Model performance was estimated through 10-fold cross validation on the train set. Hyper-parameters, such as of regularization, were selected based on the performance on grid-search using an 10-fold inner-cross validation loop. After choosing the parameters, models were re-trained on all the available data."
+      ],
+      "quotes": [
+        {
+          "quote": "These models were pre-trained on larger corpora and evaluated directly on the task without any further adaptation.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 112337,
+      "actions": [
+        "search {\"query\":\"pre-train sentiment corpora\"}",
+        "read {\"docId\":\"qasper-1905-00472#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the models were pre-trained on larger corpora.\",\"evidence\":[{\"docId\":\"qasper-1905-00472#12\",\"quote\":\"These models were"
+      ],
+      "replies": [
+        {
+          "input": "9e22a6a6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"pre-train sentiment corpora\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9359.422
+          }
+        },
+        {
+          "input": "9d4a7d4f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00472#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 497,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19830.832
+          }
+        },
+        {
+          "input": "aafaa101",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the models were pre-trained on larger corpora.\",\"evidence\":[{\"docId\":\"qasper-1905-00472#12\",\"quote\":\"These models were pre-trained on larger corpora and evaluated directly on the task without any further adaptation.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 862,
+            "completionTokens": 75,
+            "cachedTokens": 0,
+            "promptMs": 34799.422
+          }
+        },
+        {
+          "input": "5c8c8ba4",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 341,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12311.498
+          }
+        },
+        {
+          "input": "dcb9632b",
+          "output": "{\"answer\":\"Yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 271,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 11672.856
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f93bad406e004014618dd64f6c604b1a9ee6a371",
+      "paperId": "1811.00127",
+      "question": "What media sources do they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The media sources used include nativist media, mainstream left wing media, and right wing media.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The media sources used include nativist media, mainstream left wing media, and right wing media.",
+      "evidence": [
+        "We argue that issue alignment can be seen as a kind of semantic source similarity of the kind “how similar is source A to issue owner P, when talking about issue X\", and as such can be measured using word/document embedding techniques. To measure that kind of conditioned similarity we introduce a new notion of similarity for predictive word embeddings. This method enables us to manipulate the similarity measure by weighting the set of entities we account for in the predictive scoring function. The proposed method is applied to measure similarity between party programs and various subsets of online text sources, conditioned on bloc specific issues. The results indicate that this conditioning disentangles similarity. We can, for example, observe that while the Left Party representation is, overall, similar to that of nativist media, it differs significantly on nativist issue, while this effect is not seen to the same extent on more mainstream left wing or right wing media."
+      ],
+      "quotes": [
+        {
+          "quote": "We can, for example, observe that while the Left Party representation is, overall, similar to that of nativist media, it differs significantly on nativist issue, while this effect is not seen to the same extent on more mainstream left wing or right wing media.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.07692307692307691,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 109051,
+      "actions": [
+        "search {\"query\":\"media sources\"}",
+        "read {\"docId\":\"qasper-1811-00127#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The media sources used include nativist media, mainstream left wing media, and right wing media.\",\"evidence\":[{\"docId\":\"qas"
+      ],
+      "replies": [
+        {
+          "input": "9626aaf4",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"media sources\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 10617.9
+          }
+        },
+        {
+          "input": "4812b108",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1811-00127#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 472,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20397.296
+          }
+        },
+        {
+          "input": "e7dd99b3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The media sources used include nativist media, mainstream left wing media, and right wing media.\",\"evidence\":[{\"docId\":\"qasper-1811-00127#4\",\"quote\":\"We can, for example, observe that while the Left Party representation is, overall, similar to that of nativist media, it differs significantly on nativist issue, while this effect is not seen to the same extent on more mainstream left wing or right wing media.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 836,
+            "completionTokens": 115,
+            "cachedTokens": 0,
+            "promptMs": 35189.276
+          }
+        },
+        {
+          "input": "fa3a4828",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 352,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13824.837
+          }
+        }
+      ]
+    }
+  ]
+}
