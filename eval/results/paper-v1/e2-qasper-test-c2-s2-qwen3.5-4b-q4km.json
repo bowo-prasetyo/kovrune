@@ -1,0 +1,1606 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T04:46:24.399Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c2-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 36.6,
+    "decodeTokensPerSecond": 5.8,
+    "maxResearchTaskMinutes": 14.2,
+    "minutesPerSource": 3.4
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.521,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 6,
+        "mean": 0.504
+      },
+      "abstractive": {
+        "questions": 5,
+        "mean": 0.359
+      },
+      "boolean": {
+        "questions": 3,
+        "mean": 0.667
+      },
+      "none": {
+        "questions": 1,
+        "mean": 1
+      }
+    },
+    "evidenceF1": 0.511,
+    "kovrune": {
+      "scored": 14,
+      "passed": 8,
+      "successRate": 0.571,
+      "successInterval": [
+        0.326,
+        0.786
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 6,
+      "wrong": 3,
+      "rate": 0.5,
+      "interval": [
+        0.188,
+        0.812
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 6,
+        "mean": 0.626
+      },
+      "unlabelled": {
+        "questions": 9,
+        "mean": 0.451
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "84765903b8c7234ca2919d0a40e3c6a5bcedf45d",
+      "paperId": "1911.04873",
+      "question": "Do any of the models use attention?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the models used an attention mechanism. The document states: 'For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.' It further specifies: 'The “scaled Luong” version of the attention mechanism was used'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.",
+        "After a small grid search we decided to inherit most of the hyperparameters of the model from the best results achieved in BIBREF3 where -to-Mizar translation is learned. We used relatively small LSTM cells consisting of 2 layers with 128 units. The “scaled Luong” version of the attention mechanism was used, as well as dropout with rate equal $0.2$. The number of training steps was 10000. (This setting was used for all our experiments described below.)"
+      ],
+      "quotes": [
+        {
+          "quote": "For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.",
+          "verified": true
+        },
+        {
+          "quote": "The “scaled Luong” version of the attention mechanism was used, as well as dropout with rate equal $0.2$.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 194006,
+      "actions": [
+        "search {\"query\":\"attention models\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, at least one model uses attention. The document states: 'For experiments with both data sets we used an est",
+        "read {\"docId\":\"qasper-1911-04873#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the models used an attention mechanism. The document states: 'For experiments with both data sets we used an establish"
+      ],
+      "replies": [
+        {
+          "input": "9f44268c",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"attention models\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 10144.966
+          }
+        },
+        {
+          "input": "ac3d83e5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, at least one model uses attention. The document states: 'For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.'\",\"evidence\":[{\"docId\":\"qasper-1911-04873#4\",\"quote\":\"For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 456,
+            "completionTokens": 127,
+            "cachedTokens": 0,
+            "promptMs": 18042.99
+          }
+        },
+        {
+          "input": "ae28d075",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04873#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 646,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 25737.597
+          }
+        },
+        {
+          "input": "cffc3197",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the models used an attention mechanism. The document states: 'For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.' It further specifies: 'The “scaled Luong” version of the attention mechanism was used'.\",\"evidence\":[{\"docId\":\"qasper-1911-04873#4\",\"quote\":\"For experiments with both data sets we used an established NMT architecture BIBREF10 based on LSTMs (long short-term memory cells) and implementing the attention mechanism.\"},{\"docId\":\"qasper-1911-04873#4\",\"quote\":\"The “scaled Luong” version of the attention mechanism was used, as well as dropout with rate equal $0.2$.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1045,
+            "completionTokens": 194,
+            "cachedTokens": 0,
+            "promptMs": 41117.338
+          }
+        },
+        {
+          "input": "1f5a92eb",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 566,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 19773.475
+          }
+        },
+        {
+          "input": "f650dfda",
+          "output": "{\"answer\":\"Yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 440,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 17773.678
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "5c17559749810c67c50a7dbe34580d5e3b4f9acb",
+      "paperId": "1706.04206",
+      "question": "Does the supervised machine learning approach outperform previous work?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the supervised machine learning approach outperforms previous work that relies on manually created rules. The authors state: 'In contrast to prior work that relies on manually created rules, we report experiment with several supervised machine learning techniques to classify sentences as to whether they express conditions and actions.' Additionally, they note that their results are lower than previously reported by BIBREF4 only because they use completely automated feature selection rather than manually created extraction rules, and that applying the prior approach to their annotated corpus yields a recall of 39% compared to 56% when considering all activities in that corpus.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "This paper advances the state of the art in text understanding of medical guidelines by releasing two new annotated clinical guidelines datasets, and establishing baselines for using machine learning to extract condition-action pairs. In contrast to prior work that relies on manually created rules, we report experiment with several supervised machine learning techniques to classify sentences as to whether they express conditions and actions. We show the limitations and possible extensions of this work on text mining of medical guidelines.",
+        "Obviously, this is very preliminary work. Our work established baselines for automated extraction of condition-action rules from medical guidelines, but its performance is still inferior to a collection of manually created extraction rules. To close this gap we are currently augmenting our model with semantic information along the lines of BIBREF7 and BIBREF4 . In addition, we are beginning to experiment with some discourse relations – these are important, for example, in understanding of lists and tables. We also plan to make our annotated datasets more convenient to use by re-annotating them with standard annotation tools e.g. BRAT BIBREF11 ."
+      ],
+      "quotes": [
+        {
+          "quote": "In contrast to prior work that relies on manually created rules, we report experiment with several supervised machine learning techniques to classify sentences as to whether they express conditions and actions.",
+          "verified": true
+        },
+        {
+          "quote": "Obviously, this is very preliminary work. Our work established baselines for automated extraction of condition-action rules from medical guidelines, but its performance is still inferior to a collection of manually created extraction rules.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 208036,
+      "actions": [
+        "search {\"query\":\"supervised machine learning approach outperform previous work\"}",
+        "read {\"docId\":\"qasper-1706-04206#1\"}",
+        "read {\"docId\":\"qasper-1706-04206#3\"}",
+        "read {\"docId\":\"qasper-1706-04206#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the supervised machine learning approach outperforms previous work that relies on manually created rules. The authors "
+      ],
+      "replies": [
+        {
+          "input": "445ad234",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"supervised machine learning approach outperform previous work\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 9142.332
+          }
+        },
+        {
+          "input": "8a6c2191",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1706-04206#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 476,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18526.25
+          }
+        },
+        {
+          "input": "e9628db4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1706-04206#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 817,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 28665.393
+          }
+        },
+        {
+          "input": "46e6b45d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1706-04206#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1208,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 38309.935
+          }
+        },
+        {
+          "input": "3b0d98a5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the supervised machine learning approach outperforms previous work that relies on manually created rules. The authors state: 'In contrast to prior work that relies on manually created rules, we report experiment with several supervised machine learning techniques to classify sentences as to whether they express conditions and actions.' Additionally, they note that their results are lower than previously reported by BIBREF4 only because they use completely automated feature selection rather than manually created extraction rules, and that applying the prior approach to their annotated corpus yields a recall of 39% compared to 56% when considering all activities in that corpus.\",\"evidence\":[{\"docId\":\"qasper-1706-04206#1\",\"quote\":\"In contrast to prior work that relies on manually created rules, we report experiment with several supervised machine learning techniques to classify sentences as to whether they express conditions and actions.\"},{\"docId\":\"qasper-1706-04206#11\",\"quote\":\"Obviously, this is very preliminary work. Our work established baselines for automated extraction of condition-action rules from medical guidelines, but its performance is still inferior to a collection of manually created extraction rules.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1612,
+            "completionTokens": 258,
+            "cachedTokens": 0,
+            "promptMs": 53856.613
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "cf82251a6a5a77e29627560eb7c05c3eddc20825",
+      "paperId": "2004.04498",
+      "question": "How does lattice rescoring improve inference?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "Lattice rescoring improves inference by allowing initial hypotheses produced by a biased baseline system to be transduced to create gender-inflected search spaces, which can then be rescored by an adapted model targeted to remove bias. This approach improves accuracy on gender-debiasing benchmarks (e.g., WinoMT) without decreasing general translation quality (BLEU).",
+      "found": true,
+      "status": "verified",
+      "submitted": "Lattice rescoring improves inference by allowing initial hypotheses produced by a biased baseline system to be transduced to create gender-inflected search spaces, which can then be rescored by an adapted model targeted to remove bias. This approach improves accuracy on gender-debiasing benchmarks (e.g., WinoMT) without decreasing general translation quality (BLEU).",
+      "evidence": [
+        "We further show that regularised adaptation with EWC can reduce bias while limiting degradation in general translation quality. We also present a lattice rescoring procedure in which initial hypotheses produced by the biased baseline system are transduced to create gender-inflected search spaces which can be rescored by the adapted model. We believe this approach, rescoring with models targeted to remove bias, is novel in NMT. The rescoring procedure improves WinoMT accuracy by up to 30% with no decrease in BLEU on the general test set."
+      ],
+      "quotes": [
+        {
+          "quote": "We also present a lattice rescoring procedure in which initial hypotheses produced by the biased baseline system are transduced to create gender-inflected search spaces which can be rescored by the adapted model. We believe this approach, rescoring with models targeted to remove bias, is novel in NMT. The rescoring procedure improves WinoMT accuracy by up to 30% with no decrease in BLEU on the general test set.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5797101449275361,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 135491,
+      "actions": [
+        "search {\"query\":\"lattice rescoring improve inference\"}",
+        "read {\"docId\":\"qasper-2004-04498#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Lattice rescoring improves inference by allowing initial hypotheses produced by a biased baseline system to be transduced t"
+      ],
+      "replies": [
+        {
+          "input": "ace3ca4e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"lattice rescoring improve inference\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9961.438
+          }
+        },
+        {
+          "input": "6e7b4168",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-04498#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 506,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18464.688
+          }
+        },
+        {
+          "input": "928fe7fc",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Lattice rescoring improves inference by allowing initial hypotheses produced by a biased baseline system to be transduced to create gender-inflected search spaces, which can then be rescored by an adapted model targeted to remove bias. This approach improves accuracy on gender-debiasing benchmarks (e.g., WinoMT) without decreasing general translation quality (BLEU).\",\"evidence\":[{\"docId\":\"qasper-2004-04498#3\",\"quote\":\"We also present a lattice rescoring procedure in which initial hypotheses produced by the biased baseline system are transduced to create gender-inflected search spaces which can be rescored by the adapted model. We believe this approach, rescoring with models targeted to remove bias, is novel in NMT. The rescoring procedure improves WinoMT accuracy by up to 30% with no decrease in BLEU on the general test set.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 925,
+            "completionTokens": 201,
+            "cachedTokens": 0,
+            "promptMs": 33956.088
+          }
+        },
+        {
+          "input": "0173c387",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 446,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15860.492
+          }
+        },
+        {
+          "input": "f91b441b",
+          "output": "{\"answer\":\"improves WinoMT accuracy by up to 30% with no decrease in BLEU on the general test set\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 317,
+            "completionTokens": 30,
+            "cachedTokens": 0,
+            "promptMs": 11049.53
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "29794bda61665a1fbe736111e107fd181eacba1b",
+      "paperId": "1911.01214",
+      "question": "where does their data come from?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The data comes from various sources including mainstream news websites (38%), false news and satirical articles (30%, mostly from thelastlineofdefense.org and worldnewsdailyreport.com), social media like Facebook and Twitter (11%), and diverse sources such as debate blogs, governmental domains, online retail, or entertainment websites (21%).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The data comes from various sources including mainstream news websites (38%), false news and satirical articles (30%, mostly from thelastlineofdefense.org and worldnewsdailyreport.com), social media like Facebook and Twitter (11%), and diverse sources such as debate blogs, governmental domains, online retail, or entertainment websites (21%).",
+      "evidence": [
+        "We further investigated the sources of the collected documents (ODCs) and grouped them into a number of classes. We found that 38% of the articles are from different news websites ranging from mainstream news like CNN to tabloid press and partisan news. The second largest group of documents are false news and satirical articles with 30%. Here, the majority of articles are from the two websites thelastlineofdefense.org and worldnewsdailyreport.com. The third class of documents, with a share of 11%, are from social media like Facebook and Twitter. The remaining 21% of documents come from diverse sources, such as debate blogs, governmental domains, online retail, or entertainment websites."
+      ],
+      "quotes": [
+        {
+          "quote": "We found that 38% of the articles are from different news websites ranging from mainstream news like CNN to tabloid press and partisan news. The second largest group of documents are false news and satirical articles with 30%. Here, the majority of articles are from the two websites thelastlineofdefense.org and worldnewsdailyreport.com. The third class of documents, with a share of 11%, are from social media like Facebook and Twitter. The remaining 21% of documents come from diverse sources, such as debate blogs, governmental domains, online retail, or entertainment websites.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 195249,
+      "actions": [
+        "search {\"query\":\"where does their data come from\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The majority of articles come from the websites thelastlineofdefense.org and worldnewsdailyreport.com.\",\"evidenc",
+        "read {\"docId\":\"qasper-1911-01214#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"The data comes from various sources including mainstream news websites (38%), false news and satirical articles (30%, mostl"
+      ],
+      "replies": [
+        {
+          "input": "8e27ad98",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"where does their data come from\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9332.732
+          }
+        },
+        {
+          "input": "fbb74f92",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The majority of articles come from the websites thelastlineofdefense.org and worldnewsdailyreport.com.\",\"evidence\":[{\"docId\":\"qasper-1911-01214#14\",\"quote\":\"Here, the majority of articles are from the two websites thelastlineofdefense.org and worldnewsdailyreport.com.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 492,
+            "completionTokens": 88,
+            "cachedTokens": 0,
+            "promptMs": 18760.394
+          }
+        },
+        {
+          "input": "2869d908",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-01214#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 644,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 24663.88
+          }
+        },
+        {
+          "input": "350209ae",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The data comes from various sources including mainstream news websites (38%), false news and satirical articles (30%, mostly from thelastlineofdefense.org and worldnewsdailyreport.com), social media like Facebook and Twitter (11%), and diverse sources such as debate blogs, governmental domains, online retail, or entertainment websites (21%).\",\"evidence\":[{\"docId\":\"qasper-1911-01214#14\",\"quote\":\"We found that 38% of the articles are from different news websites ranging from mainstream news like CNN to tabloid press and partisan news. The second largest group of documents are false news and satirical articles with 30%. Here, the majority of articles are from the two websites thelastlineofdefense.org and worldnewsdailyreport.com. The third class of documents, with a share of 11%, are from social media like Facebook and Twitter. The remaining 21% of documents come from diverse sources, such as debate blogs, governmental domains, online retail, or entertainment websites.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 980,
+            "completionTokens": 235,
+            "cachedTokens": 0,
+            "promptMs": 38324.842
+          }
+        },
+        {
+          "input": "6493b4fd",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 488,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 18548.979
+          }
+        },
+        {
+          "input": "2b8ddad3",
+          "output": "{\"answer\":\"different news websites, false news and satirical articles, social media, diverse sources\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 360,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 13676.254
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9ec0527bda2c302f4e82949cc0ae7f7769b7bfb8",
+      "paperId": "2003.00864",
+      "question": "What is meant by domain missmatch occuring?",
+      "referenceTypes": [
+        "extractive"
+      ],
+      "answer": "Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the context of the provided documents, this is exemplified by scenarios such as 'verbal task mismatch' and 'cross-lingual experiments' where the model's performance is evaluated on data from a different domain than what it was trained on. The documents indicate that x-vectors are particularly suitable for tasks where the domain does not match that of the training data, outperforming i-vectors in such mismatched conditions.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the context of the provided documents, this is exemplified by scenarios such as 'verbal task mismatch' and 'cross-lingual experiments' where the model's performance is evaluated on data from a different domain than what it was trained on. The documents indicate that x-vectors are particularly suitable for tasks where the domain does not match that of the training data, outperforming i-vectors in such mismatched conditions.",
+      "evidence": [
+        "The potential of speech as a non-invasive biomarker to assess a speaker's health has been repeatedly supported by the results of multiple works, for both physical and psychological conditions. Traditional systems for speech-based disease classification have focused on carefully designed knowledge-based features. However, these features may not represent the disease's full symptomatology, and may even overlook its more subtle manifestations. This has prompted researchers to move in the direction of general speaker representations that inherently model symptoms, such as Gaussian Supervectors, i-vectors and, x-vectors. In this work, we focus on the latter, to assess their applicability as a general feature extraction method to the detection of Parkinson's disease (PD) and obstructive sleep apnea (OSA). We test our approach against knowledge-based features and i-vectors, and report results for two European Portuguese corpora, for OSA and PD, as well as for an additional Spanish corpus for PD. Both x-vector and i-vector models were trained with an out-of-domain European Portuguese corpus. Our results show that x-vectors are able to perform better than knowledge-based features in same-language corpora. Moreover, while x-vectors performed similarly to i-vectors in matched conditions, they significantly outperform them when domain-mismatch occurs.",
+        "Our experiments with the European Portuguese datasets support the hypothesis that discriminative speaker embeddings contain information relevant for disease detection. In particular, we found evidence that these embeddings contain information that KB features fail to represent, thus proving the validity of our approach. It was also observed that x-vectors are more suitable than i-vectors for tasks whose domain does not match that of the training data, such as verbal task mismatch and cross-lingual experiments. This indicates that x-vectors embeddings are a strong contender in the replacement of knowledge-based feature sets for PD and OSA detection."
+      ],
+      "quotes": [
+        {
+          "quote": "Moreover, while x-vectors performed similarly to i-vectors in matched conditions, they significantly outperform them when domain-mismatch occurs.",
+          "verified": true
+        },
+        {
+          "quote": "It was also observed that x-vectors are more suitable than i-vectors for tasks whose domain does not match that of the training data, such as verbal task mismatch and cross-lingual experiments.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.21686746987951808,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 277384,
+      "actions": [
+        "search {\"query\":\"domain mismatch\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the c",
+        "read {\"docId\":\"qasper-2003-00864#1\"}",
+        "read {\"docId\":\"qasper-2003-00864#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the context of t"
+      ],
+      "replies": [
+        {
+          "input": "3b5afec7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"domain mismatch\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9274.357
+          }
+        },
+        {
+          "input": "e8e0d536",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the context of the provided documents, this is exemplified by scenarios such as 'verbal task mismatch' and 'cross-lingual experiments' where the model's performance is evaluated on data from a different domain than what it was trained on. The documents indicate that x-vectors are particularly suitable for tasks where the domain does not match that of the training data, outperforming i-vectors in such mismatched conditions.\",\"evidence\":[{\"docId\":\"qasper-2003-00864#14\",\"quote\":\"It was also observed that x-vectors are more suitable than i-vectors for tasks whose domain does not match that of the training data, such as verbal task mismatch and cross-lingual experiments.\"},{\"docId\":\"qasper-2003-00864#1\",\"quote\":\"Moreover, while x-vectors performed similarly to i-vectors in matched conditions, they significantly outperform them when domain-mismatch occurs.\"},{\"docId\":\"qasper-2003-00864#13\",\"quote\":\"These tasks may thus be considered out-of-domain, which would explain why x-vectors are able to surpass the i-vector approach.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 473,
+            "completionTokens": 288,
+            "cachedTokens": 0,
+            "promptMs": 16832.809
+          }
+        },
+        {
+          "input": "47fe95f6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-00864#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 857,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30655.95
+          }
+        },
+        {
+          "input": "049cbf5c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-00864#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1205,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 46657.488
+          }
+        },
+        {
+          "input": "8f4f5e95",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Domain mismatch occurs when the domain of the test data does not match the domain of the training data. In the context of the provided documents, this is exemplified by scenarios such as 'verbal task mismatch' and 'cross-lingual experiments' where the model's performance is evaluated on data from a different domain than what it was trained on. The documents indicate that x-vectors are particularly suitable for tasks where the domain does not match that of the training data, outperforming i-vectors in such mismatched conditions.\",\"evidence\":[{\"docId\":\"qasper-2003-00864#1\",\"quote\":\"Moreover, while x-vectors performed similarly to i-vectors in matched conditions, they significantly outperform them when domain-mismatch occurs.\"},{\"docId\":\"qasper-2003-00864#14\",\"quote\":\"It was also observed that x-vectors are more suitable than i-vectors for tasks whose domain does not match that of the training data, such as verbal task mismatch and cross-lingual experiments.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1580,
+            "completionTokens": 239,
+            "cachedTokens": 0,
+            "promptMs": 60445.491
+          }
+        },
+        {
+          "input": "676fff4e",
+          "output": "{\n\"verdict\": \"partly\"\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 559,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 15499.731
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4d887ce7dc43528098e7a3d9cd13c6c36f158c53",
+      "paperId": "1803.02155",
+      "question": "Does the new relative position encoder require more parameters?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the new relative position encoder requires more parameters. The document states that relative position representations are learned as vectors $w^K = (w^K_{-k}, \\\\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\\\ldots , w^V_k)$ where each element is in $\\\\mathbb {R}^{d_a}$. This adds $2k+1$ parameters per attention head per dimension $d_a$, increasing the space complexity from $O(bhnd_z)$ to $O(bhnd_z + n^2d_a)$.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "We then learn relative position representations $w^K = (w^K_{-k}, \\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\ldots , w^V_k)$ where $w^K_i, w^V_i \\in \\mathbb {R}^{d_a}$ .",
+        "For a sequence of length $n$ and $h$ attention heads, we reduce the space complexity of storing relative position representations from $O(hn^2d_a)$ to $O(n^2d_a)$ by sharing them across each heads. Additionally, relative position representations can be shared across sequences. Therefore, the overall self-attention space complexity increases from $O(bhnd_z)$ to $O(bhnd_z + n^2d_a)$ . Given $d_a = d_z$ , the size of the relative increase depends on $\\frac{n}{bh}$ ."
+      ],
+      "quotes": [
+        {
+          "quote": "We then learn relative position representations $w^K = (w^K_{-k}, \\\\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\\\ldots , w^V_k)$ where $w^K_i, w^V_i \\\\in \\\\mathbb {R}^{d_a}$.",
+          "verified": true
+        },
+        {
+          "quote": "Therefore, the overall self-attention space complexity increases from $O(bhnd_z)$ to $O(bhnd_z + n^2d_a)$ .",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 482043,
+      "actions": [
+        "search {\"query\":\"relative position encoder parameters\"}",
+        "read {\"docId\":\"qasper-1803-02155#4\"}",
+        "read {\"docId\":\"qasper-1803-02155#3\"}",
+        "read {\"docId\":\"qasper-1803-02155#2\"}",
+        "read {\"docId\":\"qasper-1803-02155#1\"}",
+        "read {\"docId\":\"qasper-1803-02155#5\"}",
+        "read {\"docId\":\"qasper-1803-02155#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the new relative position encoder requires more parameters. The document states that relative position representations"
+      ],
+      "replies": [
+        {
+          "input": "741513a9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"relative position encoder parameters\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 6703.484
+          }
+        },
+        {
+          "input": "55cb8d6d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 494,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13102.787
+          }
+        },
+        {
+          "input": "2669fc66",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1068,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 33666.72
+          }
+        },
+        {
+          "input": "a79939fe",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1458,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 45636.286
+          }
+        },
+        {
+          "input": "f952bc8a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1805,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 53296.658
+          }
+        },
+        {
+          "input": "6604a459",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2169,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 63244.785
+          }
+        },
+        {
+          "input": "dd4c5ef6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-02155#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2695,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 90376.699
+          }
+        },
+        {
+          "input": "ef533631",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the new relative position encoder requires more parameters. The document states that relative position representations are learned as vectors $w^K = (w^K_{-k}, \\\\\\\\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\\\\\\\ldots , w^V_k)$ where each element is in $\\\\\\\\mathbb {R}^{d_a}$. This adds $2k+1$ parameters per attention head per dimension $d_a$, increasing the space complexity from $O(bhnd_z)$ to $O(bhnd_z + n^2d_a)$.\", \"evidence\":[{\"docId\":\"qasper-1803-02155#5\",\"quote\":\"We then learn relative position representations $w^K = (w^K_{-k}, \\\\\\\\ldots , w^K_k)$ and $w^V = (w^V_{-k}, \\\\\\\\ldots , w^V_k)$ where $w^K_i, w^V_i \\\\\\\\in \\\\\\\\mathbb {R}^{d_a}$.\"},{\"docId\":\"qasper-1803-02155#6\",\"quote\":\"Therefore, the overall self-attention space complexity increases from $O(bhnd_z)$ to $O(bhnd_z + n^2d_a)$ .\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2578,
+            "completionTokens": 302,
+            "cachedTokens": 0,
+            "promptMs": 96687.4
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "75b3e2d2caec56e5c8fbf6532070b98d70774b95",
+      "paperId": "1911.12237",
+      "question": "How big is SAMSum Corpus?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The SAMSum Corpus contains over 16,000 chat dialogues with manually annotated summaries.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The SAMSum Corpus contains over 16,000 chat dialogues with manually annotated summaries.",
+      "evidence": [
+        "In the present paper, we further investigate the problem of abstractive dialogue summarization. With the growing popularity of online conversations via applications like Messenger, WhatsApp and WeChat, summarization of chats between a few participants is a new interesting direction of summarization research. For this purpose we have created the SAMSum Corpus which contains over 16k chat dialogues with manually annotated summaries. The dataset is freely available for the research community."
+      ],
+      "quotes": [
+        {
+          "quote": "For this purpose we have created the SAMSum Corpus which contains over 16k chat dialogues with manually annotated summaries.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.7999999999999999,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 329796,
+      "actions": [
+        "search {\"query\":\"SAMSum Corpus size\"}",
+        "read {\"docId\":\"qasper-1911-12237#18\"}",
+        "read {\"docId\":\"qasper-1911-12237#6\"}",
+        "read {\"docId\":\"qasper-1911-12237#6\"}",
+        "read {\"docId\":\"qasper-1911-12237#1\"}",
+        "read {\"docId\":\"qasper-1911-12237#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The SAMSum Corpus contains over 16,000 chat dialogues with manually annotated summaries.\",\"evidence\":[{\"docId\":\"qasper-1911"
+      ],
+      "replies": [
+        {
+          "input": "4e6f17f4",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"SAMSum Corpus size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7881.235
+          }
+        },
+        {
+          "input": "2386ba08",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12237#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 453,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16195.32
+          }
+        },
+        {
+          "input": "98254acc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12237#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 897,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 26669.619
+          }
+        },
+        {
+          "input": "3230583e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12237#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1324,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 46254.709
+          }
+        },
+        {
+          "input": "1be54feb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12237#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1704,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 55731.809
+          }
+        },
+        {
+          "input": "05193cee",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12237#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2135,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 66840.935
+          }
+        },
+        {
+          "input": "e32f67e1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The SAMSum Corpus contains over 16,000 chat dialogues with manually annotated summaries.\",\"evidence\":[{\"docId\":\"qasper-1911-12237#2\",\"quote\":\"For this purpose we have created the SAMSum Corpus which contains over 16k chat dialogues with manually annotated summaries.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2533,
+            "completionTokens": 88,
+            "cachedTokens": 0,
+            "promptMs": 74355.241
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "31d4b0204702907dc0cd0f394cf9c984649e1fbf",
+      "paperId": "1909.00091",
+      "question": "What are strong baselines authors used?",
+      "referenceTypes": [
+        "abstractive",
+        "none",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The authors used the centroid of the cluster as a strong baseline label.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors used the centroid of the cluster as a strong baseline label.",
+      "evidence": [
+        "To test cluster labels, we present the annotator with a label and a word, and we ask them whether the word falls under the concept. The concept is a potential cluster label and the word is either a word from that cluster or drawn randomly from the domain vocabulary. For a good label, the rate at which in-cluster words fall under the label should be much higher than the rate at which out-of-cluster words fall under. In our experiments, we tested the top 4 predicted labels and the centroid of the cluster as a strong baseline label. The centroid achieved an in-cluster rate of .60 and out-of-cluster rate of .18 (difference of .42). Our best performing predicted label achieved an in-cluster rate of .65 and an out-of-cluster rate of .04 (difference of .61), thus outperforming the centroid on both rates and increasing the gap between rates by nearly 20 points. In the Appendix, we include more detailed results on both tasks."
+      ],
+      "quotes": [
+        {
+          "quote": "In our experiments, we tested the top 4 predicted labels and the centroid of the cluster as a strong baseline label.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.6666666666666667,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 94546,
+      "actions": [
+        "search {\"query\":\"strong baselines authors used\"}",
+        "read {\"docId\":\"qasper-1909-00091#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors used the centroid of the cluster as a strong baseline label.\",\"evidence\":[{\"docId\":\"qasper-1909-00091#13\",\"quot"
+      ],
+      "replies": [
+        {
+          "input": "a8e0cce6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"strong baselines authors used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 6967.554
+          }
+        },
+        {
+          "input": "3b8b7273",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00091#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 434,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14569.177
+          }
+        },
+        {
+          "input": "32c9e746",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors used the centroid of the cluster as a strong baseline label.\",\"evidence\":[{\"docId\":\"qasper-1909-00091#13\",\"quote\":\"In our experiments, we tested the top 4 predicted labels and the centroid of the cluster as a strong baseline label.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 720,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 26766.881
+          }
+        },
+        {
+          "input": "9f6686ea",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 348,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13707.703
+          }
+        },
+        {
+          "input": "ae698805",
+          "output": "{\"answer\":\"the centroid of the cluster\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 276,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 10260.983
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "aebd1f0d728d0de5f76238844da044a44109f76f",
+      "paperId": "1911.04474",
+      "question": "How do they incorporate direction and relative distance in attention?",
+      "referenceTypes": [
+        "abstractive",
+        "boolean",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "They incorporate direction and relative distance in attention by calculating attention scores using equations that include relative positional encoding ($R_{t-j}$) and learnable parameters ($u, v$). Specifically, the attention score is computed as $Q_t^TK_j + Q_t^TR_{t-j} + u^TK_j + v^TR_{t-j}$, where $Q_t^TR_{t-j}$ represents the $t$th token's bias on certain relative distance, $u^TK_j$ is the bias on the $j$th token, and $v^TR_{t-j}$ is the bias term for certain distance and direction.",
+      "found": true,
+      "status": "verified",
+      "submitted": "They incorporate direction and relative distance in attention by calculating attention scores using equations that include relative positional encoding ($R_{t-j}$) and learnable parameters ($u, v$). Specifically, the attention score is computed as $Q_t^TK_j + Q_t^TR_{t-j} + u^TK_j + v^TR_{t-j}$, where $Q_t^TR_{t-j}$ represents the $t$th token's bias on certain relative distance, $u^TK_j$ is the bias on the $j$th token, and $v^TR_{t-j}$ is the bias term for certain distance and direction.",
+      "evidence": [
+        "where $t$ is index of the target token, $j$ is the index of the context token, $Q_t, K_j$ is the query vector and key vector of token $t, j$ respectively, $W_q, W_v \\in \\mathbb {R}^{d \\times d_k}$. To get $H_{d_k}\\in \\mathbb {R}^{l \\times d_k}$, we first split $H$ into $d/d_k$ partitions in the second dimension, then for each head we use one partition. $\\mathbf {u} \\in \\mathbb {R}^{d_k}$, $\\mathbf {v} \\in \\mathbb {R}^{d_k}$ are learnable parameters, $R_{t-j}$ is the relative positional encoding, and $R_{t-j} \\in \\mathbb {R}^{d_k}$, $i$ in Eq.() is in the range $[0, \\frac{d_k}{2}]$. $Q_t^TK_j$ in Eq.() is the attention score between two tokens; $Q_t^TR_{t-j}$ is the $t$th token's bias on certain relative distance; $u^TK_j$ is the bias on the $j$th token; $v^TR_{t-j}$ is the bias term for certain distance and direction."
+      ],
+      "quotes": [
+        {
+          "quote": "$Q_t^TK_j$ in Eq.() is the attention score between two tokens; $Q_t^TR_{t-j}$ is the $t$th token's bias on certain relative distance; $u^TK_j$ is the bias on the $j$th token; $v^TR_{t-j}$ is the bias term for certain distance and direction.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1714285714285714,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 174214,
+      "actions": [
+        "search {\"query\":\"incorporate direction and relative distance in attention\"}",
+        "read {\"docId\":\"qasper-1911-04474#1\"}",
+        "read {\"docId\":\"qasper-1911-04474#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"They incorporate direction and relative distance in attention by calculating attention scores using equations that include "
+      ],
+      "replies": [
+        {
+          "input": "aa841be5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"incorporate direction and relative distance in attention\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 9687.184
+          }
+        },
+        {
+          "input": "3c17709b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04474#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 541,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20488.295
+          }
+        },
+        {
+          "input": "98afc55f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04474#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 966,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 38874.589
+          }
+        },
+        {
+          "input": "98f2a7ad",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They incorporate direction and relative distance in attention by calculating attention scores using equations that include relative positional encoding ($R_{t-j}$) and learnable parameters ($u, v$). Specifically, the attention score is computed as $Q_t^TK_j + Q_t^TR_{t-j} + u^TK_j + v^TR_{t-j}$, where $Q_t^TR_{t-j}$ represents the $t$th token's bias on certain relative distance, $u^TK_j$ is the bias on the $j$th token, and $v^TR_{t-j}$ is the bias term for certain distance and direction.\",\"evidence\":[{\"docId\":\"qasper-1911-04474#10\",\"quote\":\"$Q_t^TK_j$ in Eq.() is the attention score between two tokens; $Q_t^TR_{t-j}$ is the $t$th token's bias on certain relative distance; $u^TK_j$ is the bias on the $j$th token; $v^TR_{t-j}$ is the bias term for certain distance and direction.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1510,
+            "completionTokens": 254,
+            "cachedTokens": 0,
+            "promptMs": 51429.336
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8bb2280483af8013a32e0d294e97d44444f08ab0",
+      "paperId": "1701.03578",
+      "question": "What metric did they use for qualitative evaluation?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The metric used for qualitative evaluation was the cross entropy between the word distribution of the model output and that of the target data.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The metric used for qualitative evaluation was the cross entropy between the word distribution of the model output and that of the target data.",
+      "evidence": [
+        "An output of a personalized language model can be measured by calculating the cross entropy between the word distribution of the model output and that of the target data. Word distribution can be acquired by normalizing a word histogram which is calculated based on word counts in the target corpus. Equation (3) shows the metric formulation. "
+      ],
+      "quotes": [
+        {
+          "quote": "An output of a personalized language model can be measured by calculating the cross entropy between the word distribution of the model output and that of the target data.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.23999999999999996,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 91968,
+      "actions": [
+        "search {\"query\":\"qualitative evaluation metric\"}",
+        "read {\"docId\":\"qasper-1701-03578#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The metric used for qualitative evaluation was the cross entropy between the word distribution of the model output and that"
+      ],
+      "replies": [
+        {
+          "input": "407fa69e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"qualitative evaluation metric\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 6652.695
+          }
+        },
+        {
+          "input": "4608b8e7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1701-03578#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 454,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12853.551
+          }
+        },
+        {
+          "input": "dd22c65f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The metric used for qualitative evaluation was the cross entropy between the word distribution of the model output and that of the target data.\",\"evidence\":[{\"docId\":\"qasper-1701-03578#8\",\"quote\":\"An output of a personalized language model can be measured by calculating the cross entropy between the word distribution of the model output and that of the target data.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 867,
+            "completionTokens": 97,
+            "cachedTokens": 0,
+            "promptMs": 26303.8
+          }
+        },
+        {
+          "input": "99152491",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 372,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12567.365
+          }
+        },
+        {
+          "input": "bb47c4b5",
+          "output": "{\"answer\":\"cross entropy\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 289,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10667.635
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "87b65b538d79e1218fa19aaac71e32e9b49208df",
+      "paperId": "1911.12722",
+      "question": "What are all the domains the corpus came from?",
+      "referenceTypes": [
+        "none",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The corpus came from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, and restaurants.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The corpus came from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, and restaurants.",
+      "evidence": [
+        "We introduce NoReC_fine, a dataset for fine-grained sentiment analysis in Norwegian, annotated with respect to polar expressions, targets and holders of opinion. The underlying texts are taken from a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, games, music, products, movies and more. We here present a detailed description of this annotation effort. We provide an overview of the developed annotation guidelines, illustrated with examples, and present an analysis of inter-annotator agreement. We also report the first experimental results on the dataset, intended as a preliminary benchmark for further experiments.",
+        "In this work, we describe the annotation of a fine-grained sentiment dataset for Norwegian, NoReC$_\\text{\\textit {fine}}$, the first such dataset available in Norwegian. The underlying texts are taken from the Norwegian Review Corpus (NoReC) BIBREF0 – a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, restaurants, etc. In Mae:Bar:Ovr:2019, a subset of the documents, dubbed NoReC$_\\text{\\textit {eval}}$, were annotated at the sentence-level, indicating whether or not a sentence contains an evaluation or not. These prior annotations did not include negative or positive polarity, however, as this can be mixed at the sentence-level. In this work, the previous annotation effort has been considerably extended to include the span of polar expressions and the corresponding targets and holders of the opinion. We also indicate the intensity of the positive or negative polarity on a three-point scale, along with a number of other attributes of the expressions. In addition to discussing annotation principles and examples, we also present the first experimental results on the dataset."
+      ],
+      "quotes": [
+        {
+          "quote": "The underlying texts are taken from a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, games, music, products, movies and more.",
+          "verified": true
+        },
+        {
+          "quote": "The underlying texts are taken from the Norwegian Review Corpus (NoReC) BIBREF0 – a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, restaurants, etc.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.851063829787234,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 216584,
+      "actions": [
+        "search {\"query\":\"domains corpus came from\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The corpus came from multiple news-sources and across a wide variety of domains, including literature, games, mu",
+        "read {\"docId\":\"qasper-1911-12722#1\"}",
+        "read {\"docId\":\"qasper-1911-12722#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The corpus came from multiple news-sources and across a wide variety of domains, including literature, video games, music, "
+      ],
+      "replies": [
+        {
+          "input": "bc70c1b4",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"domains corpus came from\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9147.689
+          }
+        },
+        {
+          "input": "cfa96e96",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The corpus came from multiple news-sources and across a wide variety of domains, including literature, games, music, products, movies, and video.\",\"evidence\":[{\"docId\":\"qasper-1911-12722#1\",\"quote\":\"The underlying texts are taken from a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, games, music, products, movies and more.\"},{\"docId\":\"qasper-1911-12722#2\",\"quote\":\"The underlying texts are taken from the Norwegian Review Corpus (NoReC) BIBREF0 – a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, video […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 526,
+            "completionTokens": 175,
+            "cachedTokens": 0,
+            "promptMs": 18041.424
+          }
+        },
+        {
+          "input": "6a781a06",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12722#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 781,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21748.429
+          }
+        },
+        {
+          "input": "bf5693e5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12722#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1067,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32389.189
+          }
+        },
+        {
+          "input": "c8a3084d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The corpus came from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, and restaurants.\",\"evidence\":[{\"docId\":\"qasper-1911-12722#1\",\"quote\":\"The underlying texts are taken from a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, games, music, products, movies and more.\"},{\"docId\":\"qasper-1911-12722#2\",\"quote\":\"The underlying texts are taken from the Norwegian Review Corpus (NoReC) BIBREF0 – a corpus of professionally authored reviews from multiple news-sources and across a wide variety of domains, including literature, video games, music, products, movies, TV-series, stage performance, restaurants, etc.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1401,
+            "completionTokens": 200,
+            "cachedTokens": 0,
+            "promptMs": 36718.358
+          }
+        },
+        {
+          "input": "9d2d53e9",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 555,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14901.9
+          }
+        },
+        {
+          "input": "915167be",
+          "output": "{\"answer\":\"literature, video games, music, products, movies, TV-series, stage performance, restaurants\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 13177.62
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "697c5d2ba7e019ddb91a1de5031a90fe741f2468",
+      "paperId": "1909.03087",
+      "question": "How much faster are pairwise annotations than other annotations?",
+      "referenceTypes": [
+        "abstractive",
+        "none"
+      ],
+      "answer": "The documents do not contain specific quantitative data on how much faster pairwise annotations are compared to other annotations. They only mention that the proposed method results in 'faster, cheaper tests' in self-play model chat setups.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 55447,
+      "actions": [
+        "search {\"query\":\"pairwise annotations faster than other annotations\"}",
+        "read {\"docId\":\"qasper-1909-03087#1\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain specific quantitative data on how much faster pairwise annotations are compared to other anno"
+      ],
+      "replies": [
+        {
+          "input": "6133a44b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"pairwise annotations faster than other annotations\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 6204.732
+          }
+        },
+        {
+          "input": "a2e5fba7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-03087#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 505,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13139.279
+          }
+        },
+        {
+          "input": "01ec600e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain specific quantitative data on how much faster pairwise annotations are compared to other annotations. They only mention that the proposed method results in 'faster, cheaper tests' in self-play model chat setups.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 812,
+            "completionTokens": 63,
+            "cachedTokens": 0,
+            "promptMs": 21121.904
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a464052fd11af1d2d99e407c11791269533d43d1",
+      "paperId": "1802.06053",
+      "question": "What bayesian model is trained?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Variational Bayes Inference",
+      "found": true,
+      "status": "verified",
+      "submitted": "Variational Bayes Inference",
+      "evidence": [
+        " which is the same as Eq. EQREF8 but for the distribution of the acoustic parameters which is based on the data of the resourceful language. In contrast of the term uninformative prior we denote INLINEFORM0 as an informative prior. As illustrated by Eq. EQREF9 , a characteristic of Bayesian inference is that it naturally leads to a sequential inference. Therefore, model training can be summarized as:",
+        "Practically, the computation of the informative prior as well as the final posterior distribution is intractable and we seek for an approximation by means of the well known Variational Bayes Inference BIBREF12 . The approximate informative prior INLINEFORM0 is estimated by optimizing the variational lower bound of the evidence of the prior data INLINEFORM1 : DISPLAYFORM0 "
+      ],
+      "quotes": [
+        {
+          "quote": "Therefore, model training can be summarized as: ... we seek for an approximation by means of the well known Variational Bayes Inference BIBREF12 .",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.15384615384615383,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 62213,
+      "actions": [
+        "search {\"query\":\"bayesian model trained\"}",
+        "read {\"docId\":\"qasper-1802-06053#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"Variational Bayes Inference\",\"evidence\":[{\"docId\":\"qasper-1802-06053#5\",\"quote\":\"Therefore, model training can be summarize"
+      ],
+      "replies": [
+        {
+          "input": "c5cc2274",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"bayesian model trained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 6931.194
+          }
+        },
+        {
+          "input": "bffbee4f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 439,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 11456.17
+          }
+        },
+        {
+          "input": "823d25c5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Variational Bayes Inference\",\"evidence\":[{\"docId\":\"qasper-1802-06053#5\",\"quote\":\"Therefore, model training can be summarized as: ... we seek for an approximation by means of the well known Variational Bayes Inference BIBREF12 .\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 858,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 26443.698
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c47312f2ca834ee75fa9bfbf912ea04239064117",
+      "paperId": "1907.00937",
+      "question": "What dataset is used for training?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "11 months of search logs",
+      "found": true,
+      "status": "verified",
+      "submitted": "11 months of search logs",
+      "evidence": [
+        "We use 11 months of search logs as training data and 1 month as evaluation. We sample 54 billion query-product training pairs. We preprocess these sampled pairs to 650 million rows by grouping the training data by query-product pairs over the entire time period and using the aggregated counts as weights for the pairs. We also decrease the training time by 3X by preprocessing the training data into tokens and using mmap to store the tokens. More details on our best practices for reducing training time can be found in Section SECREF6 ."
+      ],
+      "quotes": [
+        {
+          "quote": "We use 11 months of search logs as training data and 1 month as evaluation.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 100478,
+      "actions": [
+        "search {\"query\":\"training dataset\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"11 months of search logs\",\"evidence\":[{\"docId\":\"qasper-1907-00937#13\",\"quote\":\"We use 11 months of search logs a",
+        "read {\"docId\":\"qasper-1907-00937#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"11 months of search logs\",\"evidence\":[{\"docId\":\"qasper-1907-00937#13\",\"quote\":\"We use 11 months of search logs as training "
+      ],
+      "replies": [
+        {
+          "input": "ac6df35e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"training dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 6507.222
+          }
+        },
+        {
+          "input": "8a36e6be",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"11 months of search logs\",\"evidence\":[{\"docId\":\"qasper-1907-00937#13\",\"quote\":\"We use 11 months of search logs as training data and 1 month as evaluation.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 442,
+            "completionTokens": 69,
+            "cachedTokens": 0,
+            "promptMs": 11917.309
+          }
+        },
+        {
+          "input": "43d3264b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1907-00937#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 575,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15693.142
+          }
+        },
+        {
+          "input": "d6359d75",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"11 months of search logs\",\"evidence\":[{\"docId\":\"qasper-1907-00937#13\",\"quote\":\"We use 11 months of search logs as training data and 1 month as evaluation.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1005,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 24744.843
+          }
+        },
+        {
+          "input": "eab1c50a",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 317,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 8281.754
+          }
+        },
+        {
+          "input": "b3426e04",
+          "output": "{\"answer\":\"11 months of search logs\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 7017.102
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "83db51da819adf6faeb950fe04b4df942a887fb5",
+      "paperId": "1809.08899",
+      "question": "what dataset is used?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The dataset used consists of student responses to online assessments, specifically a set of 1000 alerts (containing both normal and alert responses) used for 5-fold validation. The text mentions using 'generic test responses' to determine how models would score typical responses seen in production, but does not provide the specific name of the dataset source.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used consists of student responses to online assessments, specifically a set of 1000 alerts (containing both normal and alert responses) used for 5-fold validation. The text mentions using 'generic test responses' to determine how models would score typical responses seen in production, but does not provide the specific name of the dataset source.",
+      "evidence": [
+        "To evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data. This produced five very similar models whose performance is given by the percentage of 1000 alerts that were flagged. The percentage of 1000 alerts flagged was computed for each level of sensitivity considered, as measured by the percentage of the total population flagged for potentially being an alert.",
+        "FLOAT SELECTED: Table 3. The table gives the precise number of examples used in training both before preprocessing (with possible duplicates) and after (unique responses) as well as an unclassified set we used for determining an approximation of the percentage of responses flagged by the engine at various levels of sensitivity."
+      ],
+      "quotes": [
+        {
+          "quote": "To evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data.",
+          "verified": true
+        },
+        {
+          "quote": "The table gives the precise number of examples used in training both before preprocessing (with possible duplicates) and after (unique responses) as well as an unclassified set we used for determining an approximation of […]",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.13793103448275865,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 125278,
+      "actions": [
+        "search {\"query\":\"dataset used\"}",
+        "read {\"docId\":\"qasper-1809-08899#19\"}",
+        "read {\"docId\":\"qasper-1809-08899#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used consists of student responses to online assessments, specifically a set of 1000 alerts (containing both no"
+      ],
+      "replies": [
+        {
+          "input": "774eb661",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 6331.054
+          }
+        },
+        {
+          "input": "280eb024",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-08899#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14368.891
+          }
+        },
+        {
+          "input": "ba871d7f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-08899#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 843,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 23567.98
+          }
+        },
+        {
+          "input": "5ccc9033",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used consists of student responses to online assessments, specifically a set of 1000 alerts (containing both normal and alert responses) used for 5-fold validation. The text mentions using 'generic test responses' to determine how models would score typical responses seen in production, but does not provide the specific name of the dataset source.\",\"evidence\":[{\"docId\":\"qasper-1809-08899#16\",\"quote\":\"To evaluate our models, we did a 5-fold validation on a withheld set of 1000 alerts. That is to say we split our set into 5 partitions of 200 alerts, each of which was used as a validation sample for a neural network trained on all remaining data.\"},{\"docId\":\"qasper-1809-08899#19\",\"quote\":\"The table gives the precise number of examples used in training both before preprocessing (with possible duplicates) and after (unique responses) as well as an unclassified set we used for determining an approximation of […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1156,
+            "completionTokens": 238,
+            "cachedTokens": 0,
+            "promptMs": 35002.321
+          }
+        }
+      ]
+    }
+  ]
+}
