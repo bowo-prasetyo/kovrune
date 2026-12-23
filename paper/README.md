@@ -7,6 +7,14 @@ A first LaTeX draft, in the ACL style (`acl.sty`, `acl_natbib.bst` from [acl-org
 cd paper && latexmk -pdf main.tex
 ```
 
+For the anonymous review version (ACL Rolling Review: line numbers, "Anonymous ACL submission", the system called AnonRA, and no citation of the repository):
+
+```bash
+cd paper && latexmk -pdf -jobname=main-review -usepretex='\def\reviewmode{1}' main.tex
+```
+
+Its main text ends on page 6 of the 8 allowed for a long paper; Limitations and Ethics follow the conclusion and do not count. Before submitting: the review PDF still cites file paths and `npm run` commands of the repository (Appendix C, a few captions), which a reviewer could search for. Give them an anonymized copy of the code as supplementary material (for example through anonymous.4open.science, with "Kovrune" and the author's name replaced), and fill in ARR's Responsible NLP checklist, which is a form, not part of the paper.
+
 Needs a TeX distribution with `booktabs`, `pgfplots`, `tikz` and `inconsolata` (on Debian or Ubuntu: `texlive-latex-extra`, `texlive-fonts-extra`, `latexmk`). The build files and `main.pdf` are not committed.
 
 ## Where the numbers come from
@@ -27,7 +35,6 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 
 Marked in the PDF in red (`\tbd`) or orange (`\verify`):
 
-- **Author block:** name, affiliation and contact.
 - **Published QASPER figures (Table 2):** LED-base's answer F1 (33.63) matches the QASPER dataset card on Hugging Face. That card gives its evidence F1 as 39.37 and names no split, where the draft has 29.85; check both, and the human row (60.92, 71.62), against the results table of Dasigi et al. (2021). Add recent systems of comparable size.
 - **References:** checked on 23 December 2026 from what this machine could reach (the ACL Anthology, Crossref and arXiv itself could not be reached):
   - *Confirmed* from arXiv's DataCite records: title, authors and arXiv number of every arXiv-backed entry. Venues confirmed by the authors' own arXiv notes: QASPER (NAACL 2021), ALCE (EMNLP 2023), RARR (ACL 2023), Liu et al. (Findings of EMNLP 2023), FActScore (EMNLP 2023), TRUE (NAACL 2022), SummaC (TACL), SelfCheckGPT (EMNLP 2023), Huang et al. (ICLR 2024).
