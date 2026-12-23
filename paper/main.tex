@@ -117,7 +117,7 @@ Our contributions are:
 
 \paragraph{Layer 1: quote match.} Each quote must occur word for word in the document it cites, after normalising Markdown, escapes, quotation marks and line breaks (\texttt{src/agent/evidence.ts}). An answer with any quote not found is \emph{not backed}. This layer makes invented quotations impossible to label as backed.
 
-\paragraph{Layer 2: sentence support.} Each sentence of the answer must be supported by the verified quotes: by word overlap, with rules for negation, numbers and units, months, names and domain notation, and checks that the answer does not contradict a passage the model read or answer a different question (\texttt{src/agent/support.ts}). An answer too short to have a checkable sentence is not supported by this layer alone.
+\paragraph{Layer 2: sentence support.} Each sentence of the answer must be supported by the verified quotes: by word overlap, with rules for negation, numbers and units, months, names and domain notation, and checks that the answer does not contradict a passage the model read or answer a different question (\texttt{src/agent/support.ts}; Appendix~\ref{app:layer2} gives every rule and threshold). An answer too short to have a checkable sentence is not supported by this layer alone.
 
 \paragraph{Layer 3: model check.} The model is shown the question, the answer and the quoted passages in context, and asked whether the passages state what the answer says (\texttt{src/agent/review.ts}); no readable verdict counts as no. Two further model checks were added for single models on the in-house sets: a cross-check that asks Qwen3.5-4B for the answer it reads in the passages without showing it the answer, and a completeness check for Qwen3.5-2B that lists the parts a question asks for. For Qwen3.5-4B the model check may also confirm answers too short for layer 2.
 
@@ -371,6 +371,43 @@ Question-type rule & 2B & 0 & 1 & 0 & 0 & 6 / 0 & 63.2\% \\
 \caption{The four kinds of fix on the frozen runs. ``Caught'': wrong labelled answers the check would withhold the label from; ``lost'': right labelled answers it would. The first two rows give the numbers of wrong and right labelled answers. Rebuilt by \texttt{npm run paper:fixes} and \texttt{npm run paper:entailment}.}
 \label{tab:fixes}
 \end{table*}
+
+\section{Specification of layer 2}
+\label{app:layer2}
+
+This appendix states layer 2 as the frozen commit implements it (\texttt{src/agent/support.ts}, unchanged since the runs). Every threshold below is a named constant there.
+
+\paragraph{Inputs.} An answer $a$, the question $q$, and the model's quotes. Only quotes found word for word in their document (layer 1) are used, and of those only quotes that leave out at most 5 consecutive words with an ellipsis (\texttt{MAX\_BACKING\_ELIDED\_WORDS}): a longer gap can join a subject to another claim. Let $Q$ be these quotes and $T$ the titles of the documents they come from.
+
+\paragraph{Words.} The \emph{content words} $W(x)$ of a text $x$ are its tokens of two or more characters, minus 99 English stop words (pronouns, auxiliaries, articles, prepositions), each reduced by a light stemmer that removes one of \emph{-ing, -ed, -es, -s, -e} from a token of at least four characters with no digit. Chinese and Japanese text is split into pairs of neighbouring characters. Two words \emph{match} if they are equal, or the shorter has at least 6 characters and begins the longer. For sets of words, $|A \sqcap B|$ counts the words of $A$ that match some word of $B$.
+
+\paragraph{Sentences.} The answer is split at line breaks and after ``.'', ``!'' or ``?'' followed by a capital letter, an opening quotation mark or a bracket (so ``No.~62'' and ``2.0'' stay whole), and after the Chinese and Japanese full stop, exclamation and question marks. A sentence holding a numbered list (``1) \dots{} 2) \dots'', at least two items in sequence) is split into its items. For a sentence $s$, the \emph{claim words} are $C(s) = W(s)$ minus the words that match $W(T)$: titles say what the quotes are about but back nothing on their own. A sentence is \emph{judged} if $|W(s)| \ge 3$ and $C(s)$ is not empty.
+
+\paragraph{Sentence rule.} A judged sentence is backed if all of the following hold.
+\begin{enumerate}
+  \item \textbf{Overlap.} $|C(s) \sqcap W(Q)| \ge \frac12 |C(s)|$ (\texttt{MIN\_BACKED\_SHARE}).
+  \item \textbf{Clauses.} Split $s$ at ``;'', ``, while'', ``, whereas'', ``, but'', and ``and'' before a verb from a fixed list (``and is'', ``and increased'', ``and requires''). Every part with at least 3 claim words meets the overlap rule on its own, so an unbacked claim cannot ride on a backed one.
+  \item \textbf{Numbers.} Every number in $s$ (thousands separators and decimal commas normalised, sign and power of ten kept) is in $Q$ or $T$, or in $q$, or is the sum or difference of two quoted quantities within a factor of ten of each other (``by 30{,}000'' from 180{,}000 and 150{,}000). A sentence saying a value fell may give the size of a negative quoted number.
+  \item \textbf{Negation.} If $s$ contains a negation (\emph{not, no, never, none, nor, neither, cannot, nothing, \dots n't}, and their French, German, Spanish, Portuguese and Dutch forms), some single quote with a negation shares at least half of $C(s)$ and contains, with its title, every number of $s$. ``LumenDB 3.0 does not support encryption'' is not backed by ``Version 2.x did not support encryption''.
+  \item \textbf{Months.} Every month that $s$ names in a date (a month name beside a number, or ``2024-07'') is named in a date in $Q$, $T$ or $q$.
+  \item \textbf{Units.} For every number that $s$ gives with a unit, $Q$, $T$ or $q$ give that number with the same unit, or without a unit, or not at all (then the number rule decides). ``8 GB'' is not backed by ``8 MB''; units are compared with their powers (``mAh g$^{-1}$'').
+  \item \textbf{Directions.} For each pair of opposites on a fixed list (\emph{higher/lower, increase/decrease, improve/worsen, maximum/minimum, present/absent, positive/negative, gain/loss}, \dots), every side that $s$ states is stated in $Q$ or $T$, or the quotes state neither side. A sentence stating both sides of a pair is not judged on it.
+  \item \textbf{Changes.} A change ``from $x$ to $y$'' in $s$ is not stated the other way round, ``from $y$ to $x$'', in $Q$.
+  \item \textbf{Significance.} If $s$ says something was significant, the quotes do not speak of significance only to deny it.
+  \item \textbf{Counts.} A number that $s$ gives as an actual count (\emph{enrolled, randomised, included}) is not given in the quotes only as a planned or target figure.
+  \item \textbf{Names.} Every distinguishing name in $s$ (a Greek letter or its spelled name, a marker such as CD8$^{+}$, a genotype such as $-/-$, an abbreviated species such as \emph{S.~aureus}) appears in $Q$, $T$ or $q$.
+  \item \textbf{Domain notation.} Where the quotes name an item of a kind, $s$ names only items of that kind that the quotes name: chemical formulas, metals, solvents, substituents and stereo- or regiochemical descriptors (\texttt{chemistry.ts}); the property a value is given to (\texttt{properties.ts}); formulas and the statement a quoted proof belongs to (\texttt{mathematics.ts}); and, in interview transcripts, comparisons and the speaker of a quoted turn (\texttt{socialscience.ts}).
+\end{enumerate}
+
+\paragraph{Short answers.} If no sentence is judged, the answer is backed by layer 2 only if it appears word for word in a quote that, with its document's title, contains more than two thirds of $W(q)$ (\texttt{SHORT\_ANSWER\_QUESTION\_SHARE}). Otherwise layer 2 gives no verdict, and for Qwen3.5-4B the model check alone may confirm the answer (Section~\ref{sec:system}).
+
+\paragraph{Answer rule.} Layer 2 passes when every quote passes layer 1, at least one sentence is judged (or the short-answer rule holds), every judged sentence is backed, and none of the following is found:
+\begin{itemize}
+  \item \textbf{Contradiction.} A sentence of a document the model read, at most 400 characters long and not inside a quote, that contains a negation or denies significance and matches at least three quarters of $W(q)$ (for questions with at least 5 content words), when the answer itself contains no negation. Such a sentence answers the question and denies it.
+  \item \textbf{Another formula.} The question names a formula that neither the answer nor any quote contains.
+  \item \textbf{Another proof.} The question asks about the proof of one statement and every quote stands inside the proof of another.
+\end{itemize}
+These rules are lexical: none of them reads meaning, which is why answers that are supported but unresponsive pass (Section~\ref{sec:fixes}).
 
 \section{Reproducing the tables}
 
