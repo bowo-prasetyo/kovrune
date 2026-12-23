@@ -4,6 +4,7 @@ import { ResearchLibrary } from "../src/agent/research.ts";
 import type { SourceDocument } from "../src/tools/search.ts";
 import { echoesWithoutNaming, FIX_CHECKS, headNoun, nothingSpecific, restates } from "../eval/paper/fix-checks.ts";
 import { actionDocIds, countLabels, emptyCounts, layerLabels } from "../eval/paper/layers.ts";
+import { clusterPairedDifference, clusterRatioDifference, clusterRatioInterval, ratioClusters, seeded } from "../eval/paper/bootstrap.ts";
 import { mergeQasper, type QasperReport, type QasperSaved } from "../eval/paper/runs.ts";
 
 const doc: SourceDocument = {
@@ -119,5 +120,56 @@ describe("paper fix checks", () => {
     for (const name of ["R: adds at most one word", "S: no new name or number", "S2: S, which/what only"]) {
       assert.equal(FIX_CHECKS[name]!("What do they use?", "Yes, they do."), false, name);
     }
+  });
+});
+
+describe("paper cluster bootstrap", () => {
+  it("repeats exactly for a seed", () => {
+    const a = seeded(7);
+    const b = seeded(7);
+    for (let i = 0; i < 5; i++) assert.equal(a(), b());
+    const clusters = [{ num: 1, den: 4 }, { num: 0, den: 3 }, { num: 2, den: 5 }, { num: 0, den: 2 }];
+    assert.deepEqual(clusterRatioInterval(clusters, 2000, 3), clusterRatioInterval(clusters, 2000, 3));
+  });
+
+  it("brackets the observed rate, and has no width when every cluster has the same rate", () => {
+    const clusters = Array.from({ length: 30 }, (_, i) => ({ num: i % 3 === 0 ? 1 : 0, den: 2 }));
+    const [lo, hi] = clusterRatioInterval(clusters, 4000, 1);
+    assert.ok(lo < 10 / 60 && 10 / 60 < hi, `${lo} ${hi}`);
+    assert.deepEqual(clusterRatioInterval([{ num: 1, den: 4 }, { num: 2, den: 8 }], 500, 1), [0.25, 0.25]);
+  });
+
+  it("widens when the errors sit in a few clusters", () => {
+    // 10 wrong of 100 either way: spread one per cluster, or all in one cluster.
+    const spread = Array.from({ length: 10 }, () => ({ num: 1, den: 10 }));
+    const lumped = [{ num: 10, den: 10 }, ...Array.from({ length: 9 }, () => ({ num: 0, den: 10 }))];
+    const width = ([lo, hi]: [number, number]) => hi - lo;
+    assert.ok(width(clusterRatioInterval(lumped, 4000, 1)) > width(clusterRatioInterval(spread, 4000, 1)));
+  });
+
+  it("gives the sign and size of a paired difference", () => {
+    const clusters = Array.from({ length: 40 }, () => ({ a: 1, b: 3, n: 4 }));
+    const { interval, p } = clusterPairedDifference(clusters, 2000, 1);
+    assert.deepEqual(interval, [0.5, 0.5]);
+    assert.equal(p, 2 / 2000);
+    const mixed = Array.from({ length: 40 }, (_, i) => ({ a: i % 2, b: (i + 1) % 2, n: 1 }));
+    assert.ok(clusterPairedDifference(mixed, 2000, 1).p > 0.5);
+  });
+
+  it("gives the difference of two independent rates", () => {
+    const x = Array.from({ length: 20 }, () => ({ num: 0, den: 5 }));
+    const y = Array.from({ length: 20 }, () => ({ num: 1, den: 2 }));
+    assert.deepEqual(clusterRatioDifference(x, y, 500, 1), [0.5, 0.5]);
+  });
+
+  it("groups items into clusters, counting only the denominator's items", () => {
+    const items = [
+      { doc: "a", labelled: true, right: false },
+      { doc: "a", labelled: true, right: true },
+      { doc: "a", labelled: false, right: false },
+      { doc: "b", labelled: false, right: true },
+    ];
+    const clusters = ratioClusters(items, (i) => i.doc, (i) => !i.right, (i) => i.labelled);
+    assert.deepEqual(clusters, [{ num: 1, den: 2 }, { num: 0, den: 0 }]);
   });
 });

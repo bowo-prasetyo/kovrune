@@ -24,6 +24,7 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 | In the paper | Command |
 | --- | --- |
 | Table 1, Section 5.1 (McNemar tests, coverage) | `npm run paper:merge -- --out DIR --gold`, then `npm run bench:baseline -- --results DIR` and the official QASPER evaluator |
+| Table 1's clustered intervals and the clustered differences in the Results section | `npm run paper:clustered` (cluster bootstrap, 10,000 resamples, seed 1; `eval/paper/bootstrap.ts`) |
 | Table 3, Figure 2 (E3) | `npm run paper:ablation` (coverage = labelled − wrong, over the right answers in Table 1) |
 | Section 6, the entailment model (E4) | `npm run paper:entailment-rows`, `eval/paper/entailment.py`, `npm run paper:entailment` |
 | Section 6, Appendix B (Table 6) | `npm run paper:fixes -- rows.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-2b-q4km.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-4b-q4km.json`, with rows from `paper:entailment-rows`; the two verdict files were recorded by `paper:judge` |
