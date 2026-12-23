@@ -7,6 +7,14 @@ A first LaTeX draft, in the ACL style (`acl.sty`, `acl_natbib.bst` from [acl-org
 cd paper && latexmk -pdf main.tex
 ```
 
+For the anonymous review version (ACL Rolling Review: line numbers, "Anonymous ACL submission", the system called AnonRA, and no citation of the repository):
+
+```bash
+cd paper && latexmk -pdf -jobname=main-review -usepretex='\def\reviewmode{1}' main.tex
+```
+
+Its main text ends on page 6 of the 8 allowed for a long paper; Limitations and Ethics follow the conclusion and do not count. Before submitting: the review PDF still cites file paths and `npm run` commands of the repository (Appendix C, a few captions), which a reviewer could search for. Give them an anonymized copy of the code as supplementary material (for example through anonymous.4open.science, with "Kovrune" and the author's name replaced), and fill in ARR's Responsible NLP checklist, which is a form, not part of the paper.
+
 Needs a TeX distribution with `booktabs`, `pgfplots`, `tikz` and `inconsolata` (on Debian or Ubuntu: `texlive-latex-extra`, `texlive-fonts-extra`, `latexmk`). The build files and `main.pdf` are not committed.
 
 ## Where the numbers come from
