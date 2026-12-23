@@ -22,6 +22,7 @@ no question was answered twice, and that the QASPER units hold exactly the sampl
 | `npm run paper:entailment-rows -- --out rows.json` | E4 | Every answer labelled "Backed by quotes", with its question, quotes and whether it is right. |
 | `python3 -I eval/paper/entailment.py rows.json scored.json --model DIR` | E4 | The entailment model's probabilities for each row (below). |
 | `npm run paper:entailment -- scored.json [--variant nliQA]` | E4 | What the entailment model would catch and cost, per set and model. |
+| `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` | E1 | The per-suite table of the paper's appendix. |
 
 Check the QASPER scores against the authors' evaluator:
 
