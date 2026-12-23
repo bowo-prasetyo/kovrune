@@ -91,4 +91,4 @@ Product code lives in `src/` (`agent/`, `tools/`, `models/`, `sources/`, `docume
 
 ## License
 
-[Mozilla Public License 2.0](LICENSE)
+[Mozilla Public License 2.0](LICENSE). The evaluation data has its own licences: our questions, made-up documents and recorded runs are also under CC BY 4.0, and the journal articles and Wikipedia extracts keep theirs (CC BY 4.0 and CC BY-SA 4.0). See [`eval/LICENSES.md`](eval/LICENSES.md).

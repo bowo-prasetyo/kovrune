@@ -40,5 +40,4 @@ Marked in the PDF in red (`\tbd`) or orange (`\verify`):
   - *Confirmed* from arXiv's DataCite records: title, authors and arXiv number of every arXiv-backed entry. Venues confirmed by the authors' own arXiv notes: QASPER (NAACL 2021), ALCE (EMNLP 2023), RARR (ACL 2023), Liu et al. (Findings of EMNLP 2023), FActScore (EMNLP 2023), TRUE (NAACL 2022), SummaC (TACL), SelfCheckGPT (EMNLP 2023), Huang et al. (ICLR 2024).
   - *Confirmed* from Wikipedia's citations: McNemar (1947), Wilson (1927), Robertson and Zaragoza (2009), with pages and DOIs. From Hugging Face: the entailment model card (created 2022, revision b3546ea), the preprint its card asks users to cite, and Qwen's own citation for Qwen3.5.
   - *Still to check* on the publisher's page: Rashkin et al. in Computational Linguistics 49(4), 2023; RAGTruth at ACL 2024; DeBERTaV3 at ICLR 2023; SummaC's TACL volume (10) and year (2022). Add pages and DOIs for the ACL Anthology entries.
-- **Licences of the in-house documents,** before the question sets are released.
 - **Figure 1** is a first TikZ layout; check it at print size.
