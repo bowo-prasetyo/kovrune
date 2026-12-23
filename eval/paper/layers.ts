@@ -28,7 +28,8 @@ export function actionDocIds(actions: string[]): string[] {
   return actions.flatMap((a) => [...a.matchAll(/"docId":"([^"]+)"/g)].map((m) => m[1]!));
 }
 
-export function layerLabels(final: SavedFinal, library: Library, question: string, readIds: string[], all: boolean): LayerLabels {
+/** Layer 1's quote check and layer 2's sentence support for a saved final answer. */
+function layerSupport(final: SavedFinal, library: Library, question: string, readIds: string[]) {
   const given = final.evidence ?? [];
   const answer = withoutPartLabels(final.answer);
   const evidence = checkEvidence(given, (id) => library.textFor(id), (id) => library.pageStartsFor(id));
@@ -45,12 +46,31 @@ export function layerLabels(final: SavedFinal, library: Library, question: strin
     titleFor,
     question,
   );
+  return { given, evidence, status, support };
+}
+
+export function layerLabels(final: SavedFinal, library: Library, question: string, readIds: string[], all: boolean): LayerLabels {
+  const { given, evidence, status, support } = layerSupport(final, library, question, readIds);
   return {
     none: final.found && given.length > 0,
     quotes: status === "verified" && evidence.every((e) => e.verified),
     words: wordChecksPass(status, evidence, support),
     all,
   };
+}
+
+/**
+ * How layer 2 treated an answer the app labelled backed: "sentence" when its sentences were judged and
+ * backed; "short" when it was too short to judge and passed the short-answer rule (word for word in a quote
+ * that, with its title, covers more than two thirds of the question); "model" when layer 2 gave no verdict
+ * and the model's own check alone confirmed it (Qwen3.5-4B reviews short answers).
+ */
+export type BackingPath = "sentence" | "short" | "model";
+
+export function backingPath(final: SavedFinal, library: Library, question: string, readIds: string[]): BackingPath {
+  const { support } = layerSupport(final, library, question, readIds);
+  if (support.answerInQuote) return "short";
+  return support.judged > 0 ? "sentence" : "model";
 }
 
 export type LayerCounts = Record<Layer, { labelled: number; wrong: number }>;

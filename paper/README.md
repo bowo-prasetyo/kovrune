@@ -27,6 +27,7 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 | Table 1's clustered intervals and the clustered differences in the Results section | `npm run paper:clustered` (cluster bootstrap, 10,000 resamples, seed 1; `eval/paper/bootstrap.ts`) |
 | Appendix A, E1 by language (`paper/tables/e1-languages.tex`) | `npm run paper:languages -- --out paper/tables/e1-languages.tex` |
 | Appendix, QASPER under the annotators' majority | `npm run paper:majority` |
+| Appendix, backed answers by layer 2 path (`paper/tables/backing-paths.tex`) | `npm run paper:paths -- --out paper/tables/backing-paths.tex` |
 | Table 3, Figure 2 (E3) | `npm run paper:ablation` (coverage = labelled − wrong, over the right answers in Table 1) |
 | Section 6, the entailment model (E4) | `npm run paper:entailment-rows`, `eval/paper/entailment.py`, `npm run paper:entailment` |
 | Section 6, Appendix B (Table 6) | `npm run paper:fixes -- rows.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-2b-q4km.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-4b-q4km.json`, with rows from `paper:entailment-rows`; the two verdict files were recorded by `paper:judge` |
