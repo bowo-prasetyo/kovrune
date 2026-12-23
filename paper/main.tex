@@ -171,13 +171,13 @@ The label carries little information on QASPER. For 4B, backed answers have a me
 \toprule
 System & Answer F1 & Evidence F1 \\
 \midrule
-LED-base & \verify{33.63} & \verify{29.85} \\
+LED-base & 33.63 & \verify{29.85} \\
 Human & \verify{60.92} & \verify{71.62} \\
 Kovrune, 2B (CPU) & 27.8 & 22.7 \\
 Kovrune, 4B (CPU) & 35.4 & 36.0 \\
 \bottomrule
 \end{tabular}
-\caption{QASPER test scores. LED-base and human figures are from \citet{dasigi2021qasper}, on the full test split; Kovrune's are on 300 sampled questions. \tbd{check the published figures against Dasigi et al.\ (2021), and add more recent systems at comparable size.}}
+\caption{QASPER test scores. LED-base and human figures are from \citet{dasigi2021qasper}, on the full test split; Kovrune's are on 300 sampled questions. \tbd{LED-base answer F1 is confirmed by the dataset card on Hugging Face, which gives its evidence F1 as 39.37 and names no split; check both evidence figures and the human row against the results table of Dasigi et al.\ (2021), and add more recent systems at comparable size.}}
 \label{tab:qasper}
 \end{table}
 
@@ -271,7 +271,7 @@ Wrong backed answers by the automatic score & 61 & 51 \\
 \begin{enumerate}
   \item \textbf{Lexical novelty.} Withhold the label when the answer adds at most one word beyond the question (R), or no name or number (S). R barely moves QASPER (4B: 51.5\% to 51.1\%). S lowers it to 44.0\%, the largest effect of any check, but on the open in-house sets it takes the label from 35 of 234 right answers to catch 1 of 8 wrong ones: correct in-house answers are often short plain phrases (``wait a few minutes'', ``wild-type'', ``zinc''). Restricted to which/what questions (S2), it costs 9 right in-house answers and lowers QASPER to 46.3\%.
   \item \textbf{The model judges its own answer.} Asked only whether the answer gives what the question asks for, 4B says yes to nearly everything: it withholds the label from 7 of its 51 wrong QASPER answers (51.5\% to 49.4\%), and from 2 of 8 wrong open in-house answers and none of the right ones. 2B catches more (14 of 61, 65.6\% to 63.5\%) but also rejects right short answers.
-  \item \textbf{An entailment model as a separate verifier.} DeBERTa-v3-large trained on five NLI datasets \citep{he2023debertav3,laurer2022nli}, with the quotes as premise and the answer as hypothesis. It lowers 4B's open in-house \FR{} from 3.3\% to 2.3\% by taking the label from 66 of 234 right answers, and QASPER \FR{} only from 51.5\% to 46.2\%. The unresponsive answers are entailed by their quotes; entailment checks support, not responsiveness. Putting the question before the answer does not help.
+  \item \textbf{An entailment model as a separate verifier.} DeBERTa-v3-large trained on five NLI datasets \citep{he2023debertav3,laurer2022nli,laurer2022less}, with the quotes as premise and the answer as hypothesis. It lowers 4B's open in-house \FR{} from 3.3\% to 2.3\% by taking the label from 66 of 234 right answers, and QASPER \FR{} only from 51.5\% to 46.2\%. The unresponsive answers are entailed by their quotes; entailment checks support, not responsiveness. Putting the question before the answer does not help.
   \item \textbf{A question-type rule.} Withhold the label when a ``which/what X'' question gets an answer that repeats X but names no instance of it. On the dev answers it caught none of 4B's wrong answers; on the test answers it catches 7 of 51 at the cost of 2 right ones (51.5\% to 48.9\%), and changes almost nothing in-house. Most wrong answers come from ``how'' questions or do not repeat the noun asked about.
 \end{enumerate}
 The best of these bring 4B's QASPER \FR{} to between 44\% and 49\%, still more than ten times its in-house rate, and the strongest in-house effects come at the cost of many right labels. What would be needed is a check that the question was \emph{answered}, which in our tests requires semantic judgement that the small models themselves do not supply. A larger model as judge is the obvious candidate; it conflicts with running everything locally, and we leave it untested.

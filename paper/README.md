@@ -28,8 +28,10 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 Marked in the PDF in red (`\tbd`) or orange (`\verify`):
 
 - **Author block:** name, affiliation and contact.
-- **Published QASPER figures (Table 2):** the LED-base and human scores are from memory and must be checked against Dasigi et al. (2021); add recent systems of comparable size.
-- **Error taxonomy (Table 4):** the labels in `eval/results/paper-v1/errors/qasper-wrong-backed.tsv` were sorted by Claude, as one annotator. The author should check them, ideally with a second annotator, before the counts are final.
-- **References:** every entry in `references.bib` must be checked against its publisher's page. Least certain: the arXiv numbers of Bohnet et al. (2212.08037), Kadavath et al. (2207.05221), Ruan et al. (WebLLM, 2412.15803) and Willard and Louf (2307.09702); the year of the Laurer model card; the Qwen3.5 citation, which should become the model report if there is one.
+- **Published QASPER figures (Table 2):** LED-base's answer F1 (33.63) matches the QASPER dataset card on Hugging Face. That card gives its evidence F1 as 39.37 and names no split, where the draft has 29.85; check both, and the human row (60.92, 71.62), against the results table of Dasigi et al. (2021). Add recent systems of comparable size.
+- **References:** checked on 23 December 2026 from what this machine could reach (the ACL Anthology, Crossref and arXiv itself could not be reached):
+  - *Confirmed* from arXiv's DataCite records: title, authors and arXiv number of every arXiv-backed entry. Venues confirmed by the authors' own arXiv notes: QASPER (NAACL 2021), ALCE (EMNLP 2023), RARR (ACL 2023), Liu et al. (Findings of EMNLP 2023), FActScore (EMNLP 2023), TRUE (NAACL 2022), SummaC (TACL), SelfCheckGPT (EMNLP 2023), Huang et al. (ICLR 2024).
+  - *Confirmed* from Wikipedia's citations: McNemar (1947), Wilson (1927), Robertson and Zaragoza (2009), with pages and DOIs. From Hugging Face: the entailment model card (created 2022, revision b3546ea), the preprint its card asks users to cite, and Qwen's own citation for Qwen3.5.
+  - *Still to check* on the publisher's page: Rashkin et al. in Computational Linguistics 49(4), 2023; RAGTruth at ACL 2024; DeBERTaV3 at ICLR 2023; SummaC's TACL volume (10) and year (2022). Add pages and DOIs for the ACL Anthology entries.
 - **Licences of the in-house documents,** before the question sets are released.
 - **Figure 1** is a first TikZ layout; check it at print size.
