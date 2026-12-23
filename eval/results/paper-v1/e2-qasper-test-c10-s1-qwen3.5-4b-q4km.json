@@ -1,0 +1,1500 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T16:48:11.893Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c10-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 40.3,
+    "decodeTokensPerSecond": 6,
+    "maxResearchTaskMinutes": 14.3,
+    "minutesPerSource": 3.4
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.354,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 8,
+        "mean": 0.312
+      },
+      "abstractive": {
+        "questions": 5,
+        "mean": 0.162
+      },
+      "boolean": {
+        "questions": 1,
+        "mean": 1
+      },
+      "none": {
+        "questions": 1,
+        "mean": 1
+      }
+    },
+    "evidenceF1": 0.522,
+    "kovrune": {
+      "scored": 14,
+      "passed": 10,
+      "successRate": 0.714,
+      "successInterval": [
+        0.454,
+        0.883
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 4,
+      "wrong": 1,
+      "rate": 0.25,
+      "interval": [
+        0.046,
+        0.699
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 4,
+        "mean": 0.362
+      },
+      "unlabelled": {
+        "questions": 11,
+        "mean": 0.351
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "8330242b56b63708a23c6a92db4d4bcf927a4576",
+      "paperId": "1909.04251",
+      "question": "What types of hate speech are considered?",
+      "referenceTypes": [
+        "none",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The provided documents do not specify the types of hate speech considered. They mention that datasets consist of conversations from Reddit and Gab where posts are labeled as 'hate or non-hate speech', but they do not list or define the specific types of hate speech included.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 87798,
+      "actions": [
+        "search {\"query\":\"types of hate speech considered\"}",
+        "read {\"docId\":\"qasper-1909-04251#4\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not specify the types of hate speech considered. They mention that datasets consist of conversat"
+      ],
+      "replies": [
+        {
+          "input": "84a82718",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"types of hate speech considered\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10344.634
+          }
+        },
+        {
+          "input": "40a24fff",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-04251#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 475,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20583.688
+          }
+        },
+        {
+          "input": "17fda3be",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not specify the types of hate speech considered. They mention that datasets consist of conversations from Reddit and Gab where posts are labeled as 'hate or non-hate speech', but they do not list or define the specific types of hate speech included.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 805,
+            "completionTokens": 73,
+            "cachedTokens": 0,
+            "promptMs": 35593.751
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3cc0d773085dc175b85955e95911a2cfaab2cdc4",
+      "paperId": "1707.06519",
+      "question": "Which pairs of languages do they consider similar enough to capture phonetic structure?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The documents state that English, German, and French are considered similar enough to capture phonetic structure, while Czech and Spanish are considered less similar. Specifically, the text notes: 'English, German and French are more similar compared with Czech and Spanish.' It also mentions that 'German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The documents state that English, German, and French are considered similar enough to capture phonetic structure, while Czech and Spanish are considered less similar. Specifically, the text notes: 'English, German and French are more similar compared with Czech and Spanish.' It also mentions that 'German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0'.",
+      "evidence": [
+        "In Fig. FIGREF14 , the cosine similarities of the segment pairs get smaller as the edit distances increase, and the trend is observed in all languages. The gap between each edit distance groups, i.e. (0,1), (1,2), (2,3), (3,4), is obvious. This means that INLINEFORM0 learned from English can successfully encode the sequential phonetic structures into fixed-length vector for the target languages to some good extend even though it has never seen any audio data of the target languages. Another interesting fact is the corresponding variance between languages. In the source language, English, the variances of the five edit distance groups are fixed at 0.030, which means that the cosine similarity in each edit distance group is centralized. However, the variances of the groups in the target languages vary. In French and German, the variance grows from 0.030 to 0.060 as the edit distance increases from 0 to 4. For Czech/Spanish, the variance starts at a larger value of 0.040/0.050 and increases to 0.050/0.073. We suspect that the fluctuating variance is related to the similarity between languages. English, German and French are more similar compared with Czech and Spanish. Among the four target languages, German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0 BIBREF48 ."
+      ],
+      "quotes": [
+        {
+          "quote": "English, German and French are more similar compared with Czech and Spanish.",
+          "verified": true
+        },
+        {
+          "quote": "Among the four target languages, German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.15789473684210525,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 415544,
+      "actions": [
+        "search {\"query\":\"similar enough to capture phonetic structure language pairs\"}",
+        "read {\"docId\":\"qasper-1707-06519#3\"}",
+        "search {\"query\":\"language pairs similar phonetic structure audio word2vec transfer\"}",
+        "read {\"docId\":\"qasper-1707-06519#1\"}",
+        "search {\"query\":\"source target language pairs similar phonetic structure audio word2vec experiment\"}",
+        "read {\"docId\":\"qasper-1707-06519#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"The documents state that English, German, and French are considered similar enough to capture phonetic structure, while Cze"
+      ],
+      "replies": [
+        {
+          "input": "e7e7d7fb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"similar enough to capture phonetic structure language pairs\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 244,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 10718.465
+          }
+        },
+        {
+          "input": "b3489d4e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-06519#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 506,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21693.592
+          }
+        },
+        {
+          "input": "11567a30",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"language pairs similar phonetic structure audio word2vec transfer\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 811,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 36261.919
+          }
+        },
+        {
+          "input": "0245a1a7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-06519#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1070,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 46940
+          }
+        },
+        {
+          "input": "6cf6bff2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"source target language pairs similar phonetic structure audio word2vec experiment\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1398,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 61467.909
+          }
+        },
+        {
+          "input": "f535fb2f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-06519#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1668,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 72356.077
+          }
+        },
+        {
+          "input": "750f7125",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The documents state that English, German, and French are considered similar enough to capture phonetic structure, while Czech and Spanish are considered less similar. Specifically, the text notes: 'English, German and French are more similar compared with Czech and Spanish.' It also mentions that 'German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0'.\",\"evidence\":[{\"docId\":\"qasper-1707-06519#16\",\"quote\":\"English, German and French are more similar compared with Czech and Spanish.\"},{\"docId\":\"qasper-1707-06519#16\",\"quote\":\"Among the four target languages, German has the highest lexical similarity with English (0.60) and the second highest is French (0.27), while for Czech and Spanish, the lexical similarity scores is 0\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2193,
+            "completionTokens": 221,
+            "cachedTokens": 0,
+            "promptMs": 96902.519
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a1ac4463031bbc42c80893b57c0055b860f12e10",
+      "paperId": "1908.06893",
+      "question": "What is their baseline?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The baseline is synthetic emails generated by the Dada engine BIBREF6.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The baseline is synthetic emails generated by the Dada engine BIBREF6.",
+      "evidence": [
+        "Comparison with a baseline - synthetic emails generated by Dada engine BIBREF6."
+      ],
+      "quotes": [
+        {
+          "quote": "Comparison with a baseline - synthetic emails generated by Dada engine BIBREF6.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.8,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 154264,
+      "actions": [
+        "search {\"query\":\"baseline\"}",
+        "read {\"docId\":\"qasper-1908-06893#1\"}",
+        "read {\"docId\":\"qasper-1908-06893#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The baseline is synthetic emails generated by the Dada engine BIBREF6.\",\"evidence\":[{\"docId\":\"qasper-1908-06893#4\",\"quote\":"
+      ],
+      "replies": [
+        {
+          "input": "9dc7022b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 11507.723
+          }
+        },
+        {
+          "input": "91657418",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06893#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 381,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18229.471
+          }
+        },
+        {
+          "input": "1958cf2f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06893#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 650,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 29105.853
+          }
+        },
+        {
+          "input": "d3d481cf",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The baseline is synthetic emails generated by the Dada engine BIBREF6.\",\"evidence\":[{\"docId\":\"qasper-1908-06893#4\",\"quote\":\"Comparison with a baseline - synthetic emails generated by Dada engine BIBREF6.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1039,
+            "completionTokens": 73,
+            "cachedTokens": 0,
+            "promptMs": 43659.05
+          }
+        },
+        {
+          "input": "0a66db1f",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 313,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13192.203
+          }
+        },
+        {
+          "input": "06e43995",
+          "output": "{\"answer\":\"Dada engine\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 9830.287
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8e26c471ca0ee1b9779da04c0b81918fd310d0f3",
+      "paperId": "1906.05506",
+      "question": "How do they combine ordinary word embeddings and ones constructed from character n-grams?",
+      "referenceTypes": [
+        "abstractive",
+        "boolean"
+      ],
+      "answer": "The method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings. Specifically, the authors use a combination of char3-MS-vec (character n-gram embeddings) and word embeddings, as demonstrated in experiments where they combined char3-MS-vec with AWD-LSTM-MoS and AWD-LSTM-DOC models to achieve state-of-the-art scores.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings. Specifically, the authors use a combination of char3-MS-vec (character n-gram embeddings) and word embeddings, as demonstrated in experiments where they combined char3-MS-vec with AWD-LSTM-MoS and AWD-LSTM-DOC models to achieve state-of-the-art scores.",
+      "evidence": [
+        "This paper proposes a novel Recurrent Neural Network (RNN) language model that takes advantage of character information. We focus on character n-grams based on research in the field of word embedding construction (Wieting et al. 2016). Our proposed method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings. We demonstrate that the proposed method achieves the best perplexities on the language modeling datasets: Penn Treebank, WikiText-2, and WikiText-103. Moreover, we conduct experiments on application tasks: machine translation and headline generation. The experimental results indicate that our proposed method also positively affects these tasks."
+      ],
+      "quotes": [
+        {
+          "quote": "Our proposed method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings.",
+          "verified": true
+        },
+        {
+          "quote": "We use the combination of the char3-MS-vec and word embedding in the following experiments.",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.21052631578947364,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 159864,
+      "actions": [
+        "search {\"query\":\"combine ordinary word embeddings character n-grams\"}",
+        "read {\"docId\":\"qasper-1906-05506#1\"}",
+        "read {\"docId\":\"qasper-1906-05506#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"The method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings. Spe"
+      ],
+      "replies": [
+        {
+          "input": "7551912a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"combine ordinary word embeddings character n-grams\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 10871.346
+          }
+        },
+        {
+          "input": "2e07ef72",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-05506#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 490,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20717.048
+          }
+        },
+        {
+          "input": "d9f3724f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-05506#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 855,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 37231.405
+          }
+        },
+        {
+          "input": "cb0c7334",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings. Specifically, the authors use a combination of char3-MS-vec (character n-gram embeddings) and word embeddings, as demonstrated in experiments where they combined char3-MS-vec with AWD-LSTM-MoS and AWD-LSTM-DOC models to achieve state-of-the-art scores.\",\"evidence\":[{\"docId\":\"qasper-1906-05506#1\",\"quote\":\"Our proposed method constructs word embeddings from character n-gram embeddings and combines them with ordinary word embeddings.\"},{\"docId\":\"qasper-1906-05506#12\",\"quote\":\"We use the combination of the char3-MS-vec and word embedding in the following experiments.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1342,
+            "completionTokens": 186,
+            "cachedTokens": 0,
+            "promptMs": 49741.871
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "230ff86b7b90b87c33c53014bb1e9c582dfc107f",
+      "paperId": "1805.11937",
+      "question": "What morphological typologies are considered?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The morphological typologies considered are Turkish, Finnish, Czech, German, Spanish, Catalan, and English. These languages were selected because they vary in degrees of morphological richness and typology.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The morphological typologies considered are Turkish, Finnish, Czech, German, Spanish, Catalan, and English. These languages were selected because they vary in degrees of morphological richness and typology.",
+      "evidence": [
+        "We experiment with several languages with varying degrees of morphological richness and typology: Turkish, Finnish, Czech, German, Spanish, Catalan and English. Our experiments and analysis reveal insights such as:"
+      ],
+      "quotes": [
+        {
+          "quote": "We experiment with several languages with varying degrees of morphological richness and typology: Turkish, Finnish, Czech, German, Spanish, Catalan and English.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.47058823529411764,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 120795,
+      "actions": [
+        "search {\"query\":\"morphological typologies\"}",
+        "read {\"docId\":\"qasper-1805-11937#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The morphological typologies considered are Turkish, Finnish, Czech, German, Spanish, Catalan, and English. These languages"
+      ],
+      "replies": [
+        {
+          "input": "370aa4a7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"morphological typologies\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9421.836
+          }
+        },
+        {
+          "input": "d26fe0a9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-11937#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 435,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17839.283
+          }
+        },
+        {
+          "input": "94a466bb",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The morphological typologies considered are Turkish, Finnish, Czech, German, Spanish, Catalan, and English. These languages were selected because they vary in degrees of morphological richness and typology.\",\"evidence\":[{\"docId\":\"qasper-1805-11937#4\",\"quote\":\"We experiment with several languages with varying degrees of morphological richness and typology: Turkish, Finnish, Czech, German, Spanish, Catalan and English.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 903,
+            "completionTokens": 111,
+            "cachedTokens": 0,
+            "promptMs": 37229.054
+          }
+        },
+        {
+          "input": "5d65edbb",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 376,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16141.96
+          }
+        },
+        {
+          "input": "af47f21d",
+          "output": "{\"answer\":\"character and morphology-level models\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 279,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 11670.134
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6883767bbdf14e124c61df4f76335d3e91bfcb03",
+      "paperId": "1902.06734",
+      "question": "What is the drawback to methods that rely on textual cues?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The drawback is that demographic information is not always available for all authors in a social network, making it not particularly reliable.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The drawback is that demographic information is not always available for all authors in a social network, making it not particularly reliable.",
+      "evidence": [
+        "While demographic information has proved to be relevant for a number of tasks, it presents a significant drawback: since this information is not always available for all authors in a social network, it is not particularly reliable. Consequently, of late, a new line of research has focused on creating representations of users in a social network by leveraging the information derived from the connections that they have with other users. In this case, node representations (where nodes represent the authors in the social network) are typically induced using neural architectures. Given the graph representing the social network, such methods create low-dimensional representations for each node, which are optimized to predict the nodes close to it in the network. This approach has the advantage of overcoming the absence of information that the previous approaches face. Among those that implement this idea are Yang et al. yang2016toward, who used representations derived from a social graph to achieve better performance in entity linking tasks, and Chen and Ku chen2016utcnn, who used them for stance classification."
+      ],
+      "quotes": [
+        {
+          "quote": "While demographic information has proved to be relevant for a number of tasks, it presents a significant drawback: since this information is not always available for all authors in a social network, it is not particularly reliable.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10000000000000002,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 105566,
+      "actions": [
+        "search {\"query\":\"drawback methods rely on textual cues\"}",
+        "read {\"docId\":\"qasper-1902-06734#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The drawback is that demographic information is not always available for all authors in a social network, making it not par"
+      ],
+      "replies": [
+        {
+          "input": "b430d1ee",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"drawback methods rely on textual cues\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 9938.637
+          }
+        },
+        {
+          "input": "af8bdfdb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1902-06734#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 476,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18995.139
+          }
+        },
+        {
+          "input": "fae03e0e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The drawback is that demographic information is not always available for all authors in a social network, making it not particularly reliable.\",\"evidence\":[{\"docId\":\"qasper-1902-06734#9\",\"quote\":\"While demographic information has proved to be relevant for a number of tasks, it presents a significant drawback: since this information is not always available for all authors in a social network, it is not particularly reliable.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 815,
+            "completionTokens": 107,
+            "cachedTokens": 0,
+            "promptMs": 28923.864
+          }
+        },
+        {
+          "input": "34559fa3",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 364,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11875.931
+          }
+        },
+        {
+          "input": "9bdef0eb",
+          "output": "{\"answer\":\"it is not always available for all authors in a social network\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 282,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 11140.87
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "2abf916bc03222d3b2a3d66851d87921ff35c0d2",
+      "paperId": "1803.06745",
+      "question": "what datasets did they use?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The datasets used were the HI-EN dataset (Hindi-English) and the BN-EN dataset (Bengali-English). The HI-EN dataset was used by teams including IIIT-NBP, JU_KS, BIT Mesra, and NLP_CEN_AMRITA. The BN-EN dataset was used by teams including JU_KS and NLP_CEN_AMRITA. Specifically, the JU_KS team used sentiment lexicon based features for the BN-EN dataset only, while BIT Mesra team submitted systems for only the HI-EN dataset.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The datasets used were the HI-EN dataset (Hindi-English) and the BN-EN dataset (Bengali-English). The HI-EN dataset was used by teams including IIIT-NBP, JU_KS, BIT Mesra, and NLP_CEN_AMRITA. The BN-EN dataset was used by teams including JU_KS and NLP_CEN_AMRITA. Specifically, the JU_KS team used sentiment lexicon based features for the BN-EN dataset only, while BIT Mesra team submitted systems for only the HI-EN dataset.",
+      "evidence": [
+        "Most of the teams used the n-gram based features and it resulted in better macro average f-score. Most teams used the sklearn for identifying n-grams. IIITH-NBP team is only team to use character n-grams. Word embeddings is another important feature used by several teams. For word embeddings, Gensim and fastText are used. JU_KS team has used sentiment lexicon based features for BN-EN dataset only. BITMesra team has used emoji dictionary annotated with sentiment. Hashtags are considered to be one of the most important features for sentiment analysis BIBREF16 , however they removed hashtags during sentiment identification.",
+        "BIT Mesra team submitted systems for only HI-EN dataset. During preprocessing, they removed words having UN language tags, URLs, hashtags and user mentions. An Emoji dictionary was prepared with sentiment tags. Finally, they used SVM and Naïve Bayes classifiers on uni-gram and bi-gram features to classify sentiment of the code-mixed HI-EN dataset only.",
+        "JU_KS team used n-gram and sentiment lexicon based features. Small sentiment lexicons are manually prepared for both English and Bengali words. However, no sentiment lexicon is used for Hindi language. Bengali sentiment lexicon consists of a collection of 1700 positive and 3750 negative words whereas English sentiment lexicon consists of 2006 positive and 4783 negative words. Finally, Naïve Bayes multinomial is used to classify and system results are presented in Table TABREF29 .",
+        "IIIT-NBP team used features like GloVe word embeddings with 300 dimension and TF-IDF scores of word n-grams (one-gram, two-grams and tri-grams) as well as character n-grams (n varying from 2 to 6). Sklearn BIBREF15 package is used to calculate the TF-IDF. Finally, two classifiers: ensemble voting (consisting of three classifiers - linear SVM, logistic regression and random forests) and linear SVM are used for classification."
+      ],
+      "quotes": [
+        {
+          "quote": "JU_KS team has used sentiment lexicon based features for BN-EN dataset only.",
+          "verified": true
+        },
+        {
+          "quote": "BIT Mesra team submitted systems for only HI-EN dataset.",
+          "verified": true
+        },
+        {
+          "quote": "Finally, Naïve Bayes multinomial is used to classify and system results are presented in Table TABREF29 .",
+          "verified": true
+        },
+        {
+          "quote": "Finally, two classifiers: ensemble voting (consisting of three classifiers - linear SVM, logistic regression and random forests) and linear SVM are used for classification.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10344827586206896,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 307413,
+      "actions": [
+        "search {\"query\":\"datasets used\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The datasets used were the BN-EN dataset and the HI-EN dataset. The JU_KS team used sentiment lexicon based feat",
+        "read {\"docId\":\"qasper-1803-06745#11\"}",
+        "read {\"docId\":\"qasper-1803-06745#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The datasets used were the HI-EN dataset (Hindi-English) and the BN-EN dataset (Bengali-English). The HI-EN dataset was use"
+      ],
+      "replies": [
+        {
+          "input": "00f1c3dd",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 8835.624
+          }
+        },
+        {
+          "input": "3a8cc424",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The datasets used were the BN-EN dataset and the HI-EN dataset. The JU_KS team used sentiment lexicon based features for the BN-EN dataset, and they used SVM and Naïve Bayes classifiers on uni-gram and bi-gram features for the HI-EN dataset.\",\"evidence\":[{\"docId\":\"qasper-1803-06745#11\",\"quote\":\"JU_KS team has used sentiment lexicon based features for BN-EN dataset only.\"},{\"docId\":\"qasper-1803-06745#9\",\"quote\":\"Finally, they used SVM and Naïve Bayes classifiers on uni-gram and bi-gram features to classify sentiment of the code-mixed HI-EN dataset only.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 601,
+            "completionTokens": 180,
+            "cachedTokens": 0,
+            "promptMs": 21995.552
+          }
+        },
+        {
+          "input": "19e19e1d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-06745#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 860,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 31942.18
+          }
+        },
+        {
+          "input": "227125e5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-06745#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1368,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 41294.415
+          }
+        },
+        {
+          "input": "d71f7147",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The datasets used were the HI-EN dataset (Hindi-English) and the BN-EN dataset (Bengali-English). The HI-EN dataset was used by teams including IIIT-NBP, JU_KS, BIT Mesra, and NLP_CEN_AMRITA. The BN-EN dataset was used by teams including JU_KS and NLP_CEN_AMRITA. Specifically, the JU_KS team used sentiment lexicon based features for the BN-EN dataset only, while BIT Mesra team submitted systems for only the HI-EN dataset.\",\"evidence\":[{\"docId\":\"qasper-1803-06745#11\",\"quote\":\"JU_KS team has used sentiment lexicon based features for BN-EN dataset only.\"},{\"docId\":\"qasper-1803-06745#9\",\"quote\":\"BIT Mesra team submitted systems for only HI-EN dataset.\"},{\"docId\":\"qasper-1803-06745#9\",\"quote\":\"Finally, Naïve Bayes multinomial is used to classify and system results are presented in Table TABREF29 .\"},{\"docId\":\"qasper-1803-06745#9\",\"quote\":\"Finally, two classifiers: ensemble voting (consisting of three classifiers - linear SVM, logistic regression and random forests) and linear SVM are used for classification.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1870,
+            "completionTokens": 315,
+            "cachedTokens": 0,
+            "promptMs": 60689.029
+          }
+        },
+        {
+          "input": "4cf15d79",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 957,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 29462.241
+          }
+        },
+        {
+          "input": "2fcf7b67",
+          "output": "{\"answer\":\"sklearn, Gensim, fastText, GloVe, SVM, Naïve Bayes, ensemble voting\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 781,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 23515.226
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9b3371dcd855f1d3342edb212efa39dfc9142ae3",
+      "paperId": "1911.04128",
+      "question": "What text preprocessing tasks do they focus on?",
+      "referenceTypes": [
+        "extractive",
+        "none"
+      ],
+      "answer": "The system focuses on text normalization tasks, specifically combining rule-based models and neural models for text preprocessing. It addresses transforming non-standard words into spoken-form words for disambiguation in Text-To-Speech (TTS), including handling unreadable numbers, symbols, or characters.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The system focuses on text normalization tasks, specifically combining rule-based models and neural models for text preprocessing. It addresses transforming non-standard words into spoken-form words for disambiguation in Text-To-Speech (TTS), including handling unreadable numbers, symbols, or characters.",
+      "evidence": [
+        "In this paper, we propose a hybrid text normalization system using multi-head self-attention. The system combines the advantages of a rule-based model and a neural model for text preprocessing tasks. Previous studies in Mandarin text normalization usually use a set of hand-written rules, which are hard to improve on general cases. The idea of our proposed system is motivated by the neural models from recent studies and has a better performance on our internal news corpus. This paper also includes different attempts to deal with imbalanced pattern distribution of the dataset. Overall, the performance of the system is improved by over 1.5% on sentence-level and it has a potential to improve further.",
+        "Text Normalization (TN) is a process to transform non-standard words (NSW) into spoken-form words (SFW) for disambiguation. In Text-To-Speech (TTS), text normalization is an essential procedure to normalize unreadable numbers, symbols or characters, such as transforming “$20” to “twenty dollars” and “@” to “at”, into words that can be used in speech synthesis. The surrounding context is the determinant for ambiguous cases in TN. For example, the context will decide whether to read “2019” as year or a number, and whether to read “10:30” as time or the score of a game. In Mandarin, some cases depend on language habit instead of rules- “2” can either be read as “r” or “ling” and “1” as “y” or “yo”."
+      ],
+      "quotes": [
+        {
+          "quote": "The system combines the advantages of a rule-based model and a neural model for text preprocessing tasks.",
+          "verified": true
+        },
+        {
+          "quote": "Text Normalization (TN) is a process to transform non-standard words (NSW) into spoken-form words (SFW) for disambiguation.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2380952380952381,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 83219,
+      "actions": [
+        "search {\"query\":\"text preprocessing tasks focus\"}",
+        "read {\"docId\":\"qasper-1911-04128#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The system focuses on text normalization tasks, specifically combining rule-based models and neural models for text preproc"
+      ],
+      "replies": [
+        {
+          "input": "a9be2847",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"text preprocessing tasks focus\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8896.375
+          }
+        },
+        {
+          "input": "c23d2175",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04128#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 457,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13629.591
+          }
+        },
+        {
+          "input": "73f5745d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The system focuses on text normalization tasks, specifically combining rule-based models and neural models for text preprocessing. It addresses transforming non-standard words into spoken-form words for disambiguation in Text-To-Speech (TTS), including handling unreadable numbers, symbols, or characters.\",\"evidence\":[{\"docId\":\"qasper-1911-04128#1\",\"quote\":\"The system combines the advantages of a rule-based model and a neural model for text preprocessing tasks.\"},{\"docId\":\"qasper-1911-04128#1\",\"quote\":\"Text Normalization (TN) is a process to transform non-standard words (NSW) into spoken-form words (SFW) for disambiguation.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 881,
+            "completionTokens": 171,
+            "cachedTokens": 0,
+            "promptMs": 27509.198
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c845110efee2f633d47f5682573bc6091e8f5023",
+      "paperId": "1911.05652",
+      "question": "How confident is the conclusion about Shakespeare vs Flectcher?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The conclusion is stated with 'high reliability' and 'high accuracy'. The document states: 'Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The conclusion is stated with 'high reliability' and 'high accuracy'. The document states: 'Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher'.",
+      "evidence": [
+        "Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher, while the participation of Philip Massinger is rather unlikely."
+      ],
+      "quotes": [
+        {
+          "quote": "Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher, while the participation of Philip Massinger is rather unlikely.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.08163265306122448,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 108411,
+      "actions": [
+        "search {\"query\":\"Shakespeare vs Fletcher confidence conclusion\"}",
+        "read {\"docId\":\"qasper-1911-05652#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The conclusion is stated with 'high reliability' and 'high accuracy'. The document states: 'Combined versification-based an"
+      ],
+      "replies": [
+        {
+          "input": "8b804872",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Shakespeare vs Fletcher confidence conclusion\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 7114.912
+          }
+        },
+        {
+          "input": "41c03f3c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-05652#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 503,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14791.665
+          }
+        },
+        {
+          "input": "773f7cf6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The conclusion is stated with 'high reliability' and 'high accuracy'. The document states: 'Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher'.\",\"evidence\":[{\"docId\":\"qasper-1911-05652#10\",\"quote\":\"Combined versification-based and word-based models trained on 17th century English drama yield a high accuracy of authorship recognition. We can thus state with high reliability that H8 is a result of collaboration between William Shakespeare and John Fletcher, while the participation of Philip Massinger is rather unlikely.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 974,
+            "completionTokens": 170,
+            "cachedTokens": 0,
+            "promptMs": 30793.322
+          }
+        },
+        {
+          "input": "a8618ae6",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 456,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14731.812
+          }
+        },
+        {
+          "input": "a83d803d",
+          "output": "{\"answer\":\"high reliability\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 331,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9815.663
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "95af7aaea3ce9dab4cf64e2229ce9b98381dd050",
+      "paperId": "1612.03762",
+      "question": "Did they test the idea that the system reduces the time needed to encode ADR reports on real pharmacologists?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the system was tested on real pharmacologists. The document states: 'Pharmacologists have simply to review and validate the MagiCoder terms proposed by the application, instead of choosing the right terms among the 70K low level terms of MedDRA.' It also mentions that 'qualified domain experts manually revise a huge amount of narrative descriptions and then encode texts according to MedDRA standard terminology' and that the system was tested on 'a large dataset of about 4500 manually revised reports, by performing an automated comparison between human and MagiCoder revisions.'",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "The collection of narrative spontaneous reports is an irreplaceable source for the prompt detection of suspected adverse drug reactions (ADRs): qualified domain experts manually revise a huge amount of narrative descriptions and then encode texts according to MedDRA standard terminology. The manual annotation of narrative documents with medical terminology is a subtle and expensive task, since the number of reports is growing up day-by-day. MagiCoder, a Natural Language Processing algorithm, is proposed for the automatic encoding of free-text descriptions into MedDRA terms. MagiCoder procedure is efficient in terms of computational complexity (in particular, it is linear in the size of the narrative input and the terminology). We tested it on a large dataset of about 4500 manually revised reports, by performing an automated comparison between human and MagiCoder revisions. For the current base version of MagiCoder, we measured: on short descriptions, an average recall of $86\\%$ and an average precision of $88\\%$; on medium-long descriptions (up to 255 characters), an average recall of $64\\%$ and an average precision of $63\\%$. From a practical point of view, MagiCoder reduces the time required for encoding ADR reports. Pharmacologists have simply to review and validate the MagiCoder terms proposed by the application, instead of choosing the right terms among the 70K low level terms of MedDRA. Such improvement in the efficiency of pharmacologists' work has a relevant impact also on the quality of the subsequent data analysis. We developed MagiCoder for the Italian pharmacovigilance language. However, our proposal is based on a general approach, not depending on the considered language nor the term dictionary."
+      ],
+      "quotes": [
+        {
+          "quote": "Pharmacologists have simply to review and validate the MagiCoder terms proposed by the application, instead of choosing the right terms among the 70K low level terms of MedDRA.",
+          "verified": true
+        },
+        {
+          "quote": "We tested it on a large dataset of about 4500 manually revised reports, by performing an automated comparison between human and MagiCoder revisions.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 93305,
+      "actions": [
+        "search {\"query\":\"test real pharmacologists encode ADR reports time\"}",
+        "read {\"docId\":\"qasper-1612-03762#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the system was tested on real pharmacologists. The document states: 'Pharmacologists have simply to review and validat"
+      ],
+      "replies": [
+        {
+          "input": "03304a3e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"test real pharmacologists encode ADR reports time\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 251,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 7507.496
+          }
+        },
+        {
+          "input": "ac136792",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1612-03762#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 489,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15318.722
+          }
+        },
+        {
+          "input": "593319c9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the system was tested on real pharmacologists. The document states: 'Pharmacologists have simply to review and validate the MagiCoder terms proposed by the application, instead of choosing the right terms among the 70K low level terms of MedDRA.' It also mentions that 'qualified domain experts manually revise a huge amount of narrative descriptions and then encode texts according to MedDRA standard terminology' and that the system was tested on 'a large dataset of about 4500 manually revised reports, by performing an automated comparison between human and MagiCoder revisions.'\",\"evidence\":[{\"docId\":\"qasper-1612-03762#2\",\"quote\":\"Pharmacologists have simply to review and validate the MagiCoder terms proposed by the application, instead of choosing the right terms among the 70K low level terms of MedDRA.\"},{\"docId\":\"qasper-1612-03762#2\",\"quote\":\"We tested it on a large dataset of about 4500 manually revised reports, by performing an automated comparison between human and MagiCoder revisions.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 931,
+            "completionTokens": 253,
+            "cachedTokens": 0,
+            "promptMs": 27537.733
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6b302280522c350c4d1527d8c6ebc5b470f9314c",
+      "paperId": "1809.08899",
+      "question": "How is severity identified and what metric is used to quantify it?",
+      "referenceTypes": [
+        "abstractive",
+        "none"
+      ],
+      "answer": "Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming responses requiring urgent attention) and Tier B (concerning responses requiring further review). The metric used to quantify the efficacy of the model (which relates to severity identification) is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming responses requiring urgent attention) and Tier B (concerning responses requiring further review). The metric used to quantify the efficacy of the model (which relates to severity identification) is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.",
+      "evidence": [
+        "In our classification of alerts, with respect to how they are identified by the team of reviewers, we have two tiers of alerts, Tier A and Tier B. Tier A consists of true responses that are alarming and require urgent attention while Tier B consists of responses that are concerning in nature but require further review. For simplification, both types of responses are flagged as alerts are treated equivalently by the system. This means the classification we seek is binary. Table TABREF1 and Table TABREF2 outline certain subcategories of this classification in addition to some example responses.",
+        "Our training sample has vastly over-sampled alerts compared with a typical responses in order to make it easier to train an engine. This also means that a typical test train split would not necessarily be useful in determining the efficacy of our models. The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts."
+      ],
+      "quotes": [
+        {
+          "quote": "In our classification of alerts, with respect to how they are identified by the team of reviewers, we have two tiers of alerts, Tier A and Tier B. Tier A consists of true responses that are alarming and require urgent attention while Tier B consists of responses that are concerning in nature but require further review.",
+          "verified": true
+        },
+        {
+          "quote": "The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.19999999999999998,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 222135,
+      "actions": [
+        "search {\"query\":\"severity identified metric quantify\"}",
+        "read {\"docId\":\"qasper-1809-08899#8\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming response",
+        "read {\"docId\":\"qasper-1809-08899#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming responses requiring"
+      ],
+      "replies": [
+        {
+          "input": "379ff729",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"severity identified metric quantify\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7697.909
+          }
+        },
+        {
+          "input": "850245cd",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-08899#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 495,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16902.909
+          }
+        },
+        {
+          "input": "3c808597",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming responses requiring urgent attention) and Tier B (concerning responses requiring further review). The metric used to quantify severity is the approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.\",\"evidence\":[{\"docId\":\"qasper-1809-08899#8\",\"quote\":\"In our classification of alerts, with respect to how they are identified by the team of reviewers, we have two tiers of alerts, Tier A and Tier B. Tier A consists of true responses that are alarming and require urgent attention while Tier B consists of responses that are concerning in nature but require further review.\"},{\"docId\":\"qasper-1809-08899#10\",\"quote\":\"The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 693,
+            "completionTokens": 239,
+            "cachedTokens": 0,
+            "promptMs": 23356.41
+          }
+        },
+        {
+          "input": "b6989bd1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-08899#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 995,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 32170.86
+          }
+        },
+        {
+          "input": "ffbe380c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Severity is identified by a team of reviewers who classify alerts into two tiers: Tier A (true alarming responses requiring urgent attention) and Tier B (concerning responses requiring further review). The metric used to quantify the efficacy of the model (which relates to severity identification) is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.\",\"evidence\":[{\"docId\":\"qasper-1809-08899#8\",\"quote\":\"In our classification of alerts, with respect to how they are identified by the team of reviewers, we have two tiers of alerts, Tier A and Tier B. Tier A consists of true responses that are alarming and require urgent attention while Tier B consists of responses that are concerning in nature but require further review.\"},{\"docId\":\"qasper-1809-08899#10\",\"quote\":\"The metric we use to evaluate the efficacy of our model is an approximation of the probability that a held-out alert is flagged if a fixed percentage of a typical population were to be flagged as potential alerts.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1285,
+            "completionTokens": 250,
+            "cachedTokens": 0,
+            "promptMs": 37995.47
+          }
+        },
+        {
+          "input": "7cbfdb6c",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 598,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 21139.055
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "2f23bd86a9e27dcd88007c9058ddfce78a1a377b",
+      "paperId": "1707.07568",
+      "question": "Why is NER for tweets more challenging as the number of entities increases?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The document states that NER for tweets is a challenging problem especially when the number of entities increases. It does not provide the specific reasons why this increase in the number of entities makes the task more challenging, only that it does.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The document states that NER for tweets is a challenging problem especially when the number of entities increases. It does not provide the specific reasons why this increase in the number of entities makes the task more challenging, only that it does.",
+      "evidence": [
+        "The paper describes the CAp 2017 challenge. The challenge concerns the problem of Named Entity Recognition (NER) for tweets written in French. We first present the data preparation steps we followed for constructing the dataset released in the framework of the challenge. We begin by demonstrating why NER for tweets is a challenging problem especially when the number of entities increases. We detail the annotation process and the necessary decisions we made. We provide statistics on the inter-annotator agreement, and we conclude the data description part with examples and statistics for the data. We, then, describe the participation in the challenge, where 8 teams participated, with a focus on the methods employed by the challenge participants and the scores achieved in terms of F$_1$ measure. Importantly, the constructed dataset comprising $\\sim$6,000 tweets annotated for 13 types of entities, which to the best of our knowledge is the first such dataset in French, is publicly available at \\url{http://cap2017.imag.fr/competition.html} ."
+      ],
+      "quotes": [
+        {
+          "quote": "We begin by demonstrating why NER for tweets is a challenging problem especially when the number of entities increases.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.14035087719298245,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 74670,
+      "actions": [
+        "search {\"query\":\"NER tweets entities challenge number increases\"}",
+        "read {\"docId\":\"qasper-1707-07568#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The document states that NER for tweets is a challenging problem especially when the number of entities increases. It does "
+      ],
+      "replies": [
+        {
+          "input": "ab387d62",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"NER tweets entities challenge number increases\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 244,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 8024.739
+          }
+        },
+        {
+          "input": "0d332eb1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1707-07568#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 481,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16419.422
+          }
+        },
+        {
+          "input": "a3ac2569",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document states that NER for tweets is a challenging problem especially when the number of entities increases. It does not provide the specific reasons why this increase in the number of entities makes the task more challenging, only that it does.\", \"evidence\":[{\"docId\":\"qasper-1707-07568#1\",\"quote\":\"We begin by demonstrating why NER for tweets is a challenging problem especially when the number of entities increases.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 899,
+            "completionTokens": 109,
+            "cachedTokens": 0,
+            "promptMs": 28014.167
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a9ff35f77615b3a4e7fd7b3a53d0b288a46f06ce",
+      "paperId": "1911.11025",
+      "question": "What public online harassment datasets was the system validated on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not specify which public online harassment datasets were used for validation. They only state that 'The ParityBOT abusive classification system was validated on public online harassment datasets' without naming them.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 58756,
+      "actions": [
+        "search {\"query\":\"public online harassment datasets validated system\"}",
+        "read {\"docId\":\"qasper-1911-11025#1\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify which public online harassment datasets were used for validation. They only state that 'The P"
+      ],
+      "replies": [
+        {
+          "input": "edbc1ecf",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"public online harassment datasets validated system\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 6755.891
+          }
+        },
+        {
+          "input": "153e124b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-11025#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12485.793
+          }
+        },
+        {
+          "input": "fcca24dc",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which public online harassment datasets were used for validation. They only state that 'The ParityBOT abusive classification system was validated on public online harassment datasets' without naming them.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 792,
+            "completionTokens": 59,
+            "cachedTokens": 0,
+            "promptMs": 24047.445
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "338a3758dccfa438a52d173fbe23a165ef74a0f0",
+      "paperId": "1909.12016",
+      "question": "What domain is their test set?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The test sets are in two different domains: the biomedical domain (Cochrane dataset from WMT 2017) and the news domain (WMT 2015 News Translation Task).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The test sets are in two different domains: the biomedical domain (Cochrane dataset from WMT 2017) and the news domain (WMT 2015 News Translation Task).",
+      "evidence": [
+        "Test sets: We evaluate the models with two test sets in different domains:",
+        "BIO test set: the Cochrane dataset from the WMT 2017 biomedical translation shared task BIBREF20.",
+        "NEWS test set: The test set provided in WMT 2015 News Translation Task."
+      ],
+      "quotes": [
+        {
+          "quote": "Test sets: We evaluate the models with two test sets in different domains:\n\nBIO test set: the Cochrane dataset from the WMT 2017 biomedical translation shared task BIBREF20.\n\nNEWS test set: The test set provided in WMT 2015 News Translation Task.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.4666666666666667,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 109004,
+      "actions": [
+        "search {\"query\":\"test set domain\"}",
+        "read {\"docId\":\"qasper-1909-12016#7\"}",
+        "final_answer {\"found\":true,\"answer\":\"The test sets are in two different domains: the biomedical domain (Cochrane dataset from WMT 2017) and the news domain (WMT"
+      ],
+      "replies": [
+        {
+          "input": "2c8ec48a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"test set domain\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 7654.483
+          }
+        },
+        {
+          "input": "20f957e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-12016#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 463,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13575.215
+          }
+        },
+        {
+          "input": "96cd3be6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The test sets are in two different domains: the biomedical domain (Cochrane dataset from WMT 2017) and the news domain (WMT 2015 News Translation Task).\",\"evidence\":[{\"docId\":\"qasper-1909-12016#7\",\"quote\":\"Test sets: We evaluate the models with two test sets in different domains:\\n\\nBIO test set: the Cochrane dataset from the WMT 2017 biomedical translation shared task BIBREF20.\\n\\nNEWS test set: The test set provided in WMT 2015 News Translation Task.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 988,
+            "completionTokens": 152,
+            "cachedTokens": 0,
+            "promptMs": 30935.037
+          }
+        },
+        {
+          "input": "db524c3d",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 433,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14480.787
+          }
+        },
+        {
+          "input": "bfddf9b2",
+          "output": "{\"answer\":\"BIO and NEWS\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 333,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 11678.846
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8de0e1fdcca81b49615a6839076f8d42226bf1fe",
+      "paperId": "1908.07888",
+      "question": "Which dataset do they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and refunds domain. The correctness of the rescoring was judged by two annotators who labeled 250 examples each. The baseline dataset for intent recognition consists of 313 intents, each expressed using 169 examples on average, annotated from more than 70,000 US English phone conversations spanning several domains including cancellations and refunds.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and refunds domain. The correctness of the rescoring was judged by two annotators who labeled 250 examples each. The baseline dataset for intent recognition consists of 313 intents, each expressed using 169 examples on average, annotated from more than 70,000 US English phone conversations spanning several domains including cancellations and refunds.",
+      "evidence": [
+        "To evaluate the effectiveness of the proposed algorithm, we have sampled a dataset of 500 rescored intent annotations found in the lattices in cancellations and refunds domain. The correctness of the rescoring was judged by two annotators, who labeled 250 examples each. The annotators read the whole conversation transcript and listened to the recording to establish whether the rescoring is meaningful. In cases when a rescored word was technically incorrect (e.g., mistaken tense of a verb), but the rescoring led to the recognition of the correct intent, we labeled the intent annotation as correct. The results are shown in Table TABREF22. Please note that every result above 50% indicates an improvement over the ASR best path recognition, since we correct more ASR errors than we introduce new mistakes.",
+        "In this section, we present a quantitative analysis of the proposed algorithm. The baseline algorithm annotates only the best ASR hypothesis. We perform the experiments with an intent library comprised of 313 intents in total, each of which is expressed using 169 examples on average. The annotations are performed on more than 70 000 US English phone conversations with an average duration of 11 minutes, but some of them take even over one hour. The topics of these conversations span across several domains, such as inquiry for account information or instructions, refund requests or service cancellations. Each domain uses a relevant subset of the intent library (typically 100-150 intents are active).",
+        "FLOAT SELECTED: Table 2: Rescoring accuracy w.r.t. intent length measured on an annotated dataset of 500 rescored intents."
+      ],
+      "quotes": [
+        {
+          "quote": "To evaluate the effectiveness of the proposed algorithm, we have sampled a dataset of 500 rescored intent annotations found in the lattices in cancellations and refunds domain. The correctness of the rescoring was judged by two annotators, who labeled 250 examples each.",
+          "verified": true
+        },
+        {
+          "quote": "The baseline algorithm annotates only the best ASR hypothesis. We perform the experiments with an intent library comprised of 313 intents in total, each of which is expressed using 169 examples on average. The annotations are performed on more than 70 000 US English phone conversations with an average duration of 11 minutes, but some of them take even over one hour. The topics of these conversations span across several domains, such as inquiry for account information or instructions, refund requests or service cancellations.",
+          "verified": true
+        },
+        {
+          "quote": "Table 2: Rescoring accuracy w.r.t. intent length measured on an annotated dataset of 500 rescored intents.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.34210526315789475,
+      "answerType": "extractive",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 230190,
+      "actions": [
+        "search {\"query\":\"dataset\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and ",
+        "read {\"docId\":\"qasper-1908-07888#18\"}",
+        "read {\"docId\":\"qasper-1908-07888#21\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and refunds dom"
+      ],
+      "replies": [
+        {
+          "input": "94bad433",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 9257.416
+          }
+        },
+        {
+          "input": "04b0f277",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and refunds domain.\",\"evidence\":[{\"docId\":\"qasper-1908-07888#18\",\"quote\":\"To evaluate the effectiveness of the proposed algorithm, we have sampled a dataset of 500 rescored intent annotations found in the lattices in cancellations and refunds domain.\"},{\"docId\":\"qasper-1908-07888#21\",\"quote\":\"intent length measured on an annotated dataset of 500 rescored intents.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 415,
+            "completionTokens": 149,
+            "cachedTokens": 0,
+            "promptMs": 14600.467
+          }
+        },
+        {
+          "input": "4ac57f59",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07888#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 644,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 21812.188
+          }
+        },
+        {
+          "input": "6a3ca993",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07888#21\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1057,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 36038.83
+          }
+        },
+        {
+          "input": "f4e4c31c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is an annotated dataset of 500 rescored intents found in the lattices in the cancellations and refunds domain. The correctness of the rescoring was judged by two annotators who labeled 250 examples each. The baseline dataset for intent recognition consists of 313 intents, each expressed using 169 examples on average, annotated from more than 70,000 US English phone conversations spanning several domains including cancellations and refunds.\",\"evidence\":[{\"docId\":\"qasper-1908-07888#18\",\"quote\":\"To evaluate the effectiveness of the proposed algorithm, we have sampled a dataset of 500 rescored intent annotations found in the lattices in cancellations and refunds domain. The correctness of the rescoring was judged by two annotators, who labeled 250 examples each.\"},{\"docId\":\"qasper-1908-07888#18\",\"quote\":\"The baseline algorithm annotates only the best ASR hypothesis. We perform the experiments with an intent library comprised of 313 intents in total, each of which is expressed using 169 examples on average. The annotations are performed on more than 70 000 US English phone conversations with an average duration of 11 minutes, but some of them take even over one hour. The topics of these conversations span across several domains, such as inquiry for account information or instructions, refund requests or service cancellations.\"},{\"docId\":\"qasper-1908-07888#21\",\"quote\":\"Table 2: Rescoring accuracy w.r.t. intent length measured on an annotated dataset of 500 rescored intents.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1329,
+            "completionTokens": 384,
+            "cachedTokens": 0,
+            "promptMs": 48179.023
+          }
+        }
+      ]
+    }
+  ]
+}

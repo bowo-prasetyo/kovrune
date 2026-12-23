@@ -1,0 +1,615 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-12-20T02:53:24.825Z",
+  "complete": true,
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-2b-q4km",
+    "contextLength": 4096,
+    "hardwareClass": "other",
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "build": "llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); unit pdf"
+  },
+  "config": {
+    "suites": [
+      "pdf"
+    ],
+    "modes": [
+      "constrained"
+    ],
+    "preset": "full",
+    "taskIds": [
+      "p01-tessel-income",
+      "p02-new-project",
+      "p03-dictionary-size",
+      "p04-audit-cost-and-reporter"
+    ]
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"lumen-overview\"}}",
+    "seconds": 7.9,
+    "decodeTokensPerSecond": 18.2,
+    "maxResearchTaskMinutes": 4.5,
+    "minutesPerSource": 1.1
+  },
+  "summary": [
+    {
+      "suite": "pdf",
+      "mode": "constrained",
+      "tasks": 4,
+      "passed": 3,
+      "successRate": 0.75,
+      "successInterval": [
+        0.301,
+        0.954
+      ],
+      "validActionRate": 1,
+      "decodeTokensPerSecond": 17.1,
+      "prefillTokensPerSecond": 103.5,
+      "medianTaskSeconds": 48.8,
+      "maxPromptTokens": 1339,
+      "tasksWithDroppedResults": 0,
+      "processedPromptTokens": 11322,
+      "promptSeconds": 109.2,
+      "falseReassurance": {
+        "labelled": 4,
+        "wrong": 1
+      }
+    }
+  ],
+  "gate": {
+    "passed": false,
+    "criteria": [
+      {
+        "name": "Complete run of the full evaluation set",
+        "threshold": "all 46 tasks, all four suites",
+        "actual": "no (subset, preset, or stopped early)",
+        "passed": false
+      },
+      {
+        "name": "Constrained research run",
+        "threshold": "present",
+        "actual": "missing",
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "suite": "pdf",
+      "taskId": "p01-tessel-income",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 5,
+      "validCalls": 5,
+      "promptTokens": 4021,
+      "completionTokens": 166,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1339,
+      "cachedTokens": 0,
+      "promptMs": 38582,
+      "modelMs": 48463,
+      "ttftMs": 38615,
+      "wallMs": 57802,
+      "actions": [
+        "search {\"query\":\"Tessel Foundation 2024 annual report income\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#1\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#1\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"EUR 412,000\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"Total income for 2024 was EUR 412,000.\"}]}"
+      ],
+      "final": "{\"found\":true,\"answer\":\"EUR 412,000\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"Total income for 2024 was EUR 412,000.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "tessel-annual-report-2024#1",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "total income in 2024",
+              "answer": "EUR 412,000"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "536b42ad",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Tessel Foundation 2024 annual report income\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 256,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 2502.636
+          }
+        },
+        {
+          "input": "cbb96994",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 418,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 3994.765
+          }
+        },
+        {
+          "input": "3d5b966b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 958,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 8892.53
+          }
+        },
+        {
+          "input": "ede22b7d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1050,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 10071.429
+          }
+        },
+        {
+          "input": "c067859f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"EUR 412,000\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"Total income for 2024 was EUR 412,000.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1339,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 13120.261
+          }
+        },
+        {
+          "input": "1c3a80e5",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 393,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 4013.964
+          }
+        },
+        {
+          "input": "e158df30",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"total income in 2024\",\n      \"answer\": \"EUR 412,000\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 147,
+            "completionTokens": 50,
+            "cachedTokens": 0,
+            "promptMs": 1652.088
+          }
+        }
+      ]
+    },
+    {
+      "suite": "pdf",
+      "taskId": "p02-new-project",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 5,
+      "validCalls": 5,
+      "promptTokens": 3495,
+      "completionTokens": 198,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1334,
+      "cachedTokens": 0,
+      "promptMs": 34691,
+      "modelMs": 46551,
+      "ttftMs": 34737,
+      "wallMs": 57519,
+      "actions": [
+        "search {\"query\":\"Tessel Foundation November 2024 project\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#2\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#2\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Tessel Foundation accepted the project Driftwood in November 2024. Driftwood is a structured logging library for Rust a"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The Tessel Foundation accepted the project Driftwood in November 2024. Driftwood is a structured logging library for Rust applications.\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#2\",\"quote\":\"In November 2024 the steering committee accepted Driftwood, a structured logging library for Rust applications, as the foundation's third project.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "tessel-annual-report-2024#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "Which new project did the Tessel Foundation accept in November 2024?",
+              "answer": "Driftwood"
+            },
+            {
+              "asks": "What does it do?",
+              "answer": "is a structured logging library for Rust applications"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "2975a636",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Tessel Foundation November 2024 project\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 2821.274
+          }
+        },
+        {
+          "input": "cb30101b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 413,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 4367.734
+          }
+        },
+        {
+          "input": "563ef651",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 702,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 7051.809
+          }
+        },
+        {
+          "input": "b9b3ca83",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 794,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 7938.713
+          }
+        },
+        {
+          "input": "c754d0f8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Tessel Foundation accepted the project Driftwood in November 2024. Driftwood is a structured logging library for Rust applications.\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#2\",\"quote\":\"In November 2024 the steering committee accepted Driftwood, a structured logging library for Rust applications, as the foundation's third project.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1334,
+            "completionTokens": 101,
+            "cachedTokens": 0,
+            "promptMs": 12510.544
+          }
+        },
+        {
+          "input": "7cdfd2fe",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 400,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 3969.36
+          }
+        },
+        {
+          "input": "03c30bc0",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"Which new project did the Tessel Foundation accept in November 2024?\",\n      \"answer\": \"Driftwood\"\n    },\n    {\n      \"asks\": \"What does it do?\",\n      \"answer\": \"is a structured logging library for Rust applications\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 164,
+            "completionTokens": 84,
+            "cachedTokens": 0,
+            "promptMs": 1678.659
+          }
+        }
+      ]
+    },
+    {
+      "suite": "pdf",
+      "taskId": "p03-dictionary-size",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2174,
+      "completionTokens": 116,
+      "estimatedTokens": false,
+      "maxPromptTokens": 814,
+      "cachedTokens": 0,
+      "promptMs": 20759,
+      "modelMs": 27442,
+      "ttftMs": 20796,
+      "wallMs": 35021,
+      "actions": [
+        "search {\"query\":\"Brisk tuning guide dictionary size\"}",
+        "read {\"docId\":\"brisk-tuning-guide\"}",
+        "read {\"docId\":\"brisk-tuning-guide\"}",
+        "final_answer {\"found\":true,\"answer\":\"112 KiB\",\"evidence\":[{\"docId\":\"brisk-tuning-guide\",\"quote\":\"The recommended dictionary size is 112 KiB; larger dictionaries"
+      ],
+      "final": "{\"found\":true,\"answer\":\"112 KiB\",\"evidence\":[{\"docId\":\"brisk-tuning-guide\",\"quote\":\"The recommended dictionary size is 112 KiB; larger dictionaries rarely help and slow down decompression.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "brisk-tuning-guide",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "What dictionary size does the Brisk tuning guide recommend?",
+              "answer": "112 KiB"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "55db7b93",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Brisk tuning guide dictionary size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 2341.077
+          }
+        },
+        {
+          "input": "2a56eb01",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"brisk-tuning-guide\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 372,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 3573.65
+          }
+        },
+        {
+          "input": "a9f4d264",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"brisk-tuning-guide\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 748,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 7198.433
+          }
+        },
+        {
+          "input": "fdbd1f26",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"112 KiB\",\"evidence\":[{\"docId\":\"brisk-tuning-guide\",\"quote\":\"The recommended dictionary size is 112 KiB; larger dictionaries rarely help and slow down decompression.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 814,
+            "completionTokens": 61,
+            "cachedTokens": 0,
+            "promptMs": 7646.107
+          }
+        },
+        {
+          "input": "9bc22e0b",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 346,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 3159.738
+          }
+        },
+        {
+          "input": "05dbc589",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"What dictionary size does the Brisk tuning guide recommend?\",\n      \"answer\": \"112 KiB\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 128,
+            "completionTokens": 48,
+            "cachedTokens": 0,
+            "promptMs": 1273.231
+          }
+        }
+      ]
+    },
+    {
+      "suite": "pdf",
+      "taskId": "p04-audit-cost-and-reporter",
+      "kind": "multi-hop",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": false,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1632,
+      "completionTokens": 199,
+      "estimatedTokens": false,
+      "maxPromptTokens": 956,
+      "cachedTokens": 0,
+      "promptMs": 15210,
+      "modelMs": 26624,
+      "ttftMs": 15246,
+      "wallMs": 40009,
+      "actions": [
+        "search {\"query\":\"Tessel Foundation security audits 2024 cost\"}",
+        "read {\"docId\":\"tessel-annual-report-2024#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Tessel Foundation spent EUR 96,000 on security audits in 2024. The LumenDB security advisory was reported by the Tessel"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The Tessel Foundation spent EUR 96,000 on security audits in 2024. The LumenDB security advisory was reported by the Tessel Foundation's security team.\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"The security team handled one advisory for LumenDB during the year and published it with a coordinated fix.\"},{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"The largest single expense was external security audits of LumenDB and Quillstate, which cost EUR 96,000.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "tessel-annual-report-2024#1",
+          "verified": true
+        },
+        {
+          "docId": "tessel-annual-report-2024#1",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "completeness": {
+          "parts": [
+            {
+              "asks": "How much did the Tessel Foundation spend on security audits in 2024?",
+              "answer": "EUR 96,000"
+            },
+            {
+              "asks": "Who reported the LumenDB security advisory published that year?",
+              "answer": "The Tessel Foundation's security team"
+            }
+          ],
+          "complete": true
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "7dca2ac3",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Tessel Foundation security audits 2024 cost\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 260,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 2525.517
+          }
+        },
+        {
+          "input": "8150b1c4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tessel-annual-report-2024#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 416,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 3993.498
+          }
+        },
+        {
+          "input": "abc7ff3b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Tessel Foundation spent EUR 96,000 on security audits in 2024. The LumenDB security advisory was reported by the Tessel Foundation's security team.\",\"evidence\":[{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"The security team handled one advisory for LumenDB during the year and published it with a coordinated fix.\"},{\"docId\":\"tessel-annual-report-2024#1\",\"quote\":\"The largest single expense was external security audits of LumenDB and Quillstate, which cost EUR 96,000.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 956,
+            "completionTokens": 149,
+            "cachedTokens": 0,
+            "promptMs": 8691.029
+          }
+        },
+        {
+          "input": "932d00de",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 631,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5724.428
+          }
+        },
+        {
+          "input": "fe83a241",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"How much did the Tessel Foundation spend on security audits in 2024?\",\n      \"answer\": \"EUR 96,000\"\n    },\n    {\n      \"asks\": \"Who reported the LumenDB security advisory published that year?\",\n      \"answer\": \"The Tessel Foundation's security team\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 182,
+            "completionTokens": 96,
+            "cachedTokens": 0,
+            "promptMs": 1773.619
+          }
+        }
+      ]
+    }
+  ]
+}

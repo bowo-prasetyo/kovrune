@@ -1,0 +1,1553 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T14:20:38.834Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c8-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 41.3,
+    "decodeTokensPerSecond": 5.3,
+    "maxResearchTaskMinutes": 15.6,
+    "minutesPerSource": 3.7
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.397,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 12,
+        "mean": 0.321
+      },
+      "abstractive": {
+        "questions": 1,
+        "mean": 0.094
+      },
+      "boolean": {
+        "questions": 2,
+        "mean": 1
+      },
+      "none": {
+        "questions": 0,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.496,
+    "kovrune": {
+      "scored": 15,
+      "passed": 8,
+      "successRate": 0.533,
+      "successInterval": [
+        0.301,
+        0.752
+      ],
+      "unscored": 0
+    },
+    "falseReassurance": {
+      "labelled": 9,
+      "wrong": 5,
+      "rate": 0.556,
+      "interval": [
+        0.267,
+        0.811
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 9,
+        "mean": 0.304
+      },
+      "unlabelled": {
+        "questions": 6,
+        "mean": 0.536
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "5522a9eeb06221722052e3c38f9b0d0dbe7c13e6",
+      "paperId": "1709.06136",
+      "question": "Do they jointly optimize both agents?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the method jointly optimizes both the dialog agent and the user simulator using deep reinforcement learning. They are trained end-to-end by simulating task-oriented dialogs between the two agents, where both aim to collaborate to complete a task without exploiting the game.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "In this paper, we present a deep reinforcement learning (RL) framework for iterative dialog policy optimization in end-to-end task-oriented dialog systems. Popular approaches in learning dialog policy with RL include letting a dialog agent to learn against a user simulator. Building a reliable user simulator, however, is not trivial, often as difficult as building a good dialog agent. We address this challenge by jointly optimizing the dialog agent and the user simulator with deep RL by simulating dialogs between the two agents. We first bootstrap a basic dialog agent and a basic user simulator by learning directly from dialog corpora with supervised training. We then improve them further by letting the two agents to conduct task-oriented dialogs and iteratively optimizing their policies with deep RL. Both the dialog agent and the user simulator are designed with neural network models that can be trained end-to-end. Our experiment results show that the proposed method leads to promising improvements on task success rate and total task reward comparing to supervised training and single-agent RL training baseline models.",
+        "To address the challenge of lacking a reliable user simulator for dialog agent policy learning, we propose a method in jointly optimizing the dialog agent policy and the user simulator policy with deep RL. We first bootstrap a basic neural dialog agent and a basic neural user simulator by learning directly from dialog corpora with supervised training. We then improve them further by simulating task-oriented dialogs between the two agents and iteratively optimizing their dialog policies with deep RL. The intuition is that we model task-oriented dialog as a goal fulfilling task, in which we let the dialog agent and the user simulator to positively collaborate to achieve the goal. The user simulator is given a goal to complete, and it is expected to demonstrate coherent but diverse user behavior. The dialog agent attempts to estimate the user's goal and fulfill his request by conducting meaningful conversations. Both the two agents aim to learn to collaborate with each other to complete the task but without exploiting the game.",
+        "Our contribution in this work is two-fold. Firstly, we propose an iterative dialog policy learning method that jointly optimizes the dialog agent and the user simulator in end-to-end trainable neural dialog systems. Secondly, we design a novel neural network based user simulator for task-oriented dialogs that can be trained in a data-driven manner without requiring the design of complex rules."
+      ],
+      "quotes": [
+        {
+          "quote": "We address this challenge by jointly optimizing the dialog agent and the user simulator with deep RL by simulating dialogs between the two agents.",
+          "verified": true
+        },
+        {
+          "quote": "To address the challenge of lacking a reliable user simulator for dialog agent policy learning, we propose a method in jointly optimizing the dialog agent policy and the user simulator policy with deep RL.",
+          "verified": true
+        },
+        {
+          "quote": "Our contribution in this work is two-fold. Firstly, we propose an iterative dialog policy learning method that jointly optimizes the dialog agent and the user simulator in end-to-end trainable neural dialog systems.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 251231,
+      "actions": [
+        "search {\"query\":\"jointly optimize both agents\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, they jointly optimize both the dialog agent and the user simulator using deep reinforcement learning by sim",
+        "read {\"docId\":\"qasper-1709-06136#1\"}",
+        "read {\"docId\":\"qasper-1709-06136#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the method jointly optimizes both the dialog agent and the user simulator using deep reinforcement learning. They are "
+      ],
+      "replies": [
+        {
+          "input": "cd10b5f0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"jointly optimize both agents\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10479.414
+          }
+        },
+        {
+          "input": "99a159c7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, they jointly optimize both the dialog agent and the user simulator using deep reinforcement learning by simulating dialogs between the two agents.\",\"evidence\":[{\"docId\":\"qasper-1709-06136#1\",\"quote\":\"We address this challenge by jointly optimizing the dialog agent and the user simulator with deep RL by simulating dialogs between the two agents.\"},{\"docId\":\"qasper-1709-06136#4\",\"quote\":\"To address the challenge of lacking a reliable user simulator for dialog agent policy learning, we propose a method in jointly optimizing the dialog agent policy and the user simulator policy with deep RL.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 153,
+            "cachedTokens": 0,
+            "promptMs": 21254.848
+          }
+        },
+        {
+          "input": "e71d435d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-06136#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 718,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30733.731
+          }
+        },
+        {
+          "input": "656c62ec",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-06136#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1030,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 43082.426
+          }
+        },
+        {
+          "input": "1093acc6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the method jointly optimizes both the dialog agent and the user simulator using deep reinforcement learning. They are trained end-to-end by simulating task-oriented dialogs between the two agents, where both aim to collaborate to complete a task without exploiting the game.\",\"evidence\":[{\"docId\":\"qasper-1709-06136#1\",\"quote\":\"We address this challenge by jointly optimizing the dialog agent and the user simulator with deep RL by simulating dialogs between the two agents.\"},{\"docId\":\"qasper-1709-06136#4\",\"quote\":\"To address the challenge of lacking a reliable user simulator for dialog agent policy learning, we propose a method in jointly optimizing the dialog agent policy and the user simulator policy with deep RL.\"},{\"docId\":\"qasper-1709-06136#4\",\"quote\":\"Our contribution in this work is two-fold. Firstly, we propose an iterative dialog policy learning method that jointly optimizes the dialog agent and the user simulator in end-to-end trainable neural dialog systems.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1450,
+            "completionTokens": 239,
+            "cachedTokens": 0,
+            "promptMs": 59987.546
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d36a6447bfe58204e0d29f9213d84be04d875624",
+      "paperId": "1906.08871",
+      "question": "what dataset was used?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The dataset used is the USC-TIMIT database. Specifically, the first 30 sentences from this database were used for the experiment.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used is the USC-TIMIT database. Specifically, the first 30 sentences from this database were used for the experiment.",
+      "evidence": [
+        "For data set A, the 10 subjects were asked to speak the first 30 sentences from the USC-TIMIT database BIBREF16 and their simultaneous speech and EEG signals were recorded. This data was recorded in presence of background noise of 40 dB (noise generated by room air conditioner fan). We then asked each subject to repeat the same experiment two more times, thus we had 30 speech EEG recording examples for each sentence."
+      ],
+      "quotes": [
+        {
+          "quote": "For data set A, the 10 subjects were asked to speak the first 30 sentences from the USC-TIMIT database BIBREF16 and their simultaneous speech and EEG signals were recorded.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.19512195121951217,
+      "answerType": "extractive",
+      "evidenceF1": 0.5,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 159760,
+      "actions": [
+        "search {\"query\":\"dataset used\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The provided documents do not specify the name of the dataset used. They mention 'data set B' and describe how ",
+        "read {\"docId\":\"qasper-1906-08871#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used is the USC-TIMIT database. Specifically, the first 30 sentences from this database were used for the exper"
+      ],
+      "replies": [
+        {
+          "input": "75e3b698",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9649.756
+          }
+        },
+        {
+          "input": "4dab9d2c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not specify the name of the dataset used. They mention 'data set B' and describe how background noise was generated for it, but do not name the underlying dataset (e.g., LibriSpeech, Common Voice, etc.).\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 70,
+            "cachedTokens": 0,
+            "promptMs": 16141.204
+          }
+        },
+        {
+          "input": "3c58c077",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-08871#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 566,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 24668.567
+          }
+        },
+        {
+          "input": "f44d02da",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is the USC-TIMIT database. Specifically, the first 30 sentences from this database were used for the experiment.\",\"evidence\":[{\"docId\":\"qasper-1906-08871#9\",\"quote\":\"For data set A, the 10 subjects were asked to speak the first 30 sentences from the USC-TIMIT database BIBREF16 and their simultaneous speech and EEG signals were recorded.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 926,
+            "completionTokens": 109,
+            "cachedTokens": 0,
+            "promptMs": 39930.199
+          }
+        },
+        {
+          "input": "9e8ae184",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 362,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16017.706
+          }
+        },
+        {
+          "input": "646c284a",
+          "output": "{\"answer\":\"USC-TIMIT database\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 277,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 11336.55
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "e3c44964eb6ddc554901244eb6595f26a9bae47e",
+      "paperId": "1910.07154",
+      "question": "What is the threshold?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The threshold is defined by phi ($\\phi$), with values of 0.76 and 0.67 being compared. Specifically, $\\phi$ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\phi$ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as \"SUPPORTS\".",
+      "found": true,
+      "status": "verified",
+      "submitted": "The threshold is defined by phi ($\\phi$), with values of 0.76 and 0.67 being compared. Specifically, $\\phi$ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\phi$ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as \"SUPPORTS\".",
+      "evidence": [
+        "Table TABREF16 shows the performance of our Fact Checking system on the “SUPPORTS” label, the output of our system. We compare the results against two different classification thresholds. Table TABREF3 shows that on an average there are 3 questions generated per claim. Here, $\\phi $ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\phi $ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as “SUPPORTS”."
+      ],
+      "quotes": [
+        {
+          "quote": "We compare the results against two different classification thresholds.",
+          "verified": true
+        },
+        {
+          "quote": "Here, $\\phi $ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\phi $ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as \"SUPPORTS\".",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.7058823529411764,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 165028,
+      "actions": [
+        "search {\"query\":\"threshold\"}",
+        "read {\"docId\":\"qasper-1910-07154#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The threshold is defined by phi ($\\\\phi$), with values of 0.76 and 0.67 being compared. Specifically, $\\\\phi$ = 0.76 sugges"
+      ],
+      "replies": [
+        {
+          "input": "3005e2a6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"threshold\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 9387.759
+          }
+        },
+        {
+          "input": "43c3383c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-07154#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 420,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16762.15
+          }
+        },
+        {
+          "input": "fa9e4ebf",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The threshold is defined by phi ($\\\\phi$), with values of 0.76 and 0.67 being compared. Specifically, $\\\\phi$ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\\\phi$ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as \\\"SUPPORTS\\\".\",\"evidence\":[{\"docId\":\"qasper-1910-07154#8\",\"quote\":\"We compare the results against two different classification thresholds.\"},{\"docId\":\"qasper-1910-07154#8\",\"quote\":\"Here, $\\\\phi $ = 0.76 suggests that at least 3 out of the 4 questions have to be answered correctly while $\\\\phi $ = 0.67 suggests that at least 2 out of the 3 questions has to be answered correctly for the claim to be classified as \\\"SUPPORTS\\\".\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 858,
+            "completionTokens": 242,
+            "cachedTokens": 0,
+            "promptMs": 31076.684
+          }
+        },
+        {
+          "input": "818040dd",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 615,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 26431.991
+          }
+        },
+        {
+          "input": "258eefe1",
+          "output": "{\"answer\":\"0.76, 0.67\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 462,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 20770.237
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ef6304512652ba56bd13dbe282a5ce1d41a4f171",
+      "paperId": "1909.03553",
+      "question": "What are state-of-the-art models on this dataset?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The state-of-the-art models tested on the QuaRTz dataset are:\n1. BERT-Sci: BERT fine-tuned on a large, general set of science questions.\n2. BERT (IR): A model that retrieves a sentence from the corpus using the question as a search query and supplies it to BERT.\n3. BERT-PFT (no knowledge): BERT pre-fine-tuned on the RACE dataset and then fine-tuned on QuaRTz questions only.\n4. BERT-PFT (IR): Same as BERT-PFT (no knowledge) but with pre-fine-tuned BERT used for retrieval tasks.\n\nEvidence:\n- [\"BERT-Sci: BERT fine-tuned on a large, general set of science questions.\"]\n- [\"BERT (IR): This model performs the full task. First, a sentence Ki is retrieved from K using Qi as a search query.\"]\n- [\"BERT-PFT (no knowledge): BERT first fine-tuned (pre-fine-tuned) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no Ki, both train and test).\"]\n- [\"BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT.\"]",
+      "found": true,
+      "status": "verified",
+      "submitted": "The state-of-the-art models tested on the QuaRTz dataset are:\n1. BERT-Sci: BERT fine-tuned on a large, general set of science questions.\n2. BERT (IR): A model that retrieves a sentence from the corpus using the question as a search query and supplies it to BERT.\n3. BERT-PFT (no knowledge): BERT pre-fine-tuned on the RACE dataset and then fine-tuned on QuaRTz questions only.\n4. BERT-PFT (IR): Same as BERT-PFT (no knowledge) but with pre-fine-tuned BERT used for retrieval tasks.\n\nEvidence:\n- [\"BERT-Sci: BERT fine-tuned on a large, general set of science questions.\"]\n- [\"BERT (IR): This model performs the full task. First, a sentence Ki is retrieved from K using Qi as a search query.\"]\n- [\"BERT-PFT (no knowledge): BERT first fine-tuned (pre-fine-tuned) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no Ki, both train and test).\"]\n- [\"BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT.\"]",
+      "evidence": [
+        "2. BERT-Sci: BERT fine-tuned on a large, general set of science questions BIBREF5.",
+        "6. BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT."
+      ],
+      "quotes": [
+        {
+          "quote": "BERT-Sci: BERT fine-tuned on a large, general set of science questions BIBREF5.",
+          "verified": true
+        },
+        {
+          "quote": "BERT (IR): This model performs the full task. First, a sentence Ki is retrieved from K using Qi as a search query.",
+          "verified": true
+        },
+        {
+          "quote": "BERT-PFT (no knowledge): BERT first fine-tuned (pre-fine-tuned) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no Ki, both train and test).",
+          "verified": false
+        },
+        {
+          "quote": "BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.12328767123287672,
+      "answerType": "extractive",
+      "evidenceF1": 0.4444444444444445,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 314676,
+      "actions": [
+        "search {\"query\":\"state-of-the-art models dataset\"}",
+        "read {\"docId\":\"qasper-1909-03553#6\"}",
+        "invalid: no JSON object found",
+        "final_answer {\"found\":true,\"answer\":\"The state-of-the-art models tested on the QuaRTz dataset are:\\n1. BERT-Sci: BERT fine-tuned on a large, general set of scie"
+      ],
+      "replies": [
+        {
+          "input": "f4ef1846",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state-of-the-art models dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 10270.198
+          }
+        },
+        {
+          "input": "3febd377",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-03553#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18567.996
+          }
+        },
+        {
+          "input": "817ca07d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state-of-the-art models tested on the QuaRTz dataset are:\\n1. BERT-Sci: BERT fine-tuned on a large, general set of science questions.\\n2. BERT (IR): A model that retrieves a sentence from the corpus using the question as a search query and supplies it to BERT.\\n3. BERT-PFT (no knowledge): BERT pre-fine-tuned on the RACE dataset and then fine-tuned on QuaRTz questions only.\\n4. BERT-PFT (IR): Same as BERT-PFT (no knowledge) but with the retrieval step included.\\n\\nThe best performing model was BERT-PFT (IR), which scored 73.7, substantially below human performance of 95.0.\",\"evidence\":[{\"docId\":\"qasper-1909-03553#6\",\"quote\":\"We report results using two baselines and several strong models built with BERT-large BIBREF9 as follows:\\n\\n1. Random: always 50% (2-way MC).\\n\\n2. BERT-Sci: BERT fine-tuned on a large, general set of science questions BIBREF5.\\n\\n3. BERT (IR): This model performs the full task. First, a sentence $K_i$ is retrieved from $K$ using $Q_i$ as a search query. This is then supplied to BERT as [CLS] $K_i$ [SEP] question-stem [SEP] answer-option [SEP] for each option. The [CLS] output token is projected to a single logit and fed through a softmax layer across answer options, using cross entropy loss, the highest being selected. This model is fine-tuned using QuaRTz (only).\\n\\n4. BERT (IR upper bound): Same, but using the ideal (annotated) $K_i$ rather than retrieved $K_i$.\\n\\n5. BERT-PFT (no knowledge): BERT first fine-tuned (“pre-fine-tuned”) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no $K$, both train and test). Questions are supplied as [CLS] question-stem [SEP] answer-option [SEP].\\n\\n6. BERT-PFT (IR): Same",
+          "finishReason": "length",
+          "usage": {
+            "promptTokens": 1020,
+            "completionTokens": 512,
+            "cachedTokens": 0,
+            "promptMs": 35220.581
+          }
+        },
+        {
+          "input": "5cbc9bde",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state-of-the-art models tested on the QuaRTz dataset are:\\n1. BERT-Sci: BERT fine-tuned on a large, general set of science questions.\\n2. BERT (IR): A model that retrieves a sentence from the corpus using the question as a search query and supplies it to BERT.\\n3. BERT-PFT (no knowledge): BERT pre-fine-tuned on the RACE dataset and then fine-tuned on QuaRTz questions only.\\n4. BERT-PFT (IR): Same as BERT-PFT (no knowledge) but with pre-fine-tuned BERT used for retrieval tasks.\\n\\nEvidence:\\n- [\\\"BERT-Sci: BERT fine-tuned on a large, general set of science questions.\\\"]\\n- [\\\"BERT (IR): This model performs the full task. First, a sentence Ki is retrieved from K using Qi as a search query.\\\"]\\n- [\\\"BERT-PFT (no knowledge): BERT first fine-tuned (pre-fine-tuned) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no Ki, both train and test).\\\"]\\n- [\\\"BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT.\\\"]\",\"evidence\":[{\"docId\":\"qasper-1909-03553#6\",\"quote\":\"BERT-Sci: BERT fine-tuned on a large, general set of science questions BIBREF5.\"},{\"docId\":\"qasper-1909-03553#6\",\"quote\":\"BERT (IR): This model performs the full task. First, a sentence Ki is retrieved from K using Qi as a search query.\"},{\"docId\":\"qasper-1909-03553#6\",\"quote\":\"BERT-PFT (no knowledge): BERT first fine-tuned (pre-fine-tuned) on the RACE dataset BIBREF10, BIBREF11, and then fine-tuned on QuaRTz (questions only, no Ki, both train and test).\"},{\"docId\":\"qasper-1909-03553#6\",\"quote\":\"BERT-PFT (IR): Same as BERT (IR), except starting with the pre-fine-tuned BERT.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1193,
+            "completionTokens": 532,
+            "cachedTokens": 0,
+            "promptMs": 50672.277
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "61a2599acfbd3d75de58e97ecdba2d9cf0978324",
+      "paperId": "1912.08084",
+      "question": "What is the strong rivaling system?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not specify the name of the strong rivaling system. They only mention that the proposed system outperforms 'a strong rivaling system' by a margin.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 87751,
+      "actions": [
+        "search {\"query\":\"strong rivaling system\"}",
+        "read {\"docId\":\"qasper-1912-08084#1\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify the name of the strong rivaling system. They only mention that the proposed system outperform"
+      ],
+      "replies": [
+        {
+          "input": "0eaf208f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"strong rivaling system\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 10423.338
+          }
+        },
+        {
+          "input": "df9ca782",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1912-08084#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 501,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21587.58
+          }
+        },
+        {
+          "input": "bba70a2a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify the name of the strong rivaling system. They only mention that the proposed system outperforms 'a strong rivaling system' by a margin.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 910,
+            "completionTokens": 55,
+            "cachedTokens": 0,
+            "promptMs": 38364.147
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6e80386b33fbfba8bc1ab811a597d844ae67c578",
+      "paperId": "1910.12203",
+      "question": "Which datasets did they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The datasets used are the RPN dataset (for in-domain testing) and the SLN dataset (as an out-of-domain test set).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The datasets used are the RPN dataset (for in-domain testing) and the SLN dataset (as an out-of-domain test set).",
+      "evidence": [
+        "Table TABREF20 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we don't experiment with it for the 4-way classification scenario. Given that we use SLN as an out of domain test set (just one overlapping source, no overlap in articles), whereas the SoTA paper BIBREF2 reports a 10-fold cross validation number on SLN. We believe that our results are quite strong, the GAT + 2 Attn Heads model achieves an accuracy of 87% on the entire RPN dataset when used as an out-of-domain test set. The SoTA paper BIBREF10 on RPN reports a 5-fold cross validation accuracy of 91%. These results indicate the generalizability of our proposed model across datasets. We also present results of four way classification in Table TABREF21. All of our proposed methods outperform SoTA on both the in-domain and out of domain test set."
+      ],
+      "quotes": [
+        {
+          "quote": "We believe that our results are quite strong, the GAT + 2 Attn Heads model achieves an accuracy of 87% on the entire RPN dataset when used as an out-of-domain test set.",
+          "verified": true
+        },
+        {
+          "quote": "Given that we use SLN as an out of domain test set (just one overlapping source, no overlap in articles), whereas the SoTA paper BIBREF2 reports a 10-fold cross validation number on SLN.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2424242424242424,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 154065,
+      "actions": [
+        "search {\"query\":\"datasets used\"}",
+        "read {\"docId\":\"qasper-1910-12203#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The datasets used are the RPN dataset (for in-domain testing) and the SLN dataset (as an out-of-domain test set).\",\"evidenc"
+      ],
+      "replies": [
+        {
+          "input": "b84bf250",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9994.88
+          }
+        },
+        {
+          "input": "f74256fc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12203#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 475,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19042.371
+          }
+        },
+        {
+          "input": "84447d91",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The datasets used are the RPN dataset (for in-domain testing) and the SLN dataset (as an out-of-domain test set).\",\"evidence\":[{\"docId\":\"qasper-1910-12203#8\",\"quote\":\"We believe that our results are quite strong, the GAT + 2 Attn Heads model achieves an accuracy of 87% on the entire RPN dataset when used as an out-of-domain test set.\"},{\"docId\":\"qasper-1910-12203#8\",\"quote\":\"Given that we use SLN as an out of domain test set (just one overlapping source, no overlap in articles), whereas the SoTA paper BIBREF2 reports a 10-fold cross validation number on SLN.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 804,
+            "completionTokens": 182,
+            "cachedTokens": 0,
+            "promptMs": 33882.676
+          }
+        },
+        {
+          "input": "b7176841",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 571,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 24101.853
+          }
+        },
+        {
+          "input": "5750e2da",
+          "output": "{\"answer\":\"SLN, RPN\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 485,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 19475.754
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "bb7c80ab28c2aebfdd0bd90b22a55dbdf3a8ed5b",
+      "paperId": "1612.02695",
+      "question": "What type of attention is used in the recognition system?",
+      "referenceTypes": [
+        "extractive",
+        "none"
+      ],
+      "answer": "Attention-based attention",
+      "found": true,
+      "status": "verified",
+      "submitted": "Attention-based attention",
+      "evidence": [
+        "The recently proposed Sequence-to-Sequence (seq2seq) framework advocates replacing complex data processing pipelines, such as an entire automatic speech recognition system, with a single neural network trained in an end-to-end fashion. In this contribution, we analyse an attention-based seq2seq speech recognition system that directly transcribes recordings into characters. We observe two shortcomings: overconfidence in its predictions and a tendency to produce incomplete transcriptions when language models are used. We propose practical solutions to both problems achieving competitive speaker independent word error rates on the Wall Street Journal dataset: without separate language models we reach 10.6% WER, while together with a trigram language model, we reach 6.7% WER."
+      ],
+      "quotes": [
+        {
+          "quote": "In this contribution, we analyse an attention-based seq2seq speech recognition system that directly transcribes recordings into characters.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 100149,
+      "actions": [
+        "search {\"query\":\"attention recognition system\"}",
+        "read {\"docId\":\"qasper-1612-02695#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Attention-based attention\",\"evidence\":[{\"docId\":\"qasper-1612-02695#1\",\"quote\":\"In this contribution, we analyse an attentio"
+      ],
+      "replies": [
+        {
+          "input": "d9b5ba92",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"attention recognition system\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9797.56
+          }
+        },
+        {
+          "input": "a06b24b7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1612-02695#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 465,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18215.189
+          }
+        },
+        {
+          "input": "4a346f2f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Attention-based attention\",\"evidence\":[{\"docId\":\"qasper-1612-02695#1\",\"quote\":\"In this contribution, we analyse an attention-based seq2seq speech recognition system that directly transcribes recordings into characters.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 711,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 29112.58
+          }
+        },
+        {
+          "input": "684152a9",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 313,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12138.65
+          }
+        },
+        {
+          "input": "a04ffad0",
+          "output": "{\"answer\":\"attention-based\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9907.004
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "00ffe2c59a3ba18d6d2b353d6ab062a152c88526",
+      "paperId": "1709.05453",
+      "question": "Which domain are the conversations in?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "open-domain",
+      "found": true,
+      "status": "verified",
+      "submitted": "open-domain",
+      "evidence": [
+        "Building dialog agents that can converse naturally with humans is a challenging yet intriguing problem of artificial intelligence. In open-domain human-computer conversation, where the conversational agent is expected to respond to human responses in an interesting and engaging way, commonsense knowledge has to be integrated into the model effectively. In this paper, we investigate the impact of providing commonsense knowledge about the concepts covered in the dialog. Our model represents the first attempt to integrating a large commonsense knowledge base into end-to-end conversational models. In the retrieval-based scenario, we propose the Tri-LSTM model to jointly take into account message and commonsense for selecting an appropriate response. Our experiments suggest that the knowledge-augmented models are superior to their knowledge-free counterparts in automatic evaluation."
+      ],
+      "quotes": [
+        {
+          "quote": "In open-domain human-computer conversation, where the conversational agent is expected to respond to human responses in an interesting and engaging way, commonsense knowledge has to be integrated into the model effectively.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 181487,
+      "actions": [
+        "search {\"query\":\"domain conversations\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"open-domain\",\"evidence\":[{\"docId\":\"qasper-1709-05453#1\",\"quote\":\"In open-domain human-computer conversation, whe",
+        "read {\"docId\":\"qasper-1709-05453#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"open-domain\",\"evidence\":[{\"docId\":\"qasper-1709-05453#1\",\"quote\":\"In open-domain human-computer conversation, where the conv"
+      ],
+      "replies": [
+        {
+          "input": "32679389",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"domain conversations\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9176.236
+          }
+        },
+        {
+          "input": "58e08fb1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"open-domain\",\"evidence\":[{\"docId\":\"qasper-1709-05453#1\",\"quote\":\"In open-domain human-computer conversation, where the conversational agent is expected to respond to human responses in an interesting and engaging way, commonsense knowledge has to be integrated into the model […]\"},{\"docId\":\"qasper-1709-05453#2\",\"quote\":\"In open-domain human-computer conversation, where the model is expected to respond to human utterances in an interesting and engaging way, commonsense knowledge has to be integrated into the model effectively.\"},{\"docId\":\"qasper-1709-05453#8\",\"quote\":\"We observe that in a lot of cases of open-domain conversation, response $y$ can be seen as triggered by certain perception of message $x$ defined by one or more assertions in $A_x$ , as illustrated in Figure 4 .\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 513,
+            "completionTokens": 214,
+            "cachedTokens": 0,
+            "promptMs": 22515.677
+          }
+        },
+        {
+          "input": "af71b299",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05453#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 823,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 34817.121
+          }
+        },
+        {
+          "input": "ef7d5987",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"open-domain\",\"evidence\":[{\"docId\":\"qasper-1709-05453#1\",\"quote\":\"In open-domain human-computer conversation, where the conversational agent is expected to respond to human responses in an interesting and engaging way, commonsense knowledge has to be integrated into the model effectively.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1148,
+            "completionTokens": 84,
+            "cachedTokens": 0,
+            "promptMs": 45411.515
+          }
+        },
+        {
+          "input": "1bfa8209",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 323,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12033.786
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "ebb33f3871b8c2ffd2c451bc06480263b8e870e0",
+      "paperId": "1906.11085",
+      "question": "did they experiment with other text embeddings?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the study experimented with multiple text embeddings. Specifically, they used the original BERT model (pre-trained on BooksCorpus and English Wikipedia) and BioBERT (pre-trained on biomedical corpora including PubMed and PMC).",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Since its release, BERT has been pre-trained on a multitude of corpora. In the following, we describe different BERT embedding versions used for our classification problem. The first version is based on the original BERT release BIBREF9 . This model is pre-trained on the BooksCorpus (800M words) BIBREF14 and English Wikipedia (2,500M words). For Wikipedia, text passages were extracted while lists were ignored. The second version is BioBERT BIBREF15 , which was trained on biomedical corpora: PubMed (4.5B words) and PMC (13.5B words)."
+      ],
+      "quotes": [
+        {
+          "quote": "The first version is based on the original BERT release BIBREF9 . This model is pre-trained on the BooksCorpus (800M words) BIBREF14 and English Wikipedia (2,500M words). For Wikipedia, text passages were extracted while lists were ignored. The second version is BioBERT BIBREF15 , which was trained on biomedical corpora: PubMed (4.5B words) and PMC (13.5B words).",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 154834,
+      "actions": [
+        "search {\"query\":\"experiment other text embeddings\"}",
+        "read {\"docId\":\"qasper-1906-11085#3\"}",
+        "read {\"docId\":\"qasper-1906-11085#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the study experimented with multiple text embeddings. Specifically, they used the original BERT model (pre-trained on "
+      ],
+      "replies": [
+        {
+          "input": "40714167",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"experiment other text embeddings\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9188.871
+          }
+        },
+        {
+          "input": "3b3be472",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-11085#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 467,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18665.678
+          }
+        },
+        {
+          "input": "6e449da9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-11085#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 849,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32930.797
+          }
+        },
+        {
+          "input": "7b3a6ad8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the study experimented with multiple text embeddings. Specifically, they used the original BERT model (pre-trained on BooksCorpus and English Wikipedia) and BioBERT (pre-trained on biomedical corpora including PubMed and PMC).\",\"evidence\":[{\"docId\":\"qasper-1906-11085#6\",\"quote\":\"The first version is based on the original BERT release BIBREF9 . This model is pre-trained on the BooksCorpus (800M words) BIBREF14 and English Wikipedia (2,500M words). For Wikipedia, text passages were extracted while lists were ignored. The second version is BioBERT BIBREF15 , which was trained on biomedical corpora: PubMed (4.5B words) and PMC (13.5B words).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1287,
+            "completionTokens": 185,
+            "cachedTokens": 0,
+            "promptMs": 49775.75
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "54002c15493d4082d352a66fb9465d65bfe9ddca",
+      "paperId": "1911.03977",
+      "question": "What are special architectures this review focuses on that are related to multimodal fusion?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fusion.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fusion.",
+      "evidence": [
+        "This paper reviews the area of modeling and machine learning across multiple modalities based on deep learning, particularly the combination of vision and natural language. In particular, we propose to organize the many pieces of work in the language-vision multimodal intelligence field from three aspects, which include multimodal representations, the fusion of multimodal signals, and the applications of multimodal intelligence. In the section of representations, both single modal and multimodal representations are reviewed under the key concept of embedding. The multimodal representation unifies the involved signals of different modalities into the same vector space for general downstream tasks. On multimodal fusion, special architectures, such as attention mechanism and bilinear pooling, are discussed. In the application section, three selected areas of broad interest are presented, which include image caption generation, text-to-image synthesis, and visual question answering. A set of visual reasoning methods for VQA is also discussed. Our review covers task definition, data set specification, development of commonly used methods, as well as issues and trends, and therefore can facilitate future studies in this emerging field of multimodal intelligence for our community."
+      ],
+      "quotes": [
+        {
+          "quote": "On multimodal fusion, special architectures, such as attention mechanism and bilinear pooling, are discussed.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.31578947368421056,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 157238,
+      "actions": [
+        "search {\"query\":\"multimodal fusion special architectures review\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fus",
+        "read {\"docId\":\"qasper-1911-03977#47\"}",
+        "final_answer {\"found\":true,\"answer\":\"The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fusion.\",\"evid"
+      ],
+      "replies": [
+        {
+          "input": "6cfc57eb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"multimodal fusion special architectures review\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 10225.082
+          }
+        },
+        {
+          "input": "11052678",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fusion.\",\"evidence\":[{\"docId\":\"qasper-1911-03977#47\",\"quote\":\"On multimodal fusion, special architectures, such as attention mechanism and bilinear pooling, are discussed.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 486,
+            "completionTokens": 82,
+            "cachedTokens": 0,
+            "promptMs": 18933.015
+          }
+        },
+        {
+          "input": "10514bd6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03977#47\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 632,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 24802.708
+          }
+        },
+        {
+          "input": "d312e8e9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The review focuses on special architectures such as attention mechanisms and bilinear pooling for multimodal fusion.\",\"evidence\":[{\"docId\":\"qasper-1911-03977#47\",\"quote\":\"On multimodal fusion, special architectures, such as attention mechanism and bilinear pooling, are discussed.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1033,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 39998.513
+          }
+        },
+        {
+          "input": "befc2602",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 336,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13496.321
+          }
+        },
+        {
+          "input": "1f80fb13",
+          "output": "{\"answer\":\"attention mechanism and bilinear pooling\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 259,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 10697.567
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8faec509406d33444bd620afc829adc9eae97644",
+      "paperId": "1912.07940",
+      "question": "What categories do they look at?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The categories they look at are: HASHTAG-LIKE, CONTRACTED, HYPOCORISM, and ERROR.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The categories they look at are: HASHTAG-LIKE, CONTRACTED, HYPOCORISM, and ERROR.",
+      "evidence": [
+        "HASHTAG-LIKE: Another name variant type is the case where the whitespaces in the names are removed, so they appear like hashtags, and sometimes they are actually hashtags. Such phenomena are annotated with the category label of HASHTAG-LIKE.",
+        "CONTRACTED: This category represents those name variants in which the original name is contracted, by leaving out some of its tokens. Since users like to produce and publish instantly on social media, they tend to contract especially those long organization names, mostly by using its initial token only. Such name variants are annotated as CONTRACTED.",
+        "HYPOCORISM: Hypocorism or hypocoristic use is defined as the phenomenon of deliberately modifying a name, in the forms of nicknames, diminutives, and terms of endearment, to show familiarity and affection BIBREF8, BIBREF9. An example hypocoristic use in English is using Bobby instead of the name Bob BIBREF8. Such name variants observed in the tweet dataset are marked with the category label of HYPOCORISM.",
+        "ERROR: This category denotes those name variants which have some forms of writing errors, excluding issues related to capitalization, diacritics, hypocorism, and removing whitespaces to make names appear like hashtags. Hence, names conforming to this category are labelled with ERROR."
+      ],
+      "quotes": [
+        {
+          "quote": "HASHTAG-LIKE: Another name variant type is the case where the whitespaces in the names are removed, so they appear like hashtags, and sometimes they are actually hashtags. Such phenomena are annotated with the category label of HASHTAG-LIKE.\n\nCONTRACTED: This category represents those name variants in which the original name is contracted, by leaving out some of its tokens. Since users like to produce and publish instantly on social media, they tend to contract especially those long organization names, mostly by using its initial token only. Such name variants are annotated as CONTRACTED.\n\nHYPOCORISM: Hypocorism or hypocoristic use is defined as the phenomenon of deliberately modifying a name, in the forms of nicknames, diminutives, and terms of endearment, to show familiarity and affection BIBREF8, BIBREF9. An example hypocoristic use in English is using Bobby instead of the name Bob BIBREF8. Such name variants observed in the tweet dataset are marked with the category label of HYPOCORISM.\n\nERROR: This category denotes those name variants which have some forms of writing errors, excluding issues related to capitalization, diacritics, hypocorism, and removing whitespaces to make names appear like hashtags. Hence, names conforming to this category are labelled with ERROR.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.14285714285714288,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 178622,
+      "actions": [
+        "search {\"query\":\"categories they look at\"}",
+        "read {\"docId\":\"qasper-1912-07940#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"The categories they look at are: HASHTAG-LIKE, CONTRACTED, HYPOCORISM, and ERROR.\",\"evidence\":[{\"docId\":\"qasper-1912-07940#"
+      ],
+      "replies": [
+        {
+          "input": "29233d3f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"categories they look at\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9899.461
+          }
+        },
+        {
+          "input": "91ca76d8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1912-07940#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20498.179
+          }
+        },
+        {
+          "input": "ea15016c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The categories they look at are: HASHTAG-LIKE, CONTRACTED, HYPOCORISM, and ERROR.\",\"evidence\":[{\"docId\":\"qasper-1912-07940#6\",\"quote\":\"HASHTAG-LIKE: Another name variant type is the case where the whitespaces in the names are removed, so they appear like hashtags, and sometimes they are actually hashtags. Such phenomena are annotated with the category label of HASHTAG-LIKE.\\n\\nCONTRACTED: This category represents those name variants in which the original name is contracted, by leaving out some of its tokens. Since users like to produce and publish instantly on social media, they tend to contract especially those long organization names, mostly by using its initial token only. Such name variants are annotated as CONTRACTED.\\n\\nHYPOCORISM: Hypocorism or hypocoristic use is defined as the phenomenon of deliberately modifying a name, in the forms of nicknames, diminutives, and terms of endearment, to show familiarity and affection BIBREF8, BIBREF9. An example hypocoristic use in English is using Bobby instead of the name Bob BIBREF8. Such name variants observed in the tweet dataset are marked with the category label of HYPOCORISM.\\n\\nERROR: This category denotes those name variants which have some forms of writing errors, excluding issues related to capitalization, diacritics, hypocorism, and removing whitespaces to make names appear like hashtags. Hence, names conforming to this category are labelled with ERROR.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 874,
+            "completionTokens": 341,
+            "cachedTokens": 0,
+            "promptMs": 32219.162
+          }
+        },
+        {
+          "input": "1d327113",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 591,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 24191.085
+          }
+        },
+        {
+          "input": "de055556",
+          "output": "{\"answer\":\"DIACRITICS, HASHTAG-LIKE, CONTRACTED, HYPOCORISM, ERROR\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 509,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 20115.226
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f0404673085517eea708c5e91f32fb0f7728fa08",
+      "paperId": "1607.03895",
+      "question": "What data is used in this work?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The data used in this work consists of interview questions from sports journalism. Specifically, the dataset includes questions posed to 167 male players and 143 female players who have at least 10 questions each. The data is used to calculate per-question perplexity to analyze gender bias in sports journalism.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The data used in this work consists of interview questions from sports journalism. Specifically, the dataset includes questions posed to 167 male players and 143 female players who have at least 10 questions each. The data is used to calculate per-question perplexity to analyze gender bias in sports journalism.",
+      "evidence": [
+        "However, the number of interviews each player participates in varies greatly, with highly interviewed players answering as many as thousands of questions while some lesser-known players have fewer than 10 interview questions in the dataset. Thus it is conceivable that the difference is simply explained by questions asked to a few prolific players. To test whether this is the case, or whether the observation is more general, we micro-average the perplexities by player: for each of the 167 male players and 143 females who have at least 10 questions in our dataset, we consider the average perplexities of the questions they receive. Comparing these micro-averages, we find that it is still the case that questions posed to male players are significantly closer to game language ( $p$ -value $<$ 0.05), indicating that the observed gender difference is not simply explained by a few highly interviewed players."
+      ],
+      "quotes": [
+        {
+          "quote": "for each of the 167 male players and 143 females who have at least 10 questions in our dataset, we consider the average perplexities of the questions they receive.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.09375000000000001,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 90652,
+      "actions": [
+        "search {\"query\":\"data used in this work\"}",
+        "read {\"docId\":\"qasper-1607-03895#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"The data used in this work consists of interview questions from sports journalism. Specifically, the dataset includes quest"
+      ],
+      "replies": [
+        {
+          "input": "89151f31",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"data used in this work\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8245.078
+          }
+        },
+        {
+          "input": "3745ebc2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1607-03895#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 436,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16894.505
+          }
+        },
+        {
+          "input": "4b427c71",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The data used in this work consists of interview questions from sports journalism. Specifically, the dataset includes questions posed to 167 male players and 143 female players who have at least 10 questions each. The data is used to calculate per-question perplexity to analyze gender bias in sports journalism.\",\"evidence\":[{\"docId\":\"qasper-1607-03895#6\",\"quote\":\"for each of the 167 male players and 143 females who have at least 10 questions in our dataset, we consider the average perplexities of the questions they receive.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 853,
+            "completionTokens": 145,
+            "cachedTokens": 0,
+            "promptMs": 34498.677
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "35f48b8f73728fbdeb271b170804190b5448485a",
+      "paperId": "1809.03695",
+      "question": "What is the size of the dataset?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5.",
+      "evidence": [
+        "As the original dataset contained captions referring to the same image, and the task would be trivial for pairs of the same image, we filtered those out, that is, we only consider caption pairs that refer to different images. In total, the dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5. The instances are derived from the following datasets:"
+      ],
+      "quotes": [
+        {
+          "quote": "In total, the dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.15384615384615385,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 242041,
+      "actions": [
+        "search {\"query\":\"dataset size\"}",
+        "read {\"docId\":\"qasper-1809-03695#1\"}",
+        "read {\"docId\":\"qasper-1809-03695#2\"}",
+        "read {\"docId\":\"qasper-1809-03695#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similari"
+      ],
+      "replies": [
+        {
+          "input": "471f9f14",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9265.518
+          }
+        },
+        {
+          "input": "d5199d6e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 501,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18548.481
+          }
+        },
+        {
+          "input": "065009a2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 877,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 35579.257
+          }
+        },
+        {
+          "input": "d2718cb6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1203,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 45277.763
+          }
+        },
+        {
+          "input": "01871127",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5.\",\"evidence\":[{\"docId\":\"qasper-1809-03695#4\",\"quote\":\"In total, the dataset comprises 829 instances, each instance containing a pair of images and their description, as well as a similarity value that ranges from 0 to 5.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1652,
+            "completionTokens": 115,
+            "cachedTokens": 0,
+            "promptMs": 62846.583
+          }
+        },
+        {
+          "input": "00aa867b",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 401,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16474.181
+          }
+        },
+        {
+          "input": "6e52a012",
+          "output": "{\"answer\":\"829 instances\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 308,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 13135.94
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8d3f79620592d040f9f055b4fce0f73cc45aab63",
+      "paperId": "1711.04964",
+      "question": "How much improvement is given on RACE by their introduced approach?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The introduced approach (DFN model) gives a 1.6% performance gain over the basic model on RACE.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The introduced approach (DFN model) gives a 1.6% performance gain over the basic model on RACE.",
+      "evidence": [
+        "To avoid variance in training and provide a fair comparison, 3 ensembles of each model were trained and evaluated on both dev and test sets. As shown in Table 5 , the DFN model has a 1.6% performance gain over the basic model (without DF and MR). This performance boost was contributed by both multi-step reasoning and dynamic fusion. When omitting DF or MR alone, the performance of DFN model dropped by 1.1% and 1.2%, respectively."
+      ],
+      "quotes": [
+        {
+          "quote": "As shown in Table 5 , the DFN model has a 1.6% performance gain over the basic model (without DF and MR).",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.14285714285714288,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 176225,
+      "actions": [
+        "search {\"query\":\"RACE improvement introduced approach\"}",
+        "read {\"docId\":\"qasper-1711-04964#6\"}",
+        "read {\"docId\":\"qasper-1711-04964#26\"}",
+        "final_answer {\"found\":true,\"answer\":\"The introduced approach (DFN model) gives a 1.6% performance gain over the basic model on RACE.\",\"evidence\":[{\"docId\":\"qasp"
+      ],
+      "replies": [
+        {
+          "input": "9a780c70",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"RACE improvement introduced approach\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10738.981
+          }
+        },
+        {
+          "input": "345e2cf5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-04964#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 497,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20412.007
+          }
+        },
+        {
+          "input": "dfc92b9f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-04964#26\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 876,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 36876.08
+          }
+        },
+        {
+          "input": "918beef2",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The introduced approach (DFN model) gives a 1.6% performance gain over the basic model on RACE.\",\"evidence\":[{\"docId\":\"qasper-1711-04964#26\",\"quote\":\"As shown in Table 5 , the DFN model has a 1.6% performance gain over the basic model (without DF and MR).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1146,
+            "completionTokens": 98,
+            "cachedTokens": 0,
+            "promptMs": 47645.801
+          }
+        },
+        {
+          "input": "78ec6ff7",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 368,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15342.767
+          }
+        },
+        {
+          "input": "eb2bcc96",
+          "output": "{\"answer\":\"1.6%\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 285,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 11818.799
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4e106b03cc2f54373e73d5922e97f7e5e9bf03e4",
+      "paperId": "1906.00424",
+      "question": "How big is the dataset?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The dataset contains 446 sets of parallel text.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset contains 446 sets of parallel text.",
+      "evidence": [
+        "The dataset we propose contains 446 sets of parallel text. We show the level of abstraction through the number of novel words in the reference summaries, which is significantly higher than the abstractive single-document summaries created for the shared tasks of the Document Understanding Conference (DUC) in 2002 BIBREF11 , a standard dataset used for single document news summarization. Additionally, we utilize several common readability metrics to show that there is an average of a 6 year reading level difference between the original documents and the reference summaries in our legal dataset."
+      ],
+      "quotes": [
+        {
+          "quote": "The dataset we propose contains 446 sets of parallel text.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.8333333333333333,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 231209,
+      "actions": [
+        "search {\"query\":\"dataset size\"}",
+        "read {\"docId\":\"qasper-1906-00424#4\"}",
+        "read {\"docId\":\"qasper-1906-00424#11\"}",
+        "read {\"docId\":\"qasper-1906-00424#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset contains 446 sets of parallel text.\",\"evidence\":[{\"docId\":\"qasper-1906-00424#3\",\"quote\":\"The dataset we propose"
+      ],
+      "replies": [
+        {
+          "input": "4a11ee95",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 10736.076
+          }
+        },
+        {
+          "input": "ac37d537",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-00424#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 447,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20177.511
+          }
+        },
+        {
+          "input": "eeaac04f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-00424#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 861,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 35184.219
+          }
+        },
+        {
+          "input": "4d84f024",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-00424#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1306,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 53702.265
+          }
+        },
+        {
+          "input": "ccfeafb6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset contains 446 sets of parallel text.\",\"evidence\":[{\"docId\":\"qasper-1906-00424#3\",\"quote\":\"The dataset we propose contains 446 sets of parallel text.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1676,
+            "completionTokens": 68,
+            "cachedTokens": 0,
+            "promptMs": 60822.226
+          }
+        },
+        {
+          "input": "2e6d12f1",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 310,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10125.11
+          }
+        },
+        {
+          "input": "d27db2c4",
+          "output": "{\"answer\":\"446 sets of parallel text\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 9715.312
+          }
+        }
+      ]
+    }
+  ]
+}

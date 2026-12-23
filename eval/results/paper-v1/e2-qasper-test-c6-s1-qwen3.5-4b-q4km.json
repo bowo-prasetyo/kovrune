@@ -1,0 +1,1472 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T10:28:39.843Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c6-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 36.6,
+    "decodeTokensPerSecond": 6.3,
+    "maxResearchTaskMinutes": 13.3,
+    "minutesPerSource": 3.2
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.314,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 4,
+        "mean": 0.176
+      },
+      "abstractive": {
+        "questions": 8,
+        "mean": 0.25
+      },
+      "boolean": {
+        "questions": 3,
+        "mean": 0.667
+      },
+      "none": {
+        "questions": 0,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.204,
+    "kovrune": {
+      "scored": 13,
+      "passed": 8,
+      "successRate": 0.615,
+      "successInterval": [
+        0.355,
+        0.823
+      ],
+      "unscored": 2
+    },
+    "falseReassurance": {
+      "labelled": 2,
+      "wrong": 1,
+      "rate": 0.5,
+      "interval": [
+        0.095,
+        0.905
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 3,
+        "mean": 0.269
+      },
+      "unlabelled": {
+        "questions": 12,
+        "mean": 0.325
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "86656aae3c27c6ea108f5600dd09ab7e421d876a",
+      "paperId": "1906.01749",
+      "question": "What sources do the news come from?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The news sources mentioned in the document include over 1,500 sites that appear as source documents 5 times or greater. The document specifically compares this to previous datasets: DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail, and the Newsroom dataset covers only 38 news sources. The dataset itself is primarily from newser.com, which includes summaries from these diverse sources.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The news sources mentioned in the document include over 1,500 sites that appear as source documents 5 times or greater. The document specifically compares this to previous datasets: DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail, and the Newsroom dataset covers only 38 news sources. The dataset itself is primarily from newser.com, which includes summaries from these diverse sources.",
+      "evidence": [
+        "Our dataset, which we call Multi-News, consists of news articles and human-written summaries of these articles from the site newser.com. Each summary is professionally written by editors and includes links to the original articles cited. We will release stable Wayback-archived links, and scripts to reproduce the dataset from these links. Our dataset is notably the first large-scale dataset for MDS on news articles. Our dataset also comes from a diverse set of news sources; over 1,500 sites appear as source documents 5 times or greater, as opposed to previous news datasets (DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail respectively, and even the Newsroom dataset BIBREF6 covers only 38 news sources). A total of 20 editors contribute to 85% of the total summaries on newser.com. Thus we believe that this dataset allows for the summarization of diverse source documents and summaries."
+      ],
+      "quotes": [
+        {
+          "quote": "Our dataset also comes from a diverse set of news sources; over 1,500 sites appear as source documents 5 times or greater, as opposed to previous news datasets (DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail respectively, and even the Newsroom dataset BIBREF6 covers only 38 news sources).",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1492537313432836,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 158676,
+      "actions": [
+        "search {\"query\":\"news sources\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The news sources mentioned in the documents include DUC (which comes from 2 sources) and CNNDM (which comes from",
+        "read {\"docId\":\"qasper-1906-01749#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"The news sources mentioned in the document include over 1,500 sites that appear as source documents 5 times or greater. The"
+      ],
+      "replies": [
+        {
+          "input": "3b928e3f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"news sources\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 8410.363
+          }
+        },
+        {
+          "input": "805334b0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The news sources mentioned in the documents include DUC (which comes from 2 sources) and CNNDM (which comes from CNN and Daily News). The dataset also includes over 1,500 sites that appear as source documents 5 times or greater.\",\"evidence\":[{\"docId\":\"qasper-1906-01749#5\",\"quote\":\"Our dataset also comes from a diverse set of news sources; over 1,500 sites appear as source documents 5 times or greater, as opposed to previous news datasets (DUC comes from 2 sources, CNNDM comes from CNN and Daily […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 514,
+            "completionTokens": 150,
+            "cachedTokens": 0,
+            "promptMs": 18138.063
+          }
+        },
+        {
+          "input": "bcd8c893",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01749#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 728,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 27549.148
+          }
+        },
+        {
+          "input": "52e8e156",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The news sources mentioned in the document include over 1,500 sites that appear as source documents 5 times or greater. The document specifically compares this to previous datasets: DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail, and the Newsroom dataset covers only 38 news sources. The dataset itself is primarily from newser.com, which includes summaries from these diverse sources.\",\"evidence\":[{\"docId\":\"qasper-1906-01749#5\",\"quote\":\"Our dataset also comes from a diverse set of news sources; over 1,500 sites appear as source documents 5 times or greater, as opposed to previous news datasets (DUC comes from 2 sources, CNNDM comes from CNN and Daily Mail respectively, and even the Newsroom dataset BIBREF6 covers only 38 news sources).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1171,
+            "completionTokens": 200,
+            "cachedTokens": 0,
+            "promptMs": 40618.745
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "753a187c1dd8d96353187fbb193b5f86293a796c",
+      "paperId": "1911.01214",
+      "question": "did they crowdsource annotations?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the corpus was crowdsource annotated. For stance annotation, every ETS was annotated by at least six crowd workers. For FGE annotation, crowd workers were also used, with inter-annotator agreement assessed between groups of workers.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Stance annotation. Every ETS was annotated by at least six crowd workers. We evaluate the inter-annotator agreement between groups of workers as proposed by BIBREF12, i.e. by randomly dividing the workers into two equal groups and determining the aggregate annotation for each group using MACE BIBREF13. The final inter-annotator agreement score is obtained by comparing the aggregate annotation of the two groups. Using this procedure, we obtain a Cohen's Kappa of $\\kappa = 0.7$ BIBREF14, indicating a substantial agreement between the crowd workers BIBREF15. The gold annotations of the ETS stances were computed with MACE, using the annotations of all crowd workers. We have further assessed the quality of the annotations performed by crowd workers by comparing them to expert annotations. Two experts labeled 200 ETSs, reaching the same agreement as the crowd workers, i.e. $\\kappa = 0.7$. The agreement between the experts' annotations and the computed gold annotations from the crowd workers is also substantial, $\\kappa = 0.683$."
+      ],
+      "quotes": [
+        {
+          "quote": "Every ETS was annotated by at least six crowd workers.",
+          "verified": true
+        },
+        {
+          "quote": "The inter-annotator agreement between the crowd workers in this case is κ = 0.55 Cohen's Kappa.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 137882,
+      "actions": [
+        "search {\"query\":\"crowdsourced annotations\"}",
+        "read {\"docId\":\"qasper-1911-01214#1\"}",
+        "read {\"docId\":\"qasper-1911-01214#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the corpus was crowdsource annotated. For stance annotation, every ETS was annotated by at least six crowd workers. Fo"
+      ],
+      "replies": [
+        {
+          "input": "2f691715",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"crowdsourced annotations\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 9565.168
+          }
+        },
+        {
+          "input": "9165afa7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-01214#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 453,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16054.361
+          }
+        },
+        {
+          "input": "bf1e920f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-01214#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 803,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 31908.964
+          }
+        },
+        {
+          "input": "f65b6be7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the corpus was crowdsource annotated. For stance annotation, every ETS was annotated by at least six crowd workers. For FGE annotation, crowd workers were also used, with inter-annotator agreement assessed between groups of workers.\",\"evidence\":[{\"docId\":\"qasper-1911-01214#11\",\"quote\":\"Every ETS was annotated by at least six crowd workers.\"},{\"docId\":\"qasper-1911-01214#11\",\"quote\":\"The inter-annotator agreement between the crowd workers in this case is κ = 0.55 Cohen's Kappa.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1239,
+            "completionTokens": 153,
+            "cachedTokens": 0,
+            "promptMs": 42509.283
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "5bfbc9ca7fd41be9627f6ef587bb7e21c7983be0",
+      "paperId": "2002.06851",
+      "question": "What is the size of this dataset?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The dataset is one hundred times larger than commonly used datasets. The size is measured in number of words.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset is one hundred times larger than commonly used datasets. The size is measured in number of words.",
+      "evidence": [
+        "In this work, we introduce a new multi-document summarization dataset, GameWikiSum, based on professional video game reviews, which is one hundred times larger than commonly used datasets. We conclude that the size of GameWikiSum and its domain-specificity makes the training of abstractive and extractive models possible. In future work, we could increase the dataset with other languages and use it for multilingual multi-document summarization. We release GameWikiSum for further research: https://github.com/Diego999/GameWikiSum."
+      ],
+      "quotes": [
+        {
+          "quote": "In this work, we introduce a new multi-document summarization dataset, GameWikiSum, based on professional video game reviews, which is one hundred times larger than commonly used datasets.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 82642,
+      "actions": [
+        "search {\"query\":\"dataset size\"}",
+        "read {\"docId\":\"qasper-2002-06851#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset is one hundred times larger than commonly used datasets. The size is measured in number of words.\",\"evidence\":["
+      ],
+      "replies": [
+        {
+          "input": "155fe873",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 7439.683
+          }
+        },
+        {
+          "input": "a9524506",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2002-06851#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 503,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19076.852
+          }
+        },
+        {
+          "input": "aaf85248",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset is one hundred times larger than commonly used datasets. The size is measured in number of words.\",\"evidence\":[{\"docId\":\"qasper-2002-06851#13\",\"quote\":\"In this work, we introduce a new multi-document summarization dataset, GameWikiSum, based on professional video game reviews, which is one hundred times larger than commonly used datasets.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 842,
+            "completionTokens": 100,
+            "cachedTokens": 0,
+            "promptMs": 32938.767
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0bb97991fc297aa5aed784568de52d5b9121f920",
+      "paperId": "1708.07690",
+      "question": "what state of the art methods are compared to?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The Centroid-based Method is compared to more complex state-of-the-art approaches.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The Centroid-based Method is compared to more complex state-of-the-art approaches.",
+      "evidence": [
+        "The summarization approach presented in this paper is fast, unsupervised and simple to implement. Nevertheless, it performs as well as more complex state-of-the-art approaches in terms of Rouge scores on the DUC2004 dataset. It can be used as a strong baseline for future research or as a fast and easy-to-deploy summarization tool."
+      ],
+      "quotes": [
+        {
+          "quote": "Nevertheless, it performs as well as more complex state-of-the-art approaches in terms of Rouge scores on the DUC2004 dataset.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 163834,
+      "actions": [
+        "search {\"query\":\"state of the art methods compared to\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The Centroid-based Method is compared to more complex state-of-the-art approaches.\",\"evidence\":[{\"docId\":\"qasper",
+        "read {\"docId\":\"qasper-1708-07690#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Centroid-based Method is compared to more complex state-of-the-art approaches.\",\"evidence\":[{\"docId\":\"qasper-1708-07690"
+      ],
+      "replies": [
+        {
+          "input": "b575de24",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state of the art methods compared to\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 10673.861
+          }
+        },
+        {
+          "input": "ec1e61c5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Centroid-based Method is compared to more complex state-of-the-art approaches.\",\"evidence\":[{\"docId\":\"qasper-1708-07690#3\",\"quote\":\"Nevertheless, it performs as well as more complex state-of-the-art approaches in terms of Rouge scores on the DUC2004 dataset.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 516,
+            "completionTokens": 87,
+            "cachedTokens": 0,
+            "promptMs": 18672.565
+          }
+        },
+        {
+          "input": "02c6ebd0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-07690#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 666,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 26630.585
+          }
+        },
+        {
+          "input": "30e9bce3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Centroid-based Method is compared to more complex state-of-the-art approaches.\",\"evidence\":[{\"docId\":\"qasper-1708-07690#3\",\"quote\":\"Nevertheless, it performs as well as more complex state-of-the-art approaches in terms of Rouge scores on the DUC2004 dataset.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1061,
+            "completionTokens": 86,
+            "cachedTokens": 0,
+            "promptMs": 42409.143
+          }
+        },
+        {
+          "input": "21bf8123",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 352,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13817.261
+          }
+        },
+        {
+          "input": "a2d9cbe4",
+          "output": "{\"answer\":\"more complex state-of-the-art approaches\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 278,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 10786.199
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "5fd112980d0dd7f7ce30e6273fe6e7b230b13225",
+      "paperId": "1910.14589",
+      "question": "what dataset was used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The dataset used is the Foursquare dataset, consisting of 11.5k French reviews (18k sentences) translated to English. The authors also mention the MTNT dataset released by BIBREF0, but state they did not use it in this work.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset used is the Foursquare dataset, consisting of 11.5k French reviews (18k sentences) translated to English. The authors also mention the MTNT dataset released by BIBREF0, but state they did not use it in this work.",
+      "evidence": [
+        "We asked professionals to translate 11.5k French Foursquare reviews (18k sentences) to English. We believe that this resource will be valuable to the community for training and evaluating MT systems addressing challenges posed by user-generated content, which we discuss in detail in this paper.",
+        "Foursquare-HT was translated from scratch by the same translators who post-edited Foursquare-PE. While we did not use it in this work, it can be used as extra training or development data. We also release a human translation of the French-language test set (668 sentences) of the Aspect-Based Sentiment Analysis task at SemEval 2016 BIBREF14."
+      ],
+      "quotes": [
+        {
+          "quote": "We asked professionals to translate 11.5k French Foursquare reviews (18k sentences) to English. We believe that this resource will be valuable to the community for training and evaluating MT systems addressing challenges posed by user-generated content, which we discuss in detail in this paper.",
+          "verified": true
+        },
+        {
+          "quote": "While we did not use it in this work, it can be used as extra training or development data.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2105263157894737,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 142309,
+      "actions": [
+        "search {\"query\":\"dataset used\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The dataset used is MTNT (Machine Translation of Restaurant Reviews), which was released by the authors of the p",
+        "read {\"docId\":\"qasper-1910-14589#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset used is the Foursquare dataset, consisting of 11.5k French reviews (18k sentences) translated to English. The a"
+      ],
+      "replies": [
+        {
+          "input": "75e3b698",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9159.877
+          }
+        },
+        {
+          "input": "cbe6c299",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is MTNT (Machine Translation of Restaurant Reviews), which was released by the authors of the paper. It was selected from social media (Reddit) based on being especially noisy.\",\"evidence\":[{\"docId\":\"qasper-1910-14589#2\",\"quote\":\"They also released a dataset (MTNT), whose sources were selected from a social media (Reddit) on the basis of being especially noisy (see Appendix for a comparison with Foursquare).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 484,
+            "completionTokens": 118,
+            "cachedTokens": 0,
+            "promptMs": 17142.976
+          }
+        },
+        {
+          "input": "cb10f8b2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 666,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 23635.43
+          }
+        },
+        {
+          "input": "8a06d50e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset used is the Foursquare dataset, consisting of 11.5k French reviews (18k sentences) translated to English. The authors also mention the MTNT dataset released by BIBREF0, but state they did not use it in this work.\",\"evidence\":[{\"docId\":\"qasper-1910-14589#2\",\"quote\":\"We asked professionals to translate 11.5k French Foursquare reviews (18k sentences) to English. We believe that this resource will be valuable to the community for training and evaluating MT systems addressing challenges posed by user-generated content, which we discuss in detail in this paper.\"},{\"docId\":\"qasper-1910-14589#2\",\"quote\":\"While we did not use it in this work, it can be used as extra training or development data.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1106,
+            "completionTokens": 200,
+            "cachedTokens": 0,
+            "promptMs": 36067.754
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0dbb5309d2be97f6eda29d7ae220aa16cafbabb7",
+      "paperId": "1610.00479",
+      "question": "On which datasets do they evaluate their models?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16entitydesc2 with mentions extracted from FACC and/or Freebase), word sense disambiguation, word similarity, sentence similarity, part-of-speech tagging, sentiment analysis, ontology classification, question type classification, and news categorization.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16entitydesc2 with mentions extracted from FACC and/or Freebase), word sense disambiguation, word similarity, sentence similarity, part-of-speech tagging, sentiment analysis, ontology classification, question type classification, and news categorization.",
+      "evidence": [
+        "Evaluation. We evaluate the three models on an entity typing task, similar to BIBREF14 , but based on an entity dataset released by xie16entitydesc2 in which each entity has been assigned one or more types from a set of 50 types. For example, the entity “Harrison Ford” has the types “actor”, “celebrity” and “award winner” among others. We extract mentions from FACC (http://lemurproject.org/clueweb12/FACC1) if an entity has a mention there or we use the Freebase name as the mention otherwise. This gives us a data set of 54,334, 6085 and 6747 mentions in train, dev and test, respectively. Each mention is annotated with the types that its entity has been assigned by xie16entitydesc2. The evaluation has a strong cross-domain aspect because of differences between FACC and Wikipedia, the training corpus for our representations. For example, of the 525 mentions in dev that have a length of at least 5 and do not contain lowercase characters, more than half have 0 or 1 occurrences in the Wikipedia corpus, including many like “JOHNNY CARSON” that are frequent in other case variants.",
+        "Representation learning for character sequences. An early study in this category of character-based models is BIBREF3 . Its goal is to create corpus-based fixed-length distributed semantic representations for text. To train k-gram embeddings, the top character k-grams are extracted from a corpus along with their cooccurrence counts. Then, singular value decomposition (SVD) is used to create low dimensional k-gram embeddings given their cooccurrence matrix. To apply them to a piece of text, the k-grams of the text are extracted and their corresponding embeddings are summed. The study evaluates the k-gram embeddings in the context of word sense disambiguation.",
+        "A more recent study BIBREF4 trains character n-gram embeddings in an end-to-end fashion with a neural network. They are evaluated on word similarity, sentence similarity and part-of-speech tagging.",
+        "Sequence classification. Another recent end-to-end model uses character-level inputs for document classification BIBREF110 , BIBREF111 , BIBREF112 . To capture long-term dependencies of the input, the authors combine convolutional layers with recurrent layers. The model is evaluated on sentiment analysis, ontology classification, question type classification and news categorization."
+      ],
+      "quotes": [
+        {
+          "quote": "We evaluate the three models on an entity typing task, similar to BIBREF14 , but based on an entity dataset released by xie16entitydesc2 in which each entity has been assigned one or more types from a set of 50 types.",
+          "verified": true
+        },
+        {
+          "quote": "The study evaluates the k-gram embeddings in the context of word sense disambiguation.",
+          "verified": true
+        },
+        {
+          "quote": "They are evaluated on word similarity, sentence similarity and part-of-speech tagging.",
+          "verified": true
+        },
+        {
+          "quote": "The model is evaluated on sentiment analysis, ontology classification, question type classification and news categorization.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2222222222222222,
+      "answerType": "extractive",
+      "evidenceF1": 0.4,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 386804,
+      "actions": [
+        "search {\"query\":\"datasets evaluate models\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16ent",
+        "read {\"docId\":\"qasper-1610-00479#15\"}",
+        "read {\"docId\":\"qasper-1610-00479#30\"}",
+        "read {\"docId\":\"qasper-1610-00479#33\"}",
+        "final_answer {\"found\":true,\"answer\":\"The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16entitydesc2 wi"
+      ],
+      "replies": [
+        {
+          "input": "56c6efcf",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets evaluate models\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8358.514
+          }
+        },
+        {
+          "input": "ad815512",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16entitydesc2), word sense disambiguation, sentiment analysis, ontology classification, question type classification, and news categorization.\",\"evidence\":[{\"docId\":\"qasper-1610-00479#15\",\"quote\":\"We evaluate the three models on an entity typing task, similar to BIBREF14 , but based on an entity dataset released by xie16entitydesc2 in which each entity has been assigned one or more types from a set of 50 types.\"},{\"docId\":\"qasper-1610-00479#30\",\"quote\":\"The study evaluates the k-gram embeddings in the context of word sense disambiguation.\"},{\"docId\":\"qasper-1610-00479#33\",\"quote\":\"The model is evaluated on sentiment analysis, ontology classification, question type classification and news categorization.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 467,
+            "completionTokens": 230,
+            "cachedTokens": 0,
+            "promptMs": 15722.869
+          }
+        },
+        {
+          "input": "0bcb68d0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-00479#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 794,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 31394.023
+          }
+        },
+        {
+          "input": "b27e13a1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-00479#30\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1286,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 50229.893
+          }
+        },
+        {
+          "input": "d338ee8a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-00479#33\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1734,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 61705.447
+          }
+        },
+        {
+          "input": "63604d03",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The models are evaluated on the following datasets/tasks: entity typing (based on a dataset released by xie16entitydesc2 with mentions extracted from FACC and/or Freebase), word sense disambiguation, word similarity, sentence similarity, part-of-speech tagging, sentiment analysis, ontology classification, question type classification, and news categorization.\",\"evidence\":[{\"docId\":\"qasper-1610-00479#15\",\"quote\":\"We evaluate the three models on an entity typing task, similar to BIBREF14 , but based on an entity dataset released by xie16entitydesc2 in which each entity has been assigned one or more types from a set of 50 types.\"},{\"docId\":\"qasper-1610-00479#30\",\"quote\":\"The study evaluates the k-gram embeddings in the context of word sense disambiguation.\"},{\"docId\":\"qasper-1610-00479#30\",\"quote\":\"They are evaluated on word similarity, sentence similarity and part-of-speech tagging.\"},{\"docId\":\"qasper-1610-00479#33\",\"quote\":\"The model is evaluated on sentiment analysis, ontology classification, question type classification and news categorization.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2118,
+            "completionTokens": 291,
+            "cachedTokens": 0,
+            "promptMs": 78318.814
+          }
+        },
+        {
+          "input": "71139634",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 841,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 30447.259
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "573b8b1ad919d3fd0ef7df84e55e5bfd165b3e84",
+      "paperId": "1909.07873",
+      "question": "Do they manually check all adversarial examples that fooled some model for potential valid examples?",
+      "referenceTypes": [
+        "boolean",
+        "abstractive"
+      ],
+      "answer": "The provided documents do not contain information about whether researchers manually check all adversarial examples that fooled a model for potential valid examples. The documents discuss generating adversarial examples using deep reinforced models, the challenges of text perturbations, and the use of paraphrase datasets, but they do not mention manual verification processes for adversarial examples.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 190358,
+      "actions": [
+        "search {\"query\":\"manually check adversarial examples valid examples model fooled\"}",
+        "read {\"docId\":\"qasper-1909-07873#15\"}",
+        "search {\"query\":\"manually check adversarial examples valid examples model fooled\"}",
+        "read {\"docId\":\"qasper-1909-07873#3\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about whether researchers manually check all adversarial examples that f"
+      ],
+      "replies": [
+        {
+          "input": "073ac205",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"manually check adversarial examples valid examples model fooled\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 246,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 9040.44
+          }
+        },
+        {
+          "input": "6c5d4b8d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-07873#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 520,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19673.183
+          }
+        },
+        {
+          "input": "9127a1b0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"manually check adversarial examples valid examples model fooled\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 973,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 34846.05
+          }
+        },
+        {
+          "input": "e8525623",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-07873#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1049,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 42926.816
+          }
+        },
+        {
+          "input": "d2116b51",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about whether researchers manually check all adversarial examples that fooled a model for potential valid examples. The documents discuss generating adversarial examples using deep reinforced models, the challenges of text perturbations, and the use of paraphrase datasets, but they do not mention manual verification processes for adversarial examples.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1324,
+            "completionTokens": 85,
+            "cachedTokens": 0,
+            "promptMs": 53750.15
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "50c1bf8b928069f3ffc7f0cb00aa056a163ef336",
+      "paperId": "1906.01502",
+      "question": "What evaluation metrics are used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The evaluation metrics used include accuracy (specifically for nearest neighbor translation and Part-of-Speech accuracy on UD test sets).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The evaluation metrics used include accuracy (specifically for nearest neighbor translation and Part-of-Speech accuracy on UD test sets).",
+      "evidence": [
+        "FLOAT SELECTED: Figure 3: Accuracy of nearest neighbor translation for EN-DE, EN-RU, and HI-UR.",
+        "FLOAT SELECTED: Table 8: POS accuracy on the UD test sets for a subset of European languages using EN-BERT. The row specifies a fine-tuning language, the column the evaluation language. There is a big gap between this model’s zeroshot performance and M-BERT’s, showing the pretraining is helping learn a useful cross-lingual representation for grammar."
+      ],
+      "quotes": [
+        {
+          "quote": "Figure 3: Accuracy of nearest neighbor translation for EN-DE, EN-RU, and HI-UR.",
+          "verified": true
+        },
+        {
+          "quote": "Table 8: POS accuracy on the UD test sets for a subset of European languages using EN-BERT.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1111111111111111,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 109626,
+      "actions": [
+        "search {\"query\":\"evaluation metrics\"}",
+        "read {\"docId\":\"qasper-1906-01502#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"The evaluation metrics used include accuracy (specifically for nearest neighbor translation and Part-of-Speech accuracy on "
+      ],
+      "replies": [
+        {
+          "input": "246cc4f6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 8405.22
+          }
+        },
+        {
+          "input": "1891923c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01502#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 479,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19206.055
+          }
+        },
+        {
+          "input": "862ab1b8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The evaluation metrics used include accuracy (specifically for nearest neighbor translation and Part-of-Speech accuracy on UD test sets).\",\"evidence\":[{\"docId\":\"qasper-1906-01502#11\",\"quote\":\"Figure 3: Accuracy of nearest neighbor translation for EN-DE, EN-RU, and HI-UR.\"},{\"docId\":\"qasper-1906-01502#11\",\"quote\":\"Table 8: POS accuracy on the UD test sets for a subset of European languages using EN-BERT.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 660,
+            "completionTokens": 136,
+            "cachedTokens": 0,
+            "promptMs": 26424.005
+          }
+        },
+        {
+          "input": "67b42f1c",
+          "output": "{\n\"verdict\": \"no\"\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 497,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 20493.391
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "5422a3f2a083395416d6f99c57d28335eb2e44e1",
+      "paperId": "1911.09709",
+      "question": "Were the Wikipedia edits that removed framings, presuppositions and attitudes from biased sentences a Wiki community effort, or were annotators trained to do it?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The Wikipedia edits that removed framings, presuppositions, and attitudes from biased sentences were a Wiki community effort. The documents state that the Wiki Neutrality Corpus (WNC) 'originates from Wikipedia edits that were designed to ensure texts had a neutral point of view' and contains '180,000 sentence pairs' from these community edits.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The Wikipedia edits that removed framings, presuppositions, and attitudes from biased sentences were a Wiki community effort. The documents state that the Wiki Neutrality Corpus (WNC) 'originates from Wikipedia edits that were designed to ensure texts had a neutral point of view' and contains '180,000 sentence pairs' from these community edits.",
+      "evidence": [
+        "Texts like news, encyclopedias, and some social media strive for objectivity. Yet bias in the form of inappropriate subjectivity - introducing attitudes via framing, presupposing truth, and casting doubt - remains ubiquitous. This kind of bias erodes our collective trust and fuels social conflict. To address this issue, we introduce a novel testbed for natural language generation: automatically bringing inappropriately subjective text into a neutral point of view (\"neutralizing\" biased text). We also offer the first parallel corpus of biased language. The corpus contains 180,000 sentence pairs and originates from Wikipedia edits that removed various framings, presuppositions, and attitudes from biased sentences. Last, we propose two strong encoder-decoder baselines for the task. A straightforward yet opaque CONCURRENT system uses a BERT encoder to identify subjective words as part of the generation process. An interpretable and controllable MODULAR algorithm separates these steps, using (1) a BERT-based classifier to identify problematic words and (2) a novel join embedding through which the classifier can edit the hidden states of the encoder. Large-scale human evaluation across four domains (encyclopedias, news headlines, books, and political speeches) suggests that these algorithms are a first step towards the automatic identification and reduction of bias.",
+        "We introduce the Wiki Neutrality Corpus (WNC). This is a new parallel corpus of 180,000 biased and neutralized sentence pairs along with contextual sentences and metadata. The corpus was harvested from Wikipedia edits that were designed to ensure texts had a neutral point of view. WNC is the first parallel corpus targeting biased and neutralized language. We also define the task of neutralizing subjectively biased text. This task shares many properties with tasks like detecting framing or epistemological bias BIBREF2, or veridicality assessment/factuality prediction BIBREF7, BIBREF8, BIBREF9, BIBREF10. Our new task extends these detection/classification problems into a generation task: generating more neutral text with otherwise similar meaning."
+      ],
+      "quotes": [
+        {
+          "quote": "The corpus contains 180,000 sentence pairs and originates from Wikipedia edits that removed various framings, presuppositions, and attitudes from biased sentences.",
+          "verified": true
+        },
+        {
+          "quote": "The corpus was harvested from Wikipedia edits that were designed to ensure texts had a neutral point of view.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.12244897959183672,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 215281,
+      "actions": [
+        "search {\"query\":\"Wikipedia edits removed framings presuppositions attitudes biased sentences Wiki community effort annotators trained\"}",
+        "read {\"docId\":\"qasper-1911-09709#3\"}",
+        "read {\"docId\":\"qasper-1911-09709#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Wikipedia edits that removed framings, presuppositions, and attitudes from biased sentences were a Wiki community effor"
+      ],
+      "replies": [
+        {
+          "input": "00b20428",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Wikipedia edits removed framings presuppositions attitudes biased sentences Wiki community effort annotators trained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 259,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 10851.767
+          }
+        },
+        {
+          "input": "c4ea0c77",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-09709#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 467,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20826.656
+          }
+        },
+        {
+          "input": "5e14acca",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-09709#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 846,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 37633.206
+          }
+        },
+        {
+          "input": "d590c791",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Wikipedia edits that removed framings, presuppositions, and attitudes from biased sentences were a Wiki community effort. The documents state that the Wiki Neutrality Corpus (WNC) 'originates from Wikipedia edits that were designed to ensure texts had a neutral point of view' and contains '180,000 sentence pairs' from these community edits.\",\"evidence\":[{\"docId\":\"qasper-1911-09709#1\",\"quote\":\"The corpus contains 180,000 sentence pairs and originates from Wikipedia edits that removed various framings, presuppositions, and attitudes from biased sentences.\"},{\"docId\":\"qasper-1911-09709#3\",\"quote\":\"The corpus was harvested from Wikipedia edits that were designed to ensure texts had a neutral point of view.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1266,
+            "completionTokens": 191,
+            "cachedTokens": 0,
+            "promptMs": 55957.679
+          }
+        },
+        {
+          "input": "84521c2d",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 552,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 21349.727
+          }
+        },
+        {
+          "input": "33aa7355",
+          "output": "{\"answer\":\"Wiki community effort\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 421,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 16942.596
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4a91432abe3f54fcbdd00bb85dc0df95b16edf42",
+      "paperId": "1703.04009",
+      "question": "How long is their dataset?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not contain information about the size or length of the dataset.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 62920,
+      "actions": [
+        "search {\"query\":\"dataset size length\"}",
+        "read {\"docId\":\"qasper-1703-04009#8\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about the size or length of the dataset.\",\"evidence\":[]}"
+      ],
+      "replies": [
+        {
+          "input": "98ee68f0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset size length\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9460.614
+          }
+        },
+        {
+          "input": "a3a6f13b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-04009#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 325,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13379.629
+          }
+        },
+        {
+          "input": "e4e363cc",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about the size or length of the dataset.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 636,
+            "completionTokens": 35,
+            "cachedTokens": 0,
+            "promptMs": 26851.456
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "baec99756b80eec7c0234a08bc2855e6770bcaeb",
+      "paperId": "1907.04072",
+      "question": "What language is explored in this paper?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "English",
+      "found": true,
+      "status": "verified",
+      "submitted": "English",
+      "evidence": [
+        "Online social media platforms have made the world more connected than ever before, thereby making it easier for everyone to spread their content across a wide variety of audiences. Twitter is one such popular platform where people publish tweets to spread their messages to everyone. Twitter allows users to Retweet other users' tweets in order to broadcast it to their network. The more retweets a particular tweet gets, the faster it spreads. This creates incentives for people to obtain artificial growth in the reach of their tweets by using certain blackmarket services to gain inorganic appraisals for their content. In this paper, we attempt to detect such tweets that have been posted on these blackmarket services in order to gain artificially boosted retweets. We use a multitask learning framework to leverage soft parameter sharing between a classification and a regression based task on separate inputs. This allows us to effectively detect tweets that have been posted to these blackmarket services, achieving an F1-score of 0.89 when classifying tweets as blackmarket or genuine."
+      ],
+      "quotes": [
+        {
+          "quote": "Online social media platforms have made the world more connected than ever before, thereby making it easier for everyone to spread their content across a wide variety of audiences. Twitter is one such popular platform where people publish tweets to spread their messages to everyone. Twitter allows users to Retweet other users' tweets in order to broadcast it to their network. The more retweets a particular tweet gets, the faster it spreads. This creates incentives for people to obtain artificial growth in the reach of their tweets by using certain blackmarket services to gain inorganic appraisals for their content. In this paper, we attempt to detect such tweets that have been posted on these blackmarket services in order to gain artificially boosted retweets. We use a multitask learning framework to leverage soft parameter sharing between a classification and a regression based task on separate inputs. This allows us to effectively detect tweets that have been posted to these blackmarket services, achieving an F1-score of 0.89 when classifying tweets as blackmarket or genuine.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 208301,
+      "actions": [
+        "search {\"query\":\"language explored paper\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"English\",\"evidence\":[{\"docId\":\"qasper-1907-04072#3\",\"quote\":\"In this paper, we make the first attempt to detect ",
+        "read {\"docId\":\"qasper-1907-04072#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"English\",\"evidence\":[{\"docId\":\"qasper-1907-04072#1\",\"quote\":\"Online social media platforms have made the world more connect"
+      ],
+      "replies": [
+        {
+          "input": "faab0fee",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"language explored paper\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8976.012
+          }
+        },
+        {
+          "input": "a6120d1c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"English\",\"evidence\":[{\"docId\":\"qasper-1907-04072#3\",\"quote\":\"In this paper, we make the first attempt to detect tweets that are posted on blackmarket services.\"},{\"docId\":\"qasper-1907-04072#12\",\"quote\":\"In this paper, we presented a novel multitask learning approach to solve the problem of identification of tweets that are submitted to blackmarket services, without the use of any temporal features.\"},{\"docId\":\"qasper-1907-04072#1\",\"quote\":\"In this paper, we attempt to detect such tweets that have been posted on these blackmarket services in order to gain artificially boosted retweets.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 464,
+            "completionTokens": 174,
+            "cachedTokens": 0,
+            "promptMs": 18680.132
+          }
+        },
+        {
+          "input": "7ebdde79",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1907-04072#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 733,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 31736.439
+          }
+        },
+        {
+          "input": "15b59fe1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"English\",\"evidence\":[{\"docId\":\"qasper-1907-04072#1\",\"quote\":\"Online social media platforms have made the world more connected than ever before, thereby making it easier for everyone to spread their content across a wide variety of audiences. Twitter is one such popular platform where people publish tweets to spread their messages to everyone. Twitter allows users to Retweet other users' tweets in order to broadcast it to their network. The more retweets a particular tweet gets, the faster it spreads. This creates incentives for people to obtain artificial growth in the reach of their tweets by using certain blackmarket services to gain inorganic appraisals for their content. In this paper, we attempt to detect such tweets that have been posted on these blackmarket services in order to gain artificially boosted retweets. We use a multitask learning framework to leverage soft parameter sharing between a classification and a regression based task on separate inputs. This allows us to effectively detect tweets that have been posted to these blackmarket services, achieving an F1-score of 0.89 when classifying tweets as blackmarket or genuine.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1032,
+            "completionTokens": 246,
+            "cachedTokens": 0,
+            "promptMs": 43071.02
+          }
+        },
+        {
+          "input": "27f8a087",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 19416.67
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "94c22f72665dfac3e6e72e40f2ffbc8c99bf849c",
+      "paperId": "1906.01615",
+      "question": "What type of languages do they test LSTMs on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents mention testing LSTMs on 'counter languages' (specifically in the context of counting experiments where the goal is to evaluate memory beyond finite state automata).",
+      "found": true,
+      "status": "unverified",
+      "submitted": "The documents mention testing LSTMs on 'counter languages' (specifically in the context of counting experiments where the goal is to evaluate memory beyond finite state automata).",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "BIBREF1 report failures in attempts to train SRNs and GRUs to accept counter languages, unlike what we have found. ... BIBREF1 also observe that LSTMs use their memory as counters in a straightforwardly interpretable manner",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.16,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 89001,
+      "actions": [
+        "search {\"query\":\"LSTMs test languages types\"}",
+        "read {\"docId\":\"qasper-1906-01615#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"The documents mention testing LSTMs on 'counter languages' (specifically in the context of counting experiments where the g"
+      ],
+      "replies": [
+        {
+          "input": "70dc0e13",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"LSTMs test languages types\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 10254.602
+          }
+        },
+        {
+          "input": "22b7d9c7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01615#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 445,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17561.28
+          }
+        },
+        {
+          "input": "2bc06991",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The documents mention testing LSTMs on 'counter languages' (specifically in the context of counting experiments where the goal is to evaluate memory beyond finite state automata).\",\"evidence\":[{\"docId\":\"qasper-1906-01615#16\",\"quote\":\"BIBREF1 report failures in attempts to train SRNs and GRUs to accept counter languages, unlike what we have found. ... BIBREF1 also observe that LSTMs use their memory as counters in a straightforwardly interpretable manner\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 802,
+            "completionTokens": 126,
+            "cachedTokens": 0,
+            "promptMs": 32785.514
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9b1382b44dc69f7ee20acf952f7ceb1c3ef83965",
+      "paperId": "1610.03955",
+      "question": "What is the problem of session segmentation?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The problem of session segmentation is to retain near, relevant context utterances and to eliminate far, irrelevant ones in open-domain conversations.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The problem of session segmentation is to retain near, relevant context utterances and to eliminate far, irrelevant ones in open-domain conversations.",
+      "evidence": [
+        "The above studies do not consider context information in reply retrieval or generation. However, recent research shows that previous utterances in a conversation session are important because they capture rich background information. Sordoni et al. BIBREF11 summarize a single previous sentence as bag-of-words features, which are fed to a recurrent neural network for reply generation. Serban et al. BIBREF17 design an attention-based neural network over all previous conversation turns/rounds, but this could be inefficient if a session lasts long in real commercial applications. By contrast, our paper addresses the problem of session segmentation so as to retain near, relevant context utterances and to eliminate far, irrelevant ones."
+      ],
+      "quotes": [
+        {
+          "quote": "By contrast, our paper addresses the problem of session segmentation so as to retain near, relevant context utterances and to eliminate far, irrelevant ones.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.6857142857142857,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 106341,
+      "actions": [
+        "search {\"query\":\"problem of session segmentation\"}",
+        "read {\"docId\":\"qasper-1610-03955#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The problem of session segmentation is to retain near, relevant context utterances and to eliminate far, irrelevant ones in"
+      ],
+      "replies": [
+        {
+          "input": "324c1083",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"problem of session segmentation\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8716.837
+          }
+        },
+        {
+          "input": "a4cfe14f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-03955#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 448,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17553.438
+          }
+        },
+        {
+          "input": "9a7748d1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The problem of session segmentation is to retain near, relevant context utterances and to eliminate far, irrelevant ones in open-domain conversations.\",\"evidence\":[{\"docId\":\"qasper-1610-03955#4\",\"quote\":\"By contrast, our paper addresses the problem of session segmentation so as to retain near, relevant context utterances and to eliminate far, irrelevant ones.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 743,
+            "completionTokens": 97,
+            "cachedTokens": 0,
+            "promptMs": 28521.498
+          }
+        },
+        {
+          "input": "75be5a78",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 363,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12508.65
+          }
+        },
+        {
+          "input": "ad301d9a",
+          "output": "{\"answer\":\"retain near, relevant context utterances and to eliminate far, irrelevant ones\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 279,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 11483.479
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "179bc57b7b5231ea6ad3e93993a6935dda679fa2",
+      "paperId": "1704.04451",
+      "question": "Do they compare against Reinforment-Learning approaches?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the documents compare the proposed approach against reinforcement learning approaches. The abstract states that the approach bypasses the need for reinforcement learning. Part 2 discusses reinforcement learning (specifically REINFORCE) as a way to optimize non-differentiable metrics but notes its lack of success and high computational cost. Part 15 relates the work to reinforcement learning research where a non-differentiable action-value function is replaced by a differentiable critic, noting that critics require training and lack convergence guarantees, whereas the proposed differentiable relaxations do not need training and have guaranteed convergence.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Coreference evaluation metrics are hard to optimize directly as they are non-differentiable functions, not easily decomposable into elementary decisions. Consequently, most approaches optimize objectives only indirectly related to the end goal, resulting in suboptimal performance. Instead, we propose a differentiable relaxation that lends itself to gradient-based optimisation, thus bypassing the need for reinforcement learning or heuristic modification of cross-entropy. We show that by modifying the training objective of a competitive neural coreference system, we obtain a substantial gain in performance. This suggests that our approach can be regarded as a viable alternative to using reinforcement learning or more computationally expensive imitation learning.",
+        "One way to deal with this challenge is to optimize directly the non-differentiable metrics using reinforcement learning (RL), for example, relying on the REINFORCE policy gradient algorithm BIBREF2 . However, this approach has not been very successful, which, as suggested by clark-manning:2016:EMNLP2016, is possibly due to the discrepancy between sampling decisions at training time and choosing the highest ranking ones at test time. A more successful alternative is using a `roll-out' stage to associate cost with possible decisions, as in clark-manning:2016:EMNLP2016, but it is computationally expensive. Imitation learning BIBREF3 , BIBREF4 , though also exploiting metrics, requires access to an expert policy, with exact policies not directly computable for the metrics of interest.",
+        "Using differentiable relaxations of evaluation metrics as in our work is related to a line of research in reinforcement learning where a non-differentiable action-value function is replaced by a differentiable critic BIBREF26 , BIBREF27 . The critic is trained so that it is as close to the true action-value function as possible. This technique is applied to machine translation BIBREF28 where evaluation metrics (e.g., BLUE) are non-differentiable. A disadvantage of using critics is that there is no guarantee that the critic converges to the true evaluation metric given finite training data. In contrast, our differentiable relaxations do not need to train, and the convergence is guaranteed as INLINEFORM0 ."
+      ],
+      "quotes": [
+        {
+          "quote": "Instead, we propose a differentiable relaxation that lends itself to gradient-based optimisation, thus bypassing the need for reinforcement learning or heuristic modification of cross-entropy.",
+          "verified": true
+        },
+        {
+          "quote": "One way to deal with this challenge is to optimize directly the non-differentiable metrics using reinforcement learning (RL), for example, relying on the REINFORCE policy gradient algorithm BIBREF2 . However, this approach has not been very successful... A more successful alternative is using a `roll-out' stage... but it is computationally expensive.",
+          "verified": true
+        },
+        {
+          "quote": "Using differentiable relaxations of evaluation metrics as in our work is related to a line of research in reinforcement learning where a non-differentiable action-value function is replaced by a differentiable critic BIBREF26 , BIBREF27 . The critic is trained so that it is as close to the true action-value function as possible. This technique is applied to machine translation BIBREF28 where evaluation metrics (e.g., BLUE) are non-differentiable. A disadvantage of using critics is that there is no guarantee that the critic converges to the true evaluation metric given finite training data. In contrast, our differentiable relaxations do not need to train, and the convergence is guaranteed as INLINEFORM0 .",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 342552,
+      "actions": [
+        "search {\"query\":\"compare Reinforcement Learning approaches\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, the documents compare the proposed approach against reinforcement learning approaches. Specifically, one do",
+        "read {\"docId\":\"qasper-1704-04451#1\"}",
+        "read {\"docId\":\"qasper-1704-04451#2\"}",
+        "read {\"docId\":\"qasper-1704-04451#15\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the documents compare the proposed approach against reinforcement learning approaches. The abstract states that the ap"
+      ],
+      "replies": [
+        {
+          "input": "c4688703",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"compare Reinforcement Learning approaches\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8840.576
+          }
+        },
+        {
+          "input": "3b516116",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the documents compare the proposed approach against reinforcement learning approaches. Specifically, one document states that the approach can be regarded as a 'viable alternative to using reinforcement learning or more computationally expensive imitation learning.' Another mentions optimizing non-differentiable metrics using reinforcement learning (e.g., REINFORCE algorithm) as a way to deal with challenges, implying a comparison of methods.\",\"evidence\":[{\"docId\":\"qasper-1704-04451#1\",\"quote\":\"This suggests that our approach can be regarded as a viable alternative to using reinforcement learning or more computationally expensive imitation learning.\"},{\"docId\":\"qasper-1704-04451#2\",\"quote\":\"One way to deal with this challenge is to optimize directly the non-differentiable metrics using reinforcement learning (RL), for example, relying on the REINFORCE policy gradient algorithm BIBREF2 .\"},{\"docId\":\"qasper-1704-04451#15\",\"quote\":\"Using differentiable relaxations of evaluation metrics as in our work is related to a line of research in reinforcement learning where a non-differentiable action-value function is replaced by a differentiable critic […]\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 266,
+            "cachedTokens": 0,
+            "promptMs": 17273.534
+          }
+        },
+        {
+          "input": "9decd79b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 855,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 31759.728
+          }
+        },
+        {
+          "input": "f7b7b009",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1252,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32590.985
+          }
+        },
+        {
+          "input": "9a33ffad",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1513,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 47862.694
+          }
+        },
+        {
+          "input": "f3605541",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the documents compare the proposed approach against reinforcement learning approaches. The abstract states that the approach bypasses the need for reinforcement learning. Part 2 discusses reinforcement learning (specifically REINFORCE) as a way to optimize non-differentiable metrics but notes its lack of success and high computational cost. Part 15 relates the work to reinforcement learning research where a non-differentiable action-value function is replaced by a differentiable critic, noting that critics require training and lack convergence guarantees, whereas the proposed differentiable relaxations do not need training and have guaranteed convergence.\",\"evidence\":[{\"docId\":\"qasper-1704-04451#1\",\"quote\":\"Instead, we propose a differentiable relaxation that lends itself to gradient-based optimisation, thus bypassing the need for reinforcement learning or heuristic modification of cross-entropy.\"},{\"docId\":\"qasper-1704-04451#2\",\"quote\":\"One way to deal with this challenge is to optimize directly the non-differentiable metrics using reinforcement learning (RL), for example, relying on the REINFORCE policy gradient algorithm BIBREF2 . However, this approach has not been very successful... A more successful alternative is using a `roll-out' stage... but it is computationally expensive.\"},{\"docId\":\"qasper-1704-04451#15\",\"quote\":\"Using differentiable relaxations of evaluation metrics as in our work is related to a line of research in reinforcement learning where a non-differentiable action-value function is replaced by a differentiable critic BIBREF26 , BIBREF27 . The critic is trained so that it is as close to the true action-value function as possible. This technique is applied to machine translation BIBREF28 where evaluation metrics (e.g., BLUE) are non-differentiable. A disadvantage of using critics is that there is no guarantee that the critic converges to the true evaluation metric given finite training data. In contrast, our differentiable relaxations do not need to train, and the convergence is guaranteed as INLINEFORM0 .\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1991,
+            "completionTokens": 447,
+            "cachedTokens": 0,
+            "promptMs": 69311.853
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "b7d02f12baab5db46ea9403d8932e1cd1b022f79",
+      "paperId": "1607.07514",
+      "question": "what are the previous state of the art for tweet semantic similarity?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The previous state-of-the-art for tweet semantic similarity was outperformed by Tweet2Vec, a method using character-level CNN-LSTM encoder-decoder trained on 3 million English-language tweets. The paper states that Tweet2Vec 'outperforming the previous state-of-the-art in both tasks' (tweet semantic similarity and tweet sentiment categorization).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The previous state-of-the-art for tweet semantic similarity was outperformed by Tweet2Vec, a method using character-level CNN-LSTM encoder-decoder trained on 3 million English-language tweets. The paper states that Tweet2Vec 'outperforming the previous state-of-the-art in both tasks' (tweet semantic similarity and tweet sentiment categorization).",
+      "evidence": [
+        "We present Tweet2Vec, a novel method for generating general-purpose vector representation of tweets. The model learns tweet embeddings using character-level CNN-LSTM encoder-decoder. We trained our model on 3 million, randomly selected English-language tweets. The model was evaluated using two methods: tweet semantic similarity and tweet sentiment categorization, outperforming the previous state-of-the-art in both tasks. The evaluations demonstrate the power of the tweet embeddings generated by our model for various tweet categorization tasks. The vector representations generated by our model are generic, and hence can be applied to a variety of tasks. Though the model presented in this paper is trained on English-language tweets, the method presented can be used to learn tweet embeddings for different languages."
+      ],
+      "quotes": [
+        {
+          "quote": "The model was evaluated using two methods: tweet semantic similarity and tweet sentiment categorization, outperforming the previous state-of-the-art in both tasks.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.046511627906976744,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 77535,
+      "actions": [
+        "search {\"query\":\"previous state of the art tweet semantic similarity\"}",
+        "read {\"docId\":\"qasper-1607-07514#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The previous state-of-the-art for tweet semantic similarity was outperformed by Tweet2Vec, a method using character-level C"
+      ],
+      "replies": [
+        {
+          "input": "ee344bc3",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"previous state of the art tweet semantic similarity\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 7880.406
+          }
+        },
+        {
+          "input": "5e8e6d14",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1607-07514#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15103.011
+          }
+        },
+        {
+          "input": "8d03bf26",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The previous state-of-the-art for tweet semantic similarity was outperformed by Tweet2Vec, a method using character-level CNN-LSTM encoder-decoder trained on 3 million English-language tweets. The paper states that Tweet2Vec 'outperforming the previous state-of-the-art in both tasks' (tweet semantic similarity and tweet sentiment categorization).\",\"evidence\":[{\"docId\":\"qasper-1607-07514#1\",\"quote\":\"The model was evaluated using two methods: tweet semantic similarity and tweet sentiment categorization, outperforming the previous state-of-the-art in both tasks.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 875,
+            "completionTokens": 143,
+            "cachedTokens": 0,
+            "promptMs": 26342.071
+          }
+        }
+      ]
+    }
+  ]
+}

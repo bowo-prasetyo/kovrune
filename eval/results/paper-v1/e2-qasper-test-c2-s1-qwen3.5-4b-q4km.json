@@ -1,0 +1,1478 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T03:55:27.960Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c2-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 31.9,
+    "decodeTokensPerSecond": 6.8,
+    "maxResearchTaskMinutes": 12.2,
+    "minutesPerSource": 2.9
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.165,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 8,
+        "mean": 0.214
+      },
+      "abstractive": {
+        "questions": 5,
+        "mean": 0.154
+      },
+      "boolean": {
+        "questions": 1,
+        "mean": 0
+      },
+      "none": {
+        "questions": 1,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.214,
+    "kovrune": {
+      "scored": 14,
+      "passed": 3,
+      "successRate": 0.214,
+      "successInterval": [
+        0.076,
+        0.476
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 6,
+      "wrong": 4,
+      "rate": 0.667,
+      "interval": [
+        0.3,
+        0.903
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 6,
+        "mean": 0.222
+      },
+      "unlabelled": {
+        "questions": 9,
+        "mean": 0.128
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "de689a17b0b9fb6bbb80e9b85fb44b36b56de2fd",
+      "paperId": "2003.07459",
+      "question": "How many annotators did they have?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "5 annotators: Maria, Raphael, Anastasia, Fotini, and Tal Perry.",
+      "found": true,
+      "status": "verified",
+      "submitted": "5 annotators: Maria, Raphael, Anastasia, Fotini, and Tal Perry.",
+      "evidence": [
+        "We would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language detection, as well as Fotini and that helped review tweets with ambivalent labels. Additionally, we would like to express our sincere gratitude to the LightTag team and especially to Tal Perry for granting us free use for their annotation platform."
+      ],
+      "quotes": [
+        {
+          "quote": "We would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language detection, as well as Fotini and that helped review tweets with ambivalent labels. Additionally, we would like to express our sincere gratitude to the LightTag team and especially to Tal Perry for granting us free use for their annotation platform.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 132488,
+      "actions": [
+        "search {\"query\":\"annotators count number\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"3 annotators (Maria, Raphael, and Anastasia).\",\"evidence\":[{\"docId\":\"qasper-2003-07459#19\",\"quote\":\"We would lik",
+        "read {\"docId\":\"qasper-2003-07459#19\"}",
+        "final_answer {\"found\":true,\"answer\":\"5 annotators: Maria, Raphael, Anastasia, Fotini, and Tal Perry.\",\"evidence\":[{\"docId\":\"qasper-2003-07459#19\",\"quote\":\"We wo"
+      ],
+      "replies": [
+        {
+          "input": "1db0912f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"annotators count number\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8650.373
+          }
+        },
+        {
+          "input": "0ea123ea",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"3 annotators (Maria, Raphael, and Anastasia).\",\"evidence\":[{\"docId\":\"qasper-2003-07459#19\",\"quote\":\"We would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language […]\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 489,
+            "completionTokens": 99,
+            "cachedTokens": 0,
+            "promptMs": 16492.48
+          }
+        },
+        {
+          "input": "d8702953",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-07459#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 653,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 21807.047
+          }
+        },
+        {
+          "input": "175039ef",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"5 annotators: Maria, Raphael, Anastasia, Fotini, and Tal Perry.\",\"evidence\":[{\"docId\":\"qasper-2003-07459#19\",\"quote\":\"We would like to acknowledge Maria, Raphael and Anastasia, the team of volunteer annotators that provided their free time and efforts to help us produce v1.0 of the dataset of Greek tweets for offensive language detection, as well as Fotini and that helped review tweets with ambivalent labels. Additionally, we would like to express our sincere gratitude to the LightTag team and especially to Tal Perry for granting us free use for their annotation platform.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1125,
+            "completionTokens": 150,
+            "cachedTokens": 0,
+            "promptMs": 38354.855
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "1f40adc719d8ccda81e7e90525b577f5698b5aad",
+      "paperId": "1803.07828",
+      "question": "What context is used when computing the embedding for an entity?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "When computing the embedding for an entity in the described method, the context used consists of the other two entities in the triple that the entity belongs to. Specifically, for a triple T = {u_s, u_p, u_o}, the context window of size 2 is adopted because the sequence size is always |T|=3. The method adapts the skip-gram model to deal with these small sequences of length three, where each element u in the entity set E ∩ R is considered, and the aim is to maximize the average log probability of predicting one entity given the other two in the triple.",
+      "found": true,
+      "status": "verified",
+      "submitted": "When computing the embedding for an entity in the described method, the context used consists of the other two entities in the triple that the entity belongs to. Specifically, for a triple T = {u_s, u_p, u_o}, the context window of size 2 is adopted because the sequence size is always |T|=3. The method adapts the skip-gram model to deal with these small sequences of length three, where each element u in the entity set E ∩ R is considered, and the aim is to maximize the average log probability of predicting one entity given the other two in the triple.",
+      "evidence": [
+        "which means, in other words, to adopt a context window of 2, since the sequence size is always $|T|=3$ . The probability above is theoretically defined as: "
+      ],
+      "quotes": [
+        {
+          "quote": "which means, in other words, to adopt a context window of 2, since the sequence size is always $|T|=3$ .",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.09195402298850576,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 98876,
+      "actions": [
+        "search {\"query\":\"context embedding entity\"}",
+        "read {\"docId\":\"qasper-1803-07828#7\"}",
+        "final_answer {\"found\":true,\"answer\":\"When computing the embedding for an entity in the described method, the context used consists of the other two entities in "
+      ],
+      "replies": [
+        {
+          "input": "244f5925",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"context embedding entity\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8301.985
+          }
+        },
+        {
+          "input": "eabac938",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-07828#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 483,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16870.25
+          }
+        },
+        {
+          "input": "22f477a1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"When computing the embedding for an entity in the described method, the context used consists of the other two entities in the triple that the entity belongs to. Specifically, for a triple T = {u_s, u_p, u_o}, the context window of size 2 is adopted because the sequence size is always |T|=3. The method adapts the skip-gram model to deal with these small sequences of length three, where each element u in the entity set E ∩ R is considered, and the aim is to maximize the average log probability of predicting one entity given the other two in the triple.\",\"evidence\":[{\"docId\":\"qasper-1803-07828#7\",\"quote\":\"which means, in other words, to adopt a context window of 2, since the sequence size is always $|T|=3$ .\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1026,
+            "completionTokens": 194,
+            "cachedTokens": 0,
+            "promptMs": 36358.495
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9c529bd3f7565b2178a79aae01c98c90f9d372ad",
+      "paperId": "1705.00571",
+      "question": "Which finance specific word embedding model do they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The finance specific word embedding model used is a BLSTM (Bidirectional Long Short-Term Memory) word embedding model.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The finance specific word embedding model used is a BLSTM (Bidirectional Long Short-Term Memory) word embedding model.",
+      "evidence": [
+        "This paper describes our participation in Task 5 track 2 of SemEval 2017 to predict the sentiment of financial news headlines for a specific company on a continuous scale between -1 and 1. We tackled the problem using a number of approaches, utilising a Support Vector Regression (SVR) and a Bidirectional Long Short-Term Memory (BLSTM). We found an improvement of 4-6% using the LSTM model over the SVR and came fourth in the track. We report a number of different evaluations using a finance specific word embedding model and reflect on the effects of using different evaluation metrics.",
+        "Domain specific terminology is expected to play a key part in this task, as reporters, investors and analysts in the financial domain will use a specific set of terminology when discussing financial performance. Potentially, this may also vary across different financial domains and industry sectors. Therefore, we took an exploratory approach and investigated how various features and learning algorithms perform differently, specifically SVR and BLSTMs. We found that BLSTMs outperform an SVR without having any knowledge of the company that the sentiment is with respect to. For replicability purposes, with this paper we are releasing our source code and the finance specific BLSTM word embedding model."
+      ],
+      "quotes": [
+        {
+          "quote": "We report a number of different evaluations using a finance specific word embedding model and reflect on the effects of using different evaluation metrics.",
+          "verified": true
+        },
+        {
+          "quote": "For replicability purposes, with this paper we are releasing our source code and the finance specific BLSTM word embedding model.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.20689655172413796,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 143933,
+      "actions": [
+        "search {\"query\":\"finance specific word embedding model\"}",
+        "read {\"docId\":\"qasper-1705-00571#1\"}",
+        "read {\"docId\":\"qasper-1705-00571#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The finance specific word embedding model used is a BLSTM (Bidirectional Long Short-Term Memory) word embedding model.\",\"ev"
+      ],
+      "replies": [
+        {
+          "input": "d7470199",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"finance specific word embedding model\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8044.073
+          }
+        },
+        {
+          "input": "98dc7927",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1705-00571#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 528,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18325.8
+          }
+        },
+        {
+          "input": "3f7a6d81",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1705-00571#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 875,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30073.193
+          }
+        },
+        {
+          "input": "1834e9b3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The finance specific word embedding model used is a BLSTM (Bidirectional Long Short-Term Memory) word embedding model.\",\"evidence\":[{\"docId\":\"qasper-1705-00571#1\",\"quote\":\"We report a number of different evaluations using a finance specific word embedding model and reflect on the effects of using different evaluation metrics.\"},{\"docId\":\"qasper-1705-00571#2\",\"quote\":\"For replicability purposes, with this paper we are releasing our source code and the finance specific BLSTM word embedding model.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1100,
+            "completionTokens": 137,
+            "cachedTokens": 0,
+            "promptMs": 36971.801
+          }
+        },
+        {
+          "input": "e57c676d",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 524,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 17960.945
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3d73cb92d866448ec72a571331967da5d34dfbb1",
+      "paperId": "1910.09916",
+      "question": "What language model is trained?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not specify the name of the language model that is trained. They only mention that a 'pre-trained language model (LM)' is used with transfer learning, trained on large amounts of non-annotated text and then fine-tuned for classification.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 71957,
+      "actions": [
+        "search {\"query\":\"language model trained\"}",
+        "read {\"docId\":\"qasper-1910-09916#8\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify the name of the language model that is trained. They only mention that a 'pre-trained languag"
+      ],
+      "replies": [
+        {
+          "input": "3041c23e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"language model trained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8000
+          }
+        },
+        {
+          "input": "2ab23fbc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-09916#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 450,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15783.603
+          }
+        },
+        {
+          "input": "1c9d23d0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify the name of the language model that is trained. They only mention that a 'pre-trained language model (LM)' is used with transfer learning, trained on large amounts of non-annotated text and then fine-tuned for classification.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 905,
+            "completionTokens": 72,
+            "cachedTokens": 0,
+            "promptMs": 31361.6
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "74fcb741d29892918903702dbb145fef372d1de3",
+      "paperId": "1909.02322",
+      "question": "What is the model trained?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The model was trained on the Rotten Tomatoes dataset, which contains 3,731 movies with reviews from professional critics and users, along with gold-standard consensus summaries. The training set consists of 2,458 movies. The model used word embeddings with 128 dimensions pretrained on the training data using GloVe, hidden vectors of 256 dimensions, a batch size of 8, and was trained using the Adam optimizer with an l2 constraint of 2.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The model was trained on the Rotten Tomatoes dataset, which contains 3,731 movies with reviews from professional critics and users, along with gold-standard consensus summaries. The training set consists of 2,458 movies. The model used word embeddings with 128 dimensions pretrained on the training data using GloVe, hidden vectors of 256 dimensions, a batch size of 8, and was trained using the Adam optimizer with an l2 constraint of 2.",
+      "evidence": [
+        "We performed experiments on the Rotten Tomatoes dataset provided in BIBREF16. It contains 3,731 movies; for each movie we are given a large set of reviews (99.8 on average) written by professional critics and users and a gold-standard consensus, i.e. a summary written by an editor (see an example in Figure FIGREF1). On average, reviews are 19.7 tokens long, while the summary length is 19.6 tokens. The dataset is divided into 2,458 movies for training, 536 movies for development, and 737 movies for testing. Following previous work BIBREF16, we used a generic label for movie titles during training which we replace with the original movie names at test time.",
+        "For all experiments, our model used word embeddings with 128 dimensions, pretrained on the training data using GloVe BIBREF34. We set the dimensions of all hidden vectors to 256, the batch size to 8, and the beam search size to 5. We applied dropout BIBREF35 at a rate of 0.5. The model was trained using the Adam optimizer BIBREF36 and $l_2$ constraint BIBREF37 of 2. We performed early stopping based on model performance on the development set. Our model is implemented in PyTorch."
+      ],
+      "quotes": [
+        {
+          "quote": "We performed experiments on the Rotten Tomatoes dataset provided in BIBREF16. It contains 3,731 movies; for each movie we are given a large set of reviews (99.8 on average) written by professional critics and users and a gold-standard consensus, i.e. a summary written by an editor (see an example in Figure FIGREF1). On average, reviews are 19.7 tokens long, while the summary length is 19.6 tokens. The dataset is divided into 2,458 movies for training, 536 movies for development, and 737 movies for testing.",
+          "verified": true
+        },
+        {
+          "quote": "For all experiments, our model used word embeddings with 128 dimensions, pretrained on the training data using GloVe BIBREF34. We set the dimensions of all hidden vectors to 256, the batch size to 8, and the beam search size to 5. We applied dropout BIBREF35 at a rate of 0.5. The model was trained using the Adam optimizer BIBREF36 and $l_2$ constraint BIBREF37 of 2. We performed early stopping based on model performance on the development set.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.0821917808219178,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 214855,
+      "actions": [
+        "search {\"query\":\"model trained\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The model uses word embeddings with 128 dimensions, pretrained on the training data using GloVe.\",\"evidence\":[{\"",
+        "read {\"docId\":\"qasper-1909-02322#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"The model was trained on the Rotten Tomatoes dataset, which contains 3,731 movies with reviews from professional critics an"
+      ],
+      "replies": [
+        {
+          "input": "1ebebebb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"model trained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9293.435
+          }
+        },
+        {
+          "input": "b23b5e0b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model uses word embeddings with 128 dimensions, pretrained on the training data using GloVe.\",\"evidence\":[{\"docId\":\"qasper-1909-02322#13\",\"quote\":\"For all experiments, our model used word embeddings with 128 dimensions, pretrained on the training data using GloVe BIBREF34.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 93,
+            "cachedTokens": 0,
+            "promptMs": 17430.502
+          }
+        },
+        {
+          "input": "988d4870",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-02322#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 644,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 21889.26
+          }
+        },
+        {
+          "input": "453b48fe",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The model was trained on the Rotten Tomatoes dataset, which contains 3,731 movies with reviews from professional critics and users, along with gold-standard consensus summaries. The training set consists of 2,458 movies. The model used word embeddings with 128 dimensions pretrained on the training data using GloVe, hidden vectors of 256 dimensions, a batch size of 8, and was trained using the Adam optimizer with an l2 constraint of 2.\",\"evidence\":[{\"docId\":\"qasper-1909-02322#13\",\"quote\":\"We performed experiments on the Rotten Tomatoes dataset provided in BIBREF16. It contains 3,731 movies; for each movie we are given a large set of reviews (99.8 on average) written by professional critics and users and a gold-standard consensus, i.e. a summary written by an editor (see an example in Figure FIGREF1). On average, reviews are 19.7 tokens long, while the summary length is 19.6 tokens. The dataset is divided into 2,458 movies for training, 536 movies for development, and 737 movies for testing.\"},{\"docId\":\"qasper-1909-02322#13\",\"quote\":\"For all experiments, our model used word embeddings with 128 dimensions, pretrained on the training data using GloVe BIBREF34. We set the dimensions of all hidden vectors to 256, the batch size to 8, and the beam search size to 5. We applied dropout BIBREF35 at a rate of 0.5. The model was trained using the Adam optimizer BIBREF36 and $l_2$ constraint BIBREF37 of 2. We performed early stopping based on model performance on the development set.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1031,
+            "completionTokens": 417,
+            "cachedTokens": 0,
+            "promptMs": 33444.449
+          }
+        },
+        {
+          "input": "44bf4856",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 764,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 24706.294
+          }
+        },
+        {
+          "input": "08e681fd",
+          "output": "{\"answer\":\"word embeddings with 128 dimensions, pretrained on the training data using GloVe\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 605,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 19995.254
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "597d3fc9b8c0c036f58cea5b757d0109d5211b2f",
+      "paperId": "1610.03807",
+      "question": "How was the fluency measured?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Fluency was measured using two methods: 1) A 4-gram language model trained on gigaword (LDC2011T07) with Kneser Ney smoothing, where the averaged language model score was used as an index. 2) Human evaluation by three native English speakers who rated the fluency and naturalness of questions on a 4-point scheme (where 4 is the best).",
+      "found": true,
+      "status": "verified",
+      "submitted": "Fluency was measured using two methods: 1) A 4-gram language model trained on gigaword (LDC2011T07) with Kneser Ney smoothing, where the averaged language model score was used as an index. 2) Human evaluation by three native English speakers who rated the fluency and naturalness of questions on a 4-point scheme (where 4 is the best).",
+      "evidence": [
+        "We first compare our system with serban-EtAl:2016:P16-1 on 500 randomly selected triples from Freebase BIBREF7 . For the 500 triples, we hand-crafted 106 templates, as these triples share only 53 distinct predicates (we made 2 templates for each predicate on average). 991 seed questions are generated by applying the templates on the triples, and 1529 more questions are retrieved from Google. To evaluate the fluency of the candidate questions, we train a 4-gram language model (LM) on gigaword (LDC2011T07) with Kneser Ney smoothing. Using the averaged language model score as index, the top 500 questions are selected to compare with the results from serban-EtAl:2016:P16-1. We ask three native English speakers to evaluate the fluency and the naturalness of both results based on a 4-point scheme where 4 is the best."
+      ],
+      "quotes": [
+        {
+          "quote": "To evaluate the fluency of the candidate questions, we train a 4-gram language model (LM) on gigaword (LDC2011T07) with Kneser Ney smoothing.",
+          "verified": true
+        },
+        {
+          "quote": "We ask three native English speakers to evaluate the fluency and the naturalness of both results based on a 4-point scheme where 4 is the best.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.2716049382716049,
+      "answerType": "extractive",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 100892,
+      "actions": [
+        "search {\"query\":\"fluency measured\"}",
+        "read {\"docId\":\"qasper-1610-03807#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"Fluency was measured using two methods: 1) A 4-gram language model trained on gigaword (LDC2011T07) with Kneser Ney smoothi"
+      ],
+      "replies": [
+        {
+          "input": "03273348",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"fluency measured\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8173.71
+          }
+        },
+        {
+          "input": "47b6dabf",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-03807#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 468,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17154.091
+          }
+        },
+        {
+          "input": "285f8a91",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Fluency was measured using two methods: 1) A 4-gram language model trained on gigaword (LDC2011T07) with Kneser Ney smoothing, where the averaged language model score was used as an index. 2) Human evaluation by three native English speakers who rated the fluency and naturalness of questions on a 4-point scheme (where 4 is the best).\",\"evidence\":[{\"docId\":\"qasper-1610-03807#6\",\"quote\":\"To evaluate the fluency of the candidate questions, we train a 4-gram language model (LM) on gigaword (LDC2011T07) with Kneser Ney smoothing.\"},{\"docId\":\"qasper-1610-03807#6\",\"quote\":\"We ask three native English speakers to evaluate the fluency and the naturalness of both results based on a 4-point scheme where 4 is the best.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1052,
+            "completionTokens": 230,
+            "cachedTokens": 0,
+            "promptMs": 34599.075
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "65c7a2b734dab51c4c81f722527424ff33b023f8",
+      "paperId": "1610.06510",
+      "question": "Which translation model do they employ?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Byte Pair Encoding (BPE)",
+      "found": true,
+      "status": "verified",
+      "submitted": "Byte Pair Encoding (BPE)",
+      "evidence": [
+        " INLINEFORM0 BPE units also show modest improvement over the recently proposed orthographic syllables over most language pairs (average improvement of 2.6% and maximum improvement of up to 11%). The improvements are not statistically significant for most language pairs. The only exceptions are Bengali-Hindi, Punjabi-Hindi and Malay-Indonesian - all these languages pairs have relatively less morphological affixing (Bengali-Hindi, Punjabi-Hindi) or are registers of the same language (Malay-Indonesian). For Bengali-Hindi and Punjabi-Hindi, the BPE unit translation accuracies are quite close to OS level accuracies. Since OS level models have been shown to be better than character level models BIBREF7 , BPE units are better than character level models by transitivity.",
+        "We also experimented with higher number of merge operations for some language pairs, but there seemed to be no benefit with a higher number of merge operations. Compared to the number of merge operations reported by sennrich2016neural in a more general setting for NMT (60k), the number of merge operations is far less for translation between related languages with limited parallel corpora. We must bear in mind that their goal was different: available parallel corpus was not an issue, but they wanted to handle as large a vocabulary as possible for open-vocabulary NMT. Yet, the low number of merge operations suggest that BPE encoding captures the core vocabulary required for translation between related tasks."
+      ],
+      "quotes": [
+        {
+          "quote": "INLINEFORM0 BPE units also show modest improvement over the recently proposed orthographic syllables over most language pairs (average improvement of 2.6% and maximum improvement of up to 11%).",
+          "verified": true
+        },
+        {
+          "quote": "Yet, the low number of merge operations suggest that BPE encoding captures the core vocabulary required for translation between related tasks.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.15384615384615383,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 224060,
+      "actions": [
+        "search {\"query\":\"translation model employ\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Byte Pair Encoding (BPE)\",\"evidence\":[{\"docId\":\"qasper-1610-06510#13\",\"quote\":\"Since OS level models have been s",
+        "read {\"docId\":\"qasper-1610-06510#13\"}",
+        "read {\"docId\":\"qasper-1610-06510#15\"}",
+        "final_answer {\"found\":true,\"answer\":\"Byte Pair Encoding (BPE)\",\"evidence\":[{\"docId\":\"qasper-1610-06510#13\",\"quote\":\"INLINEFORM0 BPE units also show modest impro"
+      ],
+      "replies": [
+        {
+          "input": "2882a63a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"translation model employ\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8834.745
+          }
+        },
+        {
+          "input": "a2437aa7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Byte Pair Encoding (BPE)\",\"evidence\":[{\"docId\":\"qasper-1610-06510#13\",\"quote\":\"Since OS level models have been shown to be better than character level models BIBREF7 , BPE units are better than character level models by transitivity.\"},{\"docId\":\"qasper-1610-06510#15\",\"quote\":\"Learning variable length units for SMT between related languages via Byte Pair Encoding (part 15 of 20)\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 481,
+            "completionTokens": 129,
+            "cachedTokens": 0,
+            "promptMs": 18869.893
+          }
+        },
+        {
+          "input": "a9f0ca57",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-06510#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 691,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 25370.598
+          }
+        },
+        {
+          "input": "67119643",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1610-06510#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1060,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 35701.748
+          }
+        },
+        {
+          "input": "53ca5c81",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Byte Pair Encoding (BPE)\",\"evidence\":[{\"docId\":\"qasper-1610-06510#13\",\"quote\":\"INLINEFORM0 BPE units also show modest improvement over the recently proposed orthographic syllables over most language pairs (average improvement of 2.6% and maximum improvement of up to 11%).\"},{\"docId\":\"qasper-1610-06510#15\",\"quote\":\"Yet, the low number of merge operations suggest that BPE encoding captures the core vocabulary required for translation between related tasks.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1490,
+            "completionTokens": 139,
+            "cachedTokens": 0,
+            "promptMs": 49679.58
+          }
+        },
+        {
+          "input": "4aab4bcd",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 500,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15864.351
+          }
+        },
+        {
+          "input": "f6659415",
+          "output": "{\"answer\":\"BPE\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 435,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14811.136
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d126d5d6b7cfaacd58494f1879547be9e91d1364",
+      "paperId": "2004.04478",
+      "question": "What similarity metrics have been tried?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The similarity metrics tried include: 1) LM3: Chameleon Words Similarity, which calculates the L1 Distance between vectors of polar words and uses a confidence term based on Jaccard Similarity Coefficient; 2) LM4: Entropy Change, which calculates the percentage change in entropy when a target domain is concatenated with a source domain, considering unigrams, bigrams, trigrams, and quadrigrams with a weighted entropy function for n-grams longer than unigrams.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The similarity metrics tried include: 1) LM3: Chameleon Words Similarity, which calculates the L1 Distance between vectors of polar words and uses a confidence term based on Jaccard Similarity Coefficient; 2) LM4: Entropy Change, which calculates the percentage change in entropy when a target domain is concatenated with a source domain, considering unigrams, bigrams, trigrams, and quadrigrams with a weighted entropy function for n-grams longer than unigrams.",
+      "evidence": [
+        "Similarity Metrics ::: Metrics: Labelled Data ::: LM3: Chameleon Words Similarity",
+        "This metric is our novel contribution for domain adaptability evaluation. It helps in detection of `Chameleon Word(s)' which change their polarity across domains BIBREF11. The motivation comes from the fact that chameleon words directly affect the CDSA accuracy. For example, poignant is positive in movie domain whereas negative in many other domains viz. Beauty, Clothing etc.",
+        "For every common polar word between two domains, $L_1 \\ Distance$ between two vectors $[P_1,N_1]$ and $[P_2,N_2]$ is calculated as;",
+        "The overall distance is an average overall common polar words. Similar to SKLD, the confidence term based on Jaccard Similarity Coefficient is used to counter the imbalance of common polar word count between domain-pairs.",
+        "Domain pairs are ranked in increasing order of final value.",
+        "Similarity Metrics ::: Metrics: Labelled Data ::: LM4: Entropy Change",
+        "Entropy is the degree of randomness. A relatively lower change in entropy, when two domains are concatenated, indicates that the two domains contain similar topics and are therefore closer to each other. This metric is also our novel contribution. Using this metric, we calculate the percentage change in the entropy when the target domain is concatenated with the source domain. We calculate the entropy as the combination of entropy for unigrams, bigrams, trigrams, and quadrigrams. We consider only polar words for unigrams. For bi, tri and quadrigrams, we give priority to polar words by using a weighted entropy function and this weighted entropy $E$ is calculated as:"
+      ],
+      "quotes": [
+        {
+          "quote": "## Similarity Metrics ::: Metrics: Labelled Data ::: LM3: Chameleon Words Similarity\n\nThis metric is our novel contribution for domain adaptability evaluation. It helps in detection of `Chameleon Word(s)' which change their polarity across domains BIBREF11. The motivation comes from the fact that chameleon words directly affect the CDSA accuracy. For example, poignant is positive in movie domain whereas negative in many other domains viz. Beauty, Clothing etc.\n\nFor every common polar word between two domains, $L_1$ Distance between two vectors $[P_1,N_1]$ and $[P_2,N_2]$ is calculated as;\n\nThe overall distance is an average overall common polar words. Similar to SKLD, the confidence term based on Jaccard Similarity Coefficient is used to counter the imbalance of common polar word count between domain-pairs.\n\nDomain pairs are ranked in increasing order of final value.\n\n## Similarity Metrics ::: Metrics: Labelled Data ::: LM4: Entropy Change\n\nEntropy is the degree of randomness. A relatively lower change in entropy, when two domains are concatenated, indicates that the two domains contain similar topics and are therefore closer to each other. This metric is also our novel contribution. Using this metric, we calculate the percentage change in the entropy when the target domain is concatenated with the source domain. We calculate the entropy as the combination of entropy for unigrams, bigrams, trigrams, and quadrigrams. We consider only polar words for unigrams. For bi, tri and quadrigrams, we give priority to polar words by using a weighted entropy function and this weighted entropy $E$ is calculated as:",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.20689655172413793,
+      "answerType": "extractive",
+      "evidenceF1": 0.2916666666666667,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 149879,
+      "actions": [
+        "search {\"query\":\"similarity metrics tried\"}",
+        "read {\"docId\":\"qasper-2004-04478#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The similarity metrics tried include: 1) LM3: Chameleon Words Similarity, which calculates the L1 Distance between vectors "
+      ],
+      "replies": [
+        {
+          "input": "2a850614",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"similarity metrics tried\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7377.528
+          }
+        },
+        {
+          "input": "890391fe",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-04478#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 500,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14173.616
+          }
+        },
+        {
+          "input": "7544f95d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The similarity metrics tried include: 1) LM3: Chameleon Words Similarity, which calculates the L1 Distance between vectors of polar words and uses a confidence term based on Jaccard Similarity Coefficient; 2) LM4: Entropy Change, which calculates the percentage change in entropy when a target domain is concatenated with a source domain, considering unigrams, bigrams, trigrams, and quadrigrams with a weighted entropy function for n-grams longer than unigrams.\",\"evidence\":[{\"docId\":\"qasper-2004-04478#10\",\"quote\":\"## Similarity Metrics ::: Metrics: Labelled Data ::: LM3: Chameleon Words Similarity\\n\\nThis metric is our novel contribution for domain adaptability evaluation. It helps in detection of `Chameleon Word(s)' which change their polarity across domains BIBREF11. The motivation comes from the fact that chameleon words directly affect the CDSA accuracy. For example, poignant is positive in movie domain whereas negative in many other domains viz. Beauty, Clothing etc.\\n\\nFor every common polar word between two domains, $L_1$ Distance between two vectors $[P_1,N_1]$ and $[P_2,N_2]$ is calculated as;\\n\\nThe overall distance is an average overall common polar words. Similar to SKLD, the confidence term based on Jaccard Similarity Coefficient is used to counter the imbalance of common polar word count between domain-pairs.\\n\\nDomain pairs are ranked in increasing order of final value.\\n\\n## Similarity Metrics ::: Metrics: Labelled Data ::: LM4: Entropy Change\\n\\nEntropy is the degree of randomness. A relatively lower change in entropy, when two domains are concatenated, indicates that the two domains contain similar topics and are therefore closer to each other. This metric is also our novel contribution. Using this metric, we calculate the percentage change in the entropy when the target domain is concatenated with the source domain. We calculate the entropy as the combination of entropy for unigrams, bigrams, trigrams, and quadrigrams. We consider only polar words for unigrams. For bi, tri and quadrigrams, we give priority to polar words by using a weighted entropy function and this weighted entropy $E$ is calculated as:\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 942,
+            "completionTokens": 493,
+            "cachedTokens": 0,
+            "promptMs": 25059.909
+          }
+        },
+        {
+          "input": "6cea5c37",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 653,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15542.637
+          }
+        },
+        {
+          "input": "134ccceb",
+          "output": "{\"answer\":\"LM3: Chameleon Words Similarity, LM4: Entropy Change\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 495,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 11938.406
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0caa3162abe588f576a568d63ab9fd0e9c46ceda",
+      "paperId": "1908.02284",
+      "question": "what results do they achieve?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The two-stage system achieves the state-of-the-art in the Chinese dialect recognition task compared to a simple network or the three-stage system. It also achieves high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The two-stage system achieves the state-of-the-art in the Chinese dialect recognition task compared to a simple network or the three-stage system. It also achieves high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.",
+      "evidence": [
+        "In this paper, we present a two-stage language identification (LID) system based on a shallow ResNet14 followed by a simple 2-layer recurrent neural network (RNN) architecture, which was used for Xunfei (iFlyTek) Chinese Dialect Recognition Challenge and won the first place among 110 teams. The system trains an acoustic model (AM) firstly with connectionist temporal classification (CTC) to recognize the given phonetic sequence annotation and then train another RNN to classify dialect category by utilizing the intermediate features as inputs from the AM. Compared with a three-stage system we further explore, our results show that the two-stage system can achieve high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.",
+        "In this work, we propose an acoustic model based on ResNet14 followed by an RNN to recognize phoneme sequence directly with CTC loss and train a simple RNN lastly to get posteriors for recognizing dialect category, forming a two-stage LID system. The system links the different stages by using intermediate features extracted by a shallow ResNet14 architecture. Compared with a simple network or the three-stage system, the two-stage system achieves the state-of-the-art in the Chinese dialect recognition task. We believe this idea of two-stage training can provide inspirations for learning different classes knowledge and can extend to other fields."
+      ],
+      "quotes": [
+        {
+          "quote": "Compared with a three-stage system we further explore, our results show that the two-stage system can achieve high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.",
+          "verified": true
+        },
+        {
+          "quote": "Compared with a simple network or the three-stage system, the two-stage system achieves the state-of-the-art in the Chinese dialect recognition task.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.27906976744186046,
+      "answerType": "extractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 181521,
+      "actions": [
+        "search {\"query\":\"results achieve\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The two-stage system achieves high accuracy for Chinese dialect recognition under both short utterance and long ",
+        "read {\"docId\":\"qasper-1908-02284#1\"}",
+        "read {\"docId\":\"qasper-1908-02284#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The two-stage system achieves the state-of-the-art in the Chinese dialect recognition task compared to a simple network or "
+      ],
+      "replies": [
+        {
+          "input": "90bf75f4",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"results achieve\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 5895.266
+          }
+        },
+        {
+          "input": "89476452",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The two-stage system achieves high accuracy for Chinese dialect recognition under both short utterance and long utterance conditions, and achieves the state-of-the-art in the Chinese dialect recognition task compared to a simple network or the three-stage system.\",\"evidence\":[{\"docId\":\"qasper-1908-02284#1\",\"quote\":\"Compared with a three-stage system we further explore, our results show that the two-stage system can achieve high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with […]\"},{\"docId\":\"qasper-1908-02284#10\",\"quote\":\"Compared with a simple network or the three-stage system, the two-stage system achieves the state-of-the-art in the Chinese dialect recognition task.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 489,
+            "completionTokens": 181,
+            "cachedTokens": 0,
+            "promptMs": 11715.73
+          }
+        },
+        {
+          "input": "5f4f0a9c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-02284#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 749,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18021.866
+          }
+        },
+        {
+          "input": "9cb04a47",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-02284#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1100,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 26585.607
+          }
+        },
+        {
+          "input": "d17859d0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The two-stage system achieves the state-of-the-art in the Chinese dialect recognition task compared to a simple network or the three-stage system. It also achieves high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.\",\"evidence\":[{\"docId\":\"qasper-1908-02284#1\",\"quote\":\"Compared with a three-stage system we further explore, our results show that the two-stage system can achieve high accuracy for Chinese dialects recognition under both short utterance and long utterance conditions with less training time.\"},{\"docId\":\"qasper-1908-02284#10\",\"quote\":\"Compared with a simple network or the three-stage system, the two-stage system achieves the state-of-the-art in the Chinese dialect recognition task.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1535,
+            "completionTokens": 190,
+            "cachedTokens": 0,
+            "promptMs": 37106.81
+          }
+        },
+        {
+          "input": "9ef285d0",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 521,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12603.808
+          }
+        },
+        {
+          "input": "a3971ce7",
+          "output": "{\"answer\":\"high accuracy with less training time; state-of-the-art\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 411,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10006.73
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "28a8a1542b45f67674a2f1d54fff7a1e45bfad66",
+      "paperId": "2002.04326",
+      "question": "How are biases identified in the dataset?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "Biases in the dataset are identified by analyzing the difference in lexical choice and sentence length between the right and wrong options. Specifically, the dataset is analyzed by lowercasing the options, using WordPiece tokenization of BERT_BASE to get tokens, and calculating the conditional probability of a label (right or wrong) given a token using the formula p(l|t) = count(t, l) / count(t). Tokens with high correlation scores are identified as contributing to the prediction of related options. Additionally, the lengths of right and wrong options are analyzed to notice differences in their distribution.",
+      "found": true,
+      "status": "unverified",
+      "submitted": "Biases in the dataset are identified by analyzing the difference in lexical choice and sentence length between the right and wrong options. Specifically, the dataset is analyzed by lowercasing the options, using WordPiece tokenization of BERT_BASE to get tokens, and calculating the conditional probability of a label (right or wrong) given a token using the formula p(l|t) = count(t, l) / count(t). Tokens with high correlation scores are identified as contributing to the prediction of related options. Additionally, the lengths of right and wrong options are analyzed to notice differences in their distribution.",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "We first investigate the biases of lexical choice. We lowercase the options and then use WordPiece tokenization BIBREF39 of BERT$_{\\small \\textsc {BASE}}$ BIBREF1 to get the tokens. Similar to BIBREF16, for the tokens in options, we analyze their conditional probability of label $l \\in \\lbrace \\mathrm {right, wrong}\\rbrace $ given by the token $t$ by $p(l|t) =count(t, l) / count(t)$. The larger the correlation score is for a particular token, the more likely it contributes to the prediction of related option. We further analyze the lengths of right and wrong options BIBREF17 in training set.",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.37878787878787873,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 87356,
+      "actions": [
+        "search {\"query\":\"biases identified dataset\"}",
+        "read {\"docId\":\"qasper-2002-04326#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"Biases in the dataset are identified by analyzing the difference in lexical choice and sentence length between the right an"
+      ],
+      "replies": [
+        {
+          "input": "86579340",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"biases identified dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 5911.713
+          }
+        },
+        {
+          "input": "306cc7bc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2002-04326#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 511,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12349.532
+          }
+        },
+        {
+          "input": "98ce567a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Biases in the dataset are identified by analyzing the difference in lexical choice and sentence length between the right and wrong options. Specifically, the dataset is analyzed by lowercasing the options, using WordPiece tokenization of BERT_BASE to get tokens, and calculating the conditional probability of a label (right or wrong) given a token using the formula p(l|t) = count(t, l) / count(t). Tokens with high correlation scores are identified as contributing to the prediction of related options. Additionally, the lengths of right and wrong options are analyzed to notice differences in their distribution.\",\"evidence\":[{\"docId\":\"qasper-2002-04326#10\",\"quote\":\"We first investigate the biases of lexical choice. We lowercase the options and then use WordPiece tokenization BIBREF39 of BERT$_{\\\\small \\\\textsc {BASE}}$ BIBREF1 to get the tokens. Similar to BIBREF16, for the tokens in options, we analyze their conditional probability of label $l \\\\in \\\\lbrace \\\\mathrm {right, wrong}\\\\rbrace $ given by the token $t$ by $p(l|t) =count(t, l) / count(t)$. The larger the correlation score is for a particular token, the more likely it contributes to the prediction of related option. We further analyze the lengths of right and wrong options BIBREF17 in training set.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 997,
+            "completionTokens": 309,
+            "cachedTokens": 0,
+            "promptMs": 23748.523
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "25e6ba07285155266c3154d3e2ca1ae05c2f7f2d",
+      "paperId": "2004.03090",
+      "question": "Which baselines did they compare to?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The models were compared to strong speaker-agnostic baselines.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The models were compared to strong speaker-agnostic baselines.",
+      "evidence": [
+        "To measure the conditioning effect of speaker role profiles on host response generation, we generate a dialog turn with the gold host profile and a dialog history. We then compute the likelihood of generating that response conditioned on the same context but with the gold and nine randomly sampled hosts. As in BIBREF31, we rank the likelihoods for each host and report the host matching accuracy (HMA)—proportion where the gold host is highest ranked—and Mean Reciprocal Rank (MMR) BIBREF32 of the gold host. Our speaker-conditioned models achieve much higher HMA and MRR compared to strong speaker-agnostic baselines, indicating significant conditioning on host profiles."
+      ],
+      "quotes": [
+        {
+          "quote": "Our speaker-conditioned models achieve much higher HMA and MRR compared to strong speaker-agnostic baselines, indicating significant conditioning on host profiles.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1111111111111111,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 72649,
+      "actions": [
+        "search {\"query\":\"baselines compare\"}",
+        "read {\"docId\":\"qasper-2004-03090#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The models were compared to strong speaker-agnostic baselines.\",\"evidence\":[{\"docId\":\"qasper-2004-03090#9\",\"quote\":\"Our spe"
+      ],
+      "replies": [
+        {
+          "input": "5c8ff6d2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baselines compare\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 5829.423
+          }
+        },
+        {
+          "input": "faa22948",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-03090#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 478,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 11856.024
+          }
+        },
+        {
+          "input": "b8995e31",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The models were compared to strong speaker-agnostic baselines.\",\"evidence\":[{\"docId\":\"qasper-2004-03090#9\",\"quote\":\"Our speaker-conditioned models achieve much higher HMA and MRR compared to strong speaker-agnostic baselines, indicating significant conditioning on host profiles.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 899,
+            "completionTokens": 83,
+            "cachedTokens": 0,
+            "promptMs": 21949.776
+          }
+        },
+        {
+          "input": "eea7b89e",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 348,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 8381.247
+          }
+        },
+        {
+          "input": "2877f68e",
+          "output": "{\"answer\":\"strong speaker-agnostic baselines\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 278,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 6832.946
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "55bafa0f7394163f4afd1d73340aac94c2d9f36c",
+      "paperId": "1603.00957",
+      "question": "Are experiments conducted on multiple datasets?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, experiments were conducted on multiple datasets. The document mentions using the WebQuestions dataset for experiments and also references a KB-based approach as a fallback, implying comparison or use of additional data sources. Additionally, the context of 'Freebase' in the title suggests another dataset was involved.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "We use the WebQuestions BIBREF3 dataset, which contains 5,810 questions crawled via Google Suggest service, with answers annotated on Amazon Mechanical Turk. The questions are split into training and test sets, which contain 3,778 questions (65%) and 2,032 questions (35%), respectively. We further split the training questions into 80%/20% for development.",
+        "Note that, in the Wikipedia page of the topic entity, we may collect more than one sentence that contain a candidate answer. However, not all sentences are relevant, therefore we consider the candidate answer as correct if at least there is one positive evidence. On the other hand, sometimes, we may not find any evidence for the candidate answer. In these cases, we fall back to the results of the KB-based approach."
+      ],
+      "quotes": [
+        {
+          "quote": "We use the WebQuestions BIBREF3 dataset, which contains 5,810 questions crawled via Google Suggest service, with answers annotated on Amazon Mechanical Turk.",
+          "verified": true
+        },
+        {
+          "quote": "In these cases, we fall back to the results of the KB-based approach.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 67205,
+      "actions": [
+        "search {\"query\":\"experiments conducted on multiple datasets\"}",
+        "read {\"docId\":\"qasper-1603-00957#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, experiments were conducted on multiple datasets. The document mentions using the WebQuestions dataset for experiments "
+      ],
+      "replies": [
+        {
+          "input": "85586e5b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"experiments conducted on multiple datasets\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 5854.612
+          }
+        },
+        {
+          "input": "e360748f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1603-00957#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 10910.042
+          }
+        },
+        {
+          "input": "80064aa7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, experiments were conducted on multiple datasets. The document mentions using the WebQuestions dataset for experiments and also references a KB-based approach as a fallback, implying comparison or use of additional data sources. Additionally, the context of 'Freebase' in the title suggests another dataset was involved.\", \"evidence\":[{\"docId\":\"qasper-1603-00957#12\",\"quote\":\"We use the WebQuestions BIBREF3 dataset, which contains 5,810 questions crawled via Google Suggest service, with answers annotated on Amazon Mechanical Turk.\"},{\"docId\":\"qasper-1603-00957#12\",\"quote\":\"In these cases, we fall back to the results of the KB-based approach.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 916,
+            "completionTokens": 175,
+            "cachedTokens": 0,
+            "promptMs": 22131.397
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3f717e6eceab0a066af65ddf782c1ebc502c28c0",
+      "paperId": "1909.12079",
+      "question": "Which datasets do they evaluate on?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The datasets used for evaluation are FIGER (GOLD) and BBN.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The datasets used for evaluation are FIGER (GOLD) and BBN.",
+      "evidence": [
+        "We use two datasets: FIGER (GOLD) BIBREF0 and BBN BIBREF5. The sizes of their tag sets are 113 and 47, respectively. FIGER (GOLD) allows mentions to have multiple type paths, but BBN does not. Another commonly used dataset, OntoNotes BIBREF1, is not used since it contains many pronoun and common noun phrase mentions such as “it,” “he,” “a thrift institution,” which are not suitable to directly apply entity linking on."
+      ],
+      "quotes": [
+        {
+          "quote": "We use two datasets: FIGER (GOLD) BIBREF0 and BBN BIBREF5.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 72033,
+      "actions": [
+        "search {\"query\":\"datasets evaluate\"}",
+        "read {\"docId\":\"qasper-1909-12079#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"The datasets used for evaluation are FIGER (GOLD) and BBN.\",\"evidence\":[{\"docId\":\"qasper-1909-12079#9\",\"quote\":\"We use two "
+      ],
+      "replies": [
+        {
+          "input": "6810a899",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets evaluate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 5965.54
+          }
+        },
+        {
+          "input": "47658d76",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-12079#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 427,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10596.284
+          }
+        },
+        {
+          "input": "94babc73",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The datasets used for evaluation are FIGER (GOLD) and BBN.\",\"evidence\":[{\"docId\":\"qasper-1909-12079#9\",\"quote\":\"We use two datasets: FIGER (GOLD) BIBREF0 and BBN BIBREF5.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 923,
+            "completionTokens": 79,
+            "cachedTokens": 0,
+            "promptMs": 22473.135
+          }
+        },
+        {
+          "input": "17e407f5",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 351,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 8359.409
+          }
+        },
+        {
+          "input": "114e5b1b",
+          "output": "{\"answer\":\"FIGER (GOLD) and BBN\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 277,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 6825.554
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "72c04eb3fc323c720f7f8da75c70f09a35abf3e6",
+      "paperId": "1806.06571",
+      "question": "How much were the gains they obtained?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The gains obtained were that SubGram outperformed Skip-gram in several morpho-syntactic question sets, while performing similarly overall (42.5% vs. 42.3%) on the original test set, though it got a zero score on semantic relations.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The gains obtained were that SubGram outperformed Skip-gram in several morpho-syntactic question sets, while performing similarly overall (42.5% vs. 42.3%) on the original test set, though it got a zero score on semantic relations.",
+      "evidence": [
+        "Comparing Skip-gram and SubGram on the original test set (Table TABREF18 ), we see that our SubGram outperforms Skip-gram in several morpho-syntactic question sets but over all performs similarly (42.5% vs. 42.3%). On the other hand, it does not capture the tested semantic relations at all, getting a zero score on average."
+      ],
+      "quotes": [
+        {
+          "quote": "Comparing Skip-gram and SubGram on the original test set (Table TABREF18 ), we see that our SubGram outperforms Skip-gram in several morpho-syntactic question sets but over all performs similarly (42.5% vs. 42.3%). On the other hand, it does not capture the tested semantic relations at all, getting a zero score on average.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.19999999999999998,
+      "answerType": "abstractive",
+      "evidenceF1": 0.25,
+      "labelled": false,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 87634,
+      "actions": [
+        "search {\"query\":\"gains obtained\"}",
+        "read {\"docId\":\"qasper-1806-06571#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The gains obtained were that SubGram outperformed Skip-gram in several morpho-syntactic question sets, while performing sim"
+      ],
+      "replies": [
+        {
+          "input": "62bfdd21",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"gains obtained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 5753.606
+          }
+        },
+        {
+          "input": "d2157168",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-06571#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 394,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9675.87
+          }
+        },
+        {
+          "input": "5b5f322a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The gains obtained were that SubGram outperformed Skip-gram in several morpho-syntactic question sets, while performing similarly overall (42.5% vs. 42.3%) on the original test set, though it got a zero score on semantic relations.\",\"evidence\":[{\"docId\":\"qasper-1806-06571#8\",\"quote\":\"Comparing Skip-gram and SubGram on the original test set (Table TABREF18 ), we see that our SubGram outperforms Skip-gram in several morpho-syntactic question sets but over all performs similarly (42.5% vs. 42.3%). On the other hand, it does not capture the tested semantic relations at all, getting a zero score on average.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 852,
+            "completionTokens": 183,
+            "cachedTokens": 0,
+            "promptMs": 20670.213
+          }
+        },
+        {
+          "input": "160bc664",
+          "output": "{\n\"verdict\": \"yes\"\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 456,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 10967.89
+          }
+        },
+        {
+          "input": "195cebd5",
+          "output": "{\"answer\":\"22.4% vs. 9.7%\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 341,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 8404.625
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "b0edb9023f35a5a02eb8fb968e880e36233e66b3",
+      "paperId": "1910.12477",
+      "question": "How does this result compare to other methods KB QA in CCKS2019?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "The proposed method achieved an F1 score of 70.45% on the CCKS2019 test data. The method combines information retrieval and semantic parsing: it uses a retrieval-based approach to sort KB relationships and entities, and then uses the most related relationship and entity to generate a SPARQL statement to query the final answer. This differs from pure semantic parsing methods (which transform natural language into logic forms like Lambda-DCS or CCG) and pure retrieval-based methods (which score and select entities based on features or vector representations).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The proposed method achieved an F1 score of 70.45% on the CCKS2019 test data. The method combines information retrieval and semantic parsing: it uses a retrieval-based approach to sort KB relationships and entities, and then uses the most related relationship and entity to generate a SPARQL statement to query the final answer. This differs from pure semantic parsing methods (which transform natural language into logic forms like Lambda-DCS or CCG) and pure retrieval-based methods (which score and select entities based on features or vector representations).",
+      "evidence": [
+        "For the task of open domain Knowledge Based Question Answering in CCKS2019, we propose a method combining information retrieval and semantic parsing. This multi-module system extracts the topic entity and the most related relation predicate from a question and transforms it into a Sparql query statement. Our method obtained the F1 score of 70.45% on the test data.",
+        "There are two main approaches in Knowledge Graph based Question Answering(KBQA) : semantic parsing based and retrieval based.",
+        "We combine the above two methods. On the one hand, we use the retrieve based method to sort KB relationships and entities, and on the other hand, we use the most related relationship and entity to generate the sparql statement to query the final answer."
+      ],
+      "quotes": [
+        {
+          "quote": "Our method obtained the F1 score of 70.45% on the test data.",
+          "verified": true
+        },
+        {
+          "quote": "There are two main approaches in Knowledge Graph based Question Answering(KBQA) : semantic parsing based and retrieval based.",
+          "verified": true
+        },
+        {
+          "quote": "On the one hand, we use the retrieve based method to sort KB relationships and entities, and on the other hand, we use the most related relationship and entity to generate the sparql statement to query the final answer.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 160143,
+      "actions": [
+        "search {\"query\":\"CCKS2019 KB QA comparison methods\"}",
+        "read {\"docId\":\"qasper-1910-12477#1\"}",
+        "read {\"docId\":\"qasper-1910-12477#2\"}",
+        "read {\"docId\":\"qasper-1910-12477#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The proposed method achieved an F1 score of 70.45% on the CCKS2019 test data. The method combines information retrieval and"
+      ],
+      "replies": [
+        {
+          "input": "8d9f366a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"CCKS2019 KB QA comparison methods\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 248,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 6106.366
+          }
+        },
+        {
+          "input": "c9825947",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12477#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12270.206
+          }
+        },
+        {
+          "input": "267a6f3f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12477#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 853,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21087.444
+          }
+        },
+        {
+          "input": "ce1490d8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-12477#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1262,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30267.107
+          }
+        },
+        {
+          "input": "de05dc62",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The proposed method achieved an F1 score of 70.45% on the CCKS2019 test data. The method combines information retrieval and semantic parsing: it uses a retrieval-based approach to sort KB relationships and entities, and then uses the most related relationship and entity to generate a SPARQL statement to query the final answer. This differs from pure semantic parsing methods (which transform natural language into logic forms like Lambda-DCS or CCG) and pure retrieval-based methods (which score and select entities based on features or vector representations).\",\"evidence\":[{\"docId\":\"qasper-1910-12477#1\",\"quote\":\"Our method obtained the F1 score of 70.45% on the test data.\"},{\"docId\":\"qasper-1910-12477#1\",\"quote\":\"There are two main approaches in Knowledge Graph based Question Answering(KBQA) : semantic parsing based and retrieval based.\"},{\"docId\":\"qasper-1910-12477#2\",\"quote\":\"On the one hand, we use the retrieve based method to sort KB relationships and entities, and on the other hand, we use the most related relationship and entity to generate the sparql statement to query the final answer.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1602,
+            "completionTokens": 290,
+            "cachedTokens": 0,
+            "promptMs": 38798.195
+          }
+        }
+      ]
+    }
+  ]
+}

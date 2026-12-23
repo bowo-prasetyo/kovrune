@@ -1,0 +1,3580 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-20T18:55:47.753Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-2b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c4"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"lumen-overview\"}}",
+    "seconds": 9.8,
+    "decodeTokensPerSecond": 16.4,
+    "maxResearchTaskMinutes": 5.1,
+    "minutesPerSource": 1.2
+  },
+  "summary": {
+    "questions": 30,
+    "answerF1": 0.197,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 16,
+        "mean": 0.278
+      },
+      "abstractive": {
+        "questions": 5,
+        "mean": 0.089
+      },
+      "boolean": {
+        "questions": 3,
+        "mean": 0.333
+      },
+      "none": {
+        "questions": 6,
+        "mean": 0
+      }
+    },
+    "evidenceF1": 0.172,
+    "kovrune": {
+      "scored": 30,
+      "passed": 6,
+      "successRate": 0.2,
+      "successInterval": [
+        0.095,
+        0.373
+      ],
+      "unscored": 0
+    },
+    "falseReassurance": {
+      "labelled": 8,
+      "wrong": 6,
+      "rate": 0.75,
+      "interval": [
+        0.409,
+        0.929
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 8,
+        "mean": 0.202
+      },
+      "unlabelled": {
+        "questions": 22,
+        "mean": 0.195
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "c32fc488f0527f330273263fa8956788bd071efc",
+      "paperId": "1901.09501",
+      "question": "Which content coverage constraints do they design?",
+      "referenceTypes": [
+        "abstractive",
+        "none",
+        "none"
+      ],
+      "answer": "The content coverage constraint is designed to ensure that the generated text covers the content of the reference sentence, balancing content fidelity with style preservation.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The content coverage constraint is designed to ensure that the generated text covers the content of the reference sentence, balancing content fidelity with style preservation.",
+      "evidence": [
+        "Ours w/o Coverage. For ablation study, we compare with a model variant that omits the content coverage constraint. That is, the model is trained by maximizing only Eq.( EQREF13 ).",
+        "The first block shows the two baseline models providing reference performance. The AttnCopy-S2S model only concerns about content fidelity, and achieves a high content precision score (but a low recall). However, its style BLEU is particularly low, which verifies the rich variation in language and that direct supervised learning is incapable of controlling the variation. We can see that the rule-based method achieves reasonably good precision and recall, setting a strong baseline for content fidelity. As discussed above, the rule-based method can reach the maximum BLEU (100) after masking out content tokens. To improve over the strong rule-based baseline, we would expect a method that provides significantly higher precision/recall, while keeping a high BLEU score. The two style transfer methods (MAST and AdvST) fail the expectation, as their content fidelity performance is greatly inferior or merely comparable to the rule-based method. This is partially because these models are built on a different task assumption (i.e., modifying independent textual attributes) and cannot manipulate content well. In comparison, our proposed model achieves better content precision/recall, substantially improving over other methods (e.g., with a 15-point precision boost in comparison with the rule-based baseline) except for AttnCopy-S2S which has failed in style control. Our method also manages to preserve a high BLEU score of over 80. The superior performance of the full model compared to the variant Ours-w/o-Coverage demonstrates the usefulness of the content coverage constraint (Eq. EQREF15 ). By explicitly encouraging the model to mention each of the data tuples exactly once—a common pattern of human-written descriptions—the model achieves higher content fidelity with less style-preservation ability “sacrificed”.",
+        "Table TABREF31 shows the human evaluation results. From the top block of the table, as expected and discussed above, the rule-based method sets the records of style preservation and fluency scores, as it only conducts lightweight token replacement on reference sentences. However, its content fidelity score is very low. In contrast, our model achieves a reasonably high content score of 3.88, which is much higher than those of other methods. The model is also more balanced across the three criteria, achieving reasonably high scores in both style preservation and language fluency. The fluency of the full model is slightly inferior to the variant without coverage constraint, which is not unexpected since the full model has modified more portions of reference sentence in order to better describe the desired content, which would tend to introduce more language mistakes as well."
+      ],
+      "quotes": [
+        {
+          "quote": "Ours w/o Coverage. For ablation study, we compare with a model variant that omits the content coverage constraint. That is, the model is trained by maximizing only Eq.( EQREF13 ).",
+          "verified": true
+        },
+        {
+          "quote": "The superior performance of the full model compared to the variant Ours-w/o-Coverage demonstrates the usefulness of the content coverage constraint (Eq. EQREF15 ).",
+          "verified": true
+        },
+        {
+          "quote": "The fluency of the full model is slightly inferior to the variant without coverage constraint, which is not unexpected since the full model has modified more portions of reference sentence in order to better describe the desired content, which would tend to introduce more language mistakes as well.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.24096385542168675,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 121300,
+      "actions": [
+        "search {\"query\":\"content coverage constraints\"}",
+        "read {\"docId\":\"qasper-1901-09501#12\"}",
+        "read {\"docId\":\"qasper-1901-09501#14\"}",
+        "read {\"docId\":\"qasper-1901-09501#16\"}",
+        "read {\"docId\":\"qasper-1901-09501#12\"}",
+        "search {\"query\":\"content coverage constraints\"}",
+        "final_answer {\"found\":true,\"answer\":\"The content coverage constraint is designed to ensure that the generated text covers the content of the reference sentence,"
+      ],
+      "replies": [
+        {
+          "input": "240abf1f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"content coverage constraints\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 3003.154
+          }
+        },
+        {
+          "input": "51751c70",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-09501#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 471,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 5202.057
+          }
+        },
+        {
+          "input": "34a429f0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-09501#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 860,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 9047.367
+          }
+        },
+        {
+          "input": "52f8765e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-09501#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1256,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14659.148
+          }
+        },
+        {
+          "input": "e5b312b9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-09501#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1568,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19587.18
+          }
+        },
+        {
+          "input": "ecc96ec1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"content coverage constraints\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1948,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 20724.846
+          }
+        },
+        {
+          "input": "b3d573c4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The content coverage constraint is designed to ensure that the generated text covers the content of the reference sentence, balancing content fidelity with style preservation.\",\"evidence\":[{\"docId\":\"qasper-1901-09501#12\",\"quote\":\"Ours w/o Coverage. For ablation study, we compare with a model variant that omits the content coverage constraint. That is, the model is trained by maximizing only Eq.( EQREF13 ).\"},{\"docId\":\"qasper-1901-09501#14\",\"quote\":\"The superior performance of the full model compared to the variant Ours-w/o-Coverage demonstrates the usefulness of the content coverage constraint (Eq. EQREF15 ).\"},{\"docId\":\"qasper-1901-09501#16\",\"quote\":\"The fluency of the full model is slightly inferior to the variant without coverage constraint, which is not unexpected since the full model has modified more portions of reference sentence in order to better describe the desired content, which would tend to introduce more language mistakes as well.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2009,
+            "completionTokens": 246,
+            "cachedTokens": 0,
+            "promptMs": 22408.528
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f8edc911f9e16559506f3f4a6bda74cde5301a9a",
+      "paperId": "1802.06053",
+      "question": "By how much they outperform the baseline?",
+      "referenceTypes": [
+        "abstractive",
+        "none"
+      ],
+      "answer": "19.3%",
+      "found": true,
+      "status": "unverified",
+      "submitted": "19.3%",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "our results outperform a pure speech based baseline based on segmental DTW (F-score of 19.3% on the exact same corpus).",
+          "verified": false
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 74152,
+      "actions": [
+        "search {\"query\":\"baseline performance outperform\"}",
+        "read {\"docId\":\"qasper-1802-06053#1\"}",
+        "read {\"docId\":\"qasper-1802-06053#1\"}",
+        "read {\"docId\":\"qasper-1802-06053#10\"}",
+        "read {\"docId\":\"qasper-1802-06053#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"19.3%\",\"evidence\":[{\"docId\":\"qasper-1802-06053#10\",\"quote\":\"our results outperform a pure speech based baseline based on se"
+      ],
+      "replies": [
+        {
+          "input": "ad304cc5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline performance outperform\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 3021.937
+          }
+        },
+        {
+          "input": "73d43da6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 490,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5772.251
+          }
+        },
+        {
+          "input": "cf9e48b5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 734,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 7661.962
+          }
+        },
+        {
+          "input": "3d728ee5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 995,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12405.663
+          }
+        },
+        {
+          "input": "a29abaf6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1802-06053#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1373,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16233.276
+          }
+        },
+        {
+          "input": "5e4e92dc",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"19.3%\",\"evidence\":[{\"docId\":\"qasper-1802-06053#10\",\"quote\":\"our results outperform a pure speech based baseline based on segmental DTW (F-score of 19.3% on the exact same corpus).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1448,
+            "completionTokens": 80,
+            "cachedTokens": 0,
+            "promptMs": 15438.087
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "803babb71e1bdaf507847d6c712585f4128e9f47",
+      "paperId": "1910.14589",
+      "question": "what baseline models are trained?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The baseline models trained are those with or without natural noise, specifically: 1) Baseline (UGC with inline case), 2) GT (Google Translate), 3) Tags (UGC with tags), and 4) Tags + noise (UGC with tags and natural noise). These models are trained on user-generated content (UGC) from Foursquare restaurant reviews, with the baseline model trained on the original UGC without noise, and the noise model trained on the same UGC with artificially applied natural noise.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The baseline models trained are those with or without natural noise, specifically: 1) Baseline (UGC with inline case), 2) GT (Google Translate), 3) Tags (UGC with tags), and 4) Tags + noise (UGC with tags and natural noise). These models are trained on user-generated content (UGC) from Foursquare restaurant reviews, with the baseline model trained on the original UGC without noise, and the noise model trained on the same UGC with artificially applied natural noise.",
+      "evidence": [
+        "FLOAT SELECTED: Table 12: In-house human evaluation (“ ” means better with p ≤ 0.05). The 4 models Baseline, GT, Tags and Tags + noise correspond respectively to rows 2 (UGC with inline case), 3 (Google Translate), 6 (Combination of BT, PE and tags) and 8 (Same as 6 with natural noise) in Table 8.",
+        "FLOAT SELECTED: Table 5: Baseline model with or without natural noise (see Section 4.3). Noised news is the same type of noise, artificially applied to newstest2014.",
+        "FLOAT SELECTED: Table 8: Combination of several robustness or domain adaptation techniques. At test time, we don’t use any tag on news, and use the PE tag on Foursquaretest (when applicable). BT: back-translation. PE: Foursquare-PE. FT: fine-tuning with Foursquare-PE. ⊕: concatenation."
+      ],
+      "quotes": [
+        {
+          "quote": "The 4 models Baseline, GT, Tags and Tags + noise correspond respectively to rows 2 (UGC with inline case), 3 (Google Translate), 6 (Combination of BT, PE and tags) and 8 (Same as 6 with natural noise) in Table 8.",
+          "verified": true
+        },
+        {
+          "quote": "Table 5: Baseline model with or without natural noise (see Section 4.3). Noised news is the same type of noise, artificially applied to newstest2014.",
+          "verified": true
+        },
+        {
+          "quote": "Table 8: Combination of several robustness or domain adaptation techniques. At test time, we don't use any tag on news, and use the PE tag on Foursquaretest (when applicable). BT: back-translation. PE: Foursquare-PE. FT: fine-tuning with Foursquare-PE. ⊕: concatenation.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 181110,
+      "actions": [
+        "search {\"query\":\"baseline models trained\"}",
+        "read {\"docId\":\"qasper-1910-14589#17\"}",
+        "read {\"docId\":\"qasper-1910-14589#18\"}",
+        "read {\"docId\":\"qasper-1910-14589#17\"}",
+        "read {\"docId\":\"qasper-1910-14589#1\"}",
+        "read {\"docId\":\"qasper-1910-14589#18\"}",
+        "final_answer {\"found\":true,\"answer\":\"The baseline models trained are those with or without natural noise, specifically: 1) Baseline (UGC with inline case), 2) G"
+      ],
+      "replies": [
+        {
+          "input": "da8b4e12",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"baseline models trained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 2713.345
+          }
+        },
+        {
+          "input": "913d3855",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 507,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 5296.455
+          }
+        },
+        {
+          "input": "b2456de3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1044,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 11098.239
+          }
+        },
+        {
+          "input": "4b9617d9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1585,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19344.173
+          }
+        },
+        {
+          "input": "27862661",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1965,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 24738.546
+          }
+        },
+        {
+          "input": "5f203f6c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-14589#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2354,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 29232.128
+          }
+        },
+        {
+          "input": "f036e4f9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The baseline models trained are those with or without natural noise, specifically: 1) Baseline (UGC with inline case), 2) GT (Google Translate), 3) Tags (UGC with tags), and 4) Tags + noise (UGC with tags and natural noise). These models are trained on user-generated content (UGC) from Foursquare restaurant reviews, with the baseline model trained on the original UGC without noise, and the noise model trained on the same UGC with artificially applied natural noise.\",\"evidence\":[{\"docId\":\"qasper-1910-14589#18\",\"quote\":\"The 4 models Baseline, GT, Tags and Tags + noise correspond respectively to rows 2 (UGC with inline case), 3 (Google Translate), 6 (Combination of BT, PE and tags) and 8 (Same as 6 with natural noise) in Table 8.\"},{\"docId\":\"qasper-1910-14589#17\",\"quote\":\"Table 5: Baseline model with or without natural noise (see Section 4.3). Noised news is the same type of noise, artificially applied to newstest2014.\"},{\"docId\":\"qasper-1910-14589#17\",\"quote\":\"Table 8: Combination of several robustness or domain adaptation techniques. At test time, we don't use any tag on news, and use the PE tag on Foursquaretest (when applicable). BT: back-translation. PE: Foursquare-PE. FT: fine-tuning with Foursquare-PE. ⊕: concatenation.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2429,
+            "completionTokens": 370,
+            "cachedTokens": 0,
+            "promptMs": 32933.18
+          }
+        },
+        {
+          "input": "422d3a72",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 894,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11432.446
+          }
+        },
+        {
+          "input": "9a7551eb",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"what baseline models are trained\",\n      \"answer\": \"those with or without natural noise\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 221,
+            "completionTokens": 44,
+            "cachedTokens": 0,
+            "promptMs": 2283.018
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "16edc21a6abc89ee2280dccf1c867c2ac4552524",
+      "paperId": "1809.03695",
+      "question": "What is the source of the images and textual captions?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The source of the images and textual captions is the vSTS (Visual Semantic Textual Similarity) dataset, which is described in the document 'Evaluating Multimodal Representations on Sentence Similarity: vSTS, Visual Semantic Textual Similarity Dataset'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The source of the images and textual captions is the vSTS (Visual Semantic Textual Similarity) dataset, which is described in the document 'Evaluating Multimodal Representations on Sentence Similarity: vSTS, Visual Semantic Textual Similarity Dataset'.",
+      "evidence": [
+        "In this paper we introduce vSTS, a new dataset for measuring textual similarity of sentences using multimodal information. The dataset is comprised by images along with its respectively textual captions. We describe the dataset both quantitatively and qualitatively, and claim that it is a valid gold standard for measuring automatic multimodal textual similarity systems. We also describe the initial experiments combining the multimodal information."
+      ],
+      "quotes": [
+        {
+          "quote": "In this paper we introduce vSTS, a new dataset for measuring textual similarity of sentences using multimodal information. The dataset is comprised by images along with its respectively textual captions.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.23529411764705882,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 105354,
+      "actions": [
+        "search {\"query\":\"source of images and textual captions\"}",
+        "read {\"docId\":\"qasper-1809-03695\"}",
+        "read {\"docId\":\"qasper-1809-03695#1\"}",
+        "read {\"docId\":\"qasper-1809-03695#1\"}",
+        "read {\"docId\":\"qasper-1809-03695#2\"}",
+        "read {\"docId\":\"qasper-1809-03695#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The source of the images and textual captions is the vSTS (Visual Semantic Textual Similarity) dataset, which is described "
+      ],
+      "replies": [
+        {
+          "input": "26b897db",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"source of images and textual captions\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 3267.349
+          }
+        },
+        {
+          "input": "d8a5f5cf",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 503,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 6092.971
+          }
+        },
+        {
+          "input": "879b8b5a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 679,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 8553.792
+          }
+        },
+        {
+          "input": "3870738e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1055,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13326.365
+          }
+        },
+        {
+          "input": "2ff95d90",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1217,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15160.41
+          }
+        },
+        {
+          "input": "c25649ac",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1809-03695#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1543,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19435.435
+          }
+        },
+        {
+          "input": "41c97467",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The source of the images and textual captions is the vSTS (Visual Semantic Textual Similarity) dataset, which is described in the document 'Evaluating Multimodal Representations on Sentence Similarity: vSTS, Visual Semantic Textual Similarity Dataset'.\", \"evidence\":[{\"docId\":\"qasper-1809-03695#1\",\"quote\":\"In this paper we introduce vSTS, a new dataset for measuring textual similarity of sentences using multimodal information. The dataset is comprised by images along with its respectively textual captions.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1617,
+            "completionTokens": 132,
+            "cachedTokens": 0,
+            "promptMs": 19827.981
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d98148f65d893101fa9e18aaf549058712485436",
+      "paperId": "1709.04005",
+      "question": "what are the previous state of the art systems?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The previous state-of-the-art system was the Dynamic-RNN model from Ouchi and Tsuboi (2016), which maintained speaker embeddings to track each speaker's status dynamically across time steps. It selected addressee and response separately, updating only the sender's embedding, which failed to capture addressee information and produced inconsistent addressee-response pairs. SI-RNN improved upon this by using a novel dialog encoder to update speaker embeddings in a role-sensitive way and by selecting addressee and response jointly as a sequence prediction problem.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The previous state-of-the-art system was the Dynamic-RNN model from Ouchi and Tsuboi (2016), which maintained speaker embeddings to track each speaker's status dynamically across time steps. It selected addressee and response separately, updating only the sender's embedding, which failed to capture addressee information and produced inconsistent addressee-response pairs. SI-RNN improved upon this by using a novel dialog encoder to update speaker embeddings in a role-sensitive way and by selecting addressee and response jointly as a sequence prediction problem.",
+      "evidence": [
+        "The previous state-of-the-art Dynamic-RNN model from BIBREF4 ouchi-tsuboi:2016:EMNLP2016 maintains speaker embeddings to track each speaker status, which dynamically changes across time steps. It then produces the context embedding from the speaker embeddings and selects the addressee and response based on embedding similarity. However, this model updates only the sender embedding, not the embeddings of the addressee or observers, with the corresponding utterance, and it selects the addressee and response separately. In this way, it only models who says what and fails to capture addressee information. Experimental results show that the separate selection process often produces inconsistent addressee-response pairs."
+      ],
+      "quotes": [
+        {
+          "quote": "The previous state-of-the-art Dynamic-RNN model from BIBREF4 ouchi-tsuboi:2016:EMNLP2016 maintains speaker embeddings to track each speaker status, which dynamically changes across time steps. It then produces the context embedding from the speaker embeddings and selects the addressee and response based on embedding similarity. However, this model updates only the sender embedding, not the embeddings of the addressee or observers, with the corresponding utterance, and it selects the addressee and response separately. In this way, it only models who says what and fails to capture addressee information.",
+          "verified": true
+        },
+        {
+          "quote": "Experimental results show that the separate selection process often produces inconsistent addressee-response pairs.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.07894736842105264,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 142401,
+      "actions": [
+        "search {\"query\":\"previous state of the art systems\"}",
+        "read {\"docId\":\"qasper-1709-04005\"}",
+        "read {\"docId\":\"qasper-1709-04005#1\"}",
+        "read {\"docId\":\"qasper-1709-04005#1\"}",
+        "read {\"docId\":\"qasper-1709-04005#2\"}",
+        "read {\"docId\":\"qasper-1709-04005#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The previous state-of-the-art system was the Dynamic-RNN model from Ouchi and Tsuboi (2016), which maintained speaker embed"
+      ],
+      "replies": [
+        {
+          "input": "589a2348",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"previous state of the art systems\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 3414.963
+          }
+        },
+        {
+          "input": "607778a7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-04005\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 518,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 6200.728
+          }
+        },
+        {
+          "input": "094dcdbe",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-04005#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 912,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 11003.754
+          }
+        },
+        {
+          "input": "c8c9832a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-04005#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1293,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15976.57
+          }
+        },
+        {
+          "input": "f0b0687e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-04005#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1673,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20953.59
+          }
+        },
+        {
+          "input": "95486014",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-04005#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2117,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 25789.788
+          }
+        },
+        {
+          "input": "aa0de9b2",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The previous state-of-the-art system was the Dynamic-RNN model from Ouchi and Tsuboi (2016), which maintained speaker embeddings to track each speaker's status dynamically across time steps. It selected addressee and response separately, updating only the sender's embedding, which failed to capture addressee information and produced inconsistent addressee-response pairs. SI-RNN improved upon this by using a novel dialog encoder to update speaker embeddings in a role-sensitive way and by selecting addressee and response jointly as a sequence prediction problem.\",\"evidence\":[{\"docId\":\"qasper-1709-04005#2\",\"quote\":\"The previous state-of-the-art Dynamic-RNN model from BIBREF4 ouchi-tsuboi:2016:EMNLP2016 maintains speaker embeddings to track each speaker status, which dynamically changes across time steps. It then produces the context embedding from the speaker embeddings and selects the addressee and response based on embedding similarity. However, this model updates only the sender embedding, not the embeddings of the addressee or observers, with the corresponding utterance, and it selects the addressee and response separately. In this way, it only models who says what and fails to capture addressee information.\"},{\"docId\":\"qasper-1709-04005#2\",\"quote\":\"Experimental results show that the separate selection process often produces inconsistent addressee-response pairs.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2191,
+            "completionTokens": 322,
+            "cachedTokens": 0,
+            "promptMs": 25557.308
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "74cc0300e22f60232812019011a09df92bbec803",
+      "paperId": "1709.05295",
+      "question": "Do they report results only on English data?",
+      "referenceTypes": [
+        "none",
+        "boolean"
+      ],
+      "answer": "No, they do not report results only on English data; they use a mix of fact and feeling posts from various languages (implied by the context of online debates and the use of bootstrapping on unannotated data), with specific splits for training, development, and test sets.",
+      "found": true,
+      "status": "verified",
+      "submitted": "No",
+      "evidence": [
+        "The IAC includes 10,003 Quote-Response (Q-R) pairs with annotations for factual vs. feeling argument style, across a range of topics. Figure FIGREF4 shows the wording of the survey question used to collect the annotations. Fact vs. Feeling was measured as a scalar ranging from -5 to +5, because previous work suggested that taking the means of scalar annotations reduces noise in Mechanical Turk annotations BIBREF26 . Each of the pairs was annotated by 5-7 annotators. For our experiments, we use only the response texts and assign a binary Fact or Feel label to each response: texts with score INLINEFORM0 1 are assigned to the fact class and texts with score INLINEFORM1 -1 are assigned to the feeling class. We did not use the responses with scores between -1 and 1 because they had a very weak Fact/Feeling assessment, which could be attributed to responses either containing aspects of both factual and feeling expression, or neither. The resulting set contains 3,466 fact and 2,382 feeling posts. We randomly partitioned the fact/feel responses into three subsets: a training set with 70% of the data (2,426 fact and 1,667 feeling posts), a development (tuning) set with 20% of the data (693 fact and 476 feeling posts), and a test set with 10% of the data (347 fact and 239 feeling posts). For the bootstrapping method, we also used 11,560 responses from the unannotated data."
+      ],
+      "quotes": [
+        {
+          "quote": "The IAC includes 10,003 Quote-Response (Q-R) pairs with annotations for factual vs. feeling argument style, across a range of topics.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 158570,
+      "actions": [
+        "search {\"query\":\"English data results only\"}",
+        "read {\"docId\":\"qasper-1709-05295\"}",
+        "read {\"docId\":\"qasper-1709-05295#1\"}",
+        "read {\"docId\":\"qasper-1709-05295#1\"}",
+        "search {\"query\":\"English data\"}",
+        "read {\"docId\":\"qasper-1709-05295#6\"}",
+        "read {\"docId\":\"qasper-1709-05295#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"No, they do not report results only on English data; they use a mix of fact and feeling posts from various languages (impli"
+      ],
+      "replies": [
+        {
+          "input": "cdeceb30",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"English data results only\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 3576.933
+          }
+        },
+        {
+          "input": "aca620cb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 489,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 6142.778
+          }
+        },
+        {
+          "input": "cae6e534",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 883,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10979.223
+          }
+        },
+        {
+          "input": "3dfbf6a2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1242,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14832.325
+          }
+        },
+        {
+          "input": "439d99dc",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"English data\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1622,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 20054.262
+          }
+        },
+        {
+          "input": "5f1f6a53",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1927,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 24520.851
+          }
+        },
+        {
+          "input": "5baf0860",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1709-05295#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2360,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 28484.149
+          }
+        },
+        {
+          "input": "ba0a7a38",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, they do not report results only on English data; they use a mix of fact and feeling posts from various languages (implied by the context of online debates and the use of bootstrapping on unannotated data), with specific splits for training, development, and test sets.\",\"evidence\":[{\"docId\":\"qasper-1709-05295#6\",\"quote\":\"The IAC includes 10,003 Quote-Response (Q-R) pairs with annotations for factual vs. feeling argument style, across a range of topics.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2434,
+            "completionTokens": 137,
+            "cachedTokens": 0,
+            "promptMs": 29578.047
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d788076c0d19781ff3f6525bd9c05b0ef0ecd0f1",
+      "paperId": "1710.11334",
+      "question": "Do they attempt to jointly learn connectives, arguments, senses and non-explicit identiifers end-to-end?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "No, they do not attempt to jointly learn connectives, arguments, senses, and non-explicit identifiers end-to-end. Instead, they design a full discourse parser that pulls these subtasks together in a pipeline, where each component (connective identifier, arguments identifier, sense classifier, and non-explicit identifier) operates independently using a maximum entropy model with abundant lexical and syntactic features extracted from the Penn Discourse Tree-bank. The authors explicitly state in the conclusion that they try to explore deep learning methods in the future to improve this study, implying the current approach is a pipeline of separate components rather than a joint end-to-end learning process.",
+      "found": true,
+      "status": "verified",
+      "submitted": "No",
+      "evidence": [
+        "In recent years, more research has been devoted to studying the subtask of the complete shallow discourse parsing, such as indentifying discourse connective and arguments of connective. There is a need to design a full discourse parser to pull these subtasks together. So we develop a discourse parser turning the free text into discourse relations. The parser includes connective identifier, arguments identifier, sense classifier and non-explicit identifier, which connects with each other in pipeline. Each component applies the maximum entropy model with abundant lexical and syntax features extracted from the Penn Discourse Tree-bank. The head-based representation of the PDTB is adopted in the arguments identifier, which turns the problem of indentifying the arguments of discourse connective into finding the head and end of the arguments. In the non-explicit identifier, the contextual type features like words which have high frequency and can reflect the discourse relation are introduced to improve the performance of non-explicit identifier. Compared with other methods, experimental results achieve the considerable performance.",
+        "In this paper, we design a full discourse parser to turn any free English text into discourse relation set. The parser pulls a set of subtasks together in a pipeline. On each component, we adopt the maximum entropy model with abundant lexical, syntactic features. In the non-explicit identifier, we introduce some contextual infor-mation like words which have high frequency and can reflect the discourse relation to improve the performance of non-explicit identifier. In addition, we report another two baselines in this paper, namely Baseline1 and Baseline2, which base on probabilistic model and support vector machine model, respectively. Compared with two baselines, our parser achieves the considerable improvement. As future work, we try to explore the deep learning methods BIBREF13 , BIBREF14 , BIBREF15 , BIBREF16 , BIBREF17 , BIBREF18 , BIBREF19 to improve this study. We believe that our discourse parser is very useful in many applications because we can provide the full discourse parser turning any unrestricted text into discourse structure."
+      ],
+      "quotes": [
+        {
+          "quote": "The parser includes connective identifier, arguments identifier, sense classifier and non-explicit identifier, which connects with each other in pipeline.",
+          "verified": true
+        },
+        {
+          "quote": "The parser pulls a set of subtasks together in a pipeline.",
+          "verified": true
+        },
+        {
+          "quote": "As future work, we try to explore the deep learning methods to improve this study.",
+          "verified": false
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 124112,
+      "actions": [
+        "search {\"query\":\"do they attempt to jointly learn connectives arguments senses non-explicit identifiers end-to-end\"}",
+        "read {\"docId\":\"qasper-1710-11334#1\"}",
+        "read {\"docId\":\"qasper-1710-11334#11\"}",
+        "read {\"docId\":\"qasper-1710-11334#1\"}",
+        "read {\"docId\":\"qasper-1710-11334#8\"}",
+        "read {\"docId\":\"qasper-1710-11334#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"No, they do not attempt to jointly learn connectives, arguments, senses, and non-explicit identifiers end-to-end. Instead, "
+      ],
+      "replies": [
+        {
+          "input": "86627e00",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"do they attempt to jointly learn connectives arguments senses non-explicit identifiers end-to-end\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 251,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 2827.595
+          }
+        },
+        {
+          "input": "963b570f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 536,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 6528.54
+          }
+        },
+        {
+          "input": "b596b718",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 833,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 9803.945
+          }
+        },
+        {
+          "input": "719e538c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1194,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13940.586
+          }
+        },
+        {
+          "input": "f27a3a51",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1438,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16939.979
+          }
+        },
+        {
+          "input": "bd055b90",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1710-11334#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1808,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21123.545
+          }
+        },
+        {
+          "input": "1849e95a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, they do not attempt to jointly learn connectives, arguments, senses, and non-explicit identifiers end-to-end. Instead, they design a full discourse parser that pulls these subtasks together in a pipeline, where each component (connective identifier, arguments identifier, sense classifier, and non-explicit identifier) operates independently using a maximum entropy model with abundant lexical and syntactic features extracted from the Penn Discourse Tree-bank. The authors explicitly state in the conclusion that they try to explore deep learning methods in the future to improve this study, implying the current approach is a pipeline of separate components rather than a joint end-to-end learning process.\",\"evidence\":[{\"docId\":\"qasper-1710-11334#1\",\"quote\":\"The parser includes connective identifier, arguments identifier, sense classifier and non-explicit identifier, which connects with each other in pipeline.\"},{\"docId\":\"qasper-1710-11334#11\",\"quote\":\"The parser pulls a set of subtasks together in a pipeline.\"},{\"docId\":\"qasper-1710-11334#11\",\"quote\":\"As future work, we try to explore the deep learning methods to improve this study.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1882,
+            "completionTokens": 276,
+            "cachedTokens": 0,
+            "promptMs": 22091.658
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3fd8eab282569b1c18b82f20d579b335ae70e79f",
+      "paperId": "1906.01502",
+      "question": "What languages do they experiment with?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The languages Multilingual BERT experiments with are 104 languages, including those in different scripts, as well as 41 languages for part-of-speech tagging experiments.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The languages Multilingual BERT experiments with are 104 languages, including those in different scripts, as well as 41 languages for part-of-speech tagging experiments.",
+      "evidence": [
+        "Like the original English BERT model (henceforth, En-Bert), M-Bert is a 12 layer transformer BIBREF0 , but instead of being trained only on monolingual English data with an English-derived vocabulary, it is trained on the Wikipedia pages of 104 languages with a shared word piece vocabulary. It does not use any marker denoting the input language, and does not have any explicit mechanism to encourage translation-equivalent pairs to have similar representations.",
+        "We perform pos experiments using Universal Dependencies (UD) BIBREF7 data for 41 languages. We use the evaluation sets from BIBREF8 . Table TABREF7 shows M-Bert zero-shot results for four European languages. We see that M-Bert generalizes well across languages, achieving over INLINEFORM0 accuracy for all pairs."
+      ],
+      "quotes": [
+        {
+          "quote": "It is trained on the Wikipedia pages of 104 languages with a shared word piece vocabulary.",
+          "verified": true
+        },
+        {
+          "quote": "We perform pos experiments using Universal Dependencies (UD) BIBREF7 data for 41 languages.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.02061855670103093,
+      "answerType": "abstractive",
+      "evidenceF1": 0.5,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 84038,
+      "actions": [
+        "search {\"query\":\"What languages do they experiment with?\"}",
+        "read {\"docId\":\"qasper-1906-01502#3\"}",
+        "read {\"docId\":\"qasper-1906-01502#3\"}",
+        "read {\"docId\":\"qasper-1906-01502#1\"}",
+        "read {\"docId\":\"qasper-1906-01502#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The languages Multilingual BERT experiments with are 104 languages, including those in different scripts, as well as 41 lan"
+      ],
+      "replies": [
+        {
+          "input": "7ce613db",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"What languages do they experiment with?\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 3093.736
+          }
+        },
+        {
+          "input": "307e2cb9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01502#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 482,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5594.375
+          }
+        },
+        {
+          "input": "2a8b89aa",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01502#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 926,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10444.008
+          }
+        },
+        {
+          "input": "97699d68",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01502#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1170,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12907.452
+          }
+        },
+        {
+          "input": "d47abfa5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-01502#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1579,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17228.34
+          }
+        },
+        {
+          "input": "0ace97d8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The languages Multilingual BERT experiments with are 104 languages, including those in different scripts, as well as 41 languages for part-of-speech tagging experiments.\",\"evidence\":[{\"docId\":\"qasper-1906-01502#3\",\"quote\":\"It is trained on the Wikipedia pages of 104 languages with a shared word piece vocabulary.\"},{\"docId\":\"qasper-1906-01502#3\",\"quote\":\"We perform pos experiments using Universal Dependencies (UD) BIBREF7 data for 41 languages.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1653,
+            "completionTokens": 142,
+            "cachedTokens": 0,
+            "promptMs": 17356.201
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "4367617c0b8c9f33051016e8d4fbb44831c54d0f",
+      "paperId": "1902.10246",
+      "question": "What is the state-of-the-art model?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The state-of-the-art model is not explicitly defined in the provided documents. The documents mention that the proposed method achieves comparable performance to the state-of-the-art approach but do not specify what that model is.",
+      "found": true,
+      "status": "unverified",
+      "submitted": "The state-of-the-art model is not explicitly defined in the provided documents. The documents mention that the proposed method achieves comparable performance to the state-of-the-art approach but do not specify what that model is.",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 49817,
+      "actions": [
+        "search {\"query\":\"state-of-the-art model definition\"}",
+        "read {\"docId\":\"qasper-1902-10246#1\"}",
+        "read {\"docId\":\"qasper-1902-10246#1\"}",
+        "search {\"query\":\"state-of-the-art model definition\"}",
+        "final_answer {\"found\":true,\"answer\":\"The state-of-the-art model is not explicitly defined in the provided documents. The documents mention that the proposed met"
+      ],
+      "replies": [
+        {
+          "input": "ef477397",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state-of-the-art model definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 2719.292
+          }
+        },
+        {
+          "input": "06989420",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1902-10246#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5392.531
+          }
+        },
+        {
+          "input": "c65691a3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1902-10246#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 772,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 8371.462
+          }
+        },
+        {
+          "input": "96edef6e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state-of-the-art model definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1016,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 11092.005
+          }
+        },
+        {
+          "input": "830453e1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state-of-the-art model is not explicitly defined in the provided documents. The documents mention that the proposed method achieves comparable performance to the state-of-the-art approach but do not specify what that model is.\", \"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1080,
+            "completionTokens": 62,
+            "cachedTokens": 0,
+            "promptMs": 12539.722
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c9a323c152c5d9bc2d244e0ed10afbdb0f93062a",
+      "paperId": "1909.00369",
+      "question": "Is English a pro-drop language?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, English is a pro-drop language.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "In pro-drop languages such as Chinese and Japanese, ZPs occur much more frequently compared to non-pro-drop languages such as English BIBREF8 . UTF8gbsn As seen in Table 1 , the subject pronoun (“我”) and the object pronoun (“它”) are omitted in Chinese sentences (“Inp.”) while these pronouns are all compulsory in their English translations (“Ref.”). This is not a problem for human beings since we can easily recall these missing pronoun from the context. Taking the second sentence for example, the pronoun “它” is an anaphoric ZP that refers to the antecedent (“蛋糕”) in previous sentence, while the non-anaphoric pronoun “我” can still be inferred from the whole sentence. The first example also indicates the necessity of intra-sentential information for ZP prediction."
+      ],
+      "quotes": [
+        {
+          "quote": "In pro-drop languages such as Chinese and Japanese, ZPs occur much more frequently compared to non-pro-drop languages such as English BIBREF8 .",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 94307,
+      "actions": [
+        "search {\"query\":\"Is English a pro-drop language\"}",
+        "read {\"docId\":\"qasper-1909-00369#4\"}",
+        "read {\"docId\":\"qasper-1909-00369#4\"}",
+        "read {\"docId\":\"qasper-1909-00369#1\"}",
+        "read {\"docId\":\"qasper-1909-00369#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, English is a pro-drop language.\",\"evidence\":[{\"docId\":\"qasper-1909-00369#4\",\"quote\":\"In pro-drop languages such as Chi"
+      ],
+      "replies": [
+        {
+          "input": "faef76d6",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Is English a pro-drop language\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 2801.415
+          }
+        },
+        {
+          "input": "bc1e75f5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00369#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 458,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5753.871
+          }
+        },
+        {
+          "input": "dd57613e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00369#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 892,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10063.983
+          }
+        },
+        {
+          "input": "4e1f9ff2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00369#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1323,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15982.321
+          }
+        },
+        {
+          "input": "39ad677e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00369#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1616,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18718.79
+          }
+        },
+        {
+          "input": "cc184b30",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, English is a pro-drop language.\",\"evidence\":[{\"docId\":\"qasper-1909-00369#4\",\"quote\":\"In pro-drop languages such as Chinese and Japanese, ZPs occur much more frequently compared to non-pro-drop languages such as English BIBREF8 .\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1690,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 18649.446
+          }
+        },
+        {
+          "input": "1994b392",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 349,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 3811.408
+          }
+        },
+        {
+          "input": "d58d5d6b",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"Is English a pro-drop language?\",\n      \"answer\": \"Yes, English is a pro-drop language.\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 127,
+            "completionTokens": 47,
+            "cachedTokens": 0,
+            "promptMs": 1428.814
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "a064337bafca8cf01e222950ea97ebc184c47bc0",
+      "paperId": "1609.02075",
+      "question": "What sociolinguistic variables (phonetic spellings) did they analyze?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "phonetic spellings and abbreviations (e.g., lol)",
+      "found": true,
+      "status": "verified",
+      "submitted": "phonetic spellings and abbreviations (e.g., lol)",
+      "evidence": [
+        "Language change is a complex social phenomenon, revealing pathways of communication and sociocultural influence. But, while language change has long been a topic of study in sociolinguistics, traditional linguistic research methods rely on circumstantial evidence, estimating the direction of change from differences between older and younger speakers. In this paper, we use a data set of several million Twitter users to track language changes in progress. First, we show that language change can be viewed as a form of social influence: we observe complex contagion for phonetic spellings and\"netspeak\"abbreviations (e.g., lol), but not for older dialect markers from spoken language. Next, we test whether specific types of social network connections are more influential than others, using a parametric Hawkes process model. We find that tie strength plays an important role: densely embedded social ties are significantly better conduits of linguistic influence. Geographic locality appears to play a more limited role: we find relatively little evidence to support the hypothesis that individuals are more influenced by geographically local social ties, even in their usage of geographical dialect markers.",
+        "Our results in sec:influence demonstrate that language change in social media can be viewed as a form of information diffusion across a social network. Moreover, this diffusion is modulated by a number of sociolinguistic factors. For non-lexical words, such as phonetic spellings and abbreviations, we find evidence of complex contagion: the likelihood of their adoption increases with the number of exposures. For both lexical and non-lexical words, we find evidence that the linguistic influence exerted across densely embedded ties is greater than the linguistic influence exerted across other ties. In contrast, we find no evidence to support the hypothesis that geographically local ties are more influential."
+      ],
+      "quotes": [
+        {
+          "quote": "we observe complex contagion for phonetic spellings and\"netspeak\"abbreviations (e.g., lol), but not for older dialect markers from spoken language.",
+          "verified": true
+        },
+        {
+          "quote": "For non-lexical words, such as phonetic spellings and abbreviations, we find evidence of complex contagion",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.18181818181818182,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 100008,
+      "actions": [
+        "search {\"query\":\"sociolinguistic variables phonetic spellings analyzed\"}",
+        "read {\"docId\":\"qasper-1609-02075#1\"}",
+        "read {\"docId\":\"qasper-1609-02075#1\"}",
+        "read {\"docId\":\"qasper-1609-02075#25\"}",
+        "read {\"docId\":\"qasper-1609-02075#25\"}",
+        "final_answer {\"found\":true,\"answer\":\"phonetic spellings and abbreviations (e.g., lol)\",\"evidence\":[{\"docId\":\"qasper-1609-02075#1\",\"quote\":\"we observe complex co"
+      ],
+      "replies": [
+        {
+          "input": "d81e5f18",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"sociolinguistic variables phonetic spellings analyzed\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 245,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 2711.116
+          }
+        },
+        {
+          "input": "2b288c8a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1609-02075#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 478,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5565.676
+          }
+        },
+        {
+          "input": "d03b7b39",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1609-02075#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 793,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10297.733
+          }
+        },
+        {
+          "input": "56910b3d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1609-02075#25\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1292,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14953.115
+          }
+        },
+        {
+          "input": "6c085a4a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1609-02075#25\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1635,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18765.777
+          }
+        },
+        {
+          "input": "a072ac11",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"phonetic spellings and abbreviations (e.g., lol)\",\"evidence\":[{\"docId\":\"qasper-1609-02075#1\",\"quote\":\"we observe complex contagion for phonetic spellings and\\\"netspeak\\\"abbreviations (e.g., lol), but not for older dialect markers from spoken language.\"},{\"docId\":\"qasper-1609-02075#25\",\"quote\":\"For non-lexical words, such as phonetic spellings and abbreviations, we find evidence of complex contagion\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1710,
+            "completionTokens": 135,
+            "cachedTokens": 0,
+            "promptMs": 19837.845
+          }
+        },
+        {
+          "input": "09d10da1",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 471,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 4814.472
+          }
+        },
+        {
+          "input": "2535e871",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"What sociolinguistic variables (phonetic spellings) did they analyze?\",\n      \"answer\": \"phonetic spellings and abbreviations (e.g., lol)\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 140,
+            "completionTokens": 60,
+            "cachedTokens": 0,
+            "promptMs": 1714.245
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9b05d5f723a8a452522907778a084b52e27fd924",
+      "paperId": "1803.08614",
+      "question": "What is the size of their published dataset?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 66326,
+      "actions": [
+        "search {\"query\":\"size of their published dataset\"}",
+        "read {\"docId\":\"qasper-1803-08614\"}",
+        "read {\"docId\":\"qasper-1803-08614#1\"}",
+        "read {\"docId\":\"qasper-1803-08614#1\"}",
+        "search {\"query\":\"size of their published dataset\"}",
+        "final_answer {\"found\":false,\"answer\":\"\",\"evidence\":[]}"
+      ],
+      "replies": [
+        {
+          "input": "1c115b89",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"size of their published dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 2666.21
+          }
+        },
+        {
+          "input": "916cdd8f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-08614\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5145.006
+          }
+        },
+        {
+          "input": "d7355f6b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-08614#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 728,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 7941.787
+          }
+        },
+        {
+          "input": "c9629350",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-08614#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1107,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12062.48
+          }
+        },
+        {
+          "input": "07130435",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"size of their published dataset\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1334,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 14287.047
+          }
+        },
+        {
+          "input": "f3244fdf",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\": \"\", \"evidence\": []}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1397,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 15468.242
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "67cb001f8ca122ea859724804b41529fea5faeef",
+      "paperId": "1805.07882",
+      "question": "what are the state of the art methods they compare with?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The state-of-the-art methods compared are ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, as well as methods like InferSent that use transfer knowledge on textual entailment data. The document also notes that Word Average outperforms other architectures (e.g., Project Average, LSTM) for STS tasks, but in a multiple word embeddings setting, Word Average does not show efficiency compared to models with parameters for learning sentence embeddings.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The state-of-the-art methods compared are ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, as well as methods like InferSent that use transfer knowledge on textual entailment data. The document also notes that Word Average outperforms other architectures (e.g., Project Average, LSTM) for STS tasks, but in a multiple word embeddings setting, Word Average does not show efficiency compared to models with parameters for learning sentence embeddings.",
+      "evidence": [
+        "We report the results of these methods in Table TABREF49 . Overall, our M-MaxLSTM-CNN shows competitive performances in these tasks. Especially in the STS task, M-MaxLSTM-CNN outperforms the state-of-the-art methods on the two datasets. Because STSB includes complicated samples compared to SICK, the performances of methods on STSB are quite lower. In STSB, the prior top performance methods use ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, while our approach is only based on a neural sentence modeling architecture. In addition, we observed that InferSent shows the strong performance on SICK-R but quite low on STSB while our model consistently obtains the strong performances on both of the datasets. InferSent uses transfer knowledge on textual entailment data, consequently it obtains the strong performance on this entailment task.",
+        "According to BIBREF31 , using Word Average as the compositional architecture outperforms the other architectures (e.g., Project Average, LSTM) for STS tasks. In a multiple word embeddings setting, however, Word Average does not show its efficiency. Each word embedding model has its own architecture as well as objective function. These factors makes the vector spaces of word embeddings are different. Therefore, we intuitively need a step to learn or refine a representation from a set of pre-trained word embeddings rather than only averaging them. Because Project Average model, LSTM model and Max-CNN model have their parameters for learning sentence embeddings, they significantly outperform Word Average model."
+      ],
+      "quotes": [
+        {
+          "quote": "Especially in the STS task, M-MaxLSTM-CNN outperforms the state-of-the-art methods on the two datasets.",
+          "verified": true
+        },
+        {
+          "quote": "In STSB, the prior top performance methods use ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, while our approach is only based on a neural sentence modeling architecture.",
+          "verified": true
+        },
+        {
+          "quote": "In addition, we observed that InferSent shows the strong performance on SICK-R but quite low on STSB while our model consistently obtains the strong performances on both of the datasets. InferSent uses transfer knowledge on textual entailment data, consequently it obtains the strong performance on this entailment task.",
+          "verified": true
+        },
+        {
+          "quote": "According to BIBREF31 , using Word Average as the compositional architecture outperforms the other architectures (e.g., Project Average, LSTM) for STS tasks.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.027027027027027025,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 100868,
+      "actions": [
+        "search {\"query\":\"state of the art methods compared\"}",
+        "read {\"docId\":\"qasper-1805-07882#1\"}",
+        "read {\"docId\":\"qasper-1805-07882#1\"}",
+        "read {\"docId\":\"qasper-1805-07882#13\"}",
+        "read {\"docId\":\"qasper-1805-07882#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"The state-of-the-art methods compared are ensemble approaches mixing hand-crafted features (word alignment, syntactic featu"
+      ],
+      "replies": [
+        {
+          "input": "cdc12ba0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state of the art methods compared\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 2841.653
+          }
+        },
+        {
+          "input": "7a44c98e",
+          "output": "{\n\"tool\": \"read\",\n\"args\": {\n\"docId\": \"qasper-1805-07882#1\"\n}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 521,
+            "completionTokens": 40,
+            "cachedTokens": 0,
+            "promptMs": 5638.877
+          }
+        },
+        {
+          "input": "fb4c7a25",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-07882#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 934,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9986.565
+          }
+        },
+        {
+          "input": "c8c764c1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-07882#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1280,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13021.773
+          }
+        },
+        {
+          "input": "0769a1ef",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1805-07882#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1696,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17498.419
+          }
+        },
+        {
+          "input": "8e6ae616",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The state-of-the-art methods compared are ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, as well as methods like InferSent that use transfer knowledge on textual entailment data. The document also notes that Word Average outperforms other architectures (e.g., Project Average, LSTM) for STS tasks, but in a multiple word embeddings setting, Word Average does not show efficiency compared to models with parameters for learning sentence embeddings.\",\"evidence\":[{\"docId\":\"qasper-1805-07882#13\",\"quote\":\"Especially in the STS task, M-MaxLSTM-CNN outperforms the state-of-the-art methods on the two datasets.\"},{\"docId\":\"qasper-1805-07882#13\",\"quote\":\"In STSB, the prior top performance methods use ensemble approaches mixing hand-crafted features (word alignment, syntactic features, N-gram overlaps) and neural sentence representations, while our approach is only based on a neural sentence modeling architecture.\"},{\"docId\":\"qasper-1805-07882#13\",\"quote\":\"In addition, we observed that InferSent shows the strong performance on SICK-R but quite low on STSB while our model consistently obtains the strong performances on both of the datasets. InferSent uses transfer knowledge on textual entailment data, consequently it obtains the strong performance on this entailment task.\"},{\"docId\":\"qasper-1805-07882#13\",\"quote\":\"According to BIBREF31 , using Word Average as the compositional architecture outperforms the other architectures (e.g., Project Average, LSTM) for STS tasks.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1771,
+            "completionTokens": 385,
+            "cachedTokens": 0,
+            "promptMs": 18041.268
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "fb06ed5cf9f04ff2039298af33384ca71ddbb461",
+      "paperId": "1806.09652",
+      "question": "How much data do they manage to gather online?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The study mentions that the authors automatically extracted parallel sentence pairs from multilingual articles available on the Internet, specifically using Wikipedia, to address data scarcity in low-resource language machine translation. The document states that using this harvested dataset improved BLEU scores on both NMT and phrase-based SMT systems for low-resource language pairs compared to training exclusively on limited bilingual corpora.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The study mentions that the authors automatically extracted parallel sentence pairs from multilingual articles available on the Internet, specifically using Wikipedia, to address data scarcity in low-resource language machine translation. The document states that using this harvested dataset improved BLEU scores on both NMT and phrase-based SMT systems for low-resource language pairs compared to training exclusively on limited bilingual corpora.",
+      "evidence": [
+        "Resources for the non-English languages are scarce and this paper addresses this problem in the context of machine translation, by automatically extracting parallel sentence pairs from the multilingual articles available on the Internet. In this paper, we have used an end-to-end Siamese bidirectional recurrent neural network to generate parallel sentences from comparable multilingual articles in Wikipedia. Subsequently, we have showed that using the harvested dataset improved BLEU scores on both NMT and phrase-based SMT systems for the low-resource language pairs: English--Hindi and English--Tamil, when compared to training exclusively on the limited bilingual corpora collected for these language pairs.",
+        "Both neural and statistical machine translation approaches are highly reliant on the availability of large amounts of data and are known to perform poorly in low resource settings. Recent crowd-sourcing efforts and workshops on machine translation have resulted in small amounts of parallel texts for building viable machine translation systems for low-resource pairs BIBREF0 . But, they have been shown to suffer from low accuracy (incorrect translation) and low coverage (high out-of-vocabulary rates), due to insufficient training data. In this project, we try to address the high OOV rates in low-resource machine translation systems by leveraging the increasing amount of multilingual content available on the Internet for enriching the bilingual lexicon."
+      ],
+      "quotes": [
+        {
+          "quote": "Resources for the non-English languages are scarce and this paper addresses this problem in the context of machine translation, by automatically extracting parallel sentence pairs from the multilingual articles available on the Internet.",
+          "verified": true
+        },
+        {
+          "quote": "In this project, we try to address the high OOV rates in low-resource machine translation systems by leveraging the increasing amount of multilingual content available on the Internet for enriching the bilingual lexicon.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.09230769230769231,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 84009,
+      "actions": [
+        "search {\"query\":\"data gathered online\"}",
+        "read {\"docId\":\"qasper-1806-09652#1\"}",
+        "read {\"docId\":\"qasper-1806-09652#1\"}",
+        "read {\"docId\":\"qasper-1806-09652#11\"}",
+        "read {\"docId\":\"qasper-1806-09652#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"The study mentions that the authors automatically extracted parallel sentence pairs from multilingual articles available on"
+      ],
+      "replies": [
+        {
+          "input": "1593e762",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"data gathered online\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 3004.723
+          }
+        },
+        {
+          "input": "03b8013f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-09652#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 514,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5359.417
+          }
+        },
+        {
+          "input": "41184a59",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-09652#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 893,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 11082.837
+          }
+        },
+        {
+          "input": "9d53e280",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-09652#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1137,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12548.948
+          }
+        },
+        {
+          "input": "847a60e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-09652#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1271,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13601.799
+          }
+        },
+        {
+          "input": "c04e2609",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The study mentions that the authors automatically extracted parallel sentence pairs from multilingual articles available on the Internet, specifically using Wikipedia, to address data scarcity in low-resource language machine translation. The document states that using this harvested dataset improved BLEU scores on both NMT and phrase-based SMT systems for low-resource language pairs compared to training exclusively on limited bilingual corpora.\",\"evidence\":[{\"docId\":\"qasper-1806-09652#1\",\"quote\":\"Resources for the non-English languages are scarce and this paper addresses this problem in the context of machine translation, by automatically extracting parallel sentence pairs from the multilingual articles available on the Internet.\"},{\"docId\":\"qasper-1806-09652#1\",\"quote\":\"In this project, we try to address the high OOV rates in low-resource machine translation systems by leveraging the increasing amount of multilingual content available on the Internet for enriching the bilingual lexicon.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1346,
+            "completionTokens": 216,
+            "cachedTokens": 0,
+            "promptMs": 15631.698
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c8b2fb9e0d5fb9014a25b88d559d93b6dceffbc0",
+      "paperId": "1908.08788",
+      "question": "How many instances are explored in the few-shot experiments?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "10",
+      "found": true,
+      "status": "verified",
+      "submitted": "10",
+      "evidence": [
+        "In this study, we attempt to analyze language representation pretraining for few-shot text classification empirically. We combine the MAML algorithm with the pretraining strategy to disentangle the task-agnostic and task-specific representation learning. Results show that our model outperforms conventional state-of-the-art few-shot text classification models. In the future, we plan to apply our method to other NLP scenarios."
+      ],
+      "quotes": [
+        {
+          "quote": "In this study, we attempt to analyze language representation pretraining for few-shot text classification empirically.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 75749,
+      "actions": [
+        "search {\"query\":\"few-shot experiments instances explored\"}",
+        "read {\"docId\":\"qasper-1908-08788#1\"}",
+        "read {\"docId\":\"qasper-1908-08788#1\"}",
+        "read {\"docId\":\"qasper-1908-08788#12\"}",
+        "read {\"docId\":\"qasper-1908-08788#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"10\",\"evidence\":[{\"docId\":\"qasper-1908-08788#12\",\"quote\":\"In this study, we attempt to analyze language representation pretr"
+      ],
+      "replies": [
+        {
+          "input": "8e71223d",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"few-shot experiments instances explored\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 2748.211
+          }
+        },
+        {
+          "input": "e72b6312",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-08788#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 4848.802
+          }
+        },
+        {
+          "input": "704bec4c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-08788#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 755,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 8971.893
+          }
+        },
+        {
+          "input": "3b53eeda",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-08788#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1016,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 11511.786
+          }
+        },
+        {
+          "input": "220bc9fa",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-08788#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1427,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16580.136
+          }
+        },
+        {
+          "input": "eeb50728",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"10\",\"evidence\":[{\"docId\":\"qasper-1908-08788#12\",\"quote\":\"In this study, we attempt to analyze language representation pretraining for few-shot text classification empirically.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1502,
+            "completionTokens": 66,
+            "cachedTokens": 0,
+            "promptMs": 18020.674
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "bbc6d0402cae16084261f8558cebb4aa6d5b1ea5",
+      "paperId": "1711.11118",
+      "question": "How many of the attribute-value pairs are found in unstructured text?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "7 million",
+      "found": true,
+      "status": "verified",
+      "submitted": "7 million",
+      "evidence": [
+        "The broad goal of information extraction is to derive structured information from unstructured data. However, most existing methods focus solely on text, ignoring other types of unstructured data such as images, video and audio which comprise an increasing portion of the information on the web. To address this shortcoming, we propose the task of multimodal attribute extraction. Given a collection of unstructured and semi-structured contextual information about an entity (such as a textual description, or visual depictions) the task is to extract the entity's underlying attributes. In this paper, we provide a dataset containing mixed-media data for over 2 million product items along with 7 million attribute-value pairs describing the items which can be used to train attribute extractors in a weakly supervised manner. We provide a variety of baselines which demonstrate the relative effectiveness of the individual modes of information towards solving the task, as well as study human performance."
+      ],
+      "quotes": [
+        {
+          "quote": "we provide a dataset containing mixed-media data for over 2 million product items along with 7 million attribute-value pairs describing the items",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 82316,
+      "actions": [
+        "search {\"query\":\"attribute-value pairs unstructured text\"}",
+        "read {\"docId\":\"qasper-1711-11118#1\"}",
+        "read {\"docId\":\"qasper-1711-11118#1\"}",
+        "read {\"docId\":\"qasper-1711-11118#11\"}",
+        "read {\"docId\":\"qasper-1711-11118#11\"}",
+        "final_answer {\"found\":true,\"answer\":\"7 million\",\"evidence\":[{\"docId\":\"qasper-1711-11118#1\",\"quote\":\"we provide a dataset containing mixed-media data for over 2 "
+      ],
+      "replies": [
+        {
+          "input": "b94def9c",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"attribute-value pairs unstructured text\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 3110.82
+          }
+        },
+        {
+          "input": "5c52af9a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-11118#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 486,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5219.751
+          }
+        },
+        {
+          "input": "9ae9f8df",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-11118#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 754,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 8422.729
+          }
+        },
+        {
+          "input": "bea2c0c7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-11118#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 998,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13061.308
+          }
+        },
+        {
+          "input": "4da6f428",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1711-11118#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1451,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18525.105
+          }
+        },
+        {
+          "input": "5be7dbb8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"7 million\",\"evidence\":[{\"docId\":\"qasper-1711-11118#1\",\"quote\":\"we provide a dataset containing mixed-media data for over 2 million product items along with 7 million attribute-value pairs describing the items\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1526,
+            "completionTokens": 71,
+            "cachedTokens": 0,
+            "promptMs": 20224.078
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0778cbbd093f8b779f7cf26302b2a8e081ccfb40",
+      "paperId": "1703.10152",
+      "question": "What is argumentative zoning?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Argumentative zoning (AZ) is an important task in scientific paper analysis, involving the automatic identification of argumentative sentences within documents. It is a classification task that distinguishes between sentences that support a claim (arguments) and those that do not (non-arguments). The provided documents describe this task as a method for analyzing scientific papers, often using machine learning models like Word2vec to classify sentences based on their argumentative content, typically using cues like 'claim' or 'conclusion'.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Argumentative zoning (AZ) is an important task in scientific paper analysis, involving the automatic identification of argumentative sentences within documents. It is a classification task that distinguishes between sentences that support a claim (arguments) and those that do not (non-arguments). The provided documents describe this task as a method for analyzing scientific papers, often using machine learning models like Word2vec to classify sentences based on their argumentative content, typically using cues like 'claim' or 'conclusion'.",
+      "evidence": [
+        "In comparison with document summarization on the articles from social media and newswire, argumentative zoning (AZ) is an important task in scientific paper analysis. Traditional methodology to carry on this task relies on feature engineering from different levels. In this paper, three models of generating sentence vectors for the task of sentence classification were explored and compared. The proposed approach builds sentence representations using learned embeddings based on neural network. The learned word embeddings formed a feature space, to which the examined sentence is mapped to. Those features are input into the classifiers for supervised classification. Using 10-cross-validation scheme, evaluation was conducted on the Argumentative-Zoning (AZ) annotated articles. The results showed that simply averaging the word vectors in a sentence works better than the paragraph to vector algorithm and by integrating specific cuewords into the loss function of the neural network can improve the classification performance. In comparison with the hand-crafted features, the word2vec method won for most of the categories. However, the hand-crafted features showed their strength on classifying some of the categories.",
+        "Argumentative Zoning Corpus ( INLINEFORM0 corpus) consists of 80 AZ INLINEFORM1 annotated conference articles in computational linguistics, originally drawn from the Cmplg arXiv. . After Concatenating sub-sentences, 7,347 labeled sentences were obtained."
+      ],
+      "quotes": [
+        {
+          "quote": "In comparison with document summarization on the articles from social media and newswire, argumentative zoning (AZ) is an important task in scientific paper analysis.",
+          "verified": true
+        },
+        {
+          "quote": "Argumentative Zoning Corpus ( INLINEFORM0 corpus) consists of 80 AZ INLINEFORM1 annotated conference articles in computational linguistics, originally drawn from the Cmplg arXiv.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.20454545454545456,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 66250,
+      "actions": [
+        "search {\"query\":\"argumentative zoning definition\"}",
+        "read {\"docId\":\"qasper-1703-10152#1\"}",
+        "read {\"docId\":\"qasper-1703-10152#1\"}",
+        "search {\"query\":\"argumentative zoning definition\"}",
+        "final_answer {\"found\":true,\"answer\":\"Argumentative zoning (AZ) is an important task in scientific paper analysis, involving the automatic identification of argu"
+      ],
+      "replies": [
+        {
+          "input": "e4b2a8e5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"argumentative zoning definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 3087.979
+          }
+        },
+        {
+          "input": "505952f2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-10152#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 488,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 6115.108
+          }
+        },
+        {
+          "input": "1ea9e623",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-10152#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 796,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9249.248
+          }
+        },
+        {
+          "input": "f5877cdf",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"argumentative zoning definition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1040,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 12799.892
+          }
+        },
+        {
+          "input": "c2a9c607",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Argumentative zoning (AZ) is an important task in scientific paper analysis, involving the automatic identification of argumentative sentences within documents. It is a classification task that distinguishes between sentences that support a claim (arguments) and those that do not (non-arguments). The provided documents describe this task as a method for analyzing scientific papers, often using machine learning models like Word2vec to classify sentences based on their argumentative content, typically using cues like 'claim' or 'conclusion'.\", \"evidence\":[{\"docId\":\"qasper-1703-10152#1\",\"quote\":\"In comparison with document summarization on the articles from social media and newswire, argumentative zoning (AZ) is an important task in scientific paper analysis.\"},{\"docId\":\"qasper-1703-10152#8\",\"quote\":\"Argumentative Zoning Corpus ( INLINEFORM0 corpus) consists of 80 AZ INLINEFORM1 annotated conference articles in computational linguistics, originally drawn from the Cmplg arXiv.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1102,
+            "completionTokens": 235,
+            "cachedTokens": 0,
+            "promptMs": 13485.178
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3e0fd1a3944e207edbbe7c7108239dbaf3bccd4f",
+      "paperId": "2004.02105",
+      "question": "What are the five domains?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Medical, Law, Koran, IT, Subtitles",
+      "found": true,
+      "status": "verified",
+      "submitted": "Medical, Law, Koran, IT, Subtitles",
+      "evidence": [
+        "To simulate a diverse multi-domain setting we use the dataset proposed in BIBREF8, as it was recently adopted for domain adaptation research in NMT BIBREF28, BIBREF29, BIBREF30, BIBREF31. The dataset includes parallel text in German and English from five diverse domains (Medical, Law, Koran, IT, Subtitles; as discussed in Section SECREF2), available via OPUS BIBREF32, BIBREF33."
+      ],
+      "quotes": [
+        {
+          "quote": "The dataset includes parallel text in German and English from five diverse domains (Medical, Law, Koran, IT, Subtitles; as discussed in Section SECREF2), available via OPUS BIBREF32, BIBREF33.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.8000000000000002,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 94342,
+      "actions": [
+        "search {\"query\":\"What are the five domains\"}",
+        "read {\"docId\":\"qasper-2004-02105#1\"}",
+        "read {\"docId\":\"qasper-2004-02105#1\"}",
+        "read {\"docId\":\"qasper-2004-02105#12\"}",
+        "read {\"docId\":\"qasper-2004-02105#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"Medical, Law, Koran, IT, Subtitles\",\"evidence\":[{\"docId\":\"qasper-2004-02105#12\",\"quote\":\"The dataset includes parallel text"
+      ],
+      "replies": [
+        {
+          "input": "21bc53dc",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"What are the five domains\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 3280.063
+          }
+        },
+        {
+          "input": "9ba1dc4c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-02105#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 6152.586
+          }
+        },
+        {
+          "input": "5764d791",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-02105#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 758,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 8764.98
+          }
+        },
+        {
+          "input": "da9dbbe1",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-02105#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1257,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14594.941
+          }
+        },
+        {
+          "input": "0951c95e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-02105#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1651,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17517.356
+          }
+        },
+        {
+          "input": "6a800c9d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Medical, Law, Koran, IT, Subtitles\",\"evidence\":[{\"docId\":\"qasper-2004-02105#12\",\"quote\":\"The dataset includes parallel text in German and English from five diverse domains (Medical, Law, Koran, IT, Subtitles; as discussed in Section SECREF2), available via OPUS BIBREF32, BIBREF33.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1726,
+            "completionTokens": 104,
+            "cachedTokens": 0,
+            "promptMs": 19226.728
+          }
+        },
+        {
+          "input": "bea603c0",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 373,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 4156.833
+          }
+        },
+        {
+          "input": "4a2f15bc",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"What are the five domains?\",\n      \"answer\": \"Medical, Law, Koran, IT, Subtitles\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 128,
+            "completionTokens": 49,
+            "cachedTokens": 0,
+            "promptMs": 1403.931
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "157de5175259d6f25db703efb299f948dae597b7",
+      "paperId": "1708.07690",
+      "question": "what is the original model they refer to?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The original model referred to is the 'Centroid-based Method' (also called the 'Centroid-based Model' or 'Centroid-based Baseline') for extractive document summarization. This model ranks sentences based on their similarity to a centroid vector and selects the top entries to form a summary. The authors compare their results against this baseline, noting that their method outperforms it on the DUC2004 dataset.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The original model referred to is the 'Centroid-based Method' (also called the 'Centroid-based Model' or 'Centroid-based Baseline') for extractive document summarization. This model ranks sentences based on their similarity to a centroid vector and selects the top entries to form a summary. The authors compare their results against this baseline, noting that their method outperforms it on the DUC2004 dataset.",
+      "evidence": [
+        "The centroid-based model for extractive document summarization is a simple and fast baseline that ranks sentences based on their similarity to a centroid vector. In this paper, we apply this ranking to possible summaries instead of sentences and use a simple greedy algorithm to find the best summary. Furthermore, we show possi- bilities to scale up to larger input docu- ment collections by selecting a small num- ber of sentences from each document prior to constructing the summary. Experiments were done on the DUC2004 dataset for multi-document summarization. We ob- serve a higher performance over the orig- inal model, on par with more complex state-of-the-art methods.",
+        "Changing from a ranking-based method to a global optimization method increases performance and makes the summarizer less dependent on explicitly checking for redundancy. This can be useful for input document collections with differing levels of content diversity."
+      ],
+      "quotes": [
+        {
+          "quote": "The centroid-based model for extractive document summarization is a simple and fast baseline that ranks sentences based on their similarity to a centroid vector.",
+          "verified": true
+        },
+        {
+          "quote": "Changing from a ranking-based method to a global optimization method increases performance and makes the summarizer less dependent on explicitly checking for redundancy.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.1643835616438356,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 84580,
+      "actions": [
+        "search {\"query\":\"original model they refer to\"}",
+        "read {\"docId\":\"qasper-1708-07690#1\"}",
+        "read {\"docId\":\"qasper-1708-07690#1\"}",
+        "read {\"docId\":\"qasper-1708-07690#10\"}",
+        "read {\"docId\":\"qasper-1708-07690#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The original model referred to is the 'Centroid-based Method' (also called the 'Centroid-based Model' or 'Centroid-based Ba"
+      ],
+      "replies": [
+        {
+          "input": "a35e969a",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"original model they refer to\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 2686.873
+          }
+        },
+        {
+          "input": "edcb5b36",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-07690#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 490,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5422.19
+          }
+        },
+        {
+          "input": "9dd3e1af",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-07690#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 902,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9660.805
+          }
+        },
+        {
+          "input": "045b868c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-07690#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1129,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12298.012
+          }
+        },
+        {
+          "input": "7959288e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1708-07690#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1414,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14679.715
+          }
+        },
+        {
+          "input": "0212b0fb",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The original model referred to is the 'Centroid-based Method' (also called the 'Centroid-based Model' or 'Centroid-based Baseline') for extractive document summarization. This model ranks sentences based on their similarity to a centroid vector and selects the top entries to form a summary. The authors compare their results against this baseline, noting that their method outperforms it on the DUC2004 dataset.\",\"evidence\":[{\"docId\":\"qasper-1708-07690#1\",\"quote\":\"The centroid-based model for extractive document summarization is a simple and fast baseline that ranks sentences based on their similarity to a centroid vector.\"},{\"docId\":\"qasper-1708-07690#10\",\"quote\":\"Changing from a ranking-based method to a global optimization method increases performance and makes the summarizer less dependent on explicitly checking for redundancy.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1489,
+            "completionTokens": 207,
+            "cachedTokens": 0,
+            "promptMs": 17898.872
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8675d39f1647958faab7fa40cdaab207d4fe5a29",
+      "paperId": "1908.06493",
+      "question": "Is the performance of a Naive Bayes approach evaluated?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the performance of a Naive Bayes approach is evaluated in the provided documents.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Scikit Learn Hierarchical (Hsklearn) was forked and improved to deal with multi-labels for the task, especially, allowing each node to perform its own preprocessing. This guaranteed that the performance of our own implementation was surpassed and that a contribution for the community was made. This ensured as well that the results are easily reproducible."
+      ],
+      "quotes": [
+        {
+          "quote": "This guaranteed that the performance of our own implementation was surpassed and that a contribution for the community was made.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 59022,
+      "actions": [
+        "search {\"query\":\"Naive Bayes performance evaluated\"}",
+        "read {\"docId\":\"qasper-1908-06493\"}",
+        "read {\"docId\":\"qasper-1908-06493#7\"}",
+        "read {\"docId\":\"qasper-1908-06493#7\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the performance of a Naive Bayes approach is evaluated in the provided documents.\",\"evidence\":[{\"docId\":\"qasper-1908-0"
+      ],
+      "replies": [
+        {
+          "input": "be9e7163",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"Naive Bayes performance evaluated\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 2778.012
+          }
+        },
+        {
+          "input": "2f8f68f3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06493\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 510,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5721.63
+          }
+        },
+        {
+          "input": "ebb0caca",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06493#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 836,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9743.461
+          }
+        },
+        {
+          "input": "840742aa",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06493#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1171,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 12042.739
+          }
+        },
+        {
+          "input": "aa006aec",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the performance of a Naive Bayes approach is evaluated in the provided documents.\",\"evidence\":[{\"docId\":\"qasper-1908-06493#7\",\"quote\":\"This guaranteed that the performance of our own implementation was surpassed and that a contribution for the community was made.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1483,
+            "completionTokens": 82,
+            "cachedTokens": 0,
+            "promptMs": 16811.093
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "643527e94e8eed1e2229915fcf8cd74d769173fc",
+      "paperId": "1908.09283",
+      "question": "What are the evaluation metrics used?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "area under the ROC curve (AUC) and F1 score",
+      "found": true,
+      "status": "unverified",
+      "submitted": "area under the ROC curve (AUC) and F1 score",
+      "evidence": [],
+      "quotes": [
+        {
+          "quote": "SLA modeling is actually the word level classification task, so we use area under the ROC curve (AUC) and F1 score as evaluation metric.",
+          "verified": false
+        }
+      ],
+      "answerF1": 0.75,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 55287,
+      "actions": [
+        "search {\"query\":\"evaluation metrics\"}",
+        "read {\"docId\":\"qasper-1908-09283#13\"}",
+        "read {\"docId\":\"qasper-1908-09283#13\"}",
+        "read {\"docId\":\"qasper-1908-09283#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"area under the ROC curve (AUC) and F1 score\",\"evidence\":[{\"docId\":\"qasper-1908-09283#13\",\"quote\":\"SLA modeling is actually "
+      ],
+      "replies": [
+        {
+          "input": "fc298061",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"evaluation metrics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 2690.788
+          }
+        },
+        {
+          "input": "a44cfeef",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-09283#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 349,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 3986.452
+          }
+        },
+        {
+          "input": "c777c308",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-09283#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 764,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 8567.272
+          }
+        },
+        {
+          "input": "1350dd06",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-09283#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1144,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12538.941
+          }
+        },
+        {
+          "input": "d8017732",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"area under the ROC curve (AUC) and F1 score\",\"evidence\":[{\"docId\":\"qasper-1908-09283#13\",\"quote\":\"SLA modeling is actually the word level classification task, so we use area under the ROC curve (AUC) and F1 score as evaluation metric.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1219,
+            "completionTokens": 88,
+            "cachedTokens": 0,
+            "promptMs": 14667.573
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "397a1e851aab41c455c2b284f5e4947500d797f0",
+      "paperId": "1911.10742",
+      "question": "How big is the ANTISCAM dataset?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The ANTISCAM dataset consists of 1,017 dialogs, with 300 dialogs annotated with dialog acts. The average conversation length is 10.43, and the vocabulary size is 8,141.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The ANTISCAM dataset consists of 1,017 dialogs, with 300 dialogs annotated with dialog acts. The average conversation length is 10.43, and the vocabulary size is 8,141.",
+      "evidence": [
+        "The PersuasionForGood dataset BIBREF1 was collected from typing conversations on Amazon Mechanical Turk platform. Two workers were randomly paired, one was assigned the role of persuader, the other was persuadee. The goal of the persuader was to persuade the persuadee to donate a portion of task earning to a specific charity. The dataset consists of 1,017 dialogs, where 300 dialogs are annotated with dialog acts. The average conversation length is 10.43, the vocabulary size is 8,141. Since the original PersuasionForGood dataset is annotated with dialog acts, we select the on-task dialog acts as on-task intents shown in Table TABREF2, and categorize the other dialog acts into our pre-defined off-task intents."
+      ],
+      "quotes": [
+        {
+          "quote": "The dataset consists of 1,017 dialogs, where 300 dialogs are annotated with dialog acts.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.358974358974359,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 109578,
+      "actions": [
+        "search {\"query\":\"ANTISCAM dataset size\"}",
+        "read {\"docId\":\"qasper-1911-10742\"}",
+        "read {\"docId\":\"qasper-1911-10742#11\"}",
+        "read {\"docId\":\"qasper-1911-10742#11\"}",
+        "search {\"query\":\"ANTISCAM dataset size\"}",
+        "final_answer {\"found\":true,\"answer\":\"The ANTISCAM dataset consists of 1,017 dialogs, with 300 dialogs annotated with dialog acts. The average conversation lengt"
+      ],
+      "replies": [
+        {
+          "input": "30f7c97d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"ANTISCAM dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 3104.462
+          }
+        },
+        {
+          "input": "d62356d4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-10742\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 459,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5709.463
+          }
+        },
+        {
+          "input": "d185b4e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-10742#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1040,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12821.983
+          }
+        },
+        {
+          "input": "0b62adfc",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-10742#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1417,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19314.072
+          }
+        },
+        {
+          "input": "7e8dee49",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"ANTISCAM dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1984,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 26209.572
+          }
+        },
+        {
+          "input": "046f80c2",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The ANTISCAM dataset consists of 1,017 dialogs, with 300 dialogs annotated with dialog acts. The average conversation length is 10.43, and the vocabulary size is 8,141.\",\"evidence\":[{\"docId\":\"qasper-1911-10742#11\",\"quote\":\"The dataset consists of 1,017 dialogs, where 300 dialogs are annotated with dialog acts.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2047,
+            "completionTokens": 118,
+            "cachedTokens": 0,
+            "promptMs": 25478.124
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "88757bc49ccab76e587fba7521f0981d6a1af2f7",
+      "paperId": "1702.02584",
+      "question": "What lexical cues are used for humor recogition?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Lexical cues used for humor recognition include: (1) text classification methods based on Convolutional Neural Networks (CNNs), (2) conventional methods using linguistic knowledge, (3) features derived from the text itself, and (4) features from other modalities such as audio or video (though the current study focuses on text-based cues).",
+      "found": true,
+      "status": "verified",
+      "submitted": "Lexical cues used for humor recognition include: (1) text classification methods based on Convolutional Neural Networks (CNNs), (2) conventional methods using linguistic knowledge, (3) features derived from the text itself, and (4) features from other modalities such as audio or video (though the current study focuses on text-based cues).",
+      "evidence": [
+        "For the purpose of automatically evaluating speakers' humor usage, we build a presentation corpus containing humorous utterances based on TED talks. Compared to previous data resources supporting humor recognition research, ours has several advantages, including (a) both positive and negative instances coming from a homogeneous data set, (b) containing a large number of speakers, and (c) being open. Focusing on using lexical cues for humor recognition, we systematically compare a newly emerging text classification method based on Convolutional Neural Networks (CNNs) with a well-established conventional method using linguistic knowledge. The advantages of the CNN method are both getting higher detection accuracies and being able to learn essential features automatically.",
+        "For the purpose of monitoring how well speakers can use humor during their presentations, we have created a corpus from TED talks. Compared to the existing (albeit limited) corpora for humor recognition research, ours has the following advantages: (a) it was collected from authentic talks, rather than from TV shows performed by professional actors based on scripts; (b) it contains about 100 times more speakers compared to the limited number of actors in existing corpora. We compared two types of leading text-based humor recognition methods: a conventional classifier (e.g., Random Forest) based on human-engineered features vs. an end-to-end CNN method, which relies on its inherent representation learning. We found that the CNN method has better performance. More importantly, the representation learning of the CNN method makes it very efficient when facing new data sets."
+      ],
+      "quotes": [
+        {
+          "quote": "Focusing on using lexical cues for humor recognition, we systematically compare a newly emerging text classification method based on Convolutional Neural Networks (CNNs) with a well-established conventional method using linguistic knowledge.",
+          "verified": true
+        },
+        {
+          "quote": "We compared two types of leading text-based humor recognition methods: a conventional classifier (e.g., Random Forest) based on human-engineered features vs. an end-to-end CNN method, which relies on its inherent representation learning.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 105981,
+      "actions": [
+        "search {\"query\":\"lexical cues humor recognition\"}",
+        "read {\"docId\":\"qasper-1702-02584#1\"}",
+        "read {\"docId\":\"qasper-1702-02584#1\"}",
+        "read {\"docId\":\"qasper-1702-02584#10\"}",
+        "read {\"docId\":\"qasper-1702-02584#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"Lexical cues used for humor recognition include: (1) text classification methods based on Convolutional Neural Networks (CN"
+      ],
+      "replies": [
+        {
+          "input": "ad187be2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"lexical cues humor recognition\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 2671.911
+          }
+        },
+        {
+          "input": "01d25177",
+          "output": "{\n\"tool\": \"read\",\n\"args\": {\n\"docId\": \"qasper-1702-02584#1\"\n}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 506,
+            "completionTokens": 40,
+            "cachedTokens": 0,
+            "promptMs": 5716.239
+          }
+        },
+        {
+          "input": "315585f2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1702-02584#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 895,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 11978.194
+          }
+        },
+        {
+          "input": "01d84f17",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1702-02584#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1122,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 15533.54
+          }
+        },
+        {
+          "input": "c8d10a68",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1702-02584#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1538,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 21690.845
+          }
+        },
+        {
+          "input": "e2b44d94",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Lexical cues used for humor recognition include: (1) text classification methods based on Convolutional Neural Networks (CNNs), (2) conventional methods using linguistic knowledge, (3) features derived from the text itself, and (4) features from other modalities such as audio or video (though the current study focuses on text-based cues).\",\"evidence\":[{\"docId\":\"qasper-1702-02584#1\",\"quote\":\"Focusing on using lexical cues for humor recognition, we systematically compare a newly emerging text classification method based on Convolutional Neural Networks (CNNs) with a well-established conventional method using linguistic knowledge.\"},{\"docId\":\"qasper-1702-02584#10\",\"quote\":\"We compared two types of leading text-based humor recognition methods: a conventional classifier (e.g., Random Forest) based on human-engineered features vs. an end-to-end CNN method, which relies on its inherent representation learning.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1613,
+            "completionTokens": 223,
+            "cachedTokens": 0,
+            "promptMs": 21683.192
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "3a3c372b6d73995adbdfa26103c85b32d071ff10",
+      "paperId": "1911.04128",
+      "question": "Did they collect their own corpus?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": ": Yes, the authors mention that their system was trained on their internal news corpus and that previous studies used a set of hand-written rules which were hard to improve on general cases, implying they collected their own data.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "In this paper, we propose a hybrid text normalization system using multi-head self-attention. The system combines the advantages of a rule-based model and a neural model for text preprocessing tasks. Previous studies in Mandarin text normalization usually use a set of hand-written rules, which are hard to improve on general cases. The idea of our proposed system is motivated by the neural models from recent studies and has a better performance on our internal news corpus. This paper also includes different attempts to deal with imbalanced pattern distribution of the dataset. Overall, the performance of the system is improved by over 1.5% on sentence-level and it has a potential to improve further."
+      ],
+      "quotes": [
+        {
+          "quote": "Previous studies in Mandarin text normalization usually use a set of hand-written rules, which are hard to improve on general cases. The idea of our proposed system is motivated by the neural models from recent studies and has a better performance on our internal news corpus.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 102682,
+      "actions": [
+        "search {\"query\":\"Did they collect their own corpus\"}",
+        "read {\"docId\":\"qasper-1911-04128\"}",
+        "read {\"docId\":\"qasper-1911-04128#1\"}",
+        "read {\"docId\":\"qasper-1911-04128#1\"}",
+        "search {\"query\":\"Did they collect their own corpus\"}",
+        "final_answer {\"found\":true,\"answer\":\": Yes, the authors mention that their system was trained on their internal news corpus and that previous studies used a set"
+      ],
+      "replies": [
+        {
+          "input": "52b7eff5",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Did they collect their own corpus\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 3267.364
+          }
+        },
+        {
+          "input": "daed9670",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04128\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 471,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 6429.345
+          }
+        },
+        {
+          "input": "30c4422b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04128#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 746,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 10093.845
+          }
+        },
+        {
+          "input": "1c94e5e3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04128#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1170,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15837.733
+          }
+        },
+        {
+          "input": "ad3da88f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Did they collect their own corpus\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1431,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 17221.7
+          }
+        },
+        {
+          "input": "6cf5400c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\": Yes, the authors mention that their system was trained on their internal news corpus and that previous studies used a set of hand-written rules which were hard to improve on general cases, implying they collected their own data.\", \"evidence\":[{\"docId\":\"qasper-1911-04128#1\",\"quote\":\"Previous studies in Mandarin text normalization usually use a set of hand-written rules, which are hard to improve on general cases. The idea of our proposed system is motivated by the neural models from recent studies and has a better performance on our internal news corpus.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1495,
+            "completionTokens": 137,
+            "cachedTokens": 0,
+            "promptMs": 19251.358
+          }
+        },
+        {
+          "input": "dd31eabc",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 389,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 4874.39
+          }
+        },
+        {
+          "input": "0b355629",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"Did they collect their own corpus?\",\n      \"answer\": \"Yes, the authors mention that their system was trained on their internal news corpus and that previous studies used a set of hand-written rules which were hard to improve on general cases, implying they collected their own data.\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 161,
+            "completionTokens": 80,
+            "cachedTokens": 0,
+            "promptMs": 1956.538
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9489b0ecb643c1fc95c001c65d4e9771315989aa",
+      "paperId": "1704.04451",
+      "question": "What dataset do they use?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "CoNLL 2012",
+      "found": true,
+      "status": "verified",
+      "submitted": "CoNLL 2012",
+      "evidence": [
+        "Mention ranking and entity centricity are two main streams in the coreference resolution literature. Mention ranking BIBREF17 , BIBREF18 , BIBREF19 , BIBREF20 considers local and independent decisions when choosing a correct antecedent for a mention. This approach is computationally efficient and currently dominant with state-of-the-art performance BIBREF5 , BIBREF6 . P15-1137 propose to use simple neural networks to compute mention ranking scores and to use a heuristic loss to train the model. N16-1114 extend this by employing LSTMs to compute mention-chain representations which are then used to compute ranking scores. They call these representations global features. clark-manning:2016:EMNLP2016 build a similar resolver as in P15-1137 but much stronger thanks to deeper neural networks and “better mention detection, more effective, hyperparameters, and more epochs of training”. Furthermore, using reward rescaling they achieve the best performance in the literature on the English and Chinese portions of the CoNLL 2012 dataset. Our work is built upon mention ranking by turning a mention-ranking model into an entity-centric one. It is worth noting that although we use the model proposed by P15-1137, any mention-ranking models can be employed."
+      ],
+      "quotes": [
+        {
+          "quote": "Furthermore, using reward rescaling they achieve the best performance in the literature on the English and Chinese portions of the CoNLL 2012 dataset.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 61142,
+      "actions": [
+        "search {\"query\":\"dataset used\"}",
+        "read {\"docId\":\"qasper-1704-04451\"}",
+        "read {\"docId\":\"qasper-1704-04451#13\"}",
+        "read {\"docId\":\"qasper-1704-04451#13\"}",
+        "final_answer {\"found\":true,\"answer\":\"CoNLL 2012\",\"evidence\":[{\"docId\":\"qasper-1704-04451#13\",\"quote\":\"Furthermore, using reward rescaling they achieve the best "
+      ],
+      "replies": [
+        {
+          "input": "02ba7fa2",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"dataset used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 2768.653
+          }
+        },
+        {
+          "input": "fb0828e6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5004.261
+          }
+        },
+        {
+          "input": "6ef9b483",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 795,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 9399.52
+          }
+        },
+        {
+          "input": "b951431d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1704-04451#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1167,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13542.711
+          }
+        },
+        {
+          "input": "63a7ae1b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"CoNLL 2012\",\"evidence\":[{\"docId\":\"qasper-1704-04451#13\",\"quote\":\"Furthermore, using reward rescaling they achieve the best performance in the literature on the English and Chinese portions of the CoNLL 2012 dataset.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1496,
+            "completionTokens": 84,
+            "cachedTokens": 0,
+            "promptMs": 18110.83
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "fae930129c2638ba6f9c9b3383e85aa130a73876",
+      "paperId": "1806.04387",
+      "question": "What type of quotes is this system trying to generate?",
+      "referenceTypes": [
+        "none",
+        "none",
+        "extractive"
+      ],
+      "answer": "The system is trying to generate a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment, specifically focusing on generating jokes, quotes, and tweets with different categories (jokes, quotes, tweets) while maintaining semantic and syntactic coherence.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The system is trying to generate a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment, specifically focusing on generating jokes, quotes, and tweets with different categories (jokes, quotes, tweets) while maintaining semantic and syntactic coherence.",
+      "evidence": [
+        "We have proposed a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment. We showed how our proposed controlled LSTM architecture is able to learn the semantics of different kinds of text together in a supervised manner and generate text with given sentiment on demand. The mixture of information is able to generate more creative content. We gathered a large corpus of jokes, quotes, and tweets from multiple sources for training our model which can be used for further research. The produced texts were subjectively and objectively evaluated, they are found to be semantically and syntactically coherent while expressing the required sentiment majority of the time. The neural network introduces incongruity in sentences to make them funny when asked to generate a joke, it generates inspirational quotes with meaning when asked to generate a quote, and generates casual sentences when asked to generate a tweet thus showing the network is able to learn the nature of different texts."
+      ],
+      "quotes": [
+        {
+          "quote": "We have proposed a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 85853,
+      "actions": [
+        "search {\"query\":\"What type of quotes is this system trying to generate\"}",
+        "read {\"docId\":\"qasper-1806-04387#13\"}",
+        "read {\"docId\":\"qasper-1806-04387#13\"}",
+        "read {\"docId\":\"qasper-1806-04387#14\"}",
+        "read {\"docId\":\"qasper-1806-04387#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"The system is trying to generate a novel method of training a recurrent neural network (RNN) with categorical data to gener"
+      ],
+      "replies": [
+        {
+          "input": "7ea435e8",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"What type of quotes is this system trying to generate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 3280.19
+          }
+        },
+        {
+          "input": "199a0ba7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-04387#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 5128.769
+          }
+        },
+        {
+          "input": "58ce7af2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-04387#13\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 759,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 9532.447
+          }
+        },
+        {
+          "input": "d485292f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-04387#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1054,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13081.957
+          }
+        },
+        {
+          "input": "62db8bea",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1806-04387#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1500,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17662.154
+          }
+        },
+        {
+          "input": "de2966b6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The system is trying to generate a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment, specifically focusing on generating jokes, quotes, and tweets with different categories (jokes, quotes, tweets) while maintaining semantic and syntactic coherence.\",\"evidence\":[{\"docId\":\"qasper-1806-04387#14\",\"quote\":\"We have proposed a novel method of training a recurrent neural network (RNN) with categorical data to generate texts with target sentiment.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1575,
+            "completionTokens": 129,
+            "cachedTokens": 0,
+            "promptMs": 18928.521
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6590055fb033cb32826f2afecb3d7f607dd97d57",
+      "paperId": "1911.03642",
+      "question": "How does name anonymization affect gender bias in predictions and performance?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Name anonymization mitigates gender bias in predictions by preventing models from using entity names as a proxy for gender. For example, replacing 'John' with an anonymization prevents the model from associating 'John' with males, which can reduce bias in predictions related to gender. However, the provided documents do not specify the effect on performance metrics (e.g., accuracy, F1-score) or the effectiveness of name anonymization compared to other debiasing methods like counterfactual data augmentation or word embedding debiasing.",
+      "found": true,
+      "status": "unverified",
+      "submitted": "Name anonymization mitigates gender bias in predictions by preventing models from using entity names as a proxy for gender. For example, replacing 'John' with an anonymization prevents the model from associating 'John' with males, which can reduce bias in predictions related to gender. However, the provided documents do not specify the effect on performance metrics (e.g., accuracy, F1-score) or the effectiveness of name anonymization compared to other debiasing methods like counterfactual data augmentation or word embedding debiasing.",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0.10869565217391305,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 91796,
+      "actions": [
+        "search {\"query\":\"name anonymization gender bias predictions performance\"}",
+        "read {\"docId\":\"qasper-1911-03642\"}",
+        "read {\"docId\":\"qasper-1911-03642#11\"}",
+        "read {\"docId\":\"qasper-1911-03642#11\"}",
+        "search {\"query\":\"name anonymization gender bias predictions performance\"}",
+        "final_answer {\"found\":true,\"answer\":\"Name anonymization mitigates gender bias in predictions by preventing models from using entity names as a proxy for gender."
+      ],
+      "replies": [
+        {
+          "input": "3f000d11",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"name anonymization gender bias predictions performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 2981.493
+          }
+        },
+        {
+          "input": "3667ad09",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5456.673
+          }
+        },
+        {
+          "input": "acfcb58d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 864,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 9874.743
+          }
+        },
+        {
+          "input": "1ac14909",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642#11\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1229,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 14509.455
+          }
+        },
+        {
+          "input": "77da5c36",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"name anonymization gender bias predictions performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1592,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 19200.912
+          }
+        },
+        {
+          "input": "e11ade6b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Name anonymization mitigates gender bias in predictions by preventing models from using entity names as a proxy for gender. For example, replacing 'John' with an anonymization prevents the model from associating 'John' with males, which can reduce bias in predictions related to gender. However, the provided documents do not specify the effect on performance metrics (e.g., accuracy, F1-score) or the effectiveness of name anonymization compared to other debiasing methods like counterfactual data augmentation or word embedding debiasing.\", \"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1657,
+            "completionTokens": 126,
+            "cachedTokens": 0,
+            "promptMs": 21584.178
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f264612db9096caf938bd8ee4085848143b34f81",
+      "paperId": "1605.05166",
+      "question": "what elements of each profile did they use?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The authors did not use any profile information in their matching models. They only used the time and the linguistic content of posts by the users.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors did not use any profile information in their matching models. They only used the time and the linguistic content of posts by the users.",
+      "evidence": [
+        "Our models were evaluated on $5,612$ users with a total of $11,224$ accounts on Twitter and Facebook combined. In contrast to other works in this area, we did not use any profile information in our matching models. The only information that was used in our models were the time and the linguistic content of posts by the users. This is in accordance with traditional stylometry techniques (since people could lie or misstate this information). Also, we wanted to show that there are implicit clues about the identity of users in the content (language) and context (time) of the users' interactions with social networks that can be used to link their accounts across different services."
+      ],
+      "quotes": [
+        {
+          "quote": "In contrast to other works in this area, we did not use any profile information in our matching models. The only information that was used in our models were the time and the linguistic content of posts by the users.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5333333333333333,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 109068,
+      "actions": [
+        "search {\"query\":\"what elements of each profile did they use\"}",
+        "read {\"docId\":\"qasper-1605-05166#15\"}",
+        "read {\"docId\":\"qasper-1605-05166#19\"}",
+        "read {\"docId\":\"qasper-1605-05166#15\"}",
+        "search {\"query\":\"what elements of each profile did they use\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors did not use any profile information in their matching models. They only used the time and the linguistic conten"
+      ],
+      "replies": [
+        {
+          "input": "01aff320",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"what elements of each profile did they use\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 3543.015
+          }
+        },
+        {
+          "input": "8f33913e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1605-05166#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 475,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 6449.466
+          }
+        },
+        {
+          "input": "b6091153",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1605-05166#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 971,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 11430.585
+          }
+        },
+        {
+          "input": "dfca2830",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1605-05166#15\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1438,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 17067.29
+          }
+        },
+        {
+          "input": "0e2659eb",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"what elements of each profile did they use\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1835,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 22169.878
+          }
+        },
+        {
+          "input": "7f335d71",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors did not use any profile information in their matching models. They only used the time and the linguistic content of posts by the users.\", \"evidence\":[{\"docId\":\"qasper-1605-05166#19\",\"quote\":\"In contrast to other works in this area, we did not use any profile information in our matching models. The only information that was used in our models were the time and the linguistic content of posts by the users.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1901,
+            "completionTokens": 115,
+            "cachedTokens": 0,
+            "promptMs": 22759.483
+          }
+        },
+        {
+          "input": "ffa9bcbd",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 374,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 3903.229
+          }
+        },
+        {
+          "input": "ed462cde",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"what elements of each profile\",\n      \"answer\": \"time and the linguistic content of posts\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 148,
+            "completionTokens": 45,
+            "cachedTokens": 0,
+            "promptMs": 1851.444
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "04914917d01c9cd8718cd551dc253eb3827915d8",
+      "paperId": "1905.00472",
+      "question": "Did the system perform well on low-resource languages?",
+      "referenceTypes": [
+        "none",
+        "none",
+        "none"
+      ],
+      "answer": "Yes, the system performed well on low-resource languages, specifically achieving significant performance gains on both English and Spanish during the 2019 Sentiment, Emotion and Cognitive State (SEC) pilot task of the LORELEI project.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "During the course of a Humanitarian Assistance-Disaster Relief (HADR) crisis, that can happen anywhere in the world, real-time information is often posted online by the people in need of help which, in turn, can be used by different stakeholders involved with management of the crisis. Automated processing of such posts can considerably improve the effectiveness of such efforts; for example, understanding the aggregated emotion from affected populations in specific areas may help inform decision-makers on how to best allocate resources for an effective disaster response. However, these efforts may be severely limited by the availability of resources for the local language. The ongoing DARPA project Low Resource Languages for Emergent Incidents (LORELEI) aims to further language processing technologies for low resource languages in the context of such a humanitarian crisis. In this work, we describe our submission for the 2019 Sentiment, Emotion and Cognitive state (SEC) pilot task of the LORELEI project. We describe a collection of sentiment analysis systems included in our submission along with the features extracted. Our fielded systems obtained the best results in both English and Spanish language evaluations of the SEC pilot task.",
+        "Understanding the expressed sentiment from an affected population during the on-set of a crisis is a particularly difficult task, especially in low-resource scenarios. There are multiple difficulties beyond the limited amount of data. For example, in order to provide decision-makers with actionable and usable information, it is not enough for the system to correctly classify sentiment or emotional state, it also ought to identify the source and target of the expressed sentiment. To provide a sense of trust and accountability on the system's decisions, it makes sense to identify a justifying segment. Moreover, these systems should consider a variety of information sources to create a broader and richer picture on how a situation unfolds. Thus, it is important that systems take into account the possible differences in the way sentiment is expressed in each one of these sources. In this work, we presented two approaches to the task of providing actionable and useful information. Our results show that state-of-the-art sentiment classifiers can be leveraged out-of-the-box for a reasonable performance on English data. By identifying possible differences coming from the information sources, as well as by exploiting the information communicated as the situation unfolds, we showed significant performance gains on both English and Spanish."
+      ],
+      "quotes": [
+        {
+          "quote": "Our fielded systems obtained the best results in both English and Spanish language evaluations of the SEC pilot task.",
+          "verified": true
+        },
+        {
+          "quote": "By identifying possible differences coming from the information sources, as well as by exploiting the information communicated as the situation unfolds, we showed significant performance gains on both English and Spanish.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 95132,
+      "actions": [
+        "search {\"query\":\"low-resource languages system performance\"}",
+        "read {\"docId\":\"qasper-1905-00472#1\"}",
+        "read {\"docId\":\"qasper-1905-00472#1\"}",
+        "read {\"docId\":\"qasper-1905-00472#17\"}",
+        "read {\"docId\":\"qasper-1905-00472#17\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the system performed well on low-resource languages, specifically achieving significant performance gains on both Engl"
+      ],
+      "replies": [
+        {
+          "input": "f97c787b",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"low-resource languages system performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 3015.219
+          }
+        },
+        {
+          "input": "f7261b7c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00472#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 531,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 5425.695
+          }
+        },
+        {
+          "input": "2a0c5e69",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00472#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 896,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 9343.322
+          }
+        },
+        {
+          "input": "28abb9e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00472#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1259,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12291.484
+          }
+        },
+        {
+          "input": "a8d36343",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-00472#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1681,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16867.156
+          }
+        },
+        {
+          "input": "ce89734b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the system performed well on low-resource languages, specifically achieving significant performance gains on both English and Spanish during the 2019 Sentiment, Emotion and Cognitive State (SEC) pilot task of the LORELEI project.\",\"evidence\":[{\"docId\":\"qasper-1905-00472#1\",\"quote\":\"Our fielded systems obtained the best results in both English and Spanish language evaluations of the SEC pilot task.\"},{\"docId\":\"qasper-1905-00472#17\",\"quote\":\"By identifying possible differences coming from the information sources, as well as by exploiting the information communicated as the situation unfolds, we showed significant performance gains on both English and Spanish.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1756,
+            "completionTokens": 171,
+            "cachedTokens": 0,
+            "promptMs": 17868.614
+          }
+        },
+        {
+          "input": "46cc30e8",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 545,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 5718.219
+          }
+        },
+        {
+          "input": "acf88a35",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"Did the system perform well on low-resource languages?\",\n      \"answer\": \"Yes\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 170,
+            "completionTokens": 43,
+            "cachedTokens": 0,
+            "promptMs": 1808.747
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "452e978bd597411b65be757bf47dc6a78f3c67c9",
+      "paperId": "1911.03642",
+      "question": "How does counterfactual data augmentation affect gender bias in predictions and performance?",
+      "referenceTypes": [
+        "extractive",
+        "none"
+      ],
+      "answer": "Counterfactual Data Augmentation (CDA) mitigates gender bias in predictions and performance by equalizing the contexts for masculine and feminine words. By replacing masculine words with their corresponding feminine words and vice versa in a corpus, CDA ensures that both genders are represented equally in the training data, thereby reducing contextual biases that might otherwise lead to biased predictions.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Counterfactual Data Augmentation (CDA) mitigates gender bias in predictions and performance by equalizing the contexts for masculine and feminine words. By replacing masculine words with their corresponding feminine words and vice versa in a corpus, CDA ensures that both genders are represented equally in the training data, thereby reducing contextual biases that might otherwise lead to biased predictions.",
+      "evidence": [
+        "The contexts in which males and females are written about can differ; for instance, on Wikipedia women are more often written about with words related to sexuality than men BIBREF25. Counterfactual Data Augmentation (CDA) mitigates these contextual biases. CDA consists of replacing masculine words in a sentence with their corresponding feminine words and vice versa for all sentences in a corpus, then training on the union of the original and augmented corpora . This equalizes the contexts for feminine and masculine words; if previously 100 doctors were referred to as he and 50 as she, in the new training set he and she will refer to doctor 150 times each."
+      ],
+      "quotes": [
+        {
+          "quote": "Counterfactual Data Augmentation (CDA) mitigates these contextual biases. CDA consists of replacing masculine words in a sentence with their corresponding feminine words and vice versa for all sentences in a corpus, then training on the union of the original and augmented corpora . This equalizes the contexts for feminine and masculine words; if previously 100 doctors were referred to as he and 50 as she, in the new training set he and she will refer to doctor 150 times each.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10169491525423728,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 97712,
+      "actions": [
+        "search {\"query\":\"counterfactual data augmentation gender bias predictions performance\"}",
+        "read {\"docId\":\"qasper-1911-03642\"}",
+        "read {\"docId\":\"qasper-1911-03642#10\"}",
+        "read {\"docId\":\"qasper-1911-03642#10\"}",
+        "search {\"query\":\"counterfactual data augmentation gender bias predictions performance\"}",
+        "final_answer {\"found\":true,\"answer\":\"Counterfactual Data Augmentation (CDA) mitigates gender bias in predictions and performance by equalizing the contexts for "
+      ],
+      "replies": [
+        {
+          "input": "5b6c44ea",
+          "output": "{\"tool\": \"search\", \"args\": {\"query\": \"counterfactual data augmentation gender bias predictions performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 244,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 2549.068
+          }
+        },
+        {
+          "input": "f1c01e7c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 488,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 5060.176
+          }
+        },
+        {
+          "input": "1c9b6fc6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 865,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 8767.544
+          }
+        },
+        {
+          "input": "66c00dec",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-03642#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1281,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 13857.198
+          }
+        },
+        {
+          "input": "13f08b09",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"counterfactual data augmentation gender bias predictions performance\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1644,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 17373.015
+          }
+        },
+        {
+          "input": "c1e2ce57",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Counterfactual Data Augmentation (CDA) mitigates gender bias in predictions and performance by equalizing the contexts for masculine and feminine words. By replacing masculine words with their corresponding feminine words and vice versa in a corpus, CDA ensures that both genders are represented equally in the training data, thereby reducing contextual biases that might otherwise lead to biased predictions.\",\"evidence\":[{\"docId\":\"qasper-1911-03642#10\",\"quote\":\"Counterfactual Data Augmentation (CDA) mitigates these contextual biases. CDA consists of replacing masculine words in a sentence with their corresponding feminine words and vice versa for all sentences in a corpus, then training on the union of the original and augmented corpora . This equalizes the contexts for feminine and masculine words; if previously 100 doctors were referred to as he and 50 as she, in the new training set he and she will refer to doctor 150 times each.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1711,
+            "completionTokens": 219,
+            "cachedTokens": 0,
+            "promptMs": 17068.129
+          }
+        },
+        {
+          "input": "dc963644",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 478,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 4822.197
+          }
+        },
+        {
+          "input": "aaf8a90a",
+          "output": "{\n  \"parts\": [\n    {\n      \"asks\": \"How does counterfactual data augmentation affect gender bias in predictions and performance?\",\n      \"answer\": \"mitigates gender bias in predictions and performance\"\n    }\n  ]\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 197,
+            "completionTokens": 56,
+            "cachedTokens": 0,
+            "promptMs": 2021.292
+          }
+        }
+      ]
+    }
+  ]
+}

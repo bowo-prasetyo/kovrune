@@ -1,0 +1,1472 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T11:58:43.893Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c7-s1"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 40.6,
+    "decodeTokensPerSecond": 5.7,
+    "maxResearchTaskMinutes": 14.7,
+    "minutesPerSource": 3.5
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.387,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 8,
+        "mean": 0.268
+      },
+      "abstractive": {
+        "questions": 3,
+        "mean": 0.219
+      },
+      "boolean": {
+        "questions": 2,
+        "mean": 1
+      },
+      "none": {
+        "questions": 2,
+        "mean": 0.5
+      }
+    },
+    "evidenceF1": 0.197,
+    "kovrune": {
+      "scored": 15,
+      "passed": 6,
+      "successRate": 0.4,
+      "successInterval": [
+        0.198,
+        0.643
+      ],
+      "unscored": 0
+    },
+    "falseReassurance": {
+      "labelled": 5,
+      "wrong": 2,
+      "rate": 0.4,
+      "interval": [
+        0.118,
+        0.769
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 5,
+        "mean": 0.499
+      },
+      "unlabelled": {
+        "questions": 10,
+        "mean": 0.331
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "bcf222ad4bb537b01019ed354ea03cd6bf2c1f8e",
+      "paperId": "1905.07562",
+      "question": "How do the authors define imagination, or imagined scenarios?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The authors define imagination as the capacity to 'construct fictitious mental scenario' and describe it as a process where the vision system uses an 'imagination decoder to reconstruct imagined scenario from higher level representations' based on abstract population representations derived from disentanglement of input or imagined scenarios.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors define imagination as the capacity to 'construct fictitious mental scenario' and describe it as a process where the vision system uses an 'imagination decoder to reconstruct imagined scenario from higher level representations' based on abstract population representations derived from disentanglement of input or imagined scenarios.",
+      "evidence": [
+        "Human thinking requires the brain to understand the meaning of language expression and to properly organize the thoughts flow using the language. However, current natural language processing models are primarily limited in the word probability estimation. Here, we proposed a Language guided imagination (LGI) network to incrementally learn the meaning and usage of numerous words and syntaxes, aiming to form a human-like machine thinking process. LGI contains three subsystems: (1) vision system that contains an encoder to disentangle the input or imagined scenarios into abstract population representations, and an imagination decoder to reconstruct imagined scenario from higher level representations; (2) Language system, that contains a binarizer to transfer symbol texts into binary vectors, an IPS (mimicking the human IntraParietal Sulcus, implemented by an LSTM) to extract the quantity information from the input texts, and a textizer to convert binary vectors into text symbols; (3) a PFC (mimicking the human PreFrontal Cortex, implemented by an LSTM) to combine inputs of both language and vision representations, and predict text symbols and manipulated images accordingly. LGI has incrementally learned eight different syntaxes (or tasks), with which a machine thinking loop has been formed and validated by the proper interaction between language and vision system. The paper provides a new architecture to let the machine learn, understand and use language in a human-like way that could ultimately enable a machine to construct fictitious 'mental' scenario and possess intelligence."
+      ],
+      "quotes": [
+        {
+          "quote": "The paper provides a new architecture to let the machine learn, understand and use language in a human-like way that could ultimately enable a machine to construct fictitious 'mental' scenario and possess intelligence.",
+          "verified": true
+        },
+        {
+          "quote": "vision system that contains an encoder to disentangle the input or imagined scenarios into abstract population representations, and an imagination decoder to reconstruct imagined scenario from higher level representations",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.3225806451612903,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 131529,
+      "actions": [
+        "search {\"query\":\"define imagination imagined scenarios\"}",
+        "read {\"docId\":\"qasper-1905-07562#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors define imagination as the capacity to 'construct fictitious mental scenario' and describe it as a process where"
+      ],
+      "replies": [
+        {
+          "input": "1a0fa39d",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"define imagination imagined scenarios\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 11378.791
+          }
+        },
+        {
+          "input": "d7105dec",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-07562#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 469,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20798.322
+          }
+        },
+        {
+          "input": "bb190c61",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors define imagination as the capacity to 'construct fictitious mental scenario' and describe it as a process where the vision system uses an 'imagination decoder to reconstruct imagined scenario from higher level representations' based on abstract population representations derived from disentanglement of input or imagined scenarios.\",\"evidence\":[{\"docId\":\"qasper-1905-07562#1\",\"quote\":\"The paper provides a new architecture to let the machine learn, understand and use language in a human-like way that could ultimately enable a machine to construct fictitious 'mental' scenario and possess intelligence.\"},{\"docId\":\"qasper-1905-07562#1\",\"quote\":\"vision system that contains an encoder to disentangle the input or imagined scenarios into abstract population representations, and an imagination decoder to reconstruct imagined scenario from higher level representations\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 860,
+            "completionTokens": 190,
+            "cachedTokens": 0,
+            "promptMs": 37087.07
+          }
+        },
+        {
+          "input": "c1e8ec53",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 538,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 20498.186
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9887ca3d25e2109f41d1da80eeea05c465053fbc",
+      "paperId": "1911.12722",
+      "question": "How big is the dataset?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The provided documents do not contain information about the size of the dataset.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 73398,
+      "actions": [
+        "search {\"query\":\"dataset size\"}",
+        "read {\"docId\":\"qasper-1911-12722#2\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about the size of the dataset.\",\"evidence\":[]}"
+      ],
+      "replies": [
+        {
+          "input": "4a11ee95",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 9569.003
+          }
+        },
+        {
+          "input": "05040397",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-12722#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18971.578
+          }
+        },
+        {
+          "input": "2ca18aeb",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about the size of the dataset.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 786,
+            "completionTokens": 34,
+            "cachedTokens": 0,
+            "promptMs": 32678.55
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "538430077b1820011c609c8ae147389b960932c8",
+      "paperId": "2001.11316",
+      "question": "What aspects are considered?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "The aspects considered are Aspect Extraction (AE) and Aspect Sentiment Classification (ASC). Aspect Extraction involves extracting terms that point to aspects of a larger entity, while Aspect Sentiment Classification involves classifying the sentiment of those aspects.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The aspects considered are Aspect Extraction (AE) and Aspect Sentiment Classification (ASC). Aspect Extraction involves extracting terms that point to aspects of a larger entity, while Aspect Sentiment Classification involves classifying the sentiment of those aspects.",
+      "evidence": [
+        "In this section, we give a brief description of two major tasks in ABSA which are called Aspect Extraction (AE) and Aspect Sentiment Classification (ASC). These tasks were sub-tasks of task 4 in SemEval 2014 contest BIBREF30, and since then they have been the focus of attention in many studies."
+      ],
+      "quotes": [
+        {
+          "quote": "In this section, we give a brief description of two major tasks in ABSA which are called Aspect Extraction (AE) and Aspect Sentiment Classification (ASC).",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "none",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 97382,
+      "actions": [
+        "search {\"query\":\"aspects considered\"}",
+        "read {\"docId\":\"qasper-2001-11316#6\"}",
+        "final_answer {\"found\":true,\"answer\":\"The aspects considered are Aspect Extraction (AE) and Aspect Sentiment Classification (ASC). Aspect Extraction involves ext"
+      ],
+      "replies": [
+        {
+          "input": "692fc1a1",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"aspects considered\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 234,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9688.043
+          }
+        },
+        {
+          "input": "1fe7a664",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2001-11316#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19596.747
+          }
+        },
+        {
+          "input": "9688a7d4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The aspects considered are Aspect Extraction (AE) and Aspect Sentiment Classification (ASC). Aspect Extraction involves extracting terms that point to aspects of a larger entity, while Aspect Sentiment Classification involves classifying the sentiment of those aspects.\",\"evidence\":[{\"docId\":\"qasper-2001-11316#6\",\"quote\":\"In this section, we give a brief description of two major tasks in ABSA which are called Aspect Extraction (AE) and Aspect Sentiment Classification (ASC).\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 929,
+            "completionTokens": 119,
+            "cachedTokens": 0,
+            "promptMs": 40043.923
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "1acfbdc34669cf19a778aceca941543f11b9a861",
+      "paperId": "1808.04122",
+      "question": "What size filters do they use in the convolution layer?",
+      "referenceTypes": [
+        "abstractive",
+        "none",
+        "abstractive"
+      ],
+      "answer": "The documents do not specify the size of the filters used in the convolution layer. They mention using a set of filters (denoted as INLINEFORM0 in document qasper-1808-04122#9) but do not state their dimensions or size.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 139435,
+      "actions": [
+        "search {\"query\":\"convolution layer filter size\"}",
+        "read {\"docId\":\"qasper-1808-04122#7\"}",
+        "read {\"docId\":\"qasper-1808-04122#9\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify the size of the filters used in the convolution layer. They mention using a set of filters (d"
+      ],
+      "replies": [
+        {
+          "input": "4e832c1b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"convolution layer filter size\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10739.889
+          }
+        },
+        {
+          "input": "d3511884",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1808-04122#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 466,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19769.859
+          }
+        },
+        {
+          "input": "99f22135",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1808-04122#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 895,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 35917.719
+          }
+        },
+        {
+          "input": "5c92b111",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify the size of the filters used in the convolution layer. They mention using a set of filters (denoted as INLINEFORM0 in document qasper-1808-04122#9) but do not state their dimensions or size.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1256,
+            "completionTokens": 77,
+            "cachedTokens": 0,
+            "promptMs": 48475.757
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "875fbf4e5f93c3da63e28a233ce1d8405c7dfe63",
+      "paperId": "1912.11585",
+      "question": "What dataset was used in this challenge?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The Phonetic dataset was used to train a GMM-HMM speech recognition system for phonetic alignment, and forced alignment was applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The Phonetic dataset was used to train a GMM-HMM speech recognition system for phonetic alignment, and forced alignment was applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system.",
+      "evidence": [
+        "To train the multitask network, we need training data with speaker and ASR transcribed. But only Phonetic dataset fits this condition and the data amount is too small to train a neural network. So, we need to train a GMM-HMM speech recognition system to do phonetic alignment for other datasets. The GMM-HMM is trained using Phonetic dataset with features of 20-dimensional MFCCs with delta and delta-delta, totally 60-dimensional. The total number of senones is 3800. After training, forced alignment is applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system."
+      ],
+      "quotes": [
+        {
+          "quote": "To train the multitask network, we need training data with speaker and ASR transcribed. But only Phonetic dataset fits this condition and the data amount is too small to train a neural network. So, we need to train a GMM-HMM speech recognition system to do phonetic alignment for other datasets. The GMM-HMM is trained using Phonetic dataset with features of 20-dimensional MFCCs with delta and delta-delta, totally 60-dimensional. The total number of senones is 3800. After training, forced alignment is applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.12121212121212122,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 154774,
+      "actions": [
+        "search {\"query\":\"dataset used in challenge\"}",
+        "read {\"docId\":\"qasper-1912-11585#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"The Phonetic dataset was used to train a GMM-HMM speech recognition system for phonetic alignment, and forced alignment was"
+      ],
+      "replies": [
+        {
+          "input": "342f6708",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset used in challenge\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 10573.325
+          }
+        },
+        {
+          "input": "1dff222e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1912-11585#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 455,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 18262.121
+          }
+        },
+        {
+          "input": "487e1629",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The Phonetic dataset was used to train a GMM-HMM speech recognition system for phonetic alignment, and forced alignment was applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system.\",\"evidence\":[{\"docId\":\"qasper-1912-11585#4\",\"quote\":\"To train the multitask network, we need training data with speaker and ASR transcribed. But only Phonetic dataset fits this condition and the data amount is too small to train a neural network. So, we need to train a GMM-HMM speech recognition system to do phonetic alignment for other datasets. The GMM-HMM is trained using Phonetic dataset with features of 20-dimensional MFCCs with delta and delta-delta, totally 60-dimensional. The total number of senones is 3800. After training, forced alignment is applied to the SRE, Switchboard, and Voxceleb datasets using a fMLLR-SAT system.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 936,
+            "completionTokens": 227,
+            "cachedTokens": 0,
+            "promptMs": 39647.664
+          }
+        },
+        {
+          "input": "19705c70",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 505,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 21290.772
+          }
+        },
+        {
+          "input": "6c225153",
+          "output": "{\"answer\":\"SRE, Switchboard, and Voxceleb\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 400,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 16182.526
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c2497552cf26671f6634b02814e63bb94ec7b273",
+      "paperId": "1906.04236",
+      "question": "How many videos did they use?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The documents do not contain the specific number of videos used in the study. They mention that lifestyle vlogs are 'very popular, with tens of millions having been uploaded on YouTube' and describe the process of extracting miniclips and annotating them, but they do not state the total count of videos or miniclips used in the dataset.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 94486,
+      "actions": [
+        "search {\"query\":\"how many videos did they use\"}",
+        "read {\"docId\":\"qasper-1906-04236#9\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the specific number of videos used in the study. They mention that lifestyle vlogs are 'very "
+      ],
+      "replies": [
+        {
+          "input": "93b23705",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"how many videos did they use\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 10302.633
+          }
+        },
+        {
+          "input": "1ce6ca4f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1906-04236#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 20499.513
+          }
+        },
+        {
+          "input": "fec76ce1",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the specific number of videos used in the study. They mention that lifestyle vlogs are 'very popular, with tens of millions having been uploaded on YouTube' and describe the process of extracting miniclips and annotating them, but they do not state the total count of videos or miniclips used in the dataset.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 859,
+            "completionTokens": 89,
+            "cachedTokens": 0,
+            "promptMs": 39544.548
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "058b6e3fdbb607fa7dbfc688628b3e13e130c35a",
+      "paperId": "1912.00239",
+      "question": "Does the paper list other heuristic biases in the LSTMs?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the paper lists other heuristic biases in LSTMs. It states that LSTMs are contaminated by heuristics not found in humans, such as a preference toward nominative noun phrases, and also show human-similar results like biases for particular orders of case assignments.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "LSTMs have proven very successful at language modeling. However, it remains unclear to what extent they are able to capture complex morphosyntactic structures. In this paper, we examine whether LSTMs are sensitive to verb argument structures. We introduce a German grammaticality dataset in which ungrammatical sentences are constructed by manipulating case assignments (eg substituting nominative by accusative or dative). We find that LSTMs are better than chance in detecting incorrect argument structures and slightly worse than humans tested on the same dataset. Surprisingly, LSTMs are contaminated by heuristics not found in humans like a preference toward nominative noun phrases. In other respects they show human-similar results like biases for particular orders of case assignments."
+      ],
+      "quotes": [
+        {
+          "quote": "Surprisingly, LSTMs are contaminated by heuristics not found in humans like a preference toward nominative noun phrases. In other respects they show human-similar results like biases for particular orders of case assignments.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 103591,
+      "actions": [
+        "search {\"query\":\"heuristic biases LSTMs\"}",
+        "read {\"docId\":\"qasper-1912-00239#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the paper lists other heuristic biases in LSTMs. It states that LSTMs are contaminated by heuristics not found in huma"
+      ],
+      "replies": [
+        {
+          "input": "ce596daa",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"heuristic biases LSTMs\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 12203.144
+          }
+        },
+        {
+          "input": "3ddbcc92",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1912-00239#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 494,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 22951.028
+          }
+        },
+        {
+          "input": "f833e787",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the paper lists other heuristic biases in LSTMs. It states that LSTMs are contaminated by heuristics not found in humans, such as a preference toward nominative noun phrases, and also show human-similar results like biases for particular orders of case assignments.\",\"evidence\":[{\"docId\":\"qasper-1912-00239#1\",\"quote\":\"Surprisingly, LSTMs are contaminated by heuristics not found in humans like a preference toward nominative noun phrases. In other respects they show human-similar results like biases for particular orders of case assignments.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 845,
+            "completionTokens": 142,
+            "cachedTokens": 0,
+            "promptMs": 36566.375
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "bc05503eef25c732f1785e29d59b6022f12ba094",
+      "paperId": "1903.10318",
+      "question": "What other evaluation metrics did they use other than ROUGE-L??",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "In addition to ROUGE-L, the authors used ROUGE F1 (which includes ROUGE-1 and ROUGE-2 as shorthands for unigram and bigram overlap) and ROUGE Recall (specifically limited-length recall on the NYT dataset).",
+      "found": true,
+      "status": "verified",
+      "submitted": "In addition to ROUGE-L, the authors used ROUGE F1 (which includes ROUGE-1 and ROUGE-2 as shorthands for unigram and bigram overlap) and ROUGE Recall (specifically limited-length recall on the NYT dataset).",
+      "evidence": [
+        "FLOAT SELECTED: Table 2: Results of ablation studies of BERTSUM on CNN/Dailymail test set using ROUGE F1 (R-1 and R2 are shorthands for unigram and bigram overlap, R-L is the longest common subsequence).",
+        "The experimental results on NYT datasets are shown in Table 3. Different from CNN/Dailymail, we use the limited-length recall evaluation, following BIBREF15 . We truncate the predicted summaries to the lengths of the gold summaries and evaluate summarization quality with ROUGE Recall. Compared baselines are (1) First- $k$ words, which is a simple baseline by extracting first $k$ words of the input article; (2) Full is the best-performed extractive model in BIBREF15 ; (3) Deep Reinforced BIBREF18 is an abstractive model, using reinforce learning and encoder-decoder structure. The Bertsum+Classifier can achieve the state-of-the-art results on this dataset."
+      ],
+      "quotes": [
+        {
+          "quote": "Results of ablation studies of BERTSUM on CNN/Dailymail test set using ROUGE F1 (R-1 and R2 are shorthands for unigram and bigram overlap, R-L is the longest common subsequence).",
+          "verified": true
+        },
+        {
+          "quote": "Different from CNN/Dailymail, we use the limited-length recall evaluation, following BIBREF15 . We truncate the predicted summaries to the lengths of the gold summaries and evaluate summarization quality with ROUGE Recall.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.34285714285714286,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 124526,
+      "actions": [
+        "search {\"query\":\"evaluation metrics ROUGE-L\"}",
+        "read {\"docId\":\"qasper-1903-10318#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"In addition to ROUGE-L, the authors used ROUGE F1 (which includes ROUGE-1 and ROUGE-2 as shorthands for unigram and bigram "
+      ],
+      "replies": [
+        {
+          "input": "dafe71f2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"evaluation metrics ROUGE-L\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 242,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10647.462
+          }
+        },
+        {
+          "input": "c1f43a44",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1903-10318#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 525,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 22615.587
+          }
+        },
+        {
+          "input": "1da84a75",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"In addition to ROUGE-L, the authors used ROUGE F1 (which includes ROUGE-1 and ROUGE-2 as shorthands for unigram and bigram overlap) and ROUGE Recall (specifically limited-length recall on the NYT dataset).\",\"evidence\":[{\"docId\":\"qasper-1903-10318#9\",\"quote\":\"Results of ablation studies of BERTSUM on CNN/Dailymail test set using ROUGE F1 (R-1 and R2 are shorthands for unigram and bigram overlap, R-L is the longest common subsequence).\"},{\"docId\":\"qasper-1903-10318#9\",\"quote\":\"Different from CNN/Dailymail, we use the limited-length recall evaluation, following BIBREF15 . We truncate the predicted summaries to the lengths of the gold summaries and evaluate summarization quality with ROUGE Recall.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 999,
+            "completionTokens": 212,
+            "cachedTokens": 0,
+            "promptMs": 43664.586
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "e831ce6c406bf5d1c493162732e1b320abb71b6f",
+      "paperId": "1908.07491",
+      "question": "where does their dataset come from?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The dataset comes from Wikipedia concepts, specifically using the titles listed on the Wikipedia list of controversial issues (curated based on 'edit wars') as an initial ground truth, and manually annotating a set of Wikipedia titles that are locked for editing.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The dataset comes from Wikipedia concepts, specifically using the titles listed on the Wikipedia list of controversial issues (curated based on 'edit wars') as an initial ground truth, and manually annotating a set of Wikipedia titles that are locked for editing.",
+      "evidence": [
+        "Focusing here on Wikipedia concepts, we adopt as an initial “ground truth” the titles listed on the Wikipedia list of controversial issues, which is curated based on so-called “edit wars”. We then manually annotate a set of Wikipedia titles which are locked for editing, and evaluate our system on this much larger and more challenging dataset."
+      ],
+      "quotes": [
+        {
+          "quote": "Focusing here on Wikipedia concepts, we adopt as an initial “ground truth” the titles listed on the Wikipedia list of controversial issues, which is curated based on so-called “edit wars”. We then manually annotate a set of Wikipedia titles which are locked for editing, and evaluate our system on this much larger and more challenging dataset.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.3673469387755102,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 319568,
+      "actions": [
+        "search {\"query\":\"dataset source origin\"}",
+        "read {\"docId\":\"qasper-1908-07491#10\"}",
+        "read {\"docId\":\"qasper-1908-07491#9\"}",
+        "read {\"docId\":\"qasper-1908-07491#1\"}",
+        "read {\"docId\":\"qasper-1908-07491#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The dataset comes from Wikipedia concepts, specifically using the titles listed on the Wikipedia list of controversial issu"
+      ],
+      "replies": [
+        {
+          "input": "bdaa62aa",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"dataset source origin\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 10632.241
+          }
+        },
+        {
+          "input": "b54ba75f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07491#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 422,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19435.056
+          }
+        },
+        {
+          "input": "016608f4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07491#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 662,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 27701.809
+          }
+        },
+        {
+          "input": "0286d44b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07491#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1058,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 46285.072
+          }
+        },
+        {
+          "input": "52285e61",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07491#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1422,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 57022.239
+          }
+        },
+        {
+          "input": "5507d498",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The dataset comes from Wikipedia concepts, specifically using the titles listed on the Wikipedia list of controversial issues (curated based on 'edit wars') as an initial ground truth, and manually annotating a set of Wikipedia titles that are locked for editing.\",\"evidence\":[{\"docId\":\"qasper-1908-07491#2\",\"quote\":\"Focusing here on Wikipedia concepts, we adopt as an initial “ground truth” the titles listed on the Wikipedia list of controversial issues, which is curated based on so-called “edit wars”. We then manually annotate a set of Wikipedia titles which are locked for editing, and evaluate our system on this much larger and more challenging dataset.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1758,
+            "completionTokens": 157,
+            "cachedTokens": 0,
+            "promptMs": 74763.534
+          }
+        },
+        {
+          "input": "857124c4",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 399,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 18001.378
+          }
+        },
+        {
+          "input": "42932e49",
+          "output": "{\"answer\":\"Wikipedia list of controversial issues\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 292,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 11109.33
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "68f1df3fb0703ff694a055d23e7ec3f6fb449b8d",
+      "paperId": "1801.03615",
+      "question": "what is the previous work they are comparing to?",
+      "referenceTypes": [
+        "extractive",
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "The previous work being compared includes subword-based methods (specifically Sennrich, Haddow, and Birch, 2015b) and fully character-based methods (specifically Lee, Cho, and Hofmann, 2016).",
+      "found": true,
+      "status": "verified",
+      "submitted": "The previous work being compared includes subword-based methods (specifically Sennrich, Haddow, and Birch, 2015b) and fully character-based methods (specifically Lee, Cho, and Hofmann, 2016).",
+      "evidence": [
+        "Subword based BIBREF3 and character-based ( BIBREF4 , BIBREF4 ; BIBREF5 , BIBREF5 ) NMT are the two directions of adjusting translation granularity, which can be helpful to our problem.",
+        "We proposed a simple but effective method to improve English-Russian NMT, for which a morphologically rich language is on the target side. We take a two-step approach in the decoder. At each step, a stem is first generated, then its suffix is generated. We empirically compared our method with two previous methods (namely subword and fully character-based), which can also to some extent address our problem. Our method gives an improvement on two encoder-decoder NMT architectures on two domains. To our knowledge, we are the first to explicitly model suffix for morphologically-rich target translation.",
+        "FLOAT SELECTED: Table 1: Example of the e-commerce test set.",
+        "FLOAT SELECTED: Figure 4: Adjust the suffix sequence according to the “substem” sequence.",
+        "FLOAT SELECTED: Table 2: Evaluation on the news domain: “Subword” refers to Sennrich, Haddow, and Birch (2015b), “Fully Character-based” refers to Lee, Cho, and Hofmann (2016), “Suffix Prediction” refers to our work. Scores in brackets are BLEU of stem, which means that the output sentence and reference are both transformed into stem sequence."
+      ],
+      "quotes": [
+        {
+          "quote": "Subword based BIBREF3 and character-based ( BIBREF4 , BIBREF4 ; BIBREF5 , BIBREF5 ) NMT are the two directions of adjusting translation granularity, which can be helpful to our problem.",
+          "verified": true
+        },
+        {
+          "quote": "We empirically compared our method with two previous methods (namely subword and fully character-based), which can also to some extent address our problem.",
+          "verified": true
+        },
+        {
+          "quote": "Table 1: Example of the e-commerce test set. ... “Subword” refers to Sennrich, Haddow, and Birch (2015b), “Fully Character-based” refers to Lee, Cho, and Hofmann (2016), “Suffix Prediction” refers to our work.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.18604651162790697,
+      "answerType": "extractive",
+      "evidenceF1": 0.28571428571428575,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 260134,
+      "actions": [
+        "search {\"query\":\"previous work comparing\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The previous work being compared includes methods for reducing OOV rates (specifically cited as BIBREF3, BIBREF3",
+        "read {\"docId\":\"qasper-1801-03615#3\"}",
+        "read {\"docId\":\"qasper-1801-03615#19\"}",
+        "final_answer {\"found\":true,\"answer\":\"The previous work being compared includes subword-based methods (specifically Sennrich, Haddow, and Birch, 2015b) and fully"
+      ],
+      "replies": [
+        {
+          "input": "e2325efe",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"previous work comparing\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 10390.797
+          }
+        },
+        {
+          "input": "e894b124",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The previous work being compared includes methods for reducing OOV rates (specifically cited as BIBREF3, BIBREF3, BIBREF4, BIBREF4) and two other methods: subword-based and fully character-based methods.\",\"evidence\":[{\"docId\":\"qasper-1801-03615#3\",\"quote\":\"We empirically study this method and compare it with previous work on reducing OOV rates ( BIBREF3 , BIBREF3 ; BIBREF4 , BIBREF4 ).\"},{\"docId\":\"qasper-1801-03615#19\",\"quote\":\"We empirically compared our method with two previous methods (namely subword and fully character-based), which can also to some extent address our problem.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 484,
+            "completionTokens": 177,
+            "cachedTokens": 0,
+            "promptMs": 22341.127
+          }
+        },
+        {
+          "input": "d367c416",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1801-03615#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 740,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 25785.549
+          }
+        },
+        {
+          "input": "55997aa4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1801-03615#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1142,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 44248.346
+          }
+        },
+        {
+          "input": "00d35ca4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The previous work being compared includes subword-based methods (specifically Sennrich, Haddow, and Birch, 2015b) and fully character-based methods (specifically Lee, Cho, and Hofmann, 2016).\",\"evidence\":[{\"docId\":\"qasper-1801-03615#3\",\"quote\":\"Subword based BIBREF3 and character-based ( BIBREF4 , BIBREF4 ; BIBREF5 , BIBREF5 ) NMT are the two directions of adjusting translation granularity, which can be helpful to our problem.\"},{\"docId\":\"qasper-1801-03615#19\",\"quote\":\"We empirically compared our method with two previous methods (namely subword and fully character-based), which can also to some extent address our problem.\"},{\"docId\":\"qasper-1801-03615#19\",\"quote\":\"Table 1: Example of the e-commerce test set. ... “Subword” refers to Sennrich, Haddow, and Birch (2015b), “Fully Character-based” refers to Lee, Cho, and Hofmann (2016), “Suffix Prediction” refers to our work.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1627,
+            "completionTokens": 283,
+            "cachedTokens": 0,
+            "promptMs": 65491.042
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "fac273ecb3e72f2dc94cdbc797582d7225a8e070",
+      "paperId": "1703.05320",
+      "question": "What contribute to improve the accuracy on legal question answering task?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive"
+      ],
+      "answer": "To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fundamental features and other potential features. Additionally, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.",
+      "found": true,
+      "status": "verified",
+      "submitted": "To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fundamental features and other potential features. Additionally, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.",
+      "evidence": [
+        "In order to build a legal IR, traditional models such as TF-IDF, BM25 or PL2F can be used to generate basic features for matching documents with a query. Nevertheless, to improve not only the accuracy but also the robustness of ranking function, it is essential to take into account a combination of fundamental features and other potential features. Hence, the idea is to build a L2R model, which incorporates various features to generate an optimal ranking function.",
+        "This work investigates Ranking SVM model and CNN for building a legal question answering system for Japan Civil Code. Experimental results show that feature selection affects significantly to the performance of SVM-Rank, in which a set of features consisting of (LSI, Manhattan, Jaccard) gives promising results for information retrieval task. For question answering task, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features."
+      ],
+      "quotes": [
+        {
+          "quote": "Nevertheless, to improve not only the accuracy but also the robustness of ranking function, it is essential to take into account a combination of fundamental features and other potential features.",
+          "verified": true
+        },
+        {
+          "quote": "For question answering task, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.3142857142857143,
+      "answerType": "abstractive",
+      "evidenceF1": 0.6666666666666666,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 276726,
+      "actions": [
+        "search {\"query\":\"improve accuracy legal question answering task\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fun",
+        "read {\"docId\":\"qasper-1703-05320#6\"}",
+        "read {\"docId\":\"qasper-1703-05320#16\"}",
+        "final_answer {\"found\":true,\"answer\":\"To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fundamental fe"
+      ],
+      "replies": [
+        {
+          "input": "c849a977",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"improve accuracy legal question answering task\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 241,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 8802.127
+          }
+        },
+        {
+          "input": "3f0884d6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fundamental features and other potential features. Additionally, adding auxiliary features can exert higher accuracy, as the CNN model is sensitive to initial values of parameters.\",\"evidence\":[{\"docId\":\"qasper-1703-05320#6\",\"quote\":\"Nevertheless, to improve not only the accuracy but also the robustness of ranking function, it is essential to take into account a combination of fundamental features and other potential features.\"},{\"docId\":\"qasper-1703-05320#16\",\"quote\":\"For question answering task, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 501,
+            "completionTokens": 173,
+            "cachedTokens": 0,
+            "promptMs": 19262.022
+          }
+        },
+        {
+          "input": "5b4db994",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-05320#6\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 753,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 30167.96
+          }
+        },
+        {
+          "input": "c27abbbb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1703-05320#16\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1337,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 51004.3
+          }
+        },
+        {
+          "input": "3a13ac48",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"To improve accuracy on legal question answering tasks, it is essential to take into account a combination of fundamental features and other potential features. Additionally, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.\",\"evidence\":[{\"docId\":\"qasper-1703-05320#6\",\"quote\":\"Nevertheless, to improve not only the accuracy but also the robustness of ranking function, it is essential to take into account a combination of fundamental features and other potential features.\"},{\"docId\":\"qasper-1703-05320#16\",\"quote\":\"For question answering task, the CNN model is sensitive to initial values of parameters and exerts higher accuracy when adding auxiliary features.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1785,
+            "completionTokens": 173,
+            "cachedTokens": 0,
+            "promptMs": 69892.174
+          }
+        },
+        {
+          "input": "1c3d1ce9",
+          "output": "{\"verdict\":\"partly\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 535,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 20438.81
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "38363a7ed250bc729508c4c1dc975696a65c53cb",
+      "paperId": "1911.04873",
+      "question": "What translation models are explored?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The document explores the use of current neural machine translation (NMT) models and proposes developing new kinds of neural models tailored for comprehending symbolic expressions, specifically implementing an approach based on TreeNNs. It also mentions the idea of integrating neural rewriting architectures into larger systems for automated reasoning.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The document explores the use of current neural machine translation (NMT) models and proposes developing new kinds of neural models tailored for comprehending symbolic expressions, specifically implementing an approach based on TreeNNs. It also mentions the idea of integrating neural rewriting architectures into larger systems for automated reasoning.",
+      "evidence": [
+        "This work investigates if the current neural architectures are adequate for learning symbolic rewriting. Two kinds of data sets are proposed for this research -- one based on automated proofs and the other being a synthetic set of polynomial terms. The experiments with use of the current neural machine translation models are performed and its results are discussed. Ideas for extending this line of research are proposed and its relevance is motivated.",
+        "Secondly, we are going to develop and test new kinds of neural models tailored for the problem of comprehending symbolic expressions. Specifically, we are going to implement an approach based on the idea of TreeNN, which may be another effective approach for this kind of tasks BIBREF7, BIBREF12, BIBREF13. TreeNNs are built recursively from modules, where the modules corresponds to parts of symbolic expression (symbols) and the shape of the network reflects the parse tree of the processed expression. This way model is explicitly informed on the exact structure of the expression, which in case of formal logic is always unambiguous and easy to extract. Perhaps this way the model could learn more efficiently from examples (and achieve higher results even on the small AIM data sets). The authors have a positive experience of applying TreeNNs to learn remainders of arithmetical expressions modulo small natural numbers – TreeNNs outperformed here neural models based on LSTM cells, giving almost perfect accuracy. However, this is unclear how to translate this TreeNN methodology to the tasks with the structured output, like the symbolic rewriting task."
+      ],
+      "quotes": [
+        {
+          "quote": "The experiments with use of the current neural machine translation models are performed and its results are discussed.",
+          "verified": true
+        },
+        {
+          "quote": "Secondly, we are going to develop and test new kinds of neural models tailored for the problem of comprehending symbolic expressions. Specifically, we are going to implement an approach based on the idea of TreeNN...",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.14035087719298245,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 229751,
+      "actions": [
+        "search {\"query\":\"translation models explored\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The document mentions that experiments are performed with 'current neural machine translation models' and that n",
+        "read {\"docId\":\"qasper-1911-04873#1\"}",
+        "read {\"docId\":\"qasper-1911-04873#7\"}",
+        "final_answer {\"found\":true,\"answer\":\"The document explores the use of current neural machine translation (NMT) models and proposes developing new kinds of neura"
+      ],
+      "replies": [
+        {
+          "input": "ea50ed02",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"translation models explored\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8846.005
+          }
+        },
+        {
+          "input": "8bd409c0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document mentions that experiments are performed with 'current neural machine translation models' and that new kinds of neural models tailored for comprehending symbolic expressions are being developed and tested.\",\"evidence\":[{\"docId\":\"qasper-1911-04873#1\",\"quote\":\"The experiments with use of the current neural machine translation models are performed and its results are discussed.\"},{\"docId\":\"qasper-1911-04873#7\",\"quote\":\"Secondly, we are going to develop and test new kinds of neural models tailored for the problem of comprehending symbolic expressions.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 143,
+            "cachedTokens": 0,
+            "promptMs": 18218.837
+          }
+        },
+        {
+          "input": "f47ed7c6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04873#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 673,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 26917.108
+          }
+        },
+        {
+          "input": "ee171a32",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-04873#7\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1050,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 44711.739
+          }
+        },
+        {
+          "input": "77f5695a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The document explores the use of current neural machine translation (NMT) models and proposes developing new kinds of neural models tailored for comprehending symbolic expressions, specifically implementing an approach based on TreeNNs. It also mentions the idea of integrating neural rewriting architectures into larger systems for automated reasoning.\",\"evidence\":[{\"docId\":\"qasper-1911-04873#1\",\"quote\":\"The experiments with use of the current neural machine translation models are performed and its results are discussed.\"},{\"docId\":\"qasper-1911-04873#7\",\"quote\":\"Secondly, we are going to develop and test new kinds of neural models tailored for the problem of comprehending symbolic expressions. Specifically, we are going to implement an approach based on the idea of TreeNN...\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1439,
+            "completionTokens": 182,
+            "cachedTokens": 0,
+            "promptMs": 59998.411
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c5221bb28e58a4f13cf2eccce0e1b1bec7dd3c13",
+      "paperId": "1909.09070",
+      "question": "Is the data specific to a domain?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, the data is specific to the scientific domain. The documents state that the model grounds the semantics of the Diagram Parse Graph (DPG) in each domain, such as food webs or water cycles, and that pre-trained visual features from natural images (like ImageNet) perform worse on scientific figures, indicating the visual information in scientific figures differs from natural images.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "Focused on geometry, BIBREF9 maximize the agreement between text and visual data. In BIBREF10, the authors apply machine vision and natural language processing to extract data from figures and their associated text in bio-curation tasks. In BIBREF11, they parse diagram components and connectors as a Diagram Parse Graph (DPG), semantically interpret the DPG and use the model to answer diagram questions. While we rely on the correspondence between figures and captions, they train a specific classifier for each component and connector type and yet another model to ground the semantics of the DPG in each domain, like food webs or water cycles.",
+        "Table TABREF15 shows the results of the FCC task and the supervised baselines. $FCC_k$ denotes the corpus and word representation used to train the FCC task. Acc$_{vgg}$ shows the accuracy after replacing our visual branch with pre-trained VGG16 features learnt on ImageNet. This provides an estimate of how specific of the scientific domain scientific figures and therefore the resulting visual features can be, compared to natural images. As the table shows, the results obtained using pre-trained visual features are clearly worse in general (only slightly better in $FCC_3$), suggesting that the visual information contained in scientific figures indeed differs from natural images."
+      ],
+      "quotes": [
+        {
+          "quote": "they train a specific classifier for each component and connector type and yet another model to ground the semantics of the DPG in each domain, like food webs or water cycles.",
+          "verified": true
+        },
+        {
+          "quote": "This provides an estimate of how specific of the scientific domain scientific figures and therefore the resulting visual features can be, compared to natural images. As the table shows, the results obtained using pre-trained visual features are clearly worse in general (only slightly better in FCC_3), suggesting that the visual information contained in scientific figures indeed differs from natural images.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 292436,
+      "actions": [
+        "search {\"query\":\"data specific to a domain\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, the data is specific to the scientific domain. The documents state that the resulting visual features are '",
+        "read {\"docId\":\"qasper-1909-09070#4\"}",
+        "read {\"docId\":\"qasper-1909-09070#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, the data is specific to the scientific domain. The documents state that the model grounds the semantics of the Diagram"
+      ],
+      "replies": [
+        {
+          "input": "3ccee19b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"data specific to a domain\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 10658.606
+          }
+        },
+        {
+          "input": "53b384b6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the data is specific to the scientific domain. The documents state that the resulting visual features are 'specific of the scientific domain' and that the model grounds semantics 'in each domain, like food'.\",\"evidence\":[{\"docId\":\"qasper-1909-09070#4\",\"quote\":\"they train a specific classifier for each component and connector type and yet another model to ground the semantics of the DPG in each domain, like food […]\"},{\"docId\":\"qasper-1909-09070#12\",\"quote\":\"This provides an estimate of how specific of the scientific domain scientific figures and therefore the resulting visual features can be, compared to natural images.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 495,
+            "completionTokens": 165,
+            "cachedTokens": 0,
+            "promptMs": 21200.76
+          }
+        },
+        {
+          "input": "ab0d2805",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-09070#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 739,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 32387.859
+          }
+        },
+        {
+          "input": "e3a6d376",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-09070#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1165,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 48128.045
+          }
+        },
+        {
+          "input": "da614c88",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, the data is specific to the scientific domain. The documents state that the model grounds the semantics of the Diagram Parse Graph (DPG) in each domain, such as food webs or water cycles, and that pre-trained visual features from natural images (like ImageNet) perform worse on scientific figures, indicating the visual information in scientific figures differs from natural images.\",\"evidence\":[{\"docId\":\"qasper-1909-09070#4\",\"quote\":\"they train a specific classifier for each component and connector type and yet another model to ground the semantics of the DPG in each domain, like food webs or water cycles.\"},{\"docId\":\"qasper-1909-09070#12\",\"quote\":\"This provides an estimate of how specific of the scientific domain scientific figures and therefore the resulting visual features can be, compared to natural images. As the table shows, the results obtained using pre-trained visual features are clearly worse in general (only slightly better in FCC_3), suggesting that the visual information contained in scientific figures indeed differs from natural images.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1511,
+            "completionTokens": 242,
+            "cachedTokens": 0,
+            "promptMs": 58852.922
+          }
+        },
+        {
+          "input": "3933d45d",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 492,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 18069.508
+          }
+        },
+        {
+          "input": "b3bd5b76",
+          "output": "{\"answer\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 361,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 14530.908
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "f61268905626c0b2a715282478a5e373adda516c",
+      "paperId": "2003.07459",
+      "question": "Which method best performs on the offensive language identification task?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The best performing method for offensive language identification in Greek is LSTM and GRU with Attention, achieving a F1-macro of 0.89.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The best performing method for offensive language identification in Greek is LSTM and GRU with Attention, achieving a F1-macro of 0.89.",
+      "evidence": [
+        "The data annotated in OGTD proved to be facilitating in offensive language detection with a significant success for Greek, taking into consideration its size and label distribution, with the best model (LSTM and GRU with Attention) achieving a F1-macro of 0.89. Among the classical machine learning approaches, the linear SVM model achieved the best results, 0.80, whereas the the Stochastic Gradient Descent (SGD) learning classifier yielded the best recall score for the Offensive class, at 0.61. In terms of features used, TF/IDF matrices of word unigrams proved to work work well with multiple classical ML classifiers. Overall, it is clear that deep learning models with word embedding feature provide better results than the classical machine learning models."
+      ],
+      "quotes": [
+        {
+          "quote": "with the best model (LSTM and GRU with Attention) achieving a F1-macro of 0.89.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.4242424242424242,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 120926,
+      "actions": [
+        "search {\"query\":\"offensive language identification task best performing method\"}",
+        "read {\"docId\":\"qasper-2003-07459#17\"}",
+        "final_answer {\"found\":true,\"answer\":\"The best performing method for offensive language identification in Greek is LSTM and GRU with Attention, achieving a F1-ma"
+      ],
+      "replies": [
+        {
+          "input": "073c2732",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"offensive language identification task best performing method\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 240,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 8750.592
+          }
+        },
+        {
+          "input": "acf7e464",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-07459#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 502,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 19707.152
+          }
+        },
+        {
+          "input": "14cb4129",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The best performing method for offensive language identification in Greek is LSTM and GRU with Attention, achieving a F1-macro of 0.89.\",\"evidence\":[{\"docId\":\"qasper-2003-07459#17\",\"quote\":\"with the best model (LSTM and GRU with Attention) achieving a F1-macro of 0.89.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 887,
+            "completionTokens": 100,
+            "cachedTokens": 0,
+            "promptMs": 35464.181
+          }
+        },
+        {
+          "input": "c68205de",
+          "output": "{\n\"verdict\": \"yes\"\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 354,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 15367.6
+          }
+        },
+        {
+          "input": "4af84805",
+          "output": "{\"answer\":\"LSTM and GRU with Attention\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 265,
+            "completionTokens": 12,
+            "cachedTokens": 0,
+            "promptMs": 11665.677
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "8b4bd0a962241ea548752212ebac145e2ced7452",
+      "paperId": "1909.00091",
+      "question": "How do they discover coherent word clusters?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "They discover coherent word clusters by first training domain-specific word embeddings using the Word2Vec CBOW model (with a 100-dimensional vector space). Then, they apply k-means clustering to these embeddings. To avoid local optima, the k-means algorithm is run 50 times, and the model with the lowest sum of squared errors is selected.",
+      "found": true,
+      "status": "verified",
+      "submitted": "They discover coherent word clusters by first training domain-specific word embeddings using the Word2Vec CBOW model (with a 100-dimensional vector space). Then, they apply k-means clustering to these embeddings. To avoid local optima, the k-means algorithm is run 50 times, and the model with the lowest sum of squared errors is selected.",
+      "evidence": [
+        "First, we trained domain-specific word embeddings using the Word2Vec BIBREF33 CBOW model ($w \\in R^{100}$). Then, we used k-means clustering to cluster the embeddings of the gender-associated words. Since k-means may converge at local optima, we ran the algorithm 50 times and kept the model with the lowest sum of squared errors."
+      ],
+      "quotes": [
+        {
+          "quote": "First, we trained domain-specific word embeddings using the Word2Vec BIBREF33 CBOW model ($w \\in R^{100}$). Then, we used k-means clustering to cluster the embeddings of the gender-associated words. Since k-means may converge at local optima, we ran the algorithm 50 times and kept the model with the lowest sum of squared errors.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5806451612903226,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 132989,
+      "actions": [
+        "search {\"query\":\"coherent word clusters discovery method\"}",
+        "read {\"docId\":\"qasper-1909-00091#9\"}",
+        "final_answer {\"found\":true,\"answer\":\"They discover coherent word clusters by first training domain-specific word embeddings using the Word2Vec CBOW model (with "
+      ],
+      "replies": [
+        {
+          "input": "e7df128b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"coherent word clusters discovery method\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9706.207
+          }
+        },
+        {
+          "input": "406e968c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1909-00091#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 463,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19275.127
+          }
+        },
+        {
+          "input": "985bffbe",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They discover coherent word clusters by first training domain-specific word embeddings using the Word2Vec CBOW model (with a 100-dimensional vector space). Then, they apply k-means clustering to these embeddings. To avoid local optima, the k-means algorithm is run 50 times, and the model with the lowest sum of squared errors is selected.\",\"evidence\":[{\"docId\":\"qasper-1909-00091#9\",\"quote\":\"First, we trained domain-specific word embeddings using the Word2Vec BIBREF33 CBOW model ($w \\\\in R^{100}$). Then, we used k-means clustering to cluster the embeddings of the gender-associated words. Since k-means may converge at local optima, we ran the algorithm 50 times and kept the model with the lowest sum of squared errors.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 874,
+            "completionTokens": 197,
+            "cachedTokens": 0,
+            "promptMs": 30566.173
+          }
+        },
+        {
+          "input": "cc7d7922",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 443,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 17099.224
+          }
+        },
+        {
+          "input": "f9dab793",
+          "output": "{\"answer\":\"k-means clustering\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 311,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 11699.067
+          }
+        }
+      ]
+    }
+  ]
+}

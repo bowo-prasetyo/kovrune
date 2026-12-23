@@ -1,0 +1,1406 @@
+{
+  "harnessVersion": "0.114.0",
+  "scoring": 2,
+  "createdAt": "2026-12-22T06:12:42.228Z",
+  "complete": true,
+  "qasper": {
+    "version": "0.3",
+    "split": "test",
+    "seed": 1,
+    "count": 300,
+    "textEvidenceOnly": false
+  },
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2; unit qasper-test-c3-s2"
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 36.4,
+    "decodeTokensPerSecond": 6.5,
+    "maxResearchTaskMinutes": 12.9,
+    "minutesPerSource": 3.1
+  },
+  "summary": {
+    "questions": 15,
+    "answerF1": 0.351,
+    "answerF1ByType": {
+      "extractive": {
+        "questions": 8,
+        "mean": 0.198
+      },
+      "abstractive": {
+        "questions": 3,
+        "mean": 0.23
+      },
+      "boolean": {
+        "questions": 2,
+        "mean": 0.5
+      },
+      "none": {
+        "questions": 2,
+        "mean": 1
+      }
+    },
+    "evidenceF1": 0.4,
+    "kovrune": {
+      "scored": 14,
+      "passed": 5,
+      "successRate": 0.357,
+      "successInterval": [
+        0.163,
+        0.612
+      ],
+      "unscored": 1
+    },
+    "falseReassurance": {
+      "labelled": 5,
+      "wrong": 4,
+      "rate": 0.8,
+      "interval": [
+        0.376,
+        0.964
+      ]
+    },
+    "answerF1ByLabel": {
+      "labelled": {
+        "questions": 6,
+        "mean": 0.259
+      },
+      "unlabelled": {
+        "questions": 9,
+        "mean": 0.413
+      }
+    }
+  },
+  "results": [
+    {
+      "questionId": "94d794df4a3109522c2ea09dad5d40e55d35df51",
+      "paperId": "1907.00168",
+      "question": "Which neural machine translation model was used?",
+      "referenceTypes": [
+        "extractive",
+        "none",
+        "extractive"
+      ],
+      "answer": "The documents do not specify which particular neural machine translation model was used. They only mention that the restricted track submission was a 'purely neural system based on standard NMT and LM architectures' and that 'NMT setups BASE and BIG' were used in experiments.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 91315,
+      "actions": [
+        "search {\"query\":\"neural machine translation model used\"}",
+        "read {\"docId\":\"qasper-1907-00168#12\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not specify which particular neural machine translation model was used. They only mention that the restri"
+      ],
+      "replies": [
+        {
+          "input": "4295dc4b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"neural machine translation model used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 9369.491
+          }
+        },
+        {
+          "input": "a9fbc970",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1907-00168#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 491,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 18178.399
+          }
+        },
+        {
+          "input": "fa3f694f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which particular neural machine translation model was used. They only mention that the restricted track submission was a 'purely neural system based on standard NMT and LM architectures' and that 'NMT setups BASE and BIG' were used in experiments.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 975,
+            "completionTokens": 73,
+            "cachedTokens": 0,
+            "promptMs": 42060.672
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "31a3ec8d550054465e55a26b0136f4d50d72d354",
+      "paperId": "1608.01972",
+      "question": "How do they propose to combine BM25 and word embedding similarity?",
+      "referenceTypes": [
+        "abstractive",
+        "boolean"
+      ],
+      "answer": "They propose to combine BM25 and word embedding similarity (semantic scores) using the learning to rank approach, specifically LambdaMART, trained on PubMed user queries and click-through data to learn an optimal way of weighting and combining the two features.",
+      "found": true,
+      "status": "verified",
+      "submitted": "They propose to combine BM25 and word embedding similarity (semantic scores) using the learning to rank approach, specifically LambdaMART, trained on PubMed user queries and click-through data to learn an optimal way of weighting and combining the two features.",
+      "evidence": [
+        "We argue that the single scores (or features) produced by BM25 and our proposed semantic measure complement each other, thus merging these two has a synergistic effect. To confirm this, we measured the impact on document ranking by combining BM25 and semantic scores using the learning to rank approach, LamdaMART BIBREF25 , BIBREF26 . Trained on PubMed user queries and their click-through data, we evaluated the search performance based on the most highly ranked 20 documents. As a result, we found that using our semantic measure further improved the performance of BM25."
+      ],
+      "quotes": [
+        {
+          "quote": "To confirm this, we measured the impact on document ranking by combining BM25 and semantic scores using the learning to rank approach, LamdaMART BIBREF25 , BIBREF26 .",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.27272727272727276,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 103824,
+      "actions": [
+        "search {\"query\":\"combine BM25 word embedding similarity\"}",
+        "read {\"docId\":\"qasper-1608-01972#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"They propose to combine BM25 and word embedding similarity (semantic scores) using the learning to rank approach, specifica"
+      ],
+      "replies": [
+        {
+          "input": "dcd09c28",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"combine BM25 word embedding similarity\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 10832.835
+          }
+        },
+        {
+          "input": "55da4b55",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1608-01972#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 515,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 22919.585
+          }
+        },
+        {
+          "input": "4f576976",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"They propose to combine BM25 and word embedding similarity (semantic scores) using the learning to rank approach, specifically LambdaMART, trained on PubMed user queries and click-through data to learn an optimal way of weighting and combining the two features.\",\"evidence\":[{\"docId\":\"qasper-1608-01972#4\",\"quote\":\"To confirm this, we measured the impact on document ranking by combining BM25 and semantic scores using the learning to rank approach, LamdaMART BIBREF25 , BIBREF26 .\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 889,
+            "completionTokens": 131,
+            "cachedTokens": 0,
+            "promptMs": 38737.801
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "389ff1927ba9fc8bac50959fc09f30c2143cc14e",
+      "paperId": "1804.09692",
+      "question": "What downstream tasks are explored?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not specify which particular downstream tasks are explored. They only mention that the study considers 'the effect of stability on downstream tasks that word embeddings are commonly used for' and contrasts their work with Antoniak and Mimno, who focus on 'using word embeddings to analyze language' rather than performing tasks. No specific task names (e.g., sentiment analysis, classification) are listed in the provided text.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The documents do not specify which particular downstream tasks are explored. They only mention that the study considers 'the effect of stability on downstream tasks that word embeddings are commonly used for' and contrasts their work with Antoniak and Mimno, who focus on 'using word embeddings to analyze language' rather than performing tasks. No specific task names (e.g., sentiment analysis, classification) are listed in the provided text.",
+      "evidence": [
+        "In the following experiments, we explore which factors affect stability, as well as how this stability affects downstream tasks that word embeddings are commonly used for. To our knowledge, this is the first study comprehensively examining the factors behind instability.",
+        "In addition to exploring word and algorithmic parameters, concurrent work by Antoniak and Mimno ( BIBREF12 ) evaluates how document properties affect the stability of word embeddings. We also explore the stability of embeddings, but focus on a broader range of factors, and consider the effect of stability on downstream tasks. In contrast, Antoniak and Mimno focus on using word embeddings to analyze language BIBREF13 , rather than to perform tasks."
+      ],
+      "quotes": [
+        {
+          "quote": "In the following experiments, we explore which factors affect stability, as well as how this stability affects downstream tasks that word embeddings are commonly used for.",
+          "verified": true
+        },
+        {
+          "quote": "We also explore the stability of embeddings, but focus on a broader range of factors, and consider the effect of stability on downstream tasks.",
+          "verified": true
+        },
+        {
+          "quote": "In contrast, Antoniak and Mimno focus on using word embeddings to analyze language BIBREF13 , rather than to perform tasks.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.029850746268656716,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 353038,
+      "actions": [
+        "search {\"query\":\"downstream tasks explored\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The documents mention that the study explores how stability affects downstream tasks that word embeddings are co",
+        "read {\"docId\":\"qasper-1804-09692#2\"}",
+        "read {\"docId\":\"qasper-1804-09692#3\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The documents do not specify which particular downstream tasks are explored. They only mention that the study c",
+        "final_answer {\"found\":true,\"answer\":\"The documents do not specify which particular downstream tasks are explored. They only mention that the study considers 'th"
+      ],
+      "replies": [
+        {
+          "input": "57dd6ef9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"downstream tasks explored\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 10765.931
+          }
+        },
+        {
+          "input": "35e95900",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The documents mention that the study explores how stability affects downstream tasks that word embeddings are commonly used for, but do not specify which particular downstream tasks are explored.\",\"evidence\":[{\"docId\":\"qasper-1804-09692#2\",\"quote\":\"In the following experiments, we explore which factors affect stability, as well as how this stability affects downstream tasks that word embeddings are commonly used for.\"},{\"docId\":\"qasper-1804-09692#3\",\"quote\":\"We also explore the stability of embeddings, but focus on a broader range of factors, and consider the effect of stability on downstream tasks.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 469,
+            "completionTokens": 152,
+            "cachedTokens": 0,
+            "promptMs": 20769.743
+          }
+        },
+        {
+          "input": "93f5870e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1804-09692#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 699,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 29904.563
+          }
+        },
+        {
+          "input": "f946fe4d",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1804-09692#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 995,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 41767.358
+          }
+        },
+        {
+          "input": "6481ef95",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not specify which particular downstream tasks are explored. They only mention that the study considers 'the effect of stability on downstream tasks that word embeddings are commonly used for' and contrasts their work with Antoniak and Mimno, who focus on 'using word embeddings to analyze language' rather than performing tasks. No specific task names (e.g., sentiment analysis, classification) are listed in the provided text.\",\"evidence\":[{\"docId\":\"qasper-1804-09692#2\",\"quote\":\"In the following experiments, we explore which factors affect stability, as well as how this stability affects downstream tasks that word embeddings are commonly used for.\"},{\"docId\":\"qasper-1804-09692#3\",\"quote\":\"We also explore the stability of embeddings, but focus on a broader range of factors, and consider the effect of stability on downstream tasks.\"},{\"docId\":\"qasper-1804-09692#3\",\"quote\":\"In contrast, Antoniak and Mimno focus on using word embeddings to analyze language BIBREF13 , rather than to perform tasks.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1381,
+            "completionTokens": 252,
+            "cachedTokens": 0,
+            "promptMs": 56340.43
+          }
+        },
+        {
+          "input": "fb6a0c31",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The documents do not specify which particular downstream tasks are explored. They only mention that the study considers 'the effect of stability on downstream tasks that word embeddings are commonly used for' and contrasts their work with Antoniak and Mimno, who focus on 'using word embeddings to analyze language' rather than performing tasks. No specific task names (e.g., sentiment analysis, classification) are listed in the provided text.\",\"evidence\":[{\"docId\":\"qasper-1804-09692#2\",\"quote\":\"In the following experiments, we explore which factors affect stability, as well as how this stability affects downstream tasks that word embeddings are commonly used for.\"},{\"docId\":\"qasper-1804-09692#3\",\"quote\":\"We also explore the stability of embeddings, but focus on a broader range of factors, and consider the effect of stability on downstream tasks.\"},{\"docId\":\"qasper-1804-09692#3\",\"quote\":\"In contrast, Antoniak and Mimno focus on using word embeddings to analyze language BIBREF13 , rather than to perform tasks.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1705,
+            "completionTokens": 252,
+            "cachedTokens": 0,
+            "promptMs": 69060.326
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "d7799d26fe39302c4aff5b530aa691e8653fffe8",
+      "paperId": "1803.09000",
+      "question": "what are the state of the art models?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The documents do not list the specific state-of-the-art models. They only mention that the proposed method 'WikiRank' obtains improvements over 'other state-of-art models' by more than 2% in F1-score, without naming them.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 159002,
+      "actions": [
+        "search {\"query\":\"state of the art models\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The provided documents do not contain a list or description of the specific state-of-the-art models. They only ",
+        "read {\"docId\":\"qasper-1803-09000#1\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The document does not list the specific state-of-the-art models. It only mentions that the proposed method 'Wik",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not list the specific state-of-the-art models. They only mention that the proposed method 'WikiRank' obta"
+      ],
+      "replies": [
+        {
+          "input": "3b32f67f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"state of the art models\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 9095.287
+          }
+        },
+        {
+          "input": "d2b7e8b5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain a list or description of the specific state-of-the-art models. They only mention that a method called 'WikiRank' obtains improvements over 'other state-of-art models' and that 'state-of-the-art keyphrase extractors' rarely predict infrequent candidates, without naming those models.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 401,
+            "completionTokens": 83,
+            "cachedTokens": 0,
+            "promptMs": 14529.451
+          }
+        },
+        {
+          "input": "758ce16f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1803-09000#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 528,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19844.231
+          }
+        },
+        {
+          "input": "858af135",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The document does not list the specific state-of-the-art models. It only mentions that the proposed method 'WikiRank' obtains improvements over 'other state-of-art models' by more than 2% in F1-score, without naming them.\",\"evidence\":[{\"docId\":\"qasper-1803-09000#1\",\"quote\":\"Our method obtains improvements over other state-of-art models by more than 2% in F1-score.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 901,
+            "completionTokens": 112,
+            "cachedTokens": 0,
+            "promptMs": 35822.293
+          }
+        },
+        {
+          "input": "ef07e9fd",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not list the specific state-of-the-art models. They only mention that the proposed method 'WikiRank' obtains improvements over 'other state-of-art models' by more than 2% in F1-score, without naming them.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1086,
+            "completionTokens": 69,
+            "cachedTokens": 0,
+            "promptMs": 33685.536
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "9baca9bdb8e7d5a750f8cbe3282beb371347c164",
+      "paperId": "1901.05389",
+      "question": "How do they preprocess Tweets?",
+      "referenceTypes": [
+        "abstractive",
+        "extractive",
+        "abstractive"
+      ],
+      "answer": "The preprocessing involves filtering users based on geolocation criteria (at least five geolocated tweets with valid GPS coordinates, at least three within a valid census cell, over seven days), limiting mobility (median distance between locations not greater than 30 km, no travel faster than 130 km/h, no more than three tweets within two seconds), removing tweets with coordinates referring to place names (like 'Paris' or 'France'), estimating home location as the most frequent location, and collecting the latest tweets from the timeline of geolocated users using the Twitter public API.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The preprocessing involves filtering users based on geolocation criteria (at least five geolocated tweets with valid GPS coordinates, at least three within a valid census cell, over seven days), limiting mobility (median distance between locations not greater than 30 km, no travel faster than 130 km/h, no more than three tweets within two seconds), removing tweets with coordinates referring to place names (like 'Paris' or 'France'), estimating home location as the most frequent location, and collecting the latest tweets from the timeline of geolocated users using the Twitter public API.",
+      "evidence": [
+        "To find users with a representative home location we followed the method published in BIBREF24 , BIBREF25 . As a bottom line, we concentrated on INLINEFORM0 users who posted at least five geolocated tweets with valid GPS coordinates, with at least three of them within a valid census cell (for definition see later), and over a longer period than seven days. Applying these filters we obtained 1,000,064 locations from geolocated tweets. By focusing on the geolocated users, we kept those with limited mobility, i.e., with median distance between locations not greater than 30 km, with tweets posted at places and times which did not require travel faster than 130 INLINEFORM1 (maximum speed allowed within France), and with no more than three tweets within a two seconds window. We further filtered out tweets with coordinates corresponding to locations referring to places (such as “Paris\" or “France\"). Thus, we removed locations that didn't exactly correspond to GPS-tagged tweets and also users which were most likely bots. Home location was estimated by the most frequent location for a user among all coordinates he visited. This way we obtained INLINEFORM2 users, each associated with a unique home location. Finally, we collected the latest INLINEFORM3 tweets from the timeline of all of geolocated users using the Twitter public API BIBREF17 . Note, that by applying these consecutive filters we obtained a more representative population as the Gini index, indicating overall socioeconomic inequalities, was INLINEFORM4 before filtering become INLINEFORM5 due to the filtering methods, which is closer to the value reported by the World Bank ( INLINEFORM6 ) BIBREF26 ."
+      ],
+      "quotes": [
+        {
+          "quote": "As a bottom line, we concentrated on INLINEFORM0 users who posted at least five geolocated tweets with valid GPS coordinates, with at least three of them within a valid census cell (for definition see later), and over a longer period than seven days. Applying these filters we obtained 1,000,064 locations from geolocated tweets. By focusing on the geolocated users, we kept those with limited mobility, i.e., with median distance between locations not greater than 30 km, with tweets posted at places and times which did not require travel faster than 130 INLINEFORM1 (maximum speed allowed within France), and with no more than three tweets within a two seconds window. We further filtered out tweets with coordinates corresponding to locations referring to places (such as \"Paris\" or \"France\"). Thus, we removed locations that didn't exactly correspond to GPS-tagged tweets and also users which were most likely bots. Home location was estimated by the most frequent location for a user among all coordinates he visited. This way we obtained INLINEFORM2 users, each associated with a unique home location. Finally, we collected the latest INLINEFORM3 tweets from the timeline of all of geolocated users using the Twitter public API BIBREF17.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.09836065573770492,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 172678,
+      "actions": [
+        "search {\"query\":\"Tweet preprocessing\"}",
+        "read {\"docId\":\"qasper-1901-05389#8\"}",
+        "final_answer {\"found\":true,\"answer\":\"The preprocessing involves filtering users based on geolocation criteria (at least five geolocated tweets with valid GPS co"
+      ],
+      "replies": [
+        {
+          "input": "e1b1bdd7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Tweet preprocessing\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 13,
+            "cachedTokens": 0,
+            "promptMs": 6142.455
+          }
+        },
+        {
+          "input": "4e6d8982",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1901-05389#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 493,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 14445.929
+          }
+        },
+        {
+          "input": "eb5c109c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The preprocessing involves filtering users based on geolocation criteria (at least five geolocated tweets with valid GPS coordinates, at least three within a valid census cell, over seven days), limiting mobility (median distance between locations not greater than 30 km, no travel faster than 130 km/h, no more than three tweets within two seconds), removing tweets with coordinates referring to place names (like 'Paris' or 'France'), estimating home location as the most frequent location, and collecting the latest tweets from the timeline of geolocated users using the Twitter public API.\",\"evidence\":[{\"docId\":\"qasper-1901-05389#8\",\"quote\":\"As a bottom line, we concentrated on INLINEFORM0 users who posted at least five geolocated tweets with valid GPS coordinates, with at least three of them within a valid census cell (for definition see later), and over a longer period than seven days. Applying these filters we obtained 1,000,064 locations from geolocated tweets. By focusing on the geolocated users, we kept those with limited mobility, i.e., with median distance between locations not greater than 30 km, with tweets posted at places and times which did not require travel faster than 130 INLINEFORM1 (maximum speed allowed within France), and with no more than three tweets within a two seconds window. We further filtered out tweets with coordinates corresponding to locations referring to places (such as \\\"Paris\\\" or \\\"France\\\"). Thus, we removed locations that didn't exactly correspond to GPS-tagged tweets and also users which were most likely bots. Home location was estimated by the most frequent location for a user among all coordinates he visited. This way we obtained INLINEFORM2 users, each associated with a unique home location. Finally, we collected the latest INLINEFORM3 tweets from the timeline of all of geolocated users using the Twitter public API BIBREF17.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 927,
+            "completionTokens": 419,
+            "cachedTokens": 0,
+            "promptMs": 33440.574
+          }
+        },
+        {
+          "input": "97764020",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 675,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 23693.482
+          }
+        },
+        {
+          "input": "181a19aa",
+          "output": "{\"answer\":\"concentrated on users who posted at least five geolocated tweets with valid GPS coordinates, with at least three of them within a valid census cell, and over a longer period than seven days\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 501,
+            "completionTokens": 44,
+            "cachedTokens": 0,
+            "promptMs": 19064.822
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "67104a5111bf8ea626532581f20b33b851b5abc1",
+      "paperId": "1908.07721",
+      "question": "How many parameters does their model have?",
+      "referenceTypes": [
+        "none",
+        "none"
+      ],
+      "answer": "The documents do not contain the specific number of parameters for the model. They describe the architecture (using BERT and a focused attention mechanism) and mention that parameter sharing is used, but they do not state the total parameter count.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 1,
+      "answerType": "none",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "none"
+      },
+      "wallMs": 104436,
+      "actions": [
+        "search {\"query\":\"model parameters count\"}",
+        "final_answer (rejected) {\"found\":false,\"answer\":\"The documents do not contain the specific number of parameters for the model. They only mention that the model ",
+        "read {\"docId\":\"qasper-1908-07721#8\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the specific number of parameters for the model. They describe the architecture (using BERT a"
+      ],
+      "replies": [
+        {
+          "input": "29fff659",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"model parameters count\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 237,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 8389.296
+          }
+        },
+        {
+          "input": "ac5cd1fe",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the specific number of parameters for the model. They only mention that the model uses a 'shared parameter approach' or 'parameter sharing mechanism' for feature extraction layers in NER and RC tasks.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 487,
+            "completionTokens": 64,
+            "cachedTokens": 0,
+            "promptMs": 15960.409
+          }
+        },
+        {
+          "input": "54f3856b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-07721#8\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 595,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 22269.826
+          }
+        },
+        {
+          "input": "1020788e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the specific number of parameters for the model. They describe the architecture (using BERT and a focused attention mechanism) and mention that parameter sharing is used, but they do not state the total parameter count.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 887,
+            "completionTokens": 66,
+            "cachedTokens": 0,
+            "promptMs": 31359.626
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c5f9894397b1a0bf6479f5fd9ee7ef3e38cfd607",
+      "paperId": "1905.08392",
+      "question": "What baseline method was used?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "Conditional Random Field",
+      "found": true,
+      "status": "verified",
+      "submitted": "Conditional Random Field",
+      "evidence": [
+        "An example of human behavioral prediction research is to automatically grade essays, which has a long history BIBREF9 . Recently, the use of deep neural network based solutions BIBREF10 , BIBREF11 are becoming popular in this field. BIBREF12 proposed an adversarial approach for their task. BIBREF13 proposed a two-stage deep neural network based solution. Predicting helpfulness BIBREF14 , BIBREF15 , BIBREF16 , BIBREF17 in the online reviews is another example of predicting human behavior. BIBREF18 proposed a combination of Convolutional Neural Network (CNN) and Long Short-Term Memory (LSTM) based framework to predict humor in the dialogues. Their method achieved an 8% improvement over a Conditional Random Field baseline. BIBREF19 analyzed the performance of phonological pun detection using various natural language processing techniques. In general, behavioral prediction encompasses numerous areas such as predicting outcomes in job interviews BIBREF20 , hirability BIBREF21 , presentation performance BIBREF22 , BIBREF23 , BIBREF24 etc. However, the practice of explicitly modeling the data generating process is relatively uncommon. In this paper, we expand the prior work by explicitly modeling the data generating process in order to remove the data bias."
+      ],
+      "quotes": [
+        {
+          "quote": "Their method achieved an 8% improvement over a Conditional Random Field baseline.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "abstractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": false,
+        "passed": false
+      },
+      "wallMs": 114957,
+      "actions": [
+        "search {\"query\":\"baseline method used\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Conditional Random Field\",\"evidence\":[{\"docId\":\"qasper-1905-08392#4\",\"quote\":\"Their method achieved an 8% improv",
+        "read {\"docId\":\"qasper-1905-08392#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"Conditional Random Field\",\"evidence\":[{\"docId\":\"qasper-1905-08392#4\",\"quote\":\"Their method achieved an 8% improvement over "
+      ],
+      "replies": [
+        {
+          "input": "352fb240",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"baseline method used\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 235,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 9570.107
+          }
+        },
+        {
+          "input": "73cb9332",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Conditional Random Field\",\"evidence\":[{\"docId\":\"qasper-1905-08392#4\",\"quote\":\"Their method achieved an 8% improvement over a Conditional Random Field baseline.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 495,
+            "completionTokens": 61,
+            "cachedTokens": 0,
+            "promptMs": 16795.486
+          }
+        },
+        {
+          "input": "23a45f3c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1905-08392#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 619,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 19515.061
+          }
+        },
+        {
+          "input": "f3727b16",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Conditional Random Field\",\"evidence\":[{\"docId\":\"qasper-1905-08392#4\",\"quote\":\"Their method achieved an 8% improvement over a Conditional Random Field baseline.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1063,
+            "completionTokens": 60,
+            "cachedTokens": 0,
+            "promptMs": 26974.578
+          }
+        },
+        {
+          "input": "8019303c",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 325,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9034.839
+          }
+        },
+        {
+          "input": "3c263738",
+          "output": "{\"answer\":\"Conditional Random Field\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 264,
+            "completionTokens": 8,
+            "cachedTokens": 0,
+            "promptMs": 7257.686
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "235c7c7ca719068136928b18e19f9661e0f72806",
+      "paperId": "2004.01820",
+      "question": "What are the five factors considered?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.",
+      "evidence": [
+        "Cyberbullying is a pervasive problem in online communities. To identify cyberbullying cases in large-scale social networks, content moderators depend on machine learning classifiers for automatic cyberbullying detection. However, existing models remain unfit for real-world applications, largely due to a shortage of publicly available training data and a lack of standard criteria for assigning ground truth labels. In this study, we address the need for reliable data using an original annotation framework. Inspired by social sciences research into bullying behavior, we characterize the nuanced problem of cyberbullying using five explicit factors to represent its social and linguistic aspects. We model this behavior using social network and language-based features, which improve classifier performance. These results demonstrate the importance of representing and modeling cyberbullying as a social phenomenon."
+      ],
+      "quotes": [
+        {
+          "quote": "Inspired by social sciences research into bullying behavior, we characterize the nuanced problem of cyberbullying using five explicit factors to represent its social and linguistic aspects.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.10000000000000002,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 152554,
+      "actions": [
+        "search {\"query\":\"five factors considered\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.\",\"evidence\":[{\"do",
+        "read {\"docId\":\"qasper-2004-01820#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.\",\"evidence\":[{\"docId\":\"qaspe"
+      ],
+      "replies": [
+        {
+          "input": "3df8c9c7",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"five factors considered\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 6887.112
+          }
+        },
+        {
+          "input": "5c75388e",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.\",\"evidence\":[{\"docId\":\"qasper-2004-01820#1\",\"quote\":\"Aggressive, Repetitive, Intentional, Visible, and Imbalanced: Refining Representations for Cyberbullying Classification (part 1 of 30)\\\\nInspired by social sciences research into bullying behavior, we characterize the nuanced problem of cyberbullying using five explicit factors to represent its social and linguistic aspects.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 536,
+            "completionTokens": 133,
+            "cachedTokens": 0,
+            "promptMs": 16106.288
+          }
+        },
+        {
+          "input": "873a90e8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2004-01820#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 732,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 23236.247
+          }
+        },
+        {
+          "input": "1aade81d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The five factors considered are: Aggressive, Repetitive, Intentional, Visible, and Imbalanced.\",\"evidence\":[{\"docId\":\"qasper-2004-01820#1\",\"quote\":\"Inspired by social sciences research into bullying behavior, we characterize the nuanced problem of cyberbullying using five explicit factors to represent its social and linguistic aspects.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1014,
+            "completionTokens": 96,
+            "cachedTokens": 0,
+            "promptMs": 34726.267
+          }
+        },
+        {
+          "input": "8dcd8398",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 351,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 14923.608
+          }
+        },
+        {
+          "input": "01bca2e3",
+          "output": "{\"answer\":\"Aggressive, Repetitive, Intentional, Visible, and Imbalanced\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 270,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 10709.683
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "0dfe43985dea45d93ae2504cccca15ae1e207ccf",
+      "paperId": "2002.00175",
+      "question": "What methods are used to build two other Viatnamese datsets?",
+      "referenceTypes": [
+        "abstractive",
+        "abstractive"
+      ],
+      "answer": "The two other Vietnamese datasets are built using: 1) Translation by the Google Translation service, and 2) Annotation by humans.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The two other Vietnamese datasets are built using: 1) Translation by the Google Translation service, and 2) Annotation by humans.",
+      "evidence": [
+        "We conduct our experiments and do comparisons through three datasets with the same size and images of sportball category: Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset. The three sets are distributed into three subsets: 2,695 images for the training set, 924 images for validation set and 231 images for test set."
+      ],
+      "quotes": [
+        {
+          "quote": "Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.4166666666666667,
+      "answerType": "abstractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "abstractive"
+      },
+      "wallMs": 70691,
+      "actions": [
+        "search {\"query\":\"Vietnamese datasets methods build\"}",
+        "read {\"docId\":\"qasper-2002-00175#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"The two other Vietnamese datasets are built using: 1) Translation by the Google Translation service, and 2) Annotation by h"
+      ],
+      "replies": [
+        {
+          "input": "4e898207",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Vietnamese datasets methods build\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 8932.439
+          }
+        },
+        {
+          "input": "54a34e43",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2002-00175#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 505,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 16828.098
+          }
+        },
+        {
+          "input": "25286362",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The two other Vietnamese datasets are built using: 1) Translation by the Google Translation service, and 2) Annotation by humans.\",\"evidence\":[{\"docId\":\"qasper-2002-00175#10\",\"quote\":\"Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 944,
+            "completionTokens": 97,
+            "cachedTokens": 0,
+            "promptMs": 25152.058
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "c135e1f8ecaf7965f6a6d3e30b537eb37ad74230",
+      "paperId": "1910.02001",
+      "question": "How are labels for trolls obtained?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "Labels for trolls are obtained through manual labeling.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Labels for trolls are obtained through manual labeling.",
+      "evidence": [
+        "Given a set of troll users for which we have labels, we use the above embeddings as a representation to train a classifier. We use an L2-regularized logistic regression (LR) classifier. Each troll user is an example, and the label for the user is available for training thanks to manual labeling. We can therefore use cross-validation to evaluate the predictive performance of the model, and thus the predictive power of the features."
+      ],
+      "quotes": [
+        {
+          "quote": "Each troll user is an example, and the label for the user is available for training thanks to manual labeling.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.45454545454545453,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 84043,
+      "actions": [
+        "search {\"query\":\"labels for trolls obtained\"}",
+        "read {\"docId\":\"qasper-1910-02001#12\"}",
+        "final_answer {\"found\":true,\"answer\":\"Labels for trolls are obtained through manual labeling.\",\"evidence\":[{\"docId\":\"qasper-1910-02001#12\",\"quote\":\"Each troll us"
+      ],
+      "replies": [
+        {
+          "input": "c7b97102",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"labels for trolls obtained\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 5995.452
+          }
+        },
+        {
+          "input": "1426923f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1910-02001#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 465,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 12705.579
+          }
+        },
+        {
+          "input": "1e129c3b",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Labels for trolls are obtained through manual labeling.\",\"evidence\":[{\"docId\":\"qasper-1910-02001#12\",\"quote\":\"Each troll user is an example, and the label for the user is available for training thanks to manual labeling.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 794,
+            "completionTokens": 74,
+            "cachedTokens": 0,
+            "promptMs": 27565.884
+          }
+        },
+        {
+          "input": "94b1310e",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 327,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9896.644
+          }
+        },
+        {
+          "input": "8eadcaa4",
+          "output": "{\"answer\":\"manual labeling\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 260,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 8740.279
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "e3c2b6fcf77a7b1c76add2e6e1420d07c29996ea",
+      "paperId": "1606.07947",
+      "question": "Which knowledge destilation methods do they introduce?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The authors introduce two novel sequence-level versions of knowledge distillation.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The authors introduce two novel sequence-level versions of knowledge distillation.",
+      "evidence": [
+        "Neural machine translation (NMT) offers a novel alternative formulation of translation that is potentially simpler than statistical approaches. However to reach competitive performance, NMT models need to be exceedingly large. In this paper we consider applying knowledge distillation approaches (Bucila et al., 2006; Hinton et al., 2015) that have proven successful for reducing the size of neural models in other domains to the problem of NMT. We demonstrate that standard knowledge distillation applied to word-level prediction can be effective for NMT, and also introduce two novel sequence-level versions of knowledge distillation that further improve performance, and somewhat surprisingly, seem to eliminate the need for beam search (even when applied on the original teacher model). Our best student model runs 10 times faster than its state-of-the-art teacher with little loss in performance. It is also significantly better than a baseline model trained without knowledge distillation: by 4.2/1.7 BLEU with greedy decoding/beam search. Applying weight pruning on top of knowledge distillation results in a student model that has 13 times fewer parameters than the original teacher model, with a decrease of 0.4 BLEU."
+      ],
+      "quotes": [
+        {
+          "quote": "We demonstrate that standard knowledge distillation applied to word-level prediction can be effective for NMT, and also introduce two novel sequence-level versions of knowledge distillation that further improve performance",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.35294117647058826,
+      "answerType": "extractive",
+      "evidenceF1": 0,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 137297,
+      "actions": [
+        "search {\"query\":\"knowledge distillation methods introduced\"}",
+        "read {\"docId\":\"qasper-1606-07947#1\"}",
+        "read {\"docId\":\"qasper-1606-07947#14\"}",
+        "final_answer {\"found\":true,\"answer\":\"The authors introduce two novel sequence-level versions of knowledge distillation.\",\"evidence\":[{\"docId\":\"qasper-1606-07947"
+      ],
+      "replies": [
+        {
+          "input": "fc4e3a05",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"knowledge distillation methods introduced\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 238,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 7428.466
+          }
+        },
+        {
+          "input": "be469919",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1606-07947#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 473,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 15138.35
+          }
+        },
+        {
+          "input": "9e551a18",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1606-07947#14\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 887,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 26813.676
+          }
+        },
+        {
+          "input": "186cd8ec",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The authors introduce two novel sequence-level versions of knowledge distillation.\",\"evidence\":[{\"docId\":\"qasper-1606-07947#1\",\"quote\":\"We demonstrate that standard knowledge distillation applied to word-level prediction can be effective for NMT, and also introduce two novel sequence-level versions of knowledge distillation that further improve performance\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1053,
+            "completionTokens": 90,
+            "cachedTokens": 0,
+            "promptMs": 36111.778
+          }
+        },
+        {
+          "input": "2f0e4a69",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 358,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12089.031
+          }
+        },
+        {
+          "input": "71269c82",
+          "output": "{\"answer\":\"two novel sequence-level versions of knowledge distillation\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 287,
+            "completionTokens": 14,
+            "cachedTokens": 0,
+            "promptMs": 12122.988
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "36cb7ebdd39e0b8a89ff946d3a3aef8a76a6bb43",
+      "paperId": "1908.09919",
+      "question": "Are LSA-reduced n-gram features considered hand-crafted features?",
+      "referenceTypes": [
+        "boolean",
+        "boolean",
+        "boolean"
+      ],
+      "answer": "Yes, LSA-reduced n-gram features are considered hand-crafted features in the context of the study. The document states that an improved version of the model is tested with 'hand-crafted features' and specifically mentions that 'LSA-reduced n-gram features are concatenated with the neural representation of the user' as part of this improvement.",
+      "found": true,
+      "status": "verified",
+      "submitted": "Yes",
+      "evidence": [
+        "In this work, we propose a model that relies on RNN with attention mechanism (RNNwA). A bidirectional RNN with attention mechanism both on word level and tweet level is trained with word embeddings. The final representation of the user is fed to a fully connected layer for prediction. Since combining some hand-crafted features with a learned linear layer has shown to perform well in complex tasks like Semantic Role Labeling (SRL) BIBREF14, an improved version of the model (RNNwA + n-gram) is also tested with hand-crafted features. In the improved version, LSA-reduced n-gram features are concatenated with the neural representation of the user. Then the result is fed into a fully-connected layer to make prediction. Models are tested in three languages; English, Spanish, and Arabic, and the improved version achieves state-of-the-art accuracy on English, and competitive results on Spanish and Arabic corpus."
+      ],
+      "quotes": [
+        {
+          "quote": "Since combining some hand-crafted features with a learned linear layer has shown to perform well in complex tasks like Semantic Role Labeling (SRL) BIBREF14, an improved version of the model (RNNwA + n-gram) is also tested with hand-crafted features. In the improved version, LSA-reduced n-gram features are concatenated with the neural representation of the user.",
+          "verified": true
+        }
+      ],
+      "answerF1": 1,
+      "answerType": "boolean",
+      "evidenceF1": 0,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "boolean"
+      },
+      "wallMs": 80613,
+      "actions": [
+        "search {\"query\":\"LSA-reduced n-gram features hand-crafted features\"}",
+        "read {\"docId\":\"qasper-1908-09919#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, LSA-reduced n-gram features are considered hand-crafted features in the context of the study. The document states that"
+      ],
+      "replies": [
+        {
+          "input": "e4e1ec82",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"LSA-reduced n-gram features hand-crafted features\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 244,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 7336.435
+          }
+        },
+        {
+          "input": "c818a9fd",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-09919#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 490,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 13628.884
+          }
+        },
+        {
+          "input": "e36b055c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, LSA-reduced n-gram features are considered hand-crafted features in the context of the study. The document states that an improved version of the model is tested with 'hand-crafted features' and specifically mentions that 'LSA-reduced n-gram features are concatenated with the neural representation of the user' as part of this improvement.\",\"evidence\":[{\"docId\":\"qasper-1908-09919#3\",\"quote\":\"Since combining some hand-crafted features with a learned linear layer has shown to perform well in complex tasks like Semantic Role Labeling (SRL) BIBREF14, an improved version of the model (RNNwA + n-gram) is also tested with hand-crafted features. In the improved version, LSA-reduced n-gram features are concatenated with the neural representation of the user.\"}]}\n\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 769,
+            "completionTokens": 196,
+            "cachedTokens": 0,
+            "promptMs": 23465.819
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6d8a51e2790043497ed2637a1abc36bdffb39b71",
+      "paperId": "1911.02747",
+      "question": "What datasets are used for experiments?",
+      "referenceTypes": [
+        "extractive",
+        "extractive",
+        "extractive"
+      ],
+      "answer": "The AliMe and Quora datasets are used for experiments.",
+      "found": true,
+      "status": "verified",
+      "submitted": "The AliMe and Quora datasets are used for experiments.",
+      "evidence": [
+        "We conduct experiments on the AliMe and Quora dataset for the query-bag matching based information-seeking conversation. Compared with baselines, we verify the effectiveness of our model. Our model obtains 0.05 and 0.03 $\\text{R}_{10}@1$ gains comparing to the strongest baseline in the two datasets. The ablation study shows the usefulness of the components. The contributions in this paper are summarized as follows: 1) To the best of our knowledge, we are the first to adopt query-bag matching in the information-seeking conversation. 2) We propose the mutual coverage model to measure the information coverage in the query-bag matching. 3) We release the composite Quora dataset to facilitate the research in this area."
+      ],
+      "quotes": [
+        {
+          "quote": "We conduct experiments on the AliMe and Quora dataset for the query-bag matching based information-seeking conversation.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0.5454545454545454,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": true,
+      "kovrune": {
+        "scored": true,
+        "passed": true,
+        "matched": "extractive"
+      },
+      "wallMs": 120998,
+      "actions": [
+        "search {\"query\":\"datasets used for experiments\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The AliMe and Quora datasets are used for experiments.\",\"evidence\":[{\"docId\":\"qasper-1911-02747#3\",\"quote\":\"We c",
+        "read {\"docId\":\"qasper-1911-02747#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The AliMe and Quora datasets are used for experiments.\",\"evidence\":[{\"docId\":\"qasper-1911-02747#3\",\"quote\":\"We conduct expe"
+      ],
+      "replies": [
+        {
+          "input": "4573906f",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"datasets used for experiments\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8943.891
+          }
+        },
+        {
+          "input": "b4b783c5",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The AliMe and Quora datasets are used for experiments.\",\"evidence\":[{\"docId\":\"qasper-1911-02747#3\",\"quote\":\"We conduct experiments on the AliMe and Quora dataset for the query-bag matching based information-seeking conversation.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 483,
+            "completionTokens": 76,
+            "cachedTokens": 0,
+            "promptMs": 14256.997
+          }
+        },
+        {
+          "input": "49fe8bae",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1911-02747#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 622,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 21883.004
+          }
+        },
+        {
+          "input": "4c97db30",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The AliMe and Quora datasets are used for experiments.\",\"evidence\":[{\"docId\":\"qasper-1911-02747#3\",\"quote\":\"We conduct experiments on the AliMe and Quora dataset for the query-bag matching based information-seeking conversation.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1073,
+            "completionTokens": 75,
+            "cachedTokens": 0,
+            "promptMs": 27542.452
+          }
+        },
+        {
+          "input": "59792c39",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 345,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9935.548
+          }
+        },
+        {
+          "input": "e5eaf8bf",
+          "output": "{\"answer\":\"AliMe and Quora dataset\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 275,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 7159.469
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "6e6d64e2cb7734599890fff3f10c18479756d540",
+      "paperId": "1908.06493",
+      "question": "Do they test any neural architecture?",
+      "referenceTypes": [
+        "boolean",
+        "boolean"
+      ],
+      "answer": "The provided documents do not contain information about testing any neural architecture. The text mentions 'Flair' with different embeddings (BERT, Flair embeddings) but states that these models 'yielded discouraging results' and the authors decided to concentrate on 'SVM-TF-IDF methods' for the final model. There is no mention of testing or evaluating a neural architecture in the context of the final results or experiments described.",
+      "found": false,
+      "status": "not-found",
+      "submitted": "Unanswerable",
+      "evidence": [],
+      "quotes": [],
+      "answerF1": 0,
+      "answerType": "boolean",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 74117,
+      "actions": [
+        "search {\"query\":\"neural architecture test\"}",
+        "read {\"docId\":\"qasper-1908-06493#9\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about testing any neural architecture. The text mentions 'Flair' with di"
+      ],
+      "replies": [
+        {
+          "input": "9435ec21",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"neural architecture test\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 236,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 7013.524
+          }
+        },
+        {
+          "input": "7704b80b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-1908-06493#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 548,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 16154.041
+          }
+        },
+        {
+          "input": "74c9dea4",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about testing any neural architecture. The text mentions 'Flair' with different embeddings (BERT, Flair embeddings) but states that these models 'yielded discouraging results' and the authors decided to concentrate on 'SVM-TF-IDF methods' for the final model. There is no mention of testing or evaluating a neural architecture in the context of the final results or experiments described.\", \"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 979,
+            "completionTokens": 106,
+            "cachedTokens": 0,
+            "promptMs": 28737.715
+          }
+        }
+      ]
+    },
+    {
+      "questionId": "1702985a3528e876bb19b8e223399729d778b4e4",
+      "paperId": "2003.12450",
+      "question": "How many annotators were used for sentiment labeling?",
+      "referenceTypes": [
+        "extractive",
+        "extractive"
+      ],
+      "answer": "3 annotators were used for sentiment labeling.",
+      "found": true,
+      "status": "verified",
+      "submitted": "3 annotators were used for sentiment labeling.",
+      "evidence": [
+        "Three people who are indigenes or lived in the South South part of Nigeria, where Nigerian Pidgin is a prevalent method of communication were briefed on the fundamentals of word sentiments. Each labelled Data point was verified by at least one other person after initial labelling."
+      ],
+      "quotes": [
+        {
+          "quote": "Three people who are indigenes or lived in the South South part of Nigeria, where Nigerian Pidgin is a prevalent method of communication were briefed on the fundamentals of word sentiments.",
+          "verified": true
+        }
+      ],
+      "answerF1": 0,
+      "answerType": "extractive",
+      "evidenceF1": 1,
+      "labelled": false,
+      "kovrune": {
+        "scored": true,
+        "passed": false
+      },
+      "wallMs": 66082,
+      "actions": [
+        "search {\"query\":\"annotators sentiment labeling\"}",
+        "read {\"docId\":\"qasper-2003-12450#4\"}",
+        "final_answer {\"found\":true,\"answer\":\"3 annotators were used for sentiment labeling.\",\"evidence\":[{\"docId\":\"qasper-2003-12450#4\",\"quote\":\"Three people who are in"
+      ],
+      "replies": [
+        {
+          "input": "a8a5f8ba",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"annotators sentiment labeling\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 239,
+            "completionTokens": 15,
+            "cachedTokens": 0,
+            "promptMs": 8383.402
+          }
+        },
+        {
+          "input": "be551cac",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"qasper-2003-12450#4\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 524,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 17698.863
+          }
+        },
+        {
+          "input": "7dab7994",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"3 annotators were used for sentiment labeling.\",\"evidence\":[{\"docId\":\"qasper-2003-12450#4\",\"quote\":\"Three people who are indigenes or lived in the South South part of Nigeria, where Nigerian Pidgin is a prevalent method of communication were briefed on the fundamentals of word sentiments.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 859,
+            "completionTokens": 87,
+            "cachedTokens": 0,
+            "promptMs": 21981.06
+          }
+        }
+      ]
+    }
+  ]
+}

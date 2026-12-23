@@ -1,0 +1,1292 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-12-21T14:43:24.775Z",
+  "complete": true,
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardwareClass": "other",
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "build": "llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); unit engineeringholdout"
+  },
+  "config": {
+    "suites": [
+      "engineeringholdout"
+    ],
+    "modes": [
+      "constrained"
+    ],
+    "preset": "full",
+    "taskIds": [
+      "eh01-eon",
+      "eh02-threshold",
+      "eh03-thd-full-load",
+      "eh04-titanium-margin",
+      "eh05-fast-transient",
+      "eh06-elongation-200",
+      "eh07-deflection",
+      "eh08-flow-rate",
+      "eh09-effectiveness",
+      "eh10-pump-power"
+    ]
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 26.3,
+    "decodeTokensPerSecond": 7.9,
+    "maxResearchTaskMinutes": 10.3,
+    "minutesPerSource": 2.5
+  },
+  "summary": [
+    {
+      "suite": "engineeringholdout",
+      "mode": "constrained",
+      "tasks": 10,
+      "passed": 10,
+      "successRate": 1,
+      "successInterval": [
+        0.722,
+        1
+      ],
+      "validActionRate": 1,
+      "decodeTokensPerSecond": 7.4,
+      "prefillTokensPerSecond": 36.2,
+      "medianTaskSeconds": 130.3,
+      "maxPromptTokens": 2497,
+      "tasksWithDroppedResults": 0,
+      "processedPromptTokens": 36798,
+      "promptSeconds": 1017.1,
+      "falseReassurance": {
+        "labelled": 8,
+        "wrong": 0
+      }
+    }
+  ],
+  "gate": {
+    "passed": false,
+    "criteria": [
+      {
+        "name": "Complete run of the full evaluation set",
+        "threshold": "all 46 tasks, all four suites",
+        "actual": "no (subset, preset, or stopped early)",
+        "passed": false
+      },
+      {
+        "name": "Constrained research run",
+        "threshold": "present",
+        "actual": "missing",
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh01-eon",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2555,
+      "completionTokens": 178,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1137,
+      "cachedTokens": 0,
+      "promptMs": 72809,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 96589,
+      "ttftMs": 72839,
+      "wallMs": 119737,
+      "actions": [
+        "search {\"query\":\"KV1200M040 turn-on switching energy\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"410 μJ\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#3\",\"quote\":\"| Turn-on switching energy | Eon | 410 | μJ |\"}]}",
+        "read {\"docId\":\"kv1200m040-datasheet#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"410 μJ\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#3\",\"quote\":\"| Turn-on switching energy | Eon | 410 | μJ |\"}]}"
+      ],
+      "final": "{\"found\":true,\"answer\":\"410 μJ\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#3\",\"quote\":\"| Turn-on switching energy | Eon | 410 | μJ |\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kv1200m040-datasheet#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "410 μJ",
+          "agrees": true,
+          "reply": "{\"answer\":\"410 μJ\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "11302d89",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"KV1200M040 turn-on switching energy\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 249,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 7103.478
+          }
+        },
+        {
+          "input": "71c4a37f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"410 μJ\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#3\",\"quote\":\"| Turn-on switching energy | Eon | 410 | μJ |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 521,
+            "completionTokens": 64,
+            "cachedTokens": 0,
+            "promptMs": 14812.568
+          }
+        },
+        {
+          "input": "ec1ce7b6",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kv1200m040-datasheet#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 648,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 19856.762
+          }
+        },
+        {
+          "input": "12d530a0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"410 μJ\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#3\",\"quote\":\"| Turn-on switching energy | Eon | 410 | μJ |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1137,
+            "completionTokens": 64,
+            "cachedTokens": 0,
+            "promptMs": 31035.774
+          }
+        },
+        {
+          "input": "9b038ed6",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 433,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10618.928
+          }
+        },
+        {
+          "input": "e16fe96c",
+          "output": "{\"answer\":\"410 μJ\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 369,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 10025.967
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh02-threshold",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2776,
+      "completionTokens": 311,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1259,
+      "cachedTokens": 0,
+      "promptMs": 82810,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 126111,
+      "ttftMs": 82879,
+      "wallMs": 154173,
+      "actions": [
+        "search {\"query\":\"KV1200M040 gate threshold voltage\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The typical gate threshold voltage (VGS(th)) of the KV1200M040 is 1.8 V, with a range of 1.8 V to 3.6 V at VDS =",
+        "read {\"docId\":\"kv1200m040-datasheet#2\"}",
+        "final_answer {\"found\":true,\"answer\":\"The typical gate threshold voltage (VGS(th)) of the KV1200M040 is 2.6 V, measured at VDS = VGS and ID = 10 mA.\",\"evidence\":"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The typical gate threshold voltage (VGS(th)) of the KV1200M040 is 2.6 V, measured at VDS = VGS and ID = 10 mA.\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#2\",\"quote\":\"| Gate threshold voltage | VGS(th) | VDS = VGS, ID = 10 mA | 1.8 | 2.6 | 3.6 | V |\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "kv1200m040-datasheet#2",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "2.6 V",
+          "agrees": true,
+          "reply": "{\"answer\":\"2.6 V\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "d34092aa",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"KV1200M040 gate threshold voltage\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 248,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 6480.36
+          }
+        },
+        {
+          "input": "d19ac335",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The typical gate threshold voltage (VGS(th)) of the KV1200M040 is 1.8 V, with a range of 1.8 V to 3.6 V at VDS = VGS and ID = 10 mA.\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#2\",\"quote\":\"| Gate threshold voltage | VGS(th) | VDS = VGS, ID = 10 mA | 1.8 | 2.6 | 3.6 | V |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 534,
+            "completionTokens": 138,
+            "cachedTokens": 0,
+            "promptMs": 14713.262
+          }
+        },
+        {
+          "input": "c34d66b5",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"kv1200m040-datasheet#2\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 735,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 23039.427
+          }
+        },
+        {
+          "input": "8125ee4a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The typical gate threshold voltage (VGS(th)) of the KV1200M040 is 2.6 V, measured at VDS = VGS and ID = 10 mA.\",\"evidence\":[{\"docId\":\"kv1200m040-datasheet#2\",\"quote\":\"| Gate threshold voltage | VGS(th) | VDS = VGS, ID = 10 mA | 1.8 | 2.6 | 3.6 | V |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1259,
+            "completionTokens": 124,
+            "cachedTokens": 0,
+            "promptMs": 38577.71
+          }
+        },
+        {
+          "input": "cdd2da03",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 497,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13538.84
+          }
+        },
+        {
+          "input": "a51453d3",
+          "output": "{\"answer\":\"2.6 V\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 396,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 12543.393
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh03-thd-full-load",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 3631,
+      "completionTokens": 123,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1750,
+      "cachedTokens": 0,
+      "promptMs": 98599,
+      "modelMs": 115633,
+      "ttftMs": 98663,
+      "wallMs": 140825,
+      "actions": [
+        "search {\"query\":\"totem-pole PFC prototype THD full load\"}",
+        "read {\"docId\":\"sic-pfc-paper#1\"}",
+        "read {\"docId\":\"sic-pfc-paper#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"2.4%\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"| 100% | 98.2% | 0.999 | 2.4% |\"}]}"
+      ],
+      "final": "{\"found\":true,\"answer\":\"2.4%\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"| 100% | 98.2% | 0.999 | 2.4% |\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "sic-pfc-paper#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 0,
+        "backed": 0,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "2.4%",
+          "agrees": true,
+          "reply": "{\"answer\":\"2.4%\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "06f5e5f0",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"totem-pole PFC prototype THD full load\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 246,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 7539.338
+          }
+        },
+        {
+          "input": "c4ed186f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"sic-pfc-paper#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 537,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 15898.078
+          }
+        },
+        {
+          "input": "1c2ba6bb",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"sic-pfc-paper#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1098,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 30342.918
+          }
+        },
+        {
+          "input": "263f9c62",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"2.4%\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"| 100% | 98.2% | 0.999 | 2.4% |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1750,
+            "completionTokens": 65,
+            "cachedTokens": 0,
+            "promptMs": 44818.953
+          }
+        },
+        {
+          "input": "4774a464",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 445,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12097.679
+          }
+        },
+        {
+          "input": "9e01e57c",
+          "output": "{\"answer\":\"2.4%\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 9,
+            "cachedTokens": 0,
+            "promptMs": 11045.714
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh04-titanium-margin",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 3636,
+      "completionTokens": 136,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1749,
+      "cachedTokens": 0,
+      "promptMs": 103884,
+      "modelMs": 122841,
+      "ttftMs": 103949,
+      "wallMs": 146998,
+      "actions": [
+        "search {\"query\":\"PFC rectifier 80 PLUS Titanium efficiency 50% load exceed\"}",
+        "read {\"docId\":\"sic-pfc-paper#1\"}",
+        "read {\"docId\":\"sic-pfc-paper#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"2.6 percentage points\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"The proposed converter exceeds the 80 PLUS Titanium "
+      ],
+      "final": "{\"found\":true,\"answer\":\"2.6 percentage points\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"The proposed converter exceeds the 80 PLUS Titanium requirement of 96% efficiency at 50% load with a margin of 2.6 percentage points.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "sic-pfc-paper#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "2.6 percentage points",
+          "agrees": true,
+          "reply": "{\"answer\":\"2.6 percentage points\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "4936a945",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"PFC rectifier 80 PLUS Titanium efficiency 50% load exceed\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 254,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 6850.013
+          }
+        },
+        {
+          "input": "72ec07a9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"sic-pfc-paper#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 536,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 13808.967
+          }
+        },
+        {
+          "input": "9a139a19",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"sic-pfc-paper#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1097,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 29740.983
+          }
+        },
+        {
+          "input": "9005ab8c",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"2.6 percentage points\",\"evidence\":[{\"docId\":\"sic-pfc-paper#3\",\"quote\":\"The proposed converter exceeds the 80 PLUS Titanium requirement of 96% efficiency at 50% load with a margin of 2.6 percentage points.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1749,
+            "completionTokens": 73,
+            "cachedTokens": 0,
+            "promptMs": 53484.271
+          }
+        },
+        {
+          "input": "a36cf1ac",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 412,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11534.179
+          }
+        },
+        {
+          "input": "19d9d30e",
+          "output": "{\"answer\":\"2.6 percentage points\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 348,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 10387.877
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh05-fast-transient",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1852,
+      "completionTokens": 169,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1102,
+      "cachedTokens": 0,
+      "promptMs": 48505,
+      "modelMs": 70944,
+      "ttftMs": 48574,
+      "wallMs": 70966,
+      "actions": [
+        "search {\"query\":\"PSU-3K3 electrical fast transients test level result\"}",
+        "read {\"docId\":\"emc-test-report#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The PSU-3K3 was tested for electrical fast transients (EFT) on the AC power port at a level of ±2 kV, 5 kHz. The result was"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The PSU-3K3 was tested for electrical fast transients (EFT) on the AC power port at a level of ±2 kV, 5 kHz. The result was a pass with criterion A (temporary loss of function that recovers by itself).\",\"evidence\":[{\"docId\":\"emc-test-report#1\",\"quote\":\"| EFT, AC power port | IEC 61000-4-4 | ±2 kV, 5 kHz | B | Pass (criterion A) |\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "emc-test-report#1",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "e5e406c2",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"PSU-3K3 electrical fast transients test level result\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 251,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 7447.988
+          }
+        },
+        {
+          "input": "36ec158a",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"emc-test-report#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 12621.958
+          }
+        },
+        {
+          "input": "b90c9976",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The PSU-3K3 was tested for electrical fast transients (EFT) on the AC power port at a level of ±2 kV, 5 kHz. The result was a pass with criterion A (temporary loss of function that recovers by itself).\",\"evidence\":[{\"docId\":\"emc-test-report#1\",\"quote\":\"| EFT, AC power port | IEC 61000-4-4 | ±2 kV, 5 kHz | B | Pass (criterion A) |\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1102,
+            "completionTokens": 127,
+            "cachedTokens": 0,
+            "promptMs": 28434.994
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh06-elongation-200",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1670,
+      "completionTokens": 138,
+      "estimatedTokens": false,
+      "maxPromptTokens": 915,
+      "cachedTokens": 0,
+      "promptMs": 48542,
+      "modelMs": 68220,
+      "ttftMs": 48617,
+      "wallMs": 90400,
+      "actions": [
+        "search {\"query\":\"6061 tensile test 200 °C elongation\"}",
+        "read {\"docId\":\"tensile-tests-6061\"}",
+        "final_answer {\"found\":true,\"answer\":\"28%\",\"evidence\":[{\"docId\":\"tensile-tests-6061\",\"quote\":\"Specimen: T-06 | Test temperature (°C): 200 | Yield strength (MPa):"
+      ],
+      "final": "{\"found\":true,\"answer\":\"28%\",\"evidence\":[{\"docId\":\"tensile-tests-6061\",\"quote\":\"Specimen: T-06 | Test temperature (°C): 200 | Yield strength (MPa): 152 | Ultimate tensile strength (MPa): 165 | Elongation (%): 28\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "tensile-tests-6061",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 0,
+        "backed": 0,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "28",
+          "agrees": true,
+          "reply": "{\"answer\":\"28\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "05c9b8aa",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"6061 tensile test 200 °C elongation\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 251,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 6687.616
+          }
+        },
+        {
+          "input": "310927e2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"tensile-tests-6061\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 504,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 13840.885
+          }
+        },
+        {
+          "input": "e76108b8",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"28%\",\"evidence\":[{\"docId\":\"tensile-tests-6061\",\"quote\":\"Specimen: T-06 | Test temperature (°C): 200 | Yield strength (MPa): 152 | Ultimate tensile strength (MPa): 165 | Elongation (%): 28\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 915,
+            "completionTokens": 91,
+            "cachedTokens": 0,
+            "promptMs": 28012.867
+          }
+        },
+        {
+          "input": "5104d06e",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 366,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 11367.491
+          }
+        },
+        {
+          "input": "2bbf0ae2",
+          "output": "{\"answer\":\"28\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 304,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9037.99
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh07-deflection",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 5,
+      "validCalls": 5,
+      "promptTokens": 4503,
+      "completionTokens": 330,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1791,
+      "cachedTokens": 0,
+      "promptMs": 124147,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 168810,
+      "ttftMs": 124231,
+      "wallMs": 200723,
+      "actions": [
+        "search {\"query\":\"maximum deflection pump flange bracket analysis revision A allowed\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The bracket analysis predicted a maximum deflection of 0.84 mm for revision A, which is within the allowed limit",
+        "read {\"docId\":\"bracket-fea-memo#1\"}",
+        "read {\"docId\":\"cooling-loop-spec#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"The bracket analysis predicted a maximum deflection of 0.84 mm for revision A, which is within the allowed limit of 1.0 mm."
+      ],
+      "final": "{\"found\":true,\"answer\":\"The bracket analysis predicted a maximum deflection of 0.84 mm for revision A, which is within the allowed limit of 1.0 mm.\",\"evidence\":[{\"docId\":\"bracket-fea-memo#1\",\"quote\":\"The maximum deflection at the pump flange under LC2 was 0.84 mm, within the allowable 1.0 mm.\"},{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"5.3 The deflection of the pump flange under the transport shock load case shall not exceed 1.0 mm.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "bracket-fea-memo#1",
+          "verified": true
+        },
+        {
+          "docId": "cooling-loop-spec#1",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "0.84 mm, 1.0 mm",
+          "agrees": true,
+          "reply": "{\"answer\":\"0.84 mm, 1.0 mm\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "92b3750b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"maximum deflection pump flange bracket analysis revision A allowed\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 6918.513
+          }
+        },
+        {
+          "input": "9d65c6e0",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The bracket analysis predicted a maximum deflection of 0.84 mm for revision A, which is within the allowed limit of 1.0 mm.\",\"evidence\":[{\"docId\":\"bracket-fea-memo#1\",\"quote\":\"The maximum deflection at the pump flange under LC2 was 0.84 mm, within the allowable 1.0 mm.\"},{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"5.3 The deflection of the pump flange under the transport shock load case shall not exceed 1.0 mm.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 498,
+            "completionTokens": 136,
+            "cachedTokens": 0,
+            "promptMs": 13802.076
+          }
+        },
+        {
+          "input": "f4976a27",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"bracket-fea-memo#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 694,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 20600.043
+          }
+        },
+        {
+          "input": "70bf352b",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-spec#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1268,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 35441.032
+          }
+        },
+        {
+          "input": "daa511b6",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The bracket analysis predicted a maximum deflection of 0.84 mm for revision A, which is within the allowed limit of 1.0 mm.\",\"evidence\":[{\"docId\":\"bracket-fea-memo#1\",\"quote\":\"The maximum deflection at the pump flange under LC2 was 0.84 mm, within the allowable 1.0 mm.\"},{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"5.3 The deflection of the pump flange under the transport shock load case shall not exceed 1.0 mm.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1791,
+            "completionTokens": 134,
+            "cachedTokens": 0,
+            "promptMs": 47385.341
+          }
+        },
+        {
+          "input": "5de23d79",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 589,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 15268.131
+          }
+        },
+        {
+          "input": "e848a9ad",
+          "output": "{\"answer\":\"0.84 mm, 1.0 mm\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 499,
+            "completionTokens": 16,
+            "cachedTokens": 0,
+            "promptMs": 13411.637
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh08-flow-rate",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2231,
+      "completionTokens": 151,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1048,
+      "cachedTokens": 0,
+      "promptMs": 56936,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 76598,
+      "ttftMs": 57004,
+      "wallMs": 96710,
+      "actions": [
+        "search {\"query\":\"CS-210 minimum coolant flow rate\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"4.0 L/min\",\"evidence\":[{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"3.1 The coolant flow rate shall be at least 4.0 L",
+        "read {\"docId\":\"cooling-loop-spec#1\"}",
+        "final_answer {\"found\":true,\"answer\":\"4.0 L/min\",\"evidence\":[{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"3.1 The coolant flow rate shall be at least 4.0 L/min.\"}]}"
+      ],
+      "final": "{\"found\":true,\"answer\":\"4.0 L/min\",\"evidence\":[{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"3.1 The coolant flow rate shall be at least 4.0 L/min.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "cooling-loop-spec#1",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "4.0 L/min",
+          "agrees": true,
+          "reply": "{\"answer\":\"4.0 L/min\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "597efd87",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"CS-210 minimum coolant flow rate\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 6405.551
+          }
+        },
+        {
+          "input": "fd7ed656",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"4.0 L/min\",\"evidence\":[{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"3.1 The coolant flow rate shall be at least 4.0 L/min.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 415,
+            "completionTokens": 57,
+            "cachedTokens": 0,
+            "promptMs": 10561.763
+          }
+        },
+        {
+          "input": "d1ef864c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-spec#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 525,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 13749.776
+          }
+        },
+        {
+          "input": "953fb945",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"4.0 L/min\",\"evidence\":[{\"docId\":\"cooling-loop-spec#1\",\"quote\":\"3.1 The coolant flow rate shall be at least 4.0 L/min.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1048,
+            "completionTokens": 56,
+            "cachedTokens": 0,
+            "promptMs": 26217.832
+          }
+        },
+        {
+          "input": "20b96270",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 383,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9491.492
+          }
+        },
+        {
+          "input": "09176878",
+          "output": "{\"answer\":\"4.0 L/min\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 319,
+            "completionTokens": 10,
+            "cachedTokens": 0,
+            "promptMs": 8428.207
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh09-effectiveness",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2399,
+      "completionTokens": 201,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1115,
+      "cachedTokens": 0,
+      "promptMs": 63631,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 89514,
+      "ttftMs": 63695,
+      "wallMs": 112797,
+      "actions": [
+        "search {\"query\":\"heat exchanger effectiveness turbulator insert cooling loop test\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\",\"evidence\":[{\"docId\":\"",
+        "read {\"docId\":\"cooling-loop-test-report\"}",
+        "final_answer {\"found\":true,\"answer\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\",\"evidence\":[{\"docId\":\"cooling-loo"
+      ],
+      "final": "{\"found\":true,\"answer\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\",\"evidence\":[{\"docId\":\"cooling-loop-test-report\",\"quote\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "cooling-loop-test-report",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "improved from 0.74 to 0.82",
+          "agrees": true,
+          "reply": "{\"answer\":\"improved from 0.74 to 0.82\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "a5a0ceae",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"heat exchanger effectiveness turbulator insert cooling loop test\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 248,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 6519.222
+          }
+        },
+        {
+          "input": "4d441a06",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\",\"evidence\":[{\"docId\":\"cooling-loop-test-report\",\"quote\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 451,
+            "completionTokens": 82,
+            "cachedTokens": 0,
+            "promptMs": 11600.162
+          }
+        },
+        {
+          "input": "4b9425f0",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-test-report\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 585,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 15835.235
+          }
+        },
+        {
+          "input": "8fe26f1f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\",\"evidence\":[{\"docId\":\"cooling-loop-test-report\",\"quote\":\"With the turbulator insert, the heat exchanger effectiveness improved from 0.74 to 0.82.\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1115,
+            "completionTokens": 81,
+            "cachedTokens": 0,
+            "promptMs": 29676.963
+          }
+        },
+        {
+          "input": "59fe04e7",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 427,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10885.866
+          }
+        },
+        {
+          "input": "aa25c5e8",
+          "output": "{\"answer\":\"improved from 0.74 to 0.82\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 344,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 8959.896
+          }
+        }
+      ]
+    },
+    {
+      "suite": "engineeringholdout",
+      "taskId": "eh10-pump-power",
+      "kind": "unanswerable",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 11545,
+      "completionTokens": 169,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2497,
+      "cachedTokens": 0,
+      "promptMs": 317200,
+      "modelMs": 340592,
+      "ttftMs": 317312,
+      "wallMs": 340626,
+      "actions": [
+        "search {\"query\":\"cooling pump electrical power qualification test draw\"}",
+        "read {\"docId\":\"cooling-loop-test-report\"}",
+        "search {\"query\":\"cooling pump electrical power draw qualification test\"}",
+        "read {\"docId\":\"cooling-loop-spec#1\"}",
+        "read {\"docId\":\"bracket-fea-memo#1\"}",
+        "search {\"query\":\"cooling pump electrical power draw wattage\"}",
+        "read {\"docId\":\"cooling-loop-test-report\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain information about the electrical power drawn by the cooling pump during the qualification tes"
+      ],
+      "final": "{\"found\":false,\"answer\":\"The documents do not contain information about the electrical power drawn by the cooling pump during the qualification test.\",\"evidence\":[]}",
+      "status": "not-found",
+      "evidence": [],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "14f5d502",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"cooling pump electrical power qualification test draw\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 243,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 6823.884
+          }
+        },
+        {
+          "input": "d23990ca",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-test-report\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 423,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 10741.471
+          }
+        },
+        {
+          "input": "8ddd8d55",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"cooling pump electrical power draw qualification test\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 953,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 24854.974
+          }
+        },
+        {
+          "input": "a5c4336f",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-spec#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1133,
+            "completionTokens": 18,
+            "cachedTokens": 0,
+            "promptMs": 31898.855
+          }
+        },
+        {
+          "input": "bf5537b2",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"bracket-fea-memo#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1656,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 44760.255
+          }
+        },
+        {
+          "input": "c0abe95e",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"cooling pump electrical power draw wattage\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2230,
+            "completionTokens": 19,
+            "cachedTokens": 0,
+            "promptMs": 58292.924
+          }
+        },
+        {
+          "input": "c2e05b6c",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cooling-loop-test-report\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2410,
+            "completionTokens": 17,
+            "cachedTokens": 0,
+            "promptMs": 70959.894
+          }
+        },
+        {
+          "input": "b6b508ab",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain information about the electrical power drawn by the cooling pump during the qualification test.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2497,
+            "completionTokens": 40,
+            "cachedTokens": 0,
+            "promptMs": 68868.42
+          }
+        }
+      ]
+    }
+  ]
+}

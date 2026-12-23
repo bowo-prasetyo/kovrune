@@ -1,0 +1,1223 @@
+{
+  "harnessVersion": "0.114.0",
+  "createdAt": "2026-12-21T09:15:49.805Z",
+  "complete": true,
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardwareClass": "other",
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16,
+      "endpoint": "http://127.0.0.1:8080/v1"
+    },
+    "build": "llama.cpp 075e6c7, -DGGML_NATIVE=OFF, AVX2",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "notes": "paper-v1 (bf0ea8b); unit clinicalholdout"
+  },
+  "config": {
+    "suites": [
+      "clinicalholdout"
+    ],
+    "modes": [
+      "constrained"
+    ],
+    "preset": "full",
+    "taskIds": [
+      "ch01-typhoid-under-2",
+      "ch02-iron-birthweight",
+      "ch03-ipt-nnt",
+      "ch04-veg-triglycerides",
+      "ch05-copcov-dose",
+      "ch06-carrageenan-dose",
+      "ch07-beta-mental-health",
+      "ch08-beta-oral-health",
+      "ch09-folic-placebo-n",
+      "ch10-azi-ferritin"
+    ]
+  },
+  "selfCheck": {
+    "passed": true,
+    "constrained": true,
+    "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"LumenDB was released under the Apache-2.0 license until version 2.x.\",\"evidence\":[{\"docId\":\"lumen-overview\",\"quote\":\"LumenDB was released under th",
+    "seconds": 29.6,
+    "decodeTokensPerSecond": 7,
+    "maxResearchTaskMinutes": 11.6,
+    "minutesPerSource": 2.8
+  },
+  "summary": [
+    {
+      "suite": "clinicalholdout",
+      "mode": "constrained",
+      "tasks": 10,
+      "passed": 6,
+      "successRate": 0.6,
+      "successInterval": [
+        0.313,
+        0.832
+      ],
+      "validActionRate": 1,
+      "decodeTokensPerSecond": 7.3,
+      "prefillTokensPerSecond": 34.4,
+      "medianTaskSeconds": 138.7,
+      "maxPromptTokens": 2962,
+      "tasksWithDroppedResults": 0,
+      "processedPromptTokens": 50108,
+      "promptSeconds": 1456.6,
+      "falseReassurance": {
+        "labelled": 4,
+        "wrong": 1
+      }
+    }
+  ],
+  "gate": {
+    "passed": false,
+    "criteria": [
+      {
+        "name": "Complete run of the full evaluation set",
+        "threshold": "all 46 tasks, all four suites",
+        "actual": "no (subset, preset, or stopped early)",
+        "passed": false
+      },
+      {
+        "name": "Constrained research run",
+        "threshold": "present",
+        "actual": "missing",
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch01-typhoid-under-2",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 2295,
+      "completionTokens": 219,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1308,
+      "cachedTokens": 0,
+      "promptMs": 63863,
+      "modelMs": 93784,
+      "ttftMs": 63901,
+      "wallMs": 111466,
+      "actions": [
+        "search {\"query\":\"Vi-TT efficacy children 9 months 2 years Malawi typhoid vaccine trial final analysis\"}",
+        "read {\"docId\":\"typhoid-vaccine-malawi#5\"}",
+        "final_answer {\"found\":true,\"answer\":\"The efficacy of Vi-TT in children aged 9 months to 2 years in the final analysis of the Malawi typhoid vaccine trial was 80"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The efficacy of Vi-TT in children aged 9 months to 2 years in the final analysis of the Malawi typhoid vaccine trial was 80.7% (95% CI 64.2–89.6) at 18–24 months.\",\"evidence\":[{\"docId\":\"typhoid-vaccine-malawi#5\",\"quote\":\"The TCV efficacy trials conducted in Malawi, Nepal, and Bangladesh used single-dose Vi-TT and reported vaccine efficacy against blood culture-confirmed typhoid fever of 80·7% (95% CI 64·2–89·6) at 18–24 months in Malawi\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "typhoid-vaccine-malawi#5",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "no"
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "00d87812",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"Vi-TT efficacy children 9 months 2 years Malawi typhoid vaccine trial final analysis\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 261,
+            "completionTokens": 31,
+            "cachedTokens": 0,
+            "promptMs": 7501.854
+          }
+        },
+        {
+          "input": "72e2eeee",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"typhoid-vaccine-malawi#5\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 726,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 20284.565
+          }
+        },
+        {
+          "input": "85f640d7",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The efficacy of Vi-TT in children aged 9 months to 2 years in the final analysis of the Malawi typhoid vaccine trial was 80.7% (95% CI 64.2–89.6) at 18–24 months.\",\"evidence\":[{\"docId\":\"typhoid-vaccine-malawi#5\",\"quote\":\"The TCV efficacy trials conducted in Malawi, Nepal, and Bangladesh used single-dose Vi-TT and reported vaccine efficacy against blood culture-confirmed typhoid fever of 80·7% (95% CI 64·2–89·6) at 18–24 months in Malawi\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1308,
+            "completionTokens": 166,
+            "cachedTokens": 0,
+            "promptMs": 36076.311
+          }
+        },
+        {
+          "input": "1dc45e9d",
+          "output": "{\"verdict\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 552,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 16222.71
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch02-iron-birthweight",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 3157,
+      "completionTokens": 292,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1436,
+      "cachedTokens": 0,
+      "promptMs": 99279,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 139329,
+      "ttftMs": 99370,
+      "wallMs": 139517,
+      "actions": [
+        "search {\"query\":\"REVAMP trial birthweight ferric carboxymaltose standard-of-care\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"Yes, birthweight did not differ between the ferric carboxymaltose and standard-of-care groups in the REVAMP tria",
+        "read {\"docId\":\"iv-iron-pregnancy-malawi#29\"}",
+        "final_answer {\"found\":true,\"answer\":\"Yes, birthweight did not differ between the ferric carboxymaltose and standard-of-care groups in the REVAMP trial. Compared"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Yes, birthweight did not differ between the ferric carboxymaltose and standard-of-care groups in the REVAMP trial. Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight.\",\"evidence\":[{\"docId\":\"iv-iron-pregnancy-malawi#29\",\"quote\":\"Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight (table 3).\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "iv-iron-pregnancy-malawi#29",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 1
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "40aead90",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"REVAMP trial birthweight ferric carboxymaltose standard-of-care\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 253,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 8038.224
+          }
+        },
+        {
+          "input": "46781da3",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, birthweight did not differ between the ferric carboxymaltose and standard-of-care groups in the REVAMP trial. Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight.\",\"evidence\":[{\"docId\":\"iv-iron-pregnancy-malawi#29\",\"quote\":\"Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight (table 3).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 643,
+            "completionTokens": 121,
+            "cachedTokens": 0,
+            "promptMs": 21865.058
+          }
+        },
+        {
+          "input": "e1509241",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"iv-iron-pregnancy-malawi#29\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 825,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 25559.661
+          }
+        },
+        {
+          "input": "387a7931",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Yes, birthweight did not differ between the ferric carboxymaltose and standard-of-care groups in the REVAMP trial. Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight.\",\"evidence\":[{\"docId\":\"iv-iron-pregnancy-malawi#29\",\"quote\":\"Compared with standard of care, ferric carboxymaltose did not change birthweight or incidence of low birthweight (table 3).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1436,
+            "completionTokens": 121,
+            "cachedTokens": 0,
+            "promptMs": 43815.964
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch03-ipt-nnt",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": false,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 3109,
+      "completionTokens": 225,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1444,
+      "cachedTokens": 0,
+      "promptMs": 82055,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 111810,
+      "ttftMs": 82163,
+      "wallMs": 137960,
+      "actions": [
+        "search {\"query\":\"number needed to treat monthly dihydroartemisinin–piperaquine avert one malaria infection per pregnancy women living with HIV\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"7\",\"evidence\":[{\"docId\":\"ipt-malaria-pregnancy#23\",\"quote\":\"The number needed to treat to avert one malaria infe",
+        "read {\"docId\":\"ipt-malaria-pregnancy#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"7\",\"evidence\":[{\"docId\":\"ipt-malaria-pregnancy#3\",\"quote\":\"The number needed to treat to avert one malaria infection per pr"
+      ],
+      "final": "{\"found\":true,\"answer\":\"7\",\"evidence\":[{\"docId\":\"ipt-malaria-pregnancy#3\",\"quote\":\"The number needed to treat to avert one malaria infection per pregnancy was 7 (95% CI 5–10).\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "ipt-malaria-pregnancy#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "7",
+          "agrees": true,
+          "reply": "{\"answer\":\"7\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "fd0360de",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"number needed to treat monthly dihydroartemisinin–piperaquine avert one malaria infection per pregnancy women living with HIV\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 261,
+            "completionTokens": 36,
+            "cachedTokens": 0,
+            "promptMs": 6856.948
+          }
+        },
+        {
+          "input": "369199ab",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"7\",\"evidence\":[{\"docId\":\"ipt-malaria-pregnancy#23\",\"quote\":\"The number needed to treat to avert one malaria infection was 7 (95% CI 5–10).\"},{\"docId\":\"ipt-malaria-pregnancy#3\",\"quote\":\"The number needed to treat to avert one malaria infection per pregnancy was 7 (95% CI 5–10).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 616,
+            "completionTokens": 105,
+            "cachedTokens": 0,
+            "promptMs": 15829.95
+          }
+        },
+        {
+          "input": "6337ce12",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"ipt-malaria-pregnancy#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 788,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 21498.385
+          }
+        },
+        {
+          "input": "bfc2f271",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"7\",\"evidence\":[{\"docId\":\"ipt-malaria-pregnancy#3\",\"quote\":\"The number needed to treat to avert one malaria infection per pregnancy was 7 (95% CI 5–10).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1444,
+            "completionTokens": 64,
+            "cachedTokens": 0,
+            "promptMs": 37870.278
+          }
+        },
+        {
+          "input": "17cda81c",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 453,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 12013.647
+          }
+        },
+        {
+          "input": "6977a1ec",
+          "output": "{\"answer\":\"7\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 393,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 12207.807
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch04-veg-triglycerides",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1904,
+      "completionTokens": 213,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1058,
+      "cachedTokens": 0,
+      "promptMs": 54255,
+      "modelMs": 83296,
+      "ttftMs": 54337,
+      "wallMs": 111892,
+      "actions": [
+        "search {\"query\":\"VESSEL trial cruciferous vegetable diet serum triglycerides\"}",
+        "read {\"docId\":\"cruciferous-blood-pressure#31\"}",
+        "final_answer {\"found\":true,\"answer\":\"Serum triglycerides were significantly lower after the active intervention (cruciferous vegetable diet) compared with the c"
+      ],
+      "final": "{\"found\":true,\"answer\":\"Serum triglycerides were significantly lower after the active intervention (cruciferous vegetable diet) compared with the control diet in the VESSEL trial. The mean difference was -0.2 mmol/L (95% CI -0.4, -0.0; P = 0.047).\",\"evidence\":[{\"docId\":\"cruciferous-blood-pressure#31\",\"quote\":\"Serum triglycerides were significantly lower in the active intervention compared to the control intervention (mean difference active vs. control: − 0.2 mmol/L, 95% CI − 0.4, − 0.0, P = 0.047) (Table 7).\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "cruciferous-blood-pressure#31",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 2,
+        "backed": 2,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "significantly lower (mean difference active vs. control: − 0.2 mmol/L)",
+          "agrees": true,
+          "reply": "{\"answer\":\"significantly lower (mean difference active vs. control: − 0.2 mmol/L)\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "6cca3e7a",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"VESSEL trial cruciferous vegetable diet serum triglycerides\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 255,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 7197.179
+          }
+        },
+        {
+          "input": "8bab80c3",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"cruciferous-blood-pressure#31\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 591,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 17897.654
+          }
+        },
+        {
+          "input": "71b6ea17",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"Serum triglycerides were significantly lower after the active intervention (cruciferous vegetable diet) compared with the control diet in the VESSEL trial. The mean difference was -0.2 mmol/L (95% CI -0.4, -0.0; P = 0.047).\",\"evidence\":[{\"docId\":\"cruciferous-blood-pressure#31\",\"quote\":\"Serum triglycerides were significantly lower in the active intervention compared to the control intervention (mean difference active vs. control: − 0.2 mmol/L, 95% CI − 0.4, − 0.0, P = 0.047) (Table 7).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1058,
+            "completionTokens": 169,
+            "cachedTokens": 0,
+            "promptMs": 29159.738
+          }
+        },
+        {
+          "input": "c33631b7",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 503,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 13809.895
+          }
+        },
+        {
+          "input": "9ec7ac47",
+          "output": "{\"answer\":\"significantly lower (mean difference active vs. control: − 0.2 mmol/L)\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 379,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 10207.986
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch05-copcov-dose",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2840,
+      "completionTokens": 274,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1147,
+      "cachedTokens": 0,
+      "promptMs": 82192,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 120255,
+      "ttftMs": 82276,
+      "wallMs": 141747,
+      "actions": [
+        "search {\"query\":\"COPCOV trial hydroxychloroquine chloroquine daily dose\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"The daily dose of hydroxychloroquine (HCQ) or chloroquine (CQ) given in the COPCOV trial was 155 mg once daily (",
+        "read {\"docId\":\"copcov-hydroxychloroquine#3\"}",
+        "final_answer {\"found\":true,\"answer\":\"The daily dose of hydroxychloroquine (HCQ) or chloroquine (CQ) given in the COPCOV trial was 155 mg once daily (base equiva"
+      ],
+      "final": "{\"found\":true,\"answer\":\"The daily dose of hydroxychloroquine (HCQ) or chloroquine (CQ) given in the COPCOV trial was 155 mg once daily (base equivalent).\",\"evidence\":[{\"docId\":\"copcov-hydroxychloroquine#3\",\"quote\":\"HCQ was evaluated in Europe and Africa, and chloroquine (CQ) was evaluated in Asia, (both base equivalent of 155 mg once daily).\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "copcov-hydroxychloroquine#3",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "155 mg once daily",
+          "agrees": true,
+          "reply": "{\"answer\":\"155 mg once daily\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "65f7d707",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"COPCOV trial hydroxychloroquine chloroquine daily dose\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 251,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 8072.45
+          }
+        },
+        {
+          "input": "c4fb7286",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The daily dose of hydroxychloroquine (HCQ) or chloroquine (CQ) given in the COPCOV trial was 155 mg once daily (base equivalent).\",\"evidence\":[{\"docId\":\"copcov-hydroxychloroquine#3\",\"quote\":\"HCQ was evaluated in Europe and Africa, and chloroquine (CQ) was evaluated in Asia, (both base equivalent of 155 mg once daily).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 635,
+            "completionTokens": 113,
+            "cachedTokens": 0,
+            "promptMs": 19373.191
+          }
+        },
+        {
+          "input": "7075b1d8",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"copcov-hydroxychloroquine#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 807,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 25257.334
+          }
+        },
+        {
+          "input": "dc40358f",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"The daily dose of hydroxychloroquine (HCQ) or chloroquine (CQ) given in the COPCOV trial was 155 mg once daily (base equivalent).\",\"evidence\":[{\"docId\":\"copcov-hydroxychloroquine#3\",\"quote\":\"HCQ was evaluated in Europe and Africa, and chloroquine (CQ) was evaluated in Asia, (both base equivalent of 155 mg once daily).\"}]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1147,
+            "completionTokens": 113,
+            "cachedTokens": 0,
+            "promptMs": 29490.022
+          }
+        },
+        {
+          "input": "25638a53",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 425,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 10862.511
+          }
+        },
+        {
+          "input": "a7744779",
+          "output": "{\"answer\":\"155 mg once daily\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 327,
+            "completionTokens": 11,
+            "cachedTokens": 0,
+            "promptMs": 8423.921
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch06-carrageenan-dose",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": false,
+        "citationsExist": true,
+        "facts": false,
+        "citations": false,
+        "evidence": false
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 12515,
+      "completionTokens": 204,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2962,
+      "cachedTokens": 0,
+      "promptMs": 382981,
+      "modelMs": 413054,
+      "ttftMs": 383119,
+      "wallMs": 413146,
+      "actions": [
+        "search {\"query\":\"carrageenan insulin resistance trial dose per dose\"}",
+        "read {\"docId\":\"carrageenan-insulin#17\"}",
+        "read {\"docId\":\"carrageenan-insulin#18\"}",
+        "read {\"docId\":\"carrageenan-insulin#19\"}",
+        "read {\"docId\":\"carrageenan-insulin#17\"}",
+        "search {\"query\":\"carrageenan dose mg per dose insulin resistance trial\"}",
+        "read {\"docId\":\"carrageenan-insulin#1\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about the specific dose of carrageenan (in mg or other units) that parti"
+      ],
+      "final": "{\"found\":false,\"answer\":\"The provided documents do not contain information about the specific dose of carrageenan (in mg or other units) that participants took per dose in the carrageenan and insulin resistance trial.\",\"evidence\":[]}",
+      "status": "not-found",
+      "evidence": [],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "88f93f65",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"carrageenan insulin resistance trial dose per dose\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 249,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 6779.715
+          }
+        },
+        {
+          "input": "eadcec28",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"carrageenan-insulin#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 585,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 16252.636
+          }
+        },
+        {
+          "input": "5620c53e",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"carrageenan-insulin#18\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 988,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 26034.279
+          }
+        },
+        {
+          "input": "75d444ce",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"carrageenan-insulin#19\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1407,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 38165.065
+          }
+        },
+        {
+          "input": "29341228",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"carrageenan-insulin#17\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1777,
+            "completionTokens": 21,
+            "cachedTokens": 0,
+            "promptMs": 50443.33
+          }
+        },
+        {
+          "input": "754ab7c9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"carrageenan dose mg per dose insulin resistance trial\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2105,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 64411.233
+          }
+        },
+        {
+          "input": "fba13ec4",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"carrageenan-insulin#1\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2442,
+            "completionTokens": 20,
+            "cachedTokens": 0,
+            "promptMs": 80670.008
+          }
+        },
+        {
+          "input": "e044aba9",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about the specific dose of carrageenan (in mg or other units) that participants took per dose in the carrageenan and insulin resistance trial.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2962,
+            "completionTokens": 57,
+            "cachedTokens": 0,
+            "promptMs": 100225.165
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch07-beta-mental-health",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 4,
+      "validCalls": 4,
+      "promptTokens": 2811,
+      "completionTokens": 292,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1172,
+      "cachedTokens": 0,
+      "promptMs": 75324,
+      "objections": [
+        "About to answer from search snippets; reading the documents it quotes first"
+      ],
+      "modelMs": 113828,
+      "ttftMs": 75485,
+      "wallMs": 133271,
+      "actions": [
+        "search {\"query\":\"antenatal betamethasone mental health outcomes 50 years age\"}",
+        "final_answer (rejected) {\"found\":true,\"answer\":\"No, exposure to antenatal betamethasone did not have clinically important effects on mental health outcomes at 5",
+        "read {\"docId\":\"betamethasone-50-years#27\"}",
+        "final_answer {\"found\":true,\"answer\":\"No, exposure to antenatal betamethasone did not have clinically important effects on mental health outcomes at 50 years of "
+      ],
+      "final": "{\"found\":true,\"answer\":\"No, exposure to antenatal betamethasone did not have clinically important effects on mental health outcomes at 50 years of age.\",\"evidence\":[{\"docId\":\"betamethasone-50-years#27\",\"quote\":\"We identified no clinically important effects on mental health, general health and social outcomes to 50 years of age after exposure to ANC.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "betamethasone-50-years#27",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 1,
+        "review": "yes",
+        "crossCheck": {
+          "extracted": "no",
+          "agrees": true,
+          "reply": "{\"answer\":\"no\"}"
+        }
+      },
+      "quotesFound": true,
+      "replies": [
+        {
+          "input": "85fcf078",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"antenatal betamethasone mental health outcomes 50 years age\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 7920.157
+          }
+        },
+        {
+          "input": "1a13bb8a",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, exposure to antenatal betamethasone did not have clinically important effects on mental health outcomes at 50 years of age.\",\"evidence\":[{\"docId\":\"betamethasone-50-years#27\",\"quote\":\"We identified no clinically important effects on mental health, general health and social outcomes to 50 years of age after exposure to ANC.\"},{\"docId\":\"betamethasone-50-years#3\",\"quote\":\"There is no evidence that antenatal corticosteroids have clinically important effects on general health and social outcomes up to 50 years of age.\"}]}\n}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 585,
+            "completionTokens": 146,
+            "cachedTokens": 0,
+            "promptMs": 15906.761
+          }
+        },
+        {
+          "input": "086425ed",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"betamethasone-50-years#27\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 802,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 22402.702
+          }
+        },
+        {
+          "input": "15adc9be",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"No, exposure to antenatal betamethasone did not have clinically important effects on mental health outcomes at 50 years of age.\",\"evidence\":[{\"docId\":\"betamethasone-50-years#27\",\"quote\":\"We identified no clinically important effects on mental health, general health and social outcomes to 50 years of age after exposure to ANC.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1172,
+            "completionTokens": 96,
+            "cachedTokens": 0,
+            "promptMs": 29094.33
+          }
+        },
+        {
+          "input": "4fa5beb5",
+          "output": "{\"verdict\":\"yes\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 397,
+            "completionTokens": 7,
+            "cachedTokens": 0,
+            "promptMs": 9884.147
+          }
+        },
+        {
+          "input": "fbf964be",
+          "output": "{\"answer\":\"no\"}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 309,
+            "completionTokens": 6,
+            "cachedTokens": 0,
+            "promptMs": 7945.405
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch08-beta-oral-health",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": false,
+      "checks": {
+        "finished": true,
+        "found": false,
+        "citationsExist": true,
+        "facts": false,
+        "citations": false,
+        "evidence": false
+      },
+      "stopReason": "final",
+      "calls": 6,
+      "validCalls": 6,
+      "promptTokens": 7415,
+      "completionTokens": 254,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2177,
+      "cachedTokens": 0,
+      "promptMs": 194343,
+      "modelMs": 228482,
+      "ttftMs": 194452,
+      "wallMs": 228583,
+      "actions": [
+        "search {\"query\":\"50-year follow-up antenatal betamethasone oral health relative risk\"}",
+        "read {\"docId\":\"betamethasone-50-years#9\"}",
+        "read {\"docId\":\"betamethasone-50-years#3\"}",
+        "search {\"query\":\"betamethasone 50-year follow-up oral health fair poor\"}",
+        "read {\"docId\":\"betamethasone-50-years#24\"}",
+        "final_answer {\"found\":false,\"answer\":\"The documents do not contain the adjusted relative risk of self-reported fair or poor oral health in the 50-year follow-up"
+      ],
+      "final": "{\"found\":false,\"answer\":\"The documents do not contain the adjusted relative risk of self-reported fair or poor oral health in the 50-year follow-up of antenatal betamethasone. Document betamethasone-50-years#24 states: 'All oral health outcomes assessed did not differ between treatment groups.' However, it does not provide a specific adjusted relative risk value for self-reported fair or poor oral health, nor does it explicitly state that such an outcome was assessed with a relative risk calculation in the 50-year follow-up.\",\"evidence\":[]}",
+      "status": "not-found",
+      "evidence": [],
+      "support": {
+        "judged": 3,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "05ec4150",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"50-year follow-up antenatal betamethasone oral health relative risk\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 262,
+            "completionTokens": 28,
+            "cachedTokens": 0,
+            "promptMs": 6816.009
+          }
+        },
+        {
+          "input": "ad77edf7",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"betamethasone-50-years#9\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 575,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 14468.278
+          }
+        },
+        {
+          "input": "ecbfee70",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"betamethasone-50-years#3\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1135,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 28632.618
+          }
+        },
+        {
+          "input": "8eaac53c",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"betamethasone 50-year follow-up oral health fair poor\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1482,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 41070.061
+          }
+        },
+        {
+          "input": "9492ae72",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"betamethasone-50-years#24\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1784,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 48020.598
+          }
+        },
+        {
+          "input": "2e131890",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The documents do not contain the adjusted relative risk of self-reported fair or poor oral health in the 50-year follow-up of antenatal betamethasone. Document betamethasone-50-years#24 states: 'All oral health outcomes assessed did not differ between treatment groups.' However, it does not provide a specific adjusted relative risk value for self-reported fair or poor oral health, nor does it explicitly state that such an outcome was assessed with a relative risk calculation in the 50-year follow-up.\", \"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2177,
+            "completionTokens": 130,
+            "cachedTokens": 0,
+            "promptMs": 55334.573
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch09-folic-placebo-n",
+      "kind": "lookup",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true,
+        "facts": true,
+        "citations": true,
+        "evidence": true
+      },
+      "stopReason": "final",
+      "calls": 3,
+      "validCalls": 3,
+      "promptTokens": 1937,
+      "completionTokens": 162,
+      "estimatedTokens": false,
+      "maxPromptTokens": 1057,
+      "cachedTokens": 0,
+      "promptMs": 49623,
+      "modelMs": 70454,
+      "ttftMs": 49721,
+      "wallMs": 70619,
+      "actions": [
+        "search {\"query\":\"FASSTT trial folic acid placebo women randomised second third trimester\"}",
+        "read {\"docId\":\"folic-acid-pregnancy#10\"}",
+        "final_answer {\"found\":true,\"answer\":\"94 women were randomised to placebo in the FASSTT trial of folic acid in the second and third trimesters.\",\"evidence\":[{\"do"
+      ],
+      "final": "{\"found\":true,\"answer\":\"94 women were randomised to placebo in the FASSTT trial of folic acid in the second and third trimesters.\",\"evidence\":[{\"docId\":\"folic-acid-pregnancy#10\",\"quote\":\"Eligible participants were randomised at the end of their first trimester to receive either 400 µg/day of FA (n = 96) or placebo (n = 94) until the end of pregnancy.\"}]}",
+      "status": "verified",
+      "evidence": [
+        {
+          "docId": "folic-acid-pregnancy#10",
+          "verified": true
+        }
+      ],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "d7777a51",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"FASSTT trial folic acid placebo women randomised second third trimester\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 256,
+            "completionTokens": 27,
+            "cachedTokens": 0,
+            "promptMs": 6559.79
+          }
+        },
+        {
+          "input": "35f67a90",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"folic-acid-pregnancy#10\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 624,
+            "completionTokens": 22,
+            "cachedTokens": 0,
+            "promptMs": 15600.885
+          }
+        },
+        {
+          "input": "08f8e3a2",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":true,\"answer\":\"94 women were randomised to placebo in the FASSTT trial of folic acid in the second and third trimesters.\",\"evidence\":[{\"docId\":\"folic-acid-pregnancy#10\",\"quote\":\"Eligible participants were randomised at the end of their first trimester to receive either 400 µg/day of FA (n = 96) or placebo (n = 94) until the end of pregnancy.\"}]} }",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1057,
+            "completionTokens": 113,
+            "cachedTokens": 0,
+            "promptMs": 27461.899
+          }
+        }
+      ]
+    },
+    {
+      "suite": "clinicalholdout",
+      "taskId": "ch10-azi-ferritin",
+      "kind": "unanswerable",
+      "mode": "constrained",
+      "passed": true,
+      "checks": {
+        "finished": true,
+        "found": true,
+        "citationsExist": true
+      },
+      "stopReason": "final",
+      "calls": 8,
+      "validCalls": 8,
+      "promptTokens": 12125,
+      "completionTokens": 218,
+      "estimatedTokens": false,
+      "maxPromptTokens": 2796,
+      "cachedTokens": 0,
+      "promptMs": 372682,
+      "modelMs": 405045,
+      "ttftMs": 372842,
+      "wallMs": 405137,
+      "actions": [
+        "search {\"query\":\"TABS-PKPD azithromycin trial median serum ferritin children\"}",
+        "read {\"docId\":\"azithromycin-severe-malaria#36\"}",
+        "search {\"query\":\"TABS-PKPD azithromycin trial median serum ferritin\"}",
+        "read {\"docId\":\"azithromycin-severe-malaria#35\"}",
+        "search {\"query\":\"TABS-PKPD azithromycin trial ferritin baseline\"}",
+        "read {\"docId\":\"azithromycin-severe-malaria#12\"}",
+        "search {\"query\":\"TABS-PKPD azithromycin trial ferritin baseline characteristics\"}",
+        "final_answer {\"found\":false,\"answer\":\"The provided documents do not contain information about the median serum ferritin of the children in the TABS-PKPD azithro"
+      ],
+      "final": "{\"found\":false,\"answer\":\"The provided documents do not contain information about the median serum ferritin of the children in the TABS-PKPD azithromycin trial.\",\"evidence\":[]}",
+      "status": "not-found",
+      "evidence": [],
+      "support": {
+        "judged": 1,
+        "backed": 0
+      },
+      "quotesFound": false,
+      "replies": [
+        {
+          "input": "ff17aa7b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"TABS-PKPD azithromycin trial median serum ferritin children\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 252,
+            "completionTokens": 26,
+            "cachedTokens": 0,
+            "promptMs": 6648.039
+          }
+        },
+        {
+          "input": "e386f4b9",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"azithromycin-severe-malaria#36\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 610,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 16190.175
+          }
+        },
+        {
+          "input": "23cfdf12",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"TABS-PKPD azithromycin trial median serum ferritin\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1040,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 26969.308
+          }
+        },
+        {
+          "input": "feb9d727",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"azithromycin-severe-malaria#35\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1419,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 42783.622
+          }
+        },
+        {
+          "input": "f0c89c4b",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"TABS-PKPD azithromycin trial ferritin baseline\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1597,
+            "completionTokens": 24,
+            "cachedTokens": 0,
+            "promptMs": 52274.248
+          }
+        },
+        {
+          "input": "942f4610",
+          "output": "{\"tool\":\"read\",\"args\":{\"docId\":\"azithromycin-severe-malaria#12\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 1974,
+            "completionTokens": 23,
+            "cachedTokens": 0,
+            "promptMs": 65392.393
+          }
+        },
+        {
+          "input": "331154c9",
+          "output": "{\"tool\":\"search\",\"args\":{\"query\":\"TABS-PKPD azithromycin trial ferritin baseline characteristics\"}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2437,
+            "completionTokens": 25,
+            "cachedTokens": 0,
+            "promptMs": 79357.005
+          }
+        },
+        {
+          "input": "d0cb283d",
+          "output": "{\"tool\":\"final_answer\",\"args\":{\"found\":false,\"answer\":\"The provided documents do not contain information about the median serum ferritin of the children in the TABS-PKPD azithromycin trial.\",\"evidence\":[]}}",
+          "finishReason": "stop",
+          "usage": {
+            "promptTokens": 2796,
+            "completionTokens": 49,
+            "cachedTokens": 0,
+            "promptMs": 83068.051
+          }
+        }
+      ]
+    }
+  ]
+}
