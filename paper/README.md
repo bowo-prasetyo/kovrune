@@ -15,7 +15,7 @@ cd paper && latexmk -pdf -jobname=main-review -usepretex='\def\reviewmode{1}' ma
 
 Its main text ends on page 6 of the 8 allowed for a long paper; Limitations and Ethics follow the conclusion and do not count. Before submitting: the review PDF still cites file paths and `npm run` commands of the repository (Appendix C, a few captions), which a reviewer could search for. Give them an anonymized copy of the code as supplementary material (for example through anonymous.4open.science, with "Kovrune" and the author's name replaced), and fill in ARR's Responsible NLP checklist, which is a form, not part of the paper.
 
-Needs a TeX distribution with `booktabs`, `pgfplots`, `tikz` and `inconsolata` (on Debian or Ubuntu: `texlive-latex-extra`, `texlive-fonts-extra`, `latexmk`). The build files and `main.pdf` are not committed.
+Needs a TeX distribution with `booktabs`, `pgfplots`, `tikz` and `inconsolata` (on Debian or Ubuntu: `texlive-latex-extra`, `texlive-fonts-extra`, `latexmk`). The build files and the PDFs are not committed: to read the draft on main without building it, open the latest run of the **Paper** workflow under the repository's Actions tab and download the `paper-pdfs` artifact (both versions) from its summary page. The workflow (`.github/workflows/paper.yml`) builds them on each push to main that changes `paper/`, and on pull requests that change it.
 
 ## Where the numbers come from
 
