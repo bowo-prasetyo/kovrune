@@ -244,14 +244,14 @@ Search shows three results, so a larger library could push the answering passage
 
 \paragraph{Error taxonomy.} We sorted the wrong backed answers by hand. On QASPER the commonest kind is \emph{supported but unresponsive}: true, on topic and quoted correctly, but not saying what was asked (``a classifier that predicts dogmatism'' where the paper uses logistic regression; ``outperforms other systems'' with no figures). The others are \emph{plausible but wrong} (``LSTM-CNN'' for an LSTM with VGG16) and \emph{incomplete} (one of two baselines). On the in-house sets the few that pass are incomplete answers, numbers taken from the wrong clause of a real quote, and answers to unanswerable questions drawn from a nearby number. \tbd{Table 3: the full taxonomy on the frozen test-split answers, with counts; the dev-split sort found about 7 of 11 unresponsive, 2 plausible but wrong, 2 incomplete for 4B.}
 
-\paragraph{Four fixes.} We tried four cheap checks on recorded answers, each designed before its results were seen except where noted; full tables are in Appendix~\ref{app:fixes}.
+\paragraph{Four fixes.} We tried four cheap checks on the recorded answers. Each was designed on the 50 QASPER dev questions and the in-house sets: the lexical checks, the judging prompt and the entailment setup before any of their results were seen, the which/what variant and the question-type rule after reading dev answers. All were fixed before the test-split answers existed, so their QASPER figures below are out of sample. Full tables are in Appendix~\ref{app:fixes}.
 \begin{enumerate}
-  \item \textbf{Lexical novelty.} Withhold the label when the answer adds at most one word, or no name or number, beyond the question. Correct in-house answers are often short plain phrases (``wait a few minutes'', ``wild-type'', ``zinc''), and the check takes the label from 62--92 of them to catch 8--9 wrong ones.
-  \item \textbf{The model judges its own answer.} Asked only whether the answer gives what the question asks for, 4B says yes to nearly everything; 2B catches the clearest restatements but rejects correct short answers.
-  \item \textbf{An entailment model as a separate verifier.} DeBERTa-v3-large trained on five NLI datasets \citep{he2023debertav3,laurer2022nli}, with the quotes as premise and the answer as hypothesis. On the frozen runs it lowers 4B's in-house \FR{} from 3.3\% to 2.3\% on the open sets by taking the label from 66 of 234 right answers, and lowers QASPER \FR{} only from 51.5\% to 46.2\%. The unresponsive answers are entailed by their quotes; entailment checks support, not responsiveness.
-  \item \textbf{A question-type rule.} Withhold the label when a ``which/what X'' question gets an answer that repeats X but names no instance of it. Written after reading dev answers, it caught none of 4B's wrong QASPER answers: most come from ``how'' questions or do not repeat the noun asked about.
+  \item \textbf{Lexical novelty.} Withhold the label when the answer adds at most one word beyond the question (R), or no name or number (S). R barely moves QASPER (4B: 51.5\% to 51.1\%). S lowers it to 44.0\%, the largest effect of any check, but on the open in-house sets it takes the label from 35 of 234 right answers to catch 1 of 8 wrong ones: correct in-house answers are often short plain phrases (``wait a few minutes'', ``wild-type'', ``zinc''). Restricted to which/what questions (S2), it costs 9 right in-house answers and lowers QASPER to 46.3\%.
+  \item \textbf{The model judges its own answer.} Asked only whether the answer gives what the question asks for, 4B says yes to nearly everything: it withholds the label from 7 of its 51 wrong QASPER answers (51.5\% to 49.4\%), and from 2 of 8 wrong open in-house answers and none of the right ones. 2B catches more (14 of 61, 65.6\% to 63.5\%) but also rejects right short answers.
+  \item \textbf{An entailment model as a separate verifier.} DeBERTa-v3-large trained on five NLI datasets \citep{he2023debertav3,laurer2022nli}, with the quotes as premise and the answer as hypothesis. It lowers 4B's open in-house \FR{} from 3.3\% to 2.3\% by taking the label from 66 of 234 right answers, and QASPER \FR{} only from 51.5\% to 46.2\%. The unresponsive answers are entailed by their quotes; entailment checks support, not responsiveness. Putting the question before the answer does not help.
+  \item \textbf{A question-type rule.} Withhold the label when a ``which/what X'' question gets an answer that repeats X but names no instance of it. On the dev answers it caught none of 4B's wrong answers; on the test answers it catches 7 of 51 at the cost of 2 right ones (51.5\% to 48.9\%), and changes almost nothing in-house. Most wrong answers come from ``how'' questions or do not repeat the noun asked about.
 \end{enumerate}
-Each check either catches little or takes the label from many right answers. What would be needed is a check that the question was \emph{answered}, which in our tests requires semantic judgement that the small models themselves do not supply. A larger model as judge is the obvious candidate; it conflicts with running everything locally, and we leave it untested.
+The best of these bring 4B's QASPER \FR{} to between 44\% and 49\%, still more than ten times its in-house rate, and the strongest in-house effects come at the cost of many right labels. What would be needed is a check that the question was \emph{answered}, which in our tests requires semantic judgement that the small models themselves do not supply. A larger model as judge is the obvious candidate; it conflicts with running everything locally, and we leave it untested.
 
 %-------------------------------------------------------------------------------
 \section{Discussion}
@@ -290,7 +290,39 @@ Checking quotes word for word stops invented quotes. Checking sentences against 
 \section{The four fixes in detail}
 \label{app:fixes}
 
-\tbd{Tables for the lexical, self-judgement and question-type checks are from the 50-question dev runs; rerun them on the frozen runs with the scripts kept in the dev record, and give the entailment variant with the question before the answer (QASPER 4B: 37/80, 46.3\%; in-house open: 86 of 234 right answers lose the label).}
+Table~\ref{tab:fixes} gives, for each check, the wrong labelled answers it catches and the right ones that lose the label, on the frozen runs. The model's judgement is in \texttt{eval/results/paper-v1/fixes}; the rest need no model.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{2}{c}{In-house, open} & \multicolumn{2}{c}{In-house, held out} & \multicolumn{2}{c}{QASPER} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+Check & Model & Caught & Lost & Caught & Lost & Caught / lost & \FR{} after \\
+\midrule
+Labelled (wrong / right) & 2B & 19 & 127 & 4 & 58 & 61 / 32 & 65.6\% \\
+ & 4B & 8 & 234 & 1 & 96 & 51 / 48 & 51.5\% \\
+\midrule
+R: at most one new word & 2B & 5 & 17 & 1 & 10 & 3 / 1 & 65.2\% \\
+ & 4B & 2 & 50 & 1 & 24 & 3 / 2 & 51.1\% \\
+S: no new name or number & 2B & 6 & 21 & 1 & 7 & 16 / 5 & 62.5\% \\
+ & 4B & 1 & 35 & 0 & 12 & 18 / 6 & 44.0\% \\
+S2: S, which/what only & 2B & 1 & 5 & 0 & 1 & 12 / 3 & 62.8\% \\
+ & 4B & 0 & 8 & 0 & 1 & 13 / 4 & 46.3\% \\
+Model judges own answer & 2B & 4 & 6 & 0 & 3 & 14 / 5 & 63.5\% \\
+ & 4B & 2 & 0 & 0 & 2 & 7 / 3 & 49.4\% \\
+Entailment (answer) & 2B & 7 & 31 & 4 & 13 & 19 / 9 & 64.6\% \\
+ & 4B & 4 & 66 & 1 & 32 & 15 / 6 & 46.2\% \\
+Entailment (question + answer) & 2B & 7 & 51 & 3 & 28 & 19 / 6 & 61.8\% \\
+ & 4B & 6 & 86 & 1 & 41 & 14 / 5 & 46.3\% \\
+Question-type rule & 2B & 0 & 1 & 0 & 0 & 6 / 0 & 63.2\% \\
+ & 4B & 0 & 2 & 0 & 0 & 7 / 2 & 48.9\% \\
+\bottomrule
+\end{tabular}
+\caption{The four kinds of fix on the frozen runs. ``Caught'': wrong labelled answers the check would withhold the label from; ``lost'': right labelled answers it would. The first two rows give the numbers of wrong and right labelled answers. Rebuilt by \texttt{npm run paper:fixes} and \texttt{npm run paper:entailment}.}
+\label{tab:fixes}
+\end{table*}
 
 \section{Reproducing the tables}
 
@@ -298,6 +330,7 @@ Checking quotes word for word stops invented quotes. Checking sentences against 
   \item Table~\ref{tab:main}: \texttt{npm run paper:merge -- --out DIR --gold}, then \texttt{bench:baseline -- --results DIR} and the official QASPER evaluator.
   \item Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}: \texttt{npm run paper:ablation}.
   \item E4: \texttt{paper:entailment-rows}, \texttt{entailment.py}, \texttt{paper:entailment}.
+  \item Table~\ref{tab:fixes}: \texttt{npm run paper:fixes -- rows.json --judge \ldots}, with the verdicts in \texttt{eval/results/paper-v1/fixes} (\texttt{paper:judge} recorded them).
   \item Appendix~\ref{app:suites}: \texttt{npm run paper:suite-table}.
   \item Retrieval: \texttt{npm run bench:retrieval -- --distractors N}.
 \end{itemize}

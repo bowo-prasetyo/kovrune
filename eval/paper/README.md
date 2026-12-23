@@ -23,6 +23,8 @@ no question was answered twice, and that the QASPER units hold exactly the sampl
 | `python3 -I eval/paper/entailment.py rows.json scored.json --model DIR` | E4 | The entailment model's probabilities for each row (below). |
 | `npm run paper:entailment -- scored.json [--variant nliQA]` | E4 | What the entailment model would catch and cost, per set and model. |
 | `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` | E1 | The per-suite table of the paper's appendix. |
+| `npm run paper:fixes -- rows.json [--judge verdicts.json ...]` | Fixes | What each cheap check (`fix-checks.ts`) and the model's own judgement would catch and cost, per set and model. |
+| `npm run paper:judge -- rows.json --model M --out verdicts.json` | Fixes | Asks model M, through a llama.cpp server, whether each of its labelled answers answers the question. The recorded verdicts are in `eval/results/paper-v1/fixes/`. |
 
 Check the QASPER scores against the authors' evaluator:
 
