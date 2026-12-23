@@ -1,0 +1,58 @@
+name: Paper
+
+# Builds the paper (paper/main.tex) in both versions, the preprint and the anonymous review
+# version for ACL Rolling Review, and attaches them to the run as the artifact "paper-pdfs":
+# open the run under Actions and download it at the bottom of its summary page. The PDFs are
+# not committed (paper/.gitignore), so this is where to read the draft that main holds.
+# Pull requests that change the paper build it too, so a change that breaks the build is seen
+# before it merges.
+
+on:
+  push:
+    branches: [main]
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  pull_request:
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The TeX Live packages the paper needs: the ACL style's Times and Inconsolata fonts,
+      # microtype, booktabs and multirow, and pgfplots for the figures.
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures texlive-bibtex-extra
+      - name: Build the preprint version
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: Build the review version
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=main-review -usepretex='\def\reviewmode{1}' main.tex
+      # The review version must not name the system or the author.
+      - name: Check the review version is anonymous
+        working-directory: paper
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          if pdftotext main-review.pdf - | grep -i -E "kovrune|prasetyo|bowo"; then
+            echo "::error::The review version names the system or the author."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdfs
+          path: |
+            paper/main.pdf
+            paper/main-review.pdf
+          if-no-files-found: error
