@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { ResearchLibrary } from "../src/agent/research.ts";
 import type { SourceDocument } from "../src/tools/search.ts";
 import { echoesWithoutNaming, FIX_CHECKS, headNoun, nothingSpecific, restates } from "../eval/paper/fix-checks.ts";
-import { actionDocIds, countLabels, emptyCounts, layerLabels } from "../eval/paper/layers.ts";
+import { actionDocIds, backingPath, countLabels, emptyCounts, layerLabels } from "../eval/paper/layers.ts";
 import { clusterPairedDifference, clusterRatioDifference, clusterRatioInterval, ratioClusters, seeded } from "../eval/paper/bootstrap.ts";
 import { mergeQasper, type QasperReport, type QasperSaved } from "../eval/paper/runs.ts";
 import { combinedCheck, ruleSummary } from "../eval/paper/majority.ts";
@@ -44,6 +44,16 @@ describe("paper ablation layers", () => {
     countLabels(counts, { none: true, quotes: true, words: true, all: true }, true);
     assert.deepEqual(counts.none, { labelled: 2, wrong: 1 });
     assert.deepEqual(counts.words, { labelled: 1, wrong: 0 });
+  });
+
+  it("tells which layer 2 path backed an answer", () => {
+    const quote = { docId: "orbit-notes", quote: "The probe reached orbit on 12 March 2031." };
+    const sentence = { found: true, answer: "The probe reached orbit on 12 March 2031.", evidence: [quote] };
+    assert.equal(backingPath(sentence, library, question, []), "sentence");
+    // Too short to judge, but word for word in a quote that covers the question: the short-answer rule.
+    assert.equal(backingPath({ found: true, answer: "March 2031", evidence: [quote] }, library, question, []), "short");
+    // Too short to judge, and its quote does not cover the question: only the model's check can confirm it.
+    assert.equal(backingPath({ found: true, answer: "March 2031", evidence: [{ docId: "orbit-notes", quote: "on 12 March 2031" }] }, library, question, []), "model");
   });
 
   it("reads document IDs from recorded actions", () => {

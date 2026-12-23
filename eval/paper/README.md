@@ -5,7 +5,11 @@ The runs themselves were made with `bench:endpoint` (E1) and `bench:qasper` (E2)
 
 - **Code:** bf0ea8b (harness 0.114.0, QASPER scoring 2).
 - **Runtime:** llama.cpp 075e6c7, built with `-DGGML_NATIVE=OFF` (AVX2), `llama-server -c 4096 -np 1 --jinja`, thinking off.
-- **Models:** unsloth Qwen3.5-2B-GGUF and Qwen3.5-4B-GGUF, Q4_K_M, as pinned in the catalog.
+- **Models:** unsloth Qwen3.5-2B-GGUF and Qwen3.5-4B-GGUF, Q4_K_M, as pinned in the catalog. SHA-256 of the files used:
+  `Qwen3.5-2B-Q4_K_M.gguf` aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223,
+  `Qwen3.5-4B-Q4_K_M.gguf` 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4.
+- **Generation:** temperature 0 (greedy), JSON-schema constrained decoding, `cache_prompt: false`, at most 8 agent steps
+  of 512 tokens (1,024 after a cut-off); the paper's appendix "Inference configuration" lists the rest.
 - **Machine:** 4 cores of an Intel Xeon at 2.10 GHz, 16 GB of memory.
 - **E1:** every question of the 27 suites (581), split into units of at most 2 hours; constrained mode only.
 - **E2:** 300 questions of the QASPER v0.3 test split, seed 1, in units of 15 to 50 questions.
@@ -23,6 +27,8 @@ no question was answered twice, and that the QASPER units hold exactly the sampl
 | `python3 -I eval/paper/entailment.py rows.json scored.json --model DIR` | E4 | The entailment model's probabilities for each row (below). |
 | `npm run paper:entailment -- scored.json [--variant nliQA]` | E4 | What the entailment model would catch and cost, per set and model. |
 | `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` | E1 | The per-suite table of the paper's appendix. |
+| `npm run paper:paths -- --out paper/tables/backing-paths.tex [--examples]` | E1, E2 | Every backed answer split by how layer 2 backed it (sentence rule, short-answer rule, model check alone), with how many are wrong. |
+| `npm run paper:majority` | E2 | The QASPER answers re-scored with the annotators' majority instead of any one annotator. |
 | `npm run paper:fixes -- rows.json [--judge verdicts.json ...]` | Fixes | What each cheap check (`fix-checks.ts`) and the model's own judgement would catch and cost, per set and model. |
 | `npm run paper:judge -- rows.json --model M --out verdicts.json` | Fixes | Asks model M, through a llama.cpp server, whether each of its labelled answers answers the question. The recorded verdicts are in `eval/results/paper-v1/fixes/`. |
 
