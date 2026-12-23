@@ -4,6 +4,7 @@ Scripts that rebuild the paper's tables from the recorded main runs in `eval/res
 The runs themselves were made with `bench:endpoint` (E1) and `bench:qasper` (E2) on one frozen commit:
 
 - **Code:** bf0ea8b (harness 0.114.0, QASPER scoring 2).
+- **Archive:** release paper-v1.0 on Zenodo, [10.5281/zenodo.25583363](https://doi.org/10.5281/zenodo.25583363) (all versions: [10.5281/zenodo.25583362](https://doi.org/10.5281/zenodo.25583362)): the code, these runs and scripts, and the paper's source.
 - **Runtime:** llama.cpp 075e6c7, built with `-DGGML_NATIVE=OFF` (AVX2), `llama-server -c 4096 -np 1 --jinja`, thinking off.
 - **Models:** unsloth Qwen3.5-2B-GGUF and Qwen3.5-4B-GGUF, Q4_K_M, as pinned in the catalog. SHA-256 of the files used:
   `Qwen3.5-2B-Q4_K_M.gguf` aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223,
