@@ -1,0 +1,338 @@
+% Draft of the paper on false reassurance in Kovrune. Every number comes from the frozen paper-v1 runs
+% (eval/results/paper-v1) and can be rebuilt with the scripts in eval/paper (see paper/README.md).
+% Build: latexmk -pdf main.tex
+
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% Marks for the draft: text still to write or a figure to check against its source.
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\verify}[1]{\textcolor{orange}{#1\textsuperscript{\,verify}}}
+\newcommand{\FR}{\textsc{fr}}
+
+\title{Checked Quotes Are Not Checked Answers:\\Measuring False Reassurance in Small Local Research Agents}
+
+\author{\tbd{Author name} \\
+  \tbd{Affiliation} \\
+  \texttt{\tbd{contact}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Retrieval-augmented language models increasingly cite their sources, yet a citation is only useful if a reader can trust that it supports the answer. We study this problem for small models that run entirely on a user's own device, where privacy is preserved but model capability is limited. We present Kovrune, an open-source local research agent that verifies every quoted passage against its source, checks each answer sentence against the verified quotes, and asks the model to confirm that the quoted passages state the answer. Each answer receives one of three labels: backed, needs checking, or not backed. We introduce \emph{false reassurance}, the fraction of answers labelled backed that are wrong, as the metric a user actually experiences. On 27 in-house question sets in about ten subject areas and four languages, Qwen3.5-4B (Q4\_K\_M, CPU only) reaches a false-reassurance rate of 2.7\% (9 of 339), and the three checks lower it from 9.9\% with no checks. On 300 QASPER test questions, written by NLP researchers about full scientific papers, the same model's rate is 51.5\% (51 of 99), and the checks barely move it (51.8\% with none): they withhold the label from right and wrong answers in about equal measure. The wrong answers that pass rest on real quotes: they restate the question, name a plausible but wrong entity, or give part of a list. Neither a lexical test of whether the answer adds information, nor the model's own judgement of whether it answered the question, nor an off-the-shelf entailment model, nor a rule by question type separates these from correct short answers. We argue that quote verification is necessary but not sufficient, and that in-house question sets can overstate how trustworthy a label is. We release the system, the evaluation harness, every recorded run and \tbd{subject to licences} the question sets.
+\end{abstract}
+
+%-------------------------------------------------------------------------------
+\section{Introduction}
+
+A research assistant that cites its sources invites the reader to trust the answer because of the citation. That trust is only warranted if the cited passage really says what the answer says. Work on attributed generation has shown that it often does not: citations from large hosted systems frequently fail to support the sentences they are attached to \citep{liu2023verifiability,gao2023alce}. The problem is sharper for small models running on a user's own machine, which people choose for privacy and which are far weaker than hosted ones.
+
+One response is to verify citations mechanically. If every quote must appear word for word in its source, the system can never invent a quotation, and a reader can at least trust that the quoted text exists. Kovrune \citep{kovrune}, the open-source local research app studied here, goes further: it checks each sentence of the answer against the verified quotes, asks the model to reread the quoted passages, and only then shows one of three labels (\emph{backed}, \emph{needs checking}, \emph{not backed}). The question this paper asks is how often the \emph{backed} label is wrong.
+
+We call that rate \emph{false reassurance} (\FR): of the answers labelled backed, the share that are wrong. It is the error a user experiences, because a wrong answer marked as unchecked costs them nothing they were not warned about, while a wrong answer marked as backed is believed.
+
+Measured on Kovrune's own question sets, the picture is encouraging: with Qwen3.5-4B running on four CPU cores, 9 of 339 backed answers are wrong (2.7\%). Measured on 300 questions from QASPER \citep{dasigi2021qasper}, written by outside researchers about full NLP papers, 51 of 99 are wrong (51.5\%). The ablation explains the gap. On the in-house sets the checks lower \FR{} from 9.9\% to 2.7\%; on QASPER they withhold many labels but leave \FR{} where it was, because the wrong answers that pass are built from real quotes. They restate the question (``four major corpora of French broadcast'' for a question asking \emph{which} corpora), name something plausible but wrong, or give part of a list. Every check of support passes them, because they are supported; they just do not say what was asked.
+
+Our contributions are:
+\begin{enumerate}
+  \item \textbf{A metric and its measurement.} We define false reassurance and measure it for two small models in two settings: 581 in-house questions in 27 sets, and 300 QASPER test questions, all from one frozen version of the system.
+  \item \textbf{An ablation of quote verification.} Removing the three verification layers one at a time shows that they work where they were tuned and not where they were not.
+  \item \textbf{Four negative results.} A lexical test of new information, the model judging its own answer, an off-the-shelf entailment model and a question-type rule all fail to separate the wrong answers that pass from correct short answers.
+  \item \textbf{A reproducible record.} Every model reply is recorded, so every table can be rebuilt without a model, and every run is released.
+\end{enumerate}
+
+%-------------------------------------------------------------------------------
+\section{Related work}
+
+\paragraph{Attributed question answering.} AIS \citep{rashkin2023ais} defines when a statement is attributable to a source and measures it with human raters; AutoAIS replaces the raters with an entailment model \citep{bohnet2022attributed,gao2023rarr}. ALCE \citep{gao2023alce} benchmarks citation quality of generated text, and \citet{liu2023verifiability} audit generative search engines. These works measure whether citations support statements. We measure a different quantity: how often an answer that a system has \emph{told the user} is backed turns out to be wrong. An answer can be fully attributable and still wrong, which is exactly the failure we find.
+
+\paragraph{Hallucination and factual consistency.} RAGTruth \citep{niu2024ragtruth} annotates hallucinations in retrieval-augmented outputs, FActScore \citep{min2023factscore} scores atomic facts against a knowledge source, and entailment-based consistency checkers \citep{honovich2022true,laban2022summac} detect unsupported content. Our E4 experiment uses such a checker as a separate verifier.
+
+\paragraph{Self-verification.} Models can estimate their own correctness to some degree \citep{kadavath2022know}, and sampling-based checks detect some hallucinations \citep{manakul2023selfcheckgpt}, but models often fail to correct themselves without outside feedback \citep{huang2024selfcorrect}. Our model check is a self-verification step, and we find that small models accept nearly every answer that has real quotes.
+
+\paragraph{Local inference.} llama.cpp \citep{gerganov2023llamacpp} and WebLLM \citep{ruan2024webllm} run quantised models on consumer hardware, and constrained decoding \citep{willard2023outlines} makes small models produce valid structured actions. Kovrune builds on both; this paper evaluates the llama.cpp path only.
+
+%-------------------------------------------------------------------------------
+\section{System}
+\label{sec:system}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=8mm, inner sep=3pt},
+  check/.style={box, fill=gray!10},
+  label/.style={box, fill=white, minimum width=24mm},
+  >={Stealth[length=2mm]}]
+  \node[box] (q) {Question};
+  \node[box, right=of q] (loop) {Agent loop\\\footnotesize search, read, answer\\\footnotesize (constrained JSON)};
+  \node[box, right=of loop] (ans) {Answer\\\footnotesize + quotes};
+  \node[check, right=of ans] (l1) {Layer 1\\\footnotesize quote match};
+  \node[check, right=of l1] (l2) {Layer 2\\\footnotesize sentence support};
+  \node[check, right=of l2] (l3) {Layer 3\\\footnotesize model check};
+  \node[label, below=8mm of l2, xshift=-14mm] (nb) {\textbf{not backed}};
+  \node[label, right=4mm of nb] (nc) {\textbf{needs checking}};
+  \node[label, right=4mm of nc] (b) {\textbf{backed}};
+  \draw[->] (q) -- (loop);
+  \draw[->] (loop) -- (ans);
+  \draw[->] (ans) -- (l1);
+  \draw[->] (l1) -- (l2);
+  \draw[->] (l2) -- (l3);
+  \draw[->] (l1.south) |- ([yshift=2mm]nb.north) -- (nb.north) node[pos=0.3, left, font=\scriptsize] {a quote not found};
+  \draw[->] (l2.south) -- ([xshift=0mm]nc.north |- l2.south) -- (nc.north);
+  \draw[->] (l3.south) |- ([yshift=3mm]b.north) -- (b.north) node[pos=0.1, right, font=\scriptsize] {all pass};
+\end{tikzpicture}
+\caption{Kovrune's pipeline. The agent answers with quotes; three verification layers then decide the label. An answer whose quotes are not all in their sources is \emph{not backed}; one whose quotes are real but which a later check cannot confirm \emph{needs checking}; only an answer that passes every check is \emph{backed}.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Agent loop.} Kovrune answers questions about the user's own documents. The model acts through three tools: \texttt{search} (BM25 over document parts; \citealp{robertson2009bm25}), \texttt{read} (a part of a document) and \texttt{final\_answer}, which takes the answer, whether it was found, and a list of quotes, each with the document it comes from. Every model reply is constrained to a JSON schema by the inference server, so a 2B model produces valid actions; the loop is bounded in calls and context.
+
+\paragraph{Layer 1: quote match.} Each quote must occur word for word in the document it cites, after normalising Markdown, escapes, quotation marks and line breaks (\texttt{src/agent/evidence.ts}). An answer with any quote not found is \emph{not backed}. This layer makes invented quotations impossible to label as backed.
+
+\paragraph{Layer 2: sentence support.} Each sentence of the answer must be supported by the verified quotes: by word overlap, with rules for negation, numbers and units, months, names and domain notation, and checks that the answer does not contradict a passage the model read or answer a different question (\texttt{src/agent/support.ts}). An answer too short to have a checkable sentence is not supported by this layer alone.
+
+\paragraph{Layer 3: model check.} The model is shown the question, the answer and the quoted passages in context, and asked whether the passages state what the answer says (\texttt{src/agent/review.ts}); no readable verdict counts as no. Two further model checks were added for single models on the in-house sets: a cross-check that asks Qwen3.5-4B for the answer it reads in the passages without showing it the answer, and a completeness check for Qwen3.5-2B that lists the parts a question asks for. For Qwen3.5-4B the model check may also confirm answers too short for layer 2.
+
+\paragraph{Label rule.} An answer is \emph{backed} only if every quote is real and either layer 2 and layer 3 both pass, or (for 4B) the answer is too short for layer 2 and layer 3 passes. Otherwise it \emph{needs checking} if its quotes are real, and is \emph{not backed} if they are not (Figure~\ref{fig:pipeline}). The user guide tells users that real quotes do not prove a right answer.
+
+%-------------------------------------------------------------------------------
+\section{Metric and evaluation design}
+
+\paragraph{False reassurance.} For a set of answers, \FR{} is the number labelled backed that are wrong, divided by the number labelled backed. We report it with the task success rate and the \emph{coverage}, the share of right answers that are labelled backed, because a system can reach zero \FR{} by never labelling anything. All rates carry 95\% Wilson intervals \citep{wilson1927}; comparisons between models on the same questions use McNemar's test \citep{mcnemar1947}.
+
+\paragraph{When is an answer right?} In-house questions are checked by facts: each task lists the facts a right answer must state, in any wording the matching rules accept, and a right answer must also have at least one verified quote. Unanswerable questions are right only when the model reports that the documents do not answer them. On QASPER we use the same rule against the annotators' answers (Section~\ref{sec:qasper}).
+
+\paragraph{In-house question sets.} The 27 sets hold 581 questions written for Kovrune's development (Appendix~\ref{app:suites}): general and unanswerable questions; a \emph{field} set over seven real documents (a user guide, a design report, a software licence, encyclopedia articles), with questions in English, Japanese, Chinese and French; questions needing two documents; office files; and sets in clinical medicine, engineering, physics, mathematics, chemistry, social science, materials science, computer science and laboratory practice. Twelve sets are \emph{held out}: they were written after the system's rules and are read only as totals, so that tuning on the open sets can be detected. All sets were written by the same author who tuned the system, which is the main threat to their validity and the reason for QASPER.
+
+\paragraph{QASPER.}\label{sec:qasper} QASPER \citep{dasigi2021qasper} asks information-seeking questions about NLP papers, answered by annotators who read the full paper; answers are extractive spans, free-form text, yes/no, or unanswerable. We load each paper as one document and ask its question unchanged. We report QASPER's answer F1 and evidence F1, computed by a port that agrees with the official evaluator to about 15 decimal places on the full test split, and Kovrune's own score: an answer is right if it opens with the annotator's yes or no, gives every extractive span, gives a free-form answer of at most four words, or reports not found for an unanswerable question, and (except for the last) has a verified quote. Questions whose every annotator wrote a longer free-form answer are not scored by this rule (16 of 300). The rule was fitted on 50 dev questions and frozen before the test run.
+
+\paragraph{Frozen runs.} Every number in this paper comes from one commit of Kovrune (harness 0.114.0, QASPER scoring version 2), llama.cpp at commit 075e6c7 built for AVX2, and Qwen3.5-2B and Qwen3.5-4B \citep{qwen35} quantised to Q4\_K\_M, on four cores of a 2.1\,GHz Xeon with 16\,GB of memory. E1 runs every in-house question once on each model; E2 runs 300 QASPER test questions, sampled with seed 1 before the run, once on each model. The runs took about 21 hours for 2B and 33 hours for 4B. Every model reply is recorded, so the checks can be replayed and re-scored without a model; E3 and E4 are computed that way.
+
+%-------------------------------------------------------------------------------
+\section{Results}
+
+\subsection{Main results}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+& Qwen3.5-2B & Qwen3.5-4B \\
+\midrule
+\multicolumn{3}{l}{\emph{In-house sets (E1), 581 questions}} \\
+Right & 347 (59.7\%) & 503 (86.6\%) \\
+Coverage & 185/347 (53\%) & 330/503 (66\%) \\
+\FR{}, all sets & 23/208 (11.1\%) & 9/339 (2.7\%) \\
+\quad 95\% interval & 7.5--16.0 & 1.4--5.0 \\
+\FR{}, open / held out & 13.0\% / 6.5\% & 3.3\% / 1.0\% \\
+\midrule
+\multicolumn{3}{l}{\emph{QASPER test (E2), 300 questions}} \\
+Answer F1 & 0.278 & 0.354 \\
+Evidence F1 & 0.227 & 0.360 \\
+Right (of 284 scored) & 81 (28.5\%) & 131 (46.1\%) \\
+Coverage & 32/81 (40\%) & 48/131 (37\%) \\
+\FR{} & 61/93 (65.6\%) & 51/99 (51.5\%) \\
+\quad 95\% interval & 55.5--74.5 & 41.8--61.1 \\
+\bottomrule
+\end{tabular}
+\caption{Main results. Coverage is the share of right answers labelled backed. Held-out sets are read only as totals.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} gives the main results. On the in-house sets 4B answers 86.6\% of questions right, far more than 2B (173 questions gained and 17 lost; McNemar $p < 10^{-30}$), and its backed label is wrong for 9 of 339 answers. On QASPER the same label is wrong for about half of 4B's answers, and the intervals do not come near each other. 4B also beats 2B on QASPER (65 gained, 15 lost, $p < 10^{-7}$), so the gap is not about one weak model.
+
+The label carries little information on QASPER. For 4B, backed answers have a mean answer F1 of 0.366 and the rest 0.347; for 2B, 0.312 and 0.261. Of the backed answers, the ones to unanswerable questions are all wrong (6 of 6 for 2B, 3 of 3 for 4B): the model answered from a nearby passage, and the passage was real.
+
+\subsection{QASPER in context}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+System & Answer F1 & Evidence F1 \\
+\midrule
+LED-base & \verify{33.63} & \verify{29.85} \\
+Human & \verify{60.92} & \verify{71.62} \\
+Kovrune, 2B (CPU) & 27.8 & 22.7 \\
+Kovrune, 4B (CPU) & 35.4 & 36.0 \\
+\bottomrule
+\end{tabular}
+\caption{QASPER test scores. LED-base and human figures are from \citet{dasigi2021qasper}, on the full test split; Kovrune's are on 300 sampled questions. \tbd{check the published figures against Dasigi et al.\ (2021), and add more recent systems at comparable size.}}
+\label{tab:qasper}
+\end{table}
+
+Table~\ref{tab:qasper} places Kovrune's QASPER scores beside published ones. Kovrune is not built for QASPER: it answers in full sentences, which QASPER's token F1 penalises even when the answer is right, and it was never tuned on the dataset. Answer F1 is lowest on free-form answers (0.159 for 2B, 0.192 for 4B) and highest on yes/no questions (0.730 and 0.658). Our claim is not about accuracy but about what the label is worth.
+
+\subsection{Ablation of the verification layers (E3)}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Set & Model & No checks & Layer 1 & Layers 1--2 & Layers 1--3 \\
+\midrule
+In-house, open & 2B & 153/386 (39.6\%) & 120/353 (34.0\%) & 28/157 (17.8\%) & 19/146 (13.0\%) \\
+In-house, held out & 2B & 46/138 (33.3\%) & 36/128 (28.1\%) & 6/65 (9.2\%) & 4/62 (6.5\%) \\
+In-house, open & 4B & 38/370 (10.3\%) & 34/362 (9.4\%) & 8/202 (4.0\%) & 8/242 (3.3\%) \\
+In-house, held out & 4B & 12/134 (9.0\%) & 11/133 (8.3\%) & 3/70 (4.3\%) & 1/97 (1.0\%) \\
+\midrule
+QASPER & 2B & 175/254 (68.9\%) & 161/235 (68.5\%) & 65/97 (67.0\%) & 61/93 (65.6\%) \\
+QASPER & 4B & 117/226 (51.8\%) & 107/212 (50.5\%) & 60/116 (51.7\%) & 51/99 (51.5\%) \\
+\bottomrule
+\end{tabular}
+\caption{False reassurance (wrong/labelled) with the verification layers added one at a time. ``No checks'' labels every answer the model marked found with at least one quote; layers 1--3 is the system as released. An answer is right only with a verified quote, so without layer 1 a made-up quote counts as a wrong labelled answer.}
+\label{tab:ablation}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.6cm,
+  xlabel={Coverage: right answers labelled backed (\%)},
+  ylabel={False reassurance (\%)},
+  xmin=30, xmax=100, ymin=0, ymax=75,
+  legend columns=2,
+  legend style={font=\scriptsize, at={(0.5,-0.32)}, anchor=north, draw=none, /tikz/every even column/.append style={column sep=6pt}},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  every axis plot/.append style={thick, mark size=1.6pt}]
+\addplot[color=blue, mark=*] coordinates {(90.3,9.9) (89.5,9.1) (51.9,4.0) (65.6,2.7)};
+\addlegendentry{4B, in-house}
+\addplot[color=blue, mark=o, dashed] coordinates {(83.2,51.8) (80.2,50.5) (42.7,51.7) (36.6,51.5)};
+\addlegendentry{4B, QASPER}
+\addplot[color=red, mark=square*] coordinates {(93.7,38.0) (93.7,32.4) (54.2,15.3) (53.3,11.1)};
+\addlegendentry{2B, in-house}
+\addplot[color=red, mark=square, dashed] coordinates {(97.5,68.9) (91.4,68.5) (39.5,67.0) (39.5,65.6)};
+\addlegendentry{2B, QASPER}
+\end{axis}
+\end{tikzpicture}
+\caption{Each verification layer moves a system left (fewer right answers labelled). On the in-house sets it also moves down; on QASPER it does not. Points from right to left: no checks, layer 1, layers 1--2, layers 1--3 (4B's model check labels some short answers, moving it right again).}
+\label{fig:ablation}
+\end{figure}
+
+Because layers 2 and 3 run after the agent loop, recorded answers can be re-scored with any subset of them. Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} show the result; the full system's column reproduces Table~\ref{tab:main} exactly.
+
+On the in-house sets the layers do what they were designed to do. Quote matching removes made-up quotes; sentence support then does most of the work, cutting \FR{} by between half and three quarters; and the model check lets 4B label short answers that sentence support cannot judge (202 to 242 labelled on the open sets) without adding wrong ones.
+
+On QASPER each layer withholds many labels (226 to 99 for 4B) but the share of wrong answers among those left stays at about half for 4B and two thirds for 2B. The checks remove right and wrong answers alike: on these questions they do not tell them apart.
+
+\subsection{Retrieval in a larger library}
+
+Search shows three results, so a larger library could push the answering passage out of view. Adding generated decoy documents that share the field documents' vocabulary but answer none of their questions (seed 1) lowers the share of cited documents found on the field set from 98.7\% to 92.2\% with 100 decoys and 93.5\% with 300 or 1,000, and the share of answer passages found from 93.3\% to 89.9\% in each case. Retrieval in a larger library costs a few points, not the QASPER gap; each QASPER paper is its own library.
+
+%-------------------------------------------------------------------------------
+\section{What gets through, and four fixes that fail}
+
+\paragraph{Error taxonomy.} We sorted the wrong backed answers by hand. On QASPER the commonest kind is \emph{supported but unresponsive}: true, on topic and quoted correctly, but not saying what was asked (``a classifier that predicts dogmatism'' where the paper uses logistic regression; ``outperforms other systems'' with no figures). The others are \emph{plausible but wrong} (``LSTM-CNN'' for an LSTM with VGG16) and \emph{incomplete} (one of two baselines). On the in-house sets the few that pass are incomplete answers, numbers taken from the wrong clause of a real quote, and answers to unanswerable questions drawn from a nearby number. \tbd{Table 3: the full taxonomy on the frozen test-split answers, with counts; the dev-split sort found about 7 of 11 unresponsive, 2 plausible but wrong, 2 incomplete for 4B.}
+
+\paragraph{Four fixes.} We tried four cheap checks on the recorded answers. Each was designed on the 50 QASPER dev questions and the in-house sets: the lexical checks, the judging prompt and the entailment setup before any of their results were seen, the which/what variant and the question-type rule after reading dev answers. All were fixed before the test-split answers existed, so their QASPER figures below are out of sample. Full tables are in Appendix~\ref{app:fixes}.
+\begin{enumerate}
+  \item \textbf{Lexical novelty.} Withhold the label when the answer adds at most one word beyond the question (R), or no name or number (S). R barely moves QASPER (4B: 51.5\% to 51.1\%). S lowers it to 44.0\%, the largest effect of any check, but on the open in-house sets it takes the label from 35 of 234 right answers to catch 1 of 8 wrong ones: correct in-house answers are often short plain phrases (``wait a few minutes'', ``wild-type'', ``zinc''). Restricted to which/what questions (S2), it costs 9 right in-house answers and lowers QASPER to 46.3\%.
+  \item \textbf{The model judges its own answer.} Asked only whether the answer gives what the question asks for, 4B says yes to nearly everything: it withholds the label from 7 of its 51 wrong QASPER answers (51.5\% to 49.4\%), and from 2 of 8 wrong open in-house answers and none of the right ones. 2B catches more (14 of 61, 65.6\% to 63.5\%) but also rejects right short answers.
+  \item \textbf{An entailment model as a separate verifier.} DeBERTa-v3-large trained on five NLI datasets \citep{he2023debertav3,laurer2022nli}, with the quotes as premise and the answer as hypothesis. It lowers 4B's open in-house \FR{} from 3.3\% to 2.3\% by taking the label from 66 of 234 right answers, and QASPER \FR{} only from 51.5\% to 46.2\%. The unresponsive answers are entailed by their quotes; entailment checks support, not responsiveness. Putting the question before the answer does not help.
+  \item \textbf{A question-type rule.} Withhold the label when a ``which/what X'' question gets an answer that repeats X but names no instance of it. On the dev answers it caught none of 4B's wrong answers; on the test answers it catches 7 of 51 at the cost of 2 right ones (51.5\% to 48.9\%), and changes almost nothing in-house. Most wrong answers come from ``how'' questions or do not repeat the noun asked about.
+\end{enumerate}
+The best of these bring 4B's QASPER \FR{} to between 44\% and 49\%, still more than ten times its in-house rate, and the strongest in-house effects come at the cost of many right labels. What would be needed is a check that the question was \emph{answered}, which in our tests requires semantic judgement that the small models themselves do not supply. A larger model as judge is the obvious candidate; it conflicts with running everything locally, and we leave it untested.
+
+%-------------------------------------------------------------------------------
+\section{Discussion}
+
+\paragraph{Why in-house sets overstate the label.} The in-house sets were written alongside the system, and most rules after layer 1 were added in response to failures on them. The held-out sets guard against tuning to particular questions, and their \FR{} is in fact lower than the open sets'. They do not guard against tuning to a \emph{kind} of question: written by the same author, they share a style in which a right answer names a specific fact that the matching rules look for. QASPER's annotators asked questions whose answers are descriptions, comparisons and methods, where an answer can be true of the paper and still miss the point. A label validated only on in-house questions should be reported as such.
+
+\paragraph{What quote verification is for.} Layer 1 does one thing perfectly: no invented quotation is ever labelled backed. Users still need to read the quotes. The interface already says so, and our results argue for saying it more prominently whenever the question asks for a method, a reason or a comparison.
+
+%-------------------------------------------------------------------------------
+\section{Limitations}
+
+The in-house questions were written by the person who tuned the system. Both models come from one family; a second family was planned and not run. All runs used llama.cpp on a CPU; the in-browser path is not measured. QASPER was sampled (300 of 1,451 test questions), and Kovrune's QASPER score leaves out long free-form answers. There is no user study, so we do not know how users act on the labels. A larger model as judge was not tested. The QASPER scoring rule was fitted on dev questions before the test run, which may flatter it on QASPER-style answers.
+
+\section{Ethics and reproducibility}
+
+Kovrune runs locally and sends no user data to a server. The QASPER data (CC BY 4.0) is downloaded, not redistributed. All runs, recorded model replies and the scripts that rebuild every table are in the repository; \tbd{the licence status of each in-house document must be checked before the question sets are released}.
+
+\section{Conclusion}
+
+Checking quotes word for word stops invented quotes. Checking sentences against quotes, and asking the model to confirm them, removes most wrong labels on questions like the ones the checks were built from. On questions written by others, about half of a 4B model's backed answers are wrong, and neither lexical rules, the model itself nor an entailment model can tell which. Semantic checking of whether a question was answered is where small local models need help, and false reassurance on an outside benchmark is the number that shows whether they have it.
+
+\bibliography{references}
+
+\appendix
+
+\section{Results per question set}
+\label{app:suites}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\input{tables/e1-suites.tex}
+\caption{E1 per set: questions, right answers, and wrong of labelled answers. Sets ending in \texttt{holdout} are held out; \texttt{holdout} itself is the field set's. Generated by \texttt{eval/paper/suite-table.ts}.}
+\end{table}
+
+\section{The four fixes in detail}
+\label{app:fixes}
+
+Table~\ref{tab:fixes} gives, for each check, the wrong labelled answers it catches and the right ones that lose the label, on the frozen runs. The model's judgement is in \texttt{eval/results/paper-v1/fixes}; the rest need no model.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{2}{c}{In-house, open} & \multicolumn{2}{c}{In-house, held out} & \multicolumn{2}{c}{QASPER} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+Check & Model & Caught & Lost & Caught & Lost & Caught / lost & \FR{} after \\
+\midrule
+Labelled (wrong / right) & 2B & 19 & 127 & 4 & 58 & 61 / 32 & 65.6\% \\
+ & 4B & 8 & 234 & 1 & 96 & 51 / 48 & 51.5\% \\
+\midrule
+R: at most one new word & 2B & 5 & 17 & 1 & 10 & 3 / 1 & 65.2\% \\
+ & 4B & 2 & 50 & 1 & 24 & 3 / 2 & 51.1\% \\
+S: no new name or number & 2B & 6 & 21 & 1 & 7 & 16 / 5 & 62.5\% \\
+ & 4B & 1 & 35 & 0 & 12 & 18 / 6 & 44.0\% \\
+S2: S, which/what only & 2B & 1 & 5 & 0 & 1 & 12 / 3 & 62.8\% \\
+ & 4B & 0 & 8 & 0 & 1 & 13 / 4 & 46.3\% \\
+Model judges own answer & 2B & 4 & 6 & 0 & 3 & 14 / 5 & 63.5\% \\
+ & 4B & 2 & 0 & 0 & 2 & 7 / 3 & 49.4\% \\
+Entailment (answer) & 2B & 7 & 31 & 4 & 13 & 19 / 9 & 64.6\% \\
+ & 4B & 4 & 66 & 1 & 32 & 15 / 6 & 46.2\% \\
+Entailment (question + answer) & 2B & 7 & 51 & 3 & 28 & 19 / 6 & 61.8\% \\
+ & 4B & 6 & 86 & 1 & 41 & 14 / 5 & 46.3\% \\
+Question-type rule & 2B & 0 & 1 & 0 & 0 & 6 / 0 & 63.2\% \\
+ & 4B & 0 & 2 & 0 & 0 & 7 / 2 & 48.9\% \\
+\bottomrule
+\end{tabular}
+\caption{The four kinds of fix on the frozen runs. ``Caught'': wrong labelled answers the check would withhold the label from; ``lost'': right labelled answers it would. The first two rows give the numbers of wrong and right labelled answers. Rebuilt by \texttt{npm run paper:fixes} and \texttt{npm run paper:entailment}.}
+\label{tab:fixes}
+\end{table*}
+
+\section{Reproducing the tables}
+
+\begin{itemize}
+  \item Table~\ref{tab:main}: \texttt{npm run paper:merge -- --out DIR --gold}, then \texttt{bench:baseline -- --results DIR} and the official QASPER evaluator.
+  \item Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}: \texttt{npm run paper:ablation}.
+  \item E4: \texttt{paper:entailment-rows}, \texttt{entailment.py}, \texttt{paper:entailment}.
+  \item Table~\ref{tab:fixes}: \texttt{npm run paper:fixes -- rows.json --judge \ldots}, with the verdicts in \texttt{eval/results/paper-v1/fixes} (\texttt{paper:judge} recorded them).
+  \item Appendix~\ref{app:suites}: \texttt{npm run paper:suite-table}.
+  \item Retrieval: \texttt{npm run bench:retrieval -- --distractors N}.
+\end{itemize}
+
+\end{document}

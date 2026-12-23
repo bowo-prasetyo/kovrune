@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ResearchLibrary } from "../src/agent/research.ts";
 import type { SourceDocument } from "../src/tools/search.ts";
+import { echoesWithoutNaming, FIX_CHECKS, headNoun, nothingSpecific, restates } from "../eval/paper/fix-checks.ts";
 import { actionDocIds, countLabels, emptyCounts, layerLabels } from "../eval/paper/layers.ts";
 import { mergeQasper, type QasperReport, type QasperSaved } from "../eval/paper/runs.ts";
 
@@ -87,5 +88,36 @@ describe("paper QASPER merge", () => {
 
   it("refuses a question answered twice", async () => {
     await assert.rejects(mergeQasper("m", [unit("a", [saved("q1", true, true)]), unit("b", [saved("q1", true, true)])]), /answered twice/);
+  });
+});
+
+describe("paper fix checks", () => {
+  it("finds the noun a which/what question asks for", () => {
+    assert.equal(headNoun("What levels of document preprocessing are looked at?"), "levels");
+    assert.equal(headNoun("Which kind of baselines do they compare against?"), "baselines");
+    assert.equal(headNoun("How big is the dataset?"), undefined);
+  });
+
+  it("flags an answer that repeats the question's noun without naming one", () => {
+    assert.equal(echoesWithoutNaming("Which corpora did they use?", "four major corpora of broadcast news"), true);
+    assert.equal(echoesWithoutNaming("Which corpora did they use?", "the ESTER and REPERE corpora"), false);
+    assert.equal(echoesWithoutNaming("Is it English or French?", "the French corpora"), false);
+  });
+
+  it("flags an answer that adds at most one word to the question", () => {
+    assert.equal(restates("Which corpora did they use?", "They used several corpora."), true);
+    assert.equal(restates("Which corpora did they use?", "ESTER, REPERE and ETAPE."), false);
+  });
+
+  it("flags an answer with no name or number the question lacks", () => {
+    assert.equal(nothingSpecific("What baseline is used?", "a strong baseline model"), true);
+    assert.equal(nothingSpecific("What baseline is used?", "a BiLSTM-CRF tagger"), false);
+    assert.equal(nothingSpecific("How many layers?", "It has 12 layers."), false);
+  });
+
+  it("never lets a lexical check flag a yes or no answer", () => {
+    for (const name of ["R: adds at most one word", "S: no new name or number", "S2: S, which/what only"]) {
+      assert.equal(FIX_CHECKS[name]!("What do they use?", "Yes, they do."), false, name);
+    }
   });
 });
