@@ -35,7 +35,6 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 
 Marked in the PDF in red (`\tbd`) or orange (`\verify`):
 
-- **Published QASPER figures (Table 2):** LED-base's answer F1 (33.63) matches the QASPER dataset card on Hugging Face. That card gives its evidence F1 as 39.37 and names no split, where the draft has 29.85; check both, and the human row (60.92, 71.62), against the results table of Dasigi et al. (2021). Add recent systems of comparable size.
 - **References:** checked on 23 December 2026 from what this machine could reach (the ACL Anthology, Crossref and arXiv itself could not be reached):
   - *Confirmed* from arXiv's DataCite records: title, authors and arXiv number of every arXiv-backed entry. Venues confirmed by the authors' own arXiv notes: QASPER (NAACL 2021), ALCE (EMNLP 2023), RARR (ACL 2023), Liu et al. (Findings of EMNLP 2023), FActScore (EMNLP 2023), TRUE (NAACL 2022), SummaC (TACL), SelfCheckGPT (EMNLP 2023), Huang et al. (ICLR 2024).
   - *Confirmed* from Wikipedia's citations: McNemar (1947), Wilson (1927), Robertson and Zaragoza (2009), with pages and DOIs. From Hugging Face: the entailment model card (created 2022, revision b3546ea), the preprint its card asks users to cite, and Qwen's own citation for Qwen3.5.
