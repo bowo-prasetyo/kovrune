@@ -6,6 +6,8 @@ import { echoesWithoutNaming, FIX_CHECKS, headNoun, nothingSpecific, restates } 
 import { actionDocIds, countLabels, emptyCounts, layerLabels } from "../eval/paper/layers.ts";
 import { clusterPairedDifference, clusterRatioDifference, clusterRatioInterval, ratioClusters, seeded } from "../eval/paper/bootstrap.ts";
 import { mergeQasper, type QasperReport, type QasperSaved } from "../eval/paper/runs.ts";
+import { combinedCheck, ruleSummary } from "../eval/paper/majority.ts";
+import type { Reference } from "../eval/qasper/data.ts";
 
 const doc: SourceDocument = {
   id: "orbit-notes",
@@ -171,5 +173,40 @@ describe("paper cluster bootstrap", () => {
     ];
     const clusters = ratioClusters(items, (i) => i.doc, (i) => !i.right, (i) => i.labelled);
     assert.deepEqual(clusters, [{ num: 1, den: 2 }, { num: 0, den: 0 }]);
+  });
+});
+
+describe("paper QASPER annotator rules", () => {
+  const yes: Reference = { type: "boolean", answer: "Yes", spans: [], evidence: [] };
+  const no: Reference = { type: "boolean", answer: "No", spans: [], evidence: [] };
+  const long: Reference = { type: "abstractive", answer: "They train a classifier on features extracted from each sentence", spans: [], evidence: [] };
+  const answer = (text: string) => ({ status: "verified", final: { found: true, answer: text } }) as never;
+
+  it("passes a minority annotator's answer only under the any rule", () => {
+    const refs = [yes, no, no];
+    assert.equal(combinedCheck(refs, answer("Yes, it does."), "any").passed, true);
+    assert.equal(combinedCheck(refs, answer("Yes, it does."), "majority").passed, false);
+    assert.equal(combinedCheck(refs, answer("No."), "strict").passed, true);
+  });
+
+  it("passes an even split under majority but not under strict", () => {
+    const refs = [yes, no];
+    assert.equal(combinedCheck(refs, answer("Yes."), "majority").passed, true);
+    assert.equal(combinedCheck(refs, answer("Yes."), "strict").passed, false);
+  });
+
+  it("leaves annotators with long free-form answers out of the count", () => {
+    assert.equal(combinedCheck([yes, long], answer("Yes."), "strict").passed, true);
+    assert.equal(combinedCheck([long], answer("Yes."), "majority").scored, false);
+  });
+
+  it("counts right, backed and wrong backed answers under a rule", () => {
+    const rows = [
+      { refs: [yes, no, no], result: answer("Yes."), labelled: true },
+      { refs: [no], result: answer("No."), labelled: true },
+      { refs: [yes], result: answer("Yes."), labelled: false },
+    ];
+    assert.deepEqual(ruleSummary(rows, "any"), { scored: 3, right: 3, labelled: 2, wrongLabelled: 0, rightLabelled: 2 });
+    assert.deepEqual(ruleSummary(rows, "majority"), { scored: 3, right: 2, labelled: 2, wrongLabelled: 1, rightLabelled: 1 });
   });
 });
