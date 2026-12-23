@@ -25,6 +25,7 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 | --- | --- |
 | Table 1, Section 5.1 (McNemar tests, coverage) | `npm run paper:merge -- --out DIR --gold`, then `npm run bench:baseline -- --results DIR` and the official QASPER evaluator |
 | Table 1's clustered intervals and the clustered differences in the Results section | `npm run paper:clustered` (cluster bootstrap, 10,000 resamples, seed 1; `eval/paper/bootstrap.ts`) |
+| Appendix A, E1 by language (`paper/tables/e1-languages.tex`) | `npm run paper:languages -- --out paper/tables/e1-languages.tex` |
 | Table 3, Figure 2 (E3) | `npm run paper:ablation` (coverage = labelled − wrong, over the right answers in Table 1) |
 | Section 6, the entailment model (E4) | `npm run paper:entailment-rows`, `eval/paper/entailment.py`, `npm run paper:entailment` |
 | Section 6, Appendix B (Table 6) | `npm run paper:fixes -- rows.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-2b-q4km.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-4b-q4km.json`, with rows from `paper:entailment-rows`; the two verdict files were recorded by `paper:judge` |
@@ -40,5 +41,4 @@ Marked in the PDF in red (`\tbd`) or orange (`\verify`):
   - *Confirmed* from arXiv's DataCite records: title, authors and arXiv number of every arXiv-backed entry. Venues confirmed by the authors' own arXiv notes: QASPER (NAACL 2021), ALCE (EMNLP 2023), RARR (ACL 2023), Liu et al. (Findings of EMNLP 2023), FActScore (EMNLP 2023), TRUE (NAACL 2022), SummaC (TACL), SelfCheckGPT (EMNLP 2023), Huang et al. (ICLR 2024).
   - *Confirmed* from Wikipedia's citations: McNemar (1947), Wilson (1927), Robertson and Zaragoza (2009), with pages and DOIs. From Hugging Face: the entailment model card (created 2022, revision b3546ea), the preprint its card asks users to cite, and Qwen's own citation for Qwen3.5.
   - *Confirmed* from the ACL Anthology's bibliography (21 December 2026): venue, volume, pages, publisher, DOI, title and author list of ALCE, Rashkin et al. (Computational Linguistics 49(4), 2023), RARR, Liu et al., RAGTruth (ACL 2024), FActScore, TRUE, SummaC (TACL 10, 2022) and SelfCheckGPT. DeBERTaV3 at ICLR 2023 from the authors' repository (microsoft/DeBERTa), with its OpenReview link.
-- **Second annotator** for `eval/results/paper-v1/errors/qasper-backed-handcheck.tsv` (Table 4 and Table 1's "judged by hand" rows): one annotator judged all 207 backed QASPER answers.
 - **Figure 1** is a first TikZ layout; check it at print size.
