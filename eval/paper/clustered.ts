@@ -102,7 +102,7 @@ if (models.length === 2) {
   paired(map(m2), map(m4));
 }
 
-// QASPER: the automatic score, then the hand check.
+// QASPER: the automatic score, then the AI judge's labels.
 const e2Models = [...runs.e2.keys()].sort();
 const autoClusters = new Map<string, RatioCluster[]>();
 console.log("\nQASPER test (E2): false reassurance, clustered by paper");
@@ -126,7 +126,7 @@ for (const model of e2Models) {
   if (rows.length === 0) continue;
   const clusters = ratioClusters(rows, (r) => r.paper, (r) => r.hand !== "R", () => true);
   handClusters.set(model, clusters);
-  ratioLine(`  ${model}, judged by hand`, clusters);
+  ratioLine(`  ${model}, AI-judged`, clusters);
 }
 
 if (e2Models.length === 2) {
@@ -141,7 +141,7 @@ if (e2Models.length === 2) {
   paired(map(m2), map(m4));
 }
 
-console.log("\nGap between QASPER (judged by hand) and the in-house sets, clustered as above");
+console.log("\nGap between QASPER (AI-judged) and the in-house sets, clustered as above");
 for (const model of models) {
   const inHouse = ratioClusters(e1.get(model)!, (i) => i.doc, (i) => !i.right, (i) => i.labelled);
   const qasper = handClusters.get(model);

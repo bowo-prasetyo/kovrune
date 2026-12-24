@@ -1,5 +1,5 @@
 // The QASPER test runs re-scored with the annotators combined three ways (eval/paper/majority.ts): any
-// annotator (the paper's score), a majority with even splits passing (the hand check's rule), and a strict
+// annotator (the paper's score), a majority with even splits passing (the AI judge's rule), and a strict
 // majority. Prints, per model and rule, right answers, false reassurance and coverage, and how many answers
 // change. No model; needs the QASPER test data (npm run bench:qasper downloads it).
 //

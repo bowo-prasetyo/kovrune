@@ -1,8 +1,8 @@
 // Majority-vote variants of Kovrune's QASPER score (answer to a reader's review, point A). The score used in
 // the paper (kovruneCheck, eval/qasper/metrics.ts) passes an answer that matches any one annotator, as
-// QASPER's evaluator takes the best annotator; the hand check judges against the majority. These apply the
+// QASPER's evaluator takes the best annotator; the AI judge's labels judge against the majority. These apply the
 // same per-annotator match, but ask for a majority of the annotators whose answers can be checked:
-// - "majority": at least half of them, so an even split passes (the hand check's rule);
+// - "majority": at least half of them, so an even split passes (the AI judge's rule);
 // - "strict": more than half, so an even split fails.
 // Annotators who wrote only a free-form answer too long to check (SHORT_FREE_FORM) are left out of the count,
 // as the score leaves them out. No model.

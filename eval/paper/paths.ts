@@ -1,6 +1,6 @@
 // The paper's backing-path table (paper/tables/backing-paths.tex): every answer labelled "Backed by quotes",
 // split by how layer 2 treated it (layers.ts backingPath), with how many of each are wrong. In-house answers
-// are right or wrong by the same re-scoring as bench:baseline; QASPER answers by the hand check
+// are right or wrong by the same re-scoring as bench:baseline; QASPER answers by the AI judge's labels
 // (eval/results/paper-v1/errors/qasper-backed-handcheck.tsv), which covers every backed answer, including
 // those the automatic score cannot check. With --examples, also prints the QASPER answers the short-answer
 // rule backed. No model; needs the QASPER test data (npm run bench:qasper downloads it).
