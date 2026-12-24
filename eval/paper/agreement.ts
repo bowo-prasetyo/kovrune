@@ -1,7 +1,8 @@
 // The human check of the AI judge's QASPER labels (paper Section 5): on the blind sample (blind-sample.ts), how often
 // the human's labels (blind-sample-human.tsv) agree with the AI judge's (qasper-backed-handcheck.tsv), Cohen's kappa,
 // false reassurance by each, and the rows where they disagree; then each against the automatic score on the rows it
-// can score. With --adjudicated FILE (row, final label R or W), also false reassurance by the agreed labels. No model.
+// can score. With --adjudicated FILE (row first, the agreed label R or W last), also false reassurance by the agreed labels,
+// after checking that every row both judges agreed on keeps that label. No model.
 //
 //   npm run paper:agreement [-- --adjudicated eval/results/paper-v1/errors/blind-sample-adjudicated.tsv]
 
@@ -27,7 +28,13 @@ const rows = (await table(`${dir}/blind-sample-human.tsv`)).map(([row, model, qu
   return { row: Number(row), model: model!, question: question!, human: human === "R", ai: judged.label === "R", aiLabel: judged.label, auto: judged.auto };
 });
 const adjudicated = new Map<number, boolean>();
-if (values.adjudicated) for (const [row, label] of await table(values.adjudicated)) adjudicated.set(Number(row), label === "R");
+if (values.adjudicated) for (const fields of await table(values.adjudicated)) adjudicated.set(Number(fields[0]), fields.at(-1) === "R");
+
+for (const r of rows) {
+  const agreed = adjudicated.get(r.row);
+  if (adjudicated.size && agreed === undefined) throw new Error(`row ${r.row}: no agreed label`);
+  if (agreed !== undefined && r.human === r.ai && agreed !== r.human) throw new Error(`row ${r.row}: both judges agreed, but the agreed label differs`);
+}
 
 type Pair = [boolean, boolean];
 function agreement(pairs: Pair[]): string {
