@@ -2,12 +2,15 @@
 // the human's labels (blind-sample-human.tsv) agree with the AI judge's (qasper-backed-handcheck.tsv), Cohen's kappa,
 // false reassurance by each, and the rows where they disagree; then each against the automatic score on the rows it
 // can score. With --adjudicated FILE (row first, the agreed label R or W last), also false reassurance by the agreed labels,
-// after checking that every row both judges agreed on keeps that label. No model.
+// after checking that every row both judges agreed on keeps that label. Each false-reassurance rate on the whole
+// sample has a Wilson interval and a bootstrap interval resampling QASPER papers (blind-sample.tsv). No model.
 //
 //   npm run paper:agreement [-- --adjudicated eval/results/paper-v1/errors/blind-sample-adjudicated.tsv]
 
 import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
+import { wilson } from "../harness/stats.ts";
+import { clusterRatioInterval, ratioClusters } from "./bootstrap.ts";
 
 const { values } = parseArgs({
   options: { results: { type: "string", default: "eval/results/paper-v1" }, adjudicated: { type: "string" } },
@@ -27,6 +30,7 @@ const rows = (await table(`${dir}/blind-sample-human.tsv`)).map(([row, model, qu
   if (!judged) throw new Error(`${model}/${question}: not in qasper-backed-handcheck.tsv`);
   return { row: Number(row), model: model!, question: question!, human: human === "R", ai: judged.label === "R", aiLabel: judged.label, auto: judged.auto };
 });
+const paperOf = new Map((await table(`${dir}/blind-sample.tsv`)).map(([row, , , paper]) => [Number(row), paper!]));
 const adjudicated = new Map<number, boolean>();
 if (values.adjudicated) for (const fields of await table(values.adjudicated)) adjudicated.set(Number(fields[0]), fields.at(-1) === "R");
 
@@ -58,6 +62,14 @@ const split = (human: boolean, judge: boolean) => rows.filter((r) => r.human ===
 console.log(`  human right, AI right ${split(true, true)}; human wrong, AI wrong ${split(false, false)}; human right, AI wrong ${split(true, false)}; human wrong, AI right ${split(false, true)}`);
 console.log("  disagreements (row, model, question, AI label, automatic score):");
 for (const r of rows.filter((r) => r.human !== r.ai)) console.log(`    ${r.row}\t${r.model}\t${r.question}\t${r.aiLabel}\t${r.auto}`);
+
+const pct = ([lo, hi]: [number, number]) => `${(100 * lo).toFixed(1)}-${(100 * hi).toFixed(1)}%`;
+console.log(`\nFalse reassurance on all ${rows.length}, with 95% intervals (Wilson; bootstrap over ${new Set(paperOf.values()).size} QASPER papers, seed 1)`);
+for (const [name, wrong] of [["human", (r: (typeof rows)[number]) => !r.human], ["AI judge", (r: (typeof rows)[number]) => !r.ai], ...(adjudicated.size ? [["adjudicated", (r: (typeof rows)[number]) => !adjudicated.get(r.row)] as const] : [])] as const) {
+  const k = rows.filter(wrong).length;
+  const clusters = ratioClusters(rows, (r) => paperOf.get(r.row) ?? String(r.row), wrong, () => true);
+  console.log(`  ${name}: ${k}/${rows.length}; Wilson ${pct(wilson(k, rows.length))}; clustered ${pct(clusterRatioInterval(clusters))}`);
+}
 
 const scored = rows.filter((r) => r.auto !== "unscored");
 console.log(`\nAgainst the automatic score, on the ${scored.length} sample rows it can score`);
