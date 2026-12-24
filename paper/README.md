@@ -31,7 +31,7 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 | Table 3, Figure 2 (E3) | `npm run paper:ablation` (coverage = labelled − wrong, over the right answers in Table 1) |
 | Section 6, the entailment model (E4) | `npm run paper:entailment`, from the recorded scores in `eval/results/paper-v1/fixes/entailment-scores.json`; to score again, `npm run paper:entailment-rows`, `eval/paper/entailment.py`, then `npm run paper:entailment -- scored.json` |
 | Section 6, Appendix B (Table 6) | `npm run paper:fixes -- rows.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-2b-q4km.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-4b-q4km.json`, with rows from `paper:entailment-rows`; the two verdict files were recorded by `paper:judge` |
-| Human check of the AI judge (appendix table) | `npm run paper:agreement`, from `eval/results/paper-v1/errors/blind-sample-human.tsv` |
+| Human check of the AI judge (appendix table) | `npm run paper:agreement -- --adjudicated eval/results/paper-v1/errors/blind-sample-adjudicated.tsv`, from `blind-sample-human.tsv` and the agreed labels in `blind-sample-adjudicated.tsv` |
 | Table 4, and Table 1's "AI-judged" row | `eval/results/paper-v1/errors/qasper-backed-handcheck.tsv`: count the `hand` column per model (wrong = not R); the labels are an AI assistant's, not a person's (see the file's header); `auto` gives the automatic score's verdict |
 | Appendix A | `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` (generated; do not edit by hand) |
 | Section 5.4, retrieval with decoys | `npm run bench:retrieval -- --distractors 100` (and 300, 1000), at the frozen commit |
