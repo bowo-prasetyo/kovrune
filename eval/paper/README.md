@@ -26,7 +26,7 @@ no question was answered twice, and that the QASPER units hold exactly the sampl
 | `npm run paper:ablation` | E3 | False reassurance with the three verification layers added one at a time (Table 4), from `layers.ts`. |
 | `npm run paper:entailment-rows -- --out rows.json` | E4 | Every answer labelled "Backed by quotes", with its question, quotes and whether it is right. |
 | `python3 -I eval/paper/entailment.py rows.json scored.json --model DIR` | E4 | The entailment model's probabilities for each row (below). |
-| `npm run paper:entailment -- scored.json [--variant nliQA]` | E4 | What the entailment model would catch and cost, per set and model. |
+| `npm run paper:entailment [-- scored.json] [--variant nliQA]` | E4 | What the entailment model would catch and cost, per set and model. With no file, it reads the recorded scores in `eval/results/paper-v1/fixes/entailment-scores.json` (no text: set, model, right or wrong, the probabilities, and a hash of question and answer), so it needs no model. |
 | `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` | E1 | The per-suite table of the paper's appendix. |
 | `npm run paper:paths -- --out paper/tables/backing-paths.tex [--examples]` | E1, E2 | Every backed answer split by how layer 2 backed it (sentence rule, short-answer rule, model check alone), with how many are wrong. |
 | `npm run paper:majority` | E2 | The QASPER answers re-scored with the annotators' majority instead of any one annotator. |

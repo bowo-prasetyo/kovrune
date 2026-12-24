@@ -29,7 +29,7 @@ Every number is from the frozen runs in `eval/results/paper-v1/` (commit bf0ea8b
 | Appendix, QASPER under the annotators' majority | `npm run paper:majority` |
 | Appendix, backed answers by layer 2 path (`paper/tables/backing-paths.tex`) | `npm run paper:paths -- --out paper/tables/backing-paths.tex` |
 | Table 3, Figure 2 (E3) | `npm run paper:ablation` (coverage = labelled − wrong, over the right answers in Table 1) |
-| Section 6, the entailment model (E4) | `npm run paper:entailment-rows`, `eval/paper/entailment.py`, `npm run paper:entailment` |
+| Section 6, the entailment model (E4) | `npm run paper:entailment`, from the recorded scores in `eval/results/paper-v1/fixes/entailment-scores.json`; to score again, `npm run paper:entailment-rows`, `eval/paper/entailment.py`, then `npm run paper:entailment -- scored.json` |
 | Section 6, Appendix B (Table 6) | `npm run paper:fixes -- rows.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-2b-q4km.json --judge eval/results/paper-v1/fixes/judge-qwen3.5-4b-q4km.json`, with rows from `paper:entailment-rows`; the two verdict files were recorded by `paper:judge` |
 | Table 4, and Table 1's "judged by hand" rows | `eval/results/paper-v1/errors/qasper-backed-handcheck.tsv`: count the `hand` column per model (wrong = not R); `auto` gives the automatic score's verdict |
 | Appendix A | `npm run paper:suite-table -- --out paper/tables/e1-suites.tex` (generated; do not edit by hand) |
