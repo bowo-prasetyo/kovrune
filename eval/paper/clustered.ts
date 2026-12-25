@@ -1,7 +1,8 @@
 // The paper's intervals and model comparisons with clustered resampling (bootstrap.ts): Table 1's 95% intervals
 // and the paired 2B-against-4B comparisons, with Wilson intervals beside them. In-house questions are clustered
 // by the document they cite first (unanswerable questions, which cite none, by their library), and, as a check,
-// by library; QASPER questions by paper. The hand-judged QASPER rates are read from
+// by library; QASPER questions by paper. The gap between QASPER and the in-house sets is given with the automatic score
+// on both sides, and with QASPER's AI-judged labels. The AI-judged QASPER rates are read from
 // eval/results/paper-v1/errors/qasper-backed-handcheck.tsv. No model.
 //
 //   npm run paper:clustered [-- --reps 10000 --seed 1]
@@ -141,7 +142,15 @@ if (e2Models.length === 2) {
   paired(map(m2), map(m4));
 }
 
-console.log("\nGap between QASPER (AI-judged) and the in-house sets, clustered as above");
+console.log("\nGap between QASPER and the in-house sets, both by the automatic score, clustered as above");
+for (const model of models) {
+  const inHouse = ratioClusters(e1.get(model)!, (i) => i.doc, (i) => !i.right, (i) => i.labelled);
+  const qasper = autoClusters.get(model);
+  if (!qasper) continue;
+  console.log(`  ${model}: ${interval(clusterRatioDifference(inHouse, qasper, reps, seed))} points`);
+}
+
+console.log("\nGap between QASPER (AI-judged) and the in-house sets (automatic score), mixing the two methods, clustered as above");
 for (const model of models) {
   const inHouse = ratioClusters(e1.get(model)!, (i) => i.doc, (i) => !i.right, (i) => i.labelled);
   const qasper = handClusters.get(model);
