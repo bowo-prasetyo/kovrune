@@ -27,7 +27,7 @@ import { ReplayingModel, type RecordedCall } from "../../src/agent/replay.ts";
 import { wilson } from "./stats.ts";
 import { ALL_SUITES, baseLibrary, FIELD_SUITES, runCodingTask, runResearchTask, type SuiteName, type TaskRun } from "./suites.ts";
 
-export const HARNESS_VERSION = "0.115.0";
+export const HARNESS_VERSION = "0.116.0";
 
 /**
  * How much of each final answer a report keeps, as JSON. Before harness 0.47.0 it kept 600 characters,
@@ -202,6 +202,13 @@ export interface Report {
   createdAt: string;
   /** False when the run was stopped early; the interrupted task is not included. */
   complete: boolean;
+  /** Why the run stopped early, when it was not stopped by hand (runBenchmark's isBroken). */
+  stoppedBecause?: string;
+  /**
+   * For a run continued after an interruption (eval/browser): how many task runs came from the earlier
+   * sessions. Their speeds were measured in another session, with the model loaded again.
+   */
+  resumedWith?: number;
   environment: Environment;
   config: BenchmarkConfig;
   selfCheck?: SelfCheckResult;
@@ -402,6 +409,16 @@ export async function runBenchmark(options: {
   field?: { library: ResearchLibrary; officeLibrary?: ResearchLibrary; clinicalLibrary?: ResearchLibrary; csLibrary?: ResearchLibrary; labLibrary?: ResearchLibrary; engineeringLibrary?: ResearchLibrary; physicsLibrary?: ResearchLibrary; mathLibrary?: ResearchLibrary; chemLibrary?: ResearchLibrary; socsciLibrary?: ResearchLibrary; materialsLibrary?: ResearchLibrary; tasks: ResearchTask[]; local: { tasks: number; documents: number } };
   /** Aborting ends the run early and still returns a (partial) report. */
   signal?: AbortSignal;
+  /**
+   * Task runs finished in an earlier session of this run, such as one a browser reload interrupted
+   * (eval/browser): kept in the report, and their tasks are not run again.
+   */
+  previous?: TaskResult[];
+  /**
+   * Whether the model can no longer run, such as a WebLLM model whose GPU device was lost. Checked after
+   * each task: the task that saw it is left out, since it failed for the device and not the model, and the run stops.
+   */
+  isBroken?: () => boolean;
 }): Promise<Report> {
   const { model, config, runner, signal, onCall } = options;
   const ids = selectedTaskIds(config);
@@ -444,19 +461,23 @@ export async function runBenchmark(options: {
   ];
   const coding = config.suites.includes("coding") ? codingTasks.filter((t) => wanted(t.id)) : [];
   const total = (researchSuites.reduce((n, s) => n + s.tasks.length, 0) + coding.length) * config.modes.length;
-  const results: TaskResult[] = [];
+  const results: TaskResult[] = [...(options.previous ?? [])];
+  const done = new Set(results.map((r) => `${r.mode}:${r.taskId}`));
+  let stoppedBecause: string | undefined;
 
   const queue = config.modes.flatMap((mode) => [
     ...researchSuites.flatMap(({ suite, tasks, library }) =>
       tasks.map((task) => ({
         mode,
+        taskId: task.id,
         run: (o: { constrained: boolean }, model: LanguageModel) => runResearchTask(task, suite, library, model, { ...o, fitHeadroom: config.fitHeadroom, longReplyRoom: config.longReplyRoom, forcedReadPassage: config.forcedReadPassage, asSource: config.asSource, signal, onCall }),
       })),
     ),
-    ...coding.map((task) => ({ mode, run: (o: { constrained: boolean }, model: LanguageModel) => runCodingTask(task, model, runner, { ...o, signal, onCall }) })),
+    ...coding.map((task) => ({ mode, taskId: task.id, run: (o: { constrained: boolean }, model: LanguageModel) => runCodingTask(task, model, runner, { ...o, signal, onCall }) })),
   ]);
   for (const item of queue) {
     if (signal?.aborted) break;
+    if (done.has(`${item.mode}:${item.taskId}`)) continue;
     const started = performance.now();
     // Each task's replies are recorded, so a later change can be replayed against them (harness/replay.ts).
     let replies: RecordedCall[] = [];
@@ -464,6 +485,10 @@ export async function runBenchmark(options: {
     const run = await item.run({ constrained: item.mode === "constrained" }, recording);
     // A task interrupted by the abort is incomplete, so it is left out of the report.
     if (signal?.aborted) break;
+    if (options.isBroken?.()) {
+      stoppedBecause = `the model stopped working during ${item.mode} ${item.taskId}, which is left out`;
+      break;
+    }
     results.push({ ...toResult(run, item.mode, performance.now() - started), replies });
     options.onResult?.(results.at(-1)!, results.length, total);
   }
@@ -474,6 +499,8 @@ export async function runBenchmark(options: {
     harnessVersion: HARNESS_VERSION,
     createdAt: new Date().toISOString(),
     complete,
+    ...(stoppedBecause ? { stoppedBecause } : {}),
+    ...(options.previous?.length ? { resumedWith: options.previous.length } : {}),
     environment: options.environment,
     config,
     selfCheck: options.selfCheck,

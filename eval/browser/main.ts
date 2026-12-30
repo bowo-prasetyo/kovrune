@@ -9,6 +9,8 @@ import { ResearchLibrary } from "../../src/agent/research.ts";
 import { loadBrowserPdfJs } from "../../src/documents/pdf-browser.ts";
 import { corpus } from "../tasks/corpus.ts";
 import { loadPdfDocuments } from "../tasks/pdf.ts";
+import { clearRun, keepScreenOn, loadRun, saveRun, type SavedRun } from "./progress.ts";
+import { HARNESS_VERSION, type TaskResult } from "../harness/benchmark.ts";
 
 const pdfUrls = import.meta.glob("../tasks/pdfs/*.pdf", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 
@@ -120,9 +122,22 @@ function selfCheckHint(options: BrowserRunOptions, hardware: Record<string, unkn
   return "Check the model output above. Try another candidate, or the other runtime.";
 }
 
-/** Entry point for both the form and automated runs (window.kovruneBench.run). */
-async function run(options: BrowserRunOptions): Promise<Report> {
+/**
+ * Entry point for both the form and automated runs (window.kovruneBench.run). With `resume`, a run saved
+ * by an earlier session continues: its finished tasks are kept and the others run.
+ */
+async function run(options: BrowserRunOptions, resume?: SavedRun): Promise<Report> {
   controller = new AbortController();
+  const letScreenSleep = keepScreenOn(log);
+  try {
+    return await runWithScreenOn(options, resume);
+  } finally {
+    letScreenSleep();
+  }
+}
+
+async function runWithScreenOn(options: BrowserRunOptions, resume?: SavedRun): Promise<Report> {
+  const controller_ = controller!;
   const hardware = await detectHardware();
   log(`Loading ${options.model} with ${options.runtime}…`);
   const loadStarted = performance.now();
@@ -130,21 +145,28 @@ async function run(options: BrowserRunOptions): Promise<Report> {
   const loadSeconds = Math.round((performance.now() - loadStarted) / 100) / 10;
   log(`Loaded in ${loadSeconds} s. Running the self-check…`);
   try {
-    const selfCheck: SelfCheckResult = await runSelfCheck(model, { signal: controller.signal, documents: corpus });
-    if (controller.signal.aborted) throw new Error("Stopped before the benchmark started.");
+    const selfCheck: SelfCheckResult = await runSelfCheck(model, { signal: controller_.signal, documents: corpus });
+    if (controller_.signal.aborted) throw new Error("Stopped before the benchmark started.");
     for (const line of describeSelfCheck(selfCheck)) log(line);
     if (!selfCheck.passed) {
       const hint = selfCheckHint(options, hardware, selfCheck);
       log(`Hint: ${hint}`);
       if (!options.ignoreSelfCheck) throw new Error(`Self-check failed, so the benchmark did not start. ${hint}`);
     }
+    const previous: TaskResult[] = resume?.results ?? [];
+    if (previous.length) log(`Continuing: ${previous.length} task runs are kept from the saved run.`);
+    const saved: SavedRun = resume ?? { harnessVersion: HARNESS_VERSION, startedAt: new Date().toISOString(), options, selfCheck, results: [], total: 0 };
+    const results = [...previous];
     const report = await runBenchmark({
       model,
+      previous,
+      // A lost GPU device fails every task after it: stop, and leave out the task that saw it (webllm.ts).
+      isBroken: () => (model as { lost?: boolean }).lost === true,
       runner: new BrowserCodeRunner(),
       pdfLibrary: options.config.suites.includes("pdf") ? await loadBrowserPdfLibrary() : undefined,
       config: options.config,
-      selfCheck,
-      signal: controller.signal,
+      selfCheck: saved.selfCheck ?? selfCheck,
+      signal: controller_.signal,
       environment: {
         runtime: options.runtime,
         modelId: options.model,
@@ -154,10 +176,14 @@ async function run(options: BrowserRunOptions): Promise<Report> {
         notes: options.notes,
       },
       onCall: (call, index) => log(formatCall(call, index)),
-      onResult: (r, done, total) =>
-        log(`[${done}/${total}] ${r.mode} ${r.taskId}: ${r.passed ? "PASS" : "FAIL"} (${(r.wallMs / 1000).toFixed(1)} s, ${r.validCalls}/${r.calls} valid)`),
+      onResult: (r, done, total) => {
+        log(`[${done}/${total}] ${r.mode} ${r.taskId}: ${r.passed ? "PASS" : "FAIL"} (${(r.wallMs / 1000).toFixed(1)} s, ${r.validCalls}/${r.calls} valid)`);
+        results.push(r);
+        saveRun({ ...saved, results: [...results], total }).catch((error) => log(`Couldn't save progress in this browser: ${String(error)}`));
+      },
     });
-    if (!report.complete) log(`Stopped early. The report includes the ${report.results.length} completed task runs.`);
+    if (report.stoppedBecause) log(`Stopped: ${report.stoppedBecause}. Reload the page to continue the run with the model loaded again.`);
+    else if (!report.complete) log(`Stopped early. The report includes the ${report.results.length} completed task runs; the page can continue the run later.`);
     $("summary").textContent = formatReport(report);
     return report;
   } finally {
@@ -212,13 +238,14 @@ function download(report: Report) {
 
 let lastReport: Report | undefined;
 
-$("runtime").addEventListener("change", populateCandidates);
-$("run").addEventListener("click", async () => {
+async function start(options: BrowserRunOptions, resume?: SavedRun) {
   $<HTMLButtonElement>("run").disabled = true;
   $<HTMLButtonElement>("stop").disabled = false;
+  $("saved").hidden = true;
   $("log").textContent = "";
   try {
-    lastReport = await run(readForm());
+    if (!resume) await clearRun();
+    lastReport = await run(options, resume);
     $<HTMLButtonElement>("download").disabled = false;
   } catch (error) {
     log(`Error: ${error instanceof Error ? error.message : String(error)}`);
@@ -226,11 +253,64 @@ $("run").addEventListener("click", async () => {
     $<HTMLButtonElement>("run").disabled = false;
     $<HTMLButtonElement>("stop").disabled = true;
   }
-});
+}
+
+/** A report of a saved run's finished tasks, without running anything. */
+async function savedReport(saved: SavedRun): Promise<Report> {
+  const report = await runBenchmark({
+    model: { generate: () => Promise.reject(new Error("not run")), dispose: async () => {} } as unknown as LanguageModel,
+    runner: new BrowserCodeRunner(),
+    config: saved.options.config,
+    // Never read: the run is already stopped, and only the saved results are scored.
+    pdfLibrary: new ResearchLibrary(corpus),
+    selfCheck: saved.selfCheck,
+    previous: saved.results,
+    signal: AbortSignal.abort(),
+    environment: {
+      runtime: saved.options.runtime,
+      modelId: saved.options.model,
+      contextLength: saved.options.contextLength,
+      hardwareClass: saved.options.hardwareClass,
+      hardware: await detectHardware(),
+      notes: saved.options.notes,
+    },
+  });
+  return report;
+}
+
+/** Offers a run saved by an earlier session: continue it, download what it finished, or discard it. */
+async function offerSavedRun() {
+  let saved: SavedRun | undefined;
+  try {
+    saved = await loadRun();
+  } catch {
+    return;
+  }
+  if (!saved?.results.length) return;
+  const run = saved;
+  const sameHarness = run.harnessVersion === HARNESS_VERSION;
+  const finished = run.results.length >= run.total;
+  $("saved-text").textContent =
+    `${run.options.model} (${run.options.runtime}), started ${new Date(run.startedAt).toLocaleString()}: ` +
+    `${run.results.length} of ${run.total} task runs finished.` +
+    (finished ? " The run is complete." : sameHarness ? "" : ` It was made with harness ${run.harnessVersion} and this page is ${HARNESS_VERSION}, so it can't be continued; download it or discard it.`);
+  $<HTMLButtonElement>("saved-continue").hidden = finished || !sameHarness;
+  $("saved").hidden = false;
+  $("saved-continue").onclick = () => void start(run.options, run);
+  $("saved-download").onclick = async () => download((lastReport = await savedReport(run)));
+  $("saved-discard").onclick = async () => {
+    await clearRun();
+    $("saved").hidden = true;
+  };
+}
+
+$("runtime").addEventListener("change", populateCandidates);
+$("run").addEventListener("click", () => void start(readForm()));
 $("stop").addEventListener("click", () => controller?.abort());
 $("download").addEventListener("click", () => lastReport && download(lastReport));
 
 populateCandidates();
+void offerSavedRun();
 detectHardware().then((hw) => ($("environment").textContent = JSON.stringify(hw, null, 2)));
 
 (window as unknown as { kovruneBench: unknown }).kovruneBench = { run, detectHardware };
