@@ -67,6 +67,11 @@ describe("browser compatibility check", () => {
     assert.equal(recommendBrowserModel(capable).key, "qwen3.5-4b");
     assert.equal(recommendBrowserModel({ ...capable, ramGiB: 8 }).key, "qwen3.5-2b");
     assert.equal(recommendBrowserModel({ ...capable, ramGiB: undefined }).key, "qwen3.5-4b");
+    // On integrated Intel graphics the 4B model froze Windows in testing: the 2B is selected, and the 4B warned about.
+    assert.equal(recommendBrowserModel({ ...capable, vendor: "intel", ramGiB: 16 }).key, "qwen3.5-2b");
+    assert.match(checkBrowserModel({ ...capable, vendor: "intel" }, qwen4b).warnings.join(), /froze Windows/);
+    assert.doesNotMatch(checkBrowserModel({ ...capable, vendor: "intel" }, qwen2b).warnings.join(), /froze Windows/);
+    assert.doesNotMatch(checkBrowserModel(capable, qwen4b).warnings.join(), /froze/);
   });
 
   it("recommends a model server on another computer when even the lighter model won't fit (Android phone, 4 GB)", () => {

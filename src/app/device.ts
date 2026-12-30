@@ -102,7 +102,7 @@ export function recommendPath(caps: DeviceCapabilities): Recommendation {
     return {
       path: "local-server",
       // Measured on an Intel Iris Xe laptop (16 GB), docs/m1-plan.md slice 3.
-      reason: "Integrated Intel graphics: in testing, browser models worked but ran slowly on this kind of GPU (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and the GPU sometimes stopped responding under the larger model.",
+      reason: "Integrated Intel graphics: in testing, browser models worked but ran slowly on this kind of GPU (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and under the larger model the GPU reset several times and twice froze Windows until a restart.",
     };
   }
   if (!CAPABLE_VENDORS.has(vendor)) {
@@ -144,12 +144,22 @@ export async function detectCapabilities(): Promise<DeviceCapabilities> {
 }
 
 /**
- * The browser model to select first: the lighter one on devices reporting 8 GB of memory or less.
- * It is shown as recommended only when it fits (tooLittleMemory).
+ * The browser model to select first: the lighter one on devices reporting 8 GB of memory or less, and on
+ * integrated Intel graphics, where Qwen3.5-4B froze Windows (INTEL_4B_FREEZES). It is shown as
+ * recommended only when it fits (tooLittleMemory).
  */
 export function recommendBrowserModel(caps: DeviceCapabilities): BrowserModel {
-  return caps.ramGiB !== undefined && caps.ramGiB <= 8 ? STANDARD_BROWSER_MODELS[1]! : STANDARD_BROWSER_MODELS[0]!;
+  const lighter = (caps.ramGiB !== undefined && caps.ramGiB <= 8) || caps.vendor?.toLowerCase() === "intel";
+  return lighter ? STANDARD_BROWSER_MODELS[1]! : STANDARD_BROWSER_MODELS[0]!;
 }
+
+/**
+ * Measured on the class 1 laptop (Intel Iris Xe, 16 GB, Windows, Edge 159), 30 December 2026: in the
+ * browser benchmark, Qwen3.5-4B's GPU was reset by Windows three times in about 20 minutes of work, and
+ * then twice in a row Windows stopped responding during the self-check and had to be restarted (docs/m1-plan.md).
+ */
+export const INTEL_4B_FREEZES =
+  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model made the graphics driver reset several times and twice froze Windows completely, which needed a restart. Choose Qwen3.5-2B, or use a local model server, which ran this model without trouble on the same laptop.";
 
 export interface StorageInfo {
   /** Free browser storage for this site, in MB. */
@@ -189,9 +199,11 @@ export function checkBrowserModel(caps: DeviceCapabilities, model: BrowserModel,
     );
   }
   const vendor = caps.vendor?.toLowerCase() ?? "";
-  if (vendor === "intel") {
+  if (vendor === "intel" && model.key === STANDARD_BROWSER_MODELS[0]!.key) {
+    warnings.push(INTEL_4B_FREEZES);
+  } else if (vendor === "intel") {
     warnings.push(
-      "On integrated Intel graphics, browser models ran slowly in testing (Qwen3.5-4B at about 3 tokens/s, so a question can take up to half an hour), and the GPU sometimes stopped responding under the larger model. The model test will show the speed here.",
+      "On integrated Intel graphics, browser models ran slowly in testing (Qwen3.5-4B at about 3 tokens/s, so a question can take up to half an hour). The model test will show the speed here. If the screen freezes or the GPU stops responding, use a local model server.",
     );
   } else if (!CAPABLE_VENDORS.has(vendor)) {
     warnings.push("The browser path has not been tested on this GPU. The model test will show whether it works here.");
