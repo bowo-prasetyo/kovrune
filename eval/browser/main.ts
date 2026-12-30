@@ -187,7 +187,8 @@ async function runWithScreenOn(options: BrowserRunOptions, resume?: SavedRun): P
     $("summary").textContent = formatReport(report);
     return report;
   } finally {
-    await model.dispose();
+    // A failure to unload must not hide the report: the run's results are what matter here.
+    await model.dispose().catch((error) => log(`(Unloading the model failed: ${error instanceof Error ? error.message : String(error)})`));
   }
 }
 

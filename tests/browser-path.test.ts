@@ -191,6 +191,8 @@ describe("WebLLM adapter", () => {
     for (const message of [
       "Cannot pass deleted object as a pointer of type GrammarMatcher",
       "Model not loaded before trying to complete ChatCompletionRequest.",
+      // The same laptop, a benchmark run's third task.
+      "GrammarMatcher instance already deleted",
       // Android phone, Arm Mali, Qwen3.5-0.8B: the browser's GPU connection itself was gone.
       "Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference no longer exists.",
     ]) {
@@ -212,6 +214,16 @@ describe("WebLLM adapter", () => {
       assert.doesNotMatch(advice, /lighter model/);
       assert.match(advice, /If it fails the same way every time, this device cannot run Qwen3\.5-(2B|0\.8B) in the browser: use a model server on another computer/);
     }
+    // Unloading a model whose GPU was lost fails on freed objects; it is ignored, and the worker still ends.
+    let terminated = 0;
+    const worker = { terminate: () => terminated++ } as unknown as Worker;
+    const dead = new WebLLMModel({ unload: async () => { throw Object.assign(new Error("GrammarMatcher instance already deleted"), { name: "BindingError" }); } } as never, worker, { id: "Qwen3.5-4B-q4f16_1-MLC", runtime: "webllm", contextLength: 4096 });
+    await dead.dispose();
+    assert.equal(terminated, 1);
+    // Any other failure to unload is still reported, after the worker ends.
+    const otherFailure = new WebLLMModel({ unload: async () => { throw new Error("something else"); } } as never, worker, { id: "Qwen3.5-4B-q4f16_1-MLC", runtime: "webllm", contextLength: 4096 });
+    await assert.rejects(otherFailure.dispose(), /something else/);
+    assert.equal(terminated, 2);
     // Other errors pass through unchanged and leave the model usable.
     const other = new WebLLMModel(failing("JSON parse error") as never, {} as Worker, { id: "x", runtime: "webllm", contextLength: 4096 });
     const error = await (async () => {
