@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { defineConfig, type Plugin } from "vite";
 import { contentSecurityPolicy, headersFile } from "./src/app/csp.ts";
+import { webllmPatch } from "./src/models/webllm-patch.ts";
 
 // The app. The M0 benchmark page has its own config in eval/browser/.
 //
@@ -47,9 +48,11 @@ const csp: Plugin = {
 export default defineConfig({
   base: process.env.KOVRUNE_BASE ?? "/",
   define: { __KOVRUNE_BUILD__: JSON.stringify(build) },
-  plugins: [csp],
+  plugins: [csp, webllmPatch()],
+  // Plugins don't see pre-bundled dependencies; WebLLM imports nothing, so it needs no pre-bundling.
+  optimizeDeps: { exclude: ["@mlc-ai/web-llm"] },
   // WebLLM is about 6 MB and is loaded only when the model runs in the browser.
   build: { outDir: "dist/app", emptyOutDir: true, target: "es2022", chunkSizeWarningLimit: 7000 },
   // The WebLLM worker imports modules.
-  worker: { format: "es" },
+  worker: { format: "es", plugins: () => [webllmPatch()] },
 });
