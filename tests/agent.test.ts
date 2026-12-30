@@ -547,6 +547,32 @@ describe("benchmark", () => {
     assert.equal(report.gate.criteria.find((c) => c.name.startsWith("Research"))!.passed, false);
   });
 
+  it("continues a run from its earlier results, and stops without the task a broken model failed", async () => {
+    const maintainer = final(true, "Tessel Foundation", [MAINTAINER_QUOTE]);
+    const license = final(true, "Apache-2.0", [["lumen-overview", "released under the Apache-2.0 license until version 2.x"]]);
+    const environment = { runtime: "scripted" as const, modelId: "scripted", contextLength: 4096, hardwareClass: "other", hardware: {} };
+    const config = { suites: ["research" as const], modes: ["constrained" as const], taskIds: ["r01-lumen-maintainer", "r02-lumen-license"] };
+    // The first session finishes r01, then the model breaks during r02.
+    let broken = false;
+    const first = await runBenchmark({
+      model: new ScriptedModel([maintainer, maintainer, license, license]),
+      runner: new NodeCodeRunner(),
+      environment,
+      config,
+      onResult: () => (broken = true),
+      isBroken: () => broken,
+    });
+    assert.deepEqual(first.results.map((r) => r.taskId), ["r01-lumen-maintainer"]);
+    assert.equal(first.complete, false);
+    assert.match(first.stoppedBecause!, /r02-lumen-license/);
+    // The next session runs only r02, and the report holds both.
+    const second = await runBenchmark({ model: new ScriptedModel([license, license]), runner: new NodeCodeRunner(), environment, config, previous: first.results });
+    assert.deepEqual(second.results.map((r) => r.taskId), ["r01-lumen-maintainer", "r02-lumen-license"]);
+    assert.equal(second.complete, true);
+    assert.equal(second.resumedWith, 1);
+    assert.equal(second.stoppedBecause, undefined);
+  });
+
   it("counts wrong answers labelled Quotes found as false reassurance", async () => {
     const model = new ScriptedModel([
       // Each answer is given twice: the first is sent back to read what it quotes (read before answering).
