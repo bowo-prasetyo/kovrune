@@ -105,8 +105,10 @@ export async function loadWebLLMModel(options: WebLLMOptions): Promise<LanguageM
  * On an Android phone (Arm Mali, 4 GB) running Qwen3.5-0.8B, the first answer failed with
  * "AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': A valid external Instance reference
  * no longer exists": the browser's whole GPU connection was gone, not just the model.
+ * On the same Intel laptop, a benchmark run's third task failed with "BindingError: GrammarMatcher
+ * instance already deleted" after the same driver reset.
  */
-const GPU_LOST = /deleted object|Device was lost|device.{0,20}lost|Model not loaded|Instance reference no longer exists/i;
+const GPU_LOST = /deleted object|instance already deleted|Device was lost|device.{0,20}lost|Model not loaded|Instance reference no longer exists/i;
 
 export class WebLLMModel implements LanguageModel {
   readonly info: ModelInfo;
@@ -184,7 +186,14 @@ export class WebLLMModel implements LanguageModel {
   }
 
   async dispose(): Promise<void> {
-    await this.engine.unload();
-    this.worker.terminate();
+    try {
+      await this.engine.unload();
+    } catch (error) {
+      // After a lost GPU, unloading touches freed objects and fails ("GrammarMatcher instance already
+      // deleted"): there is nothing left to free, and the worker is ended below all the same.
+      if (!this.lost && !GPU_LOST.test(String(error))) throw error;
+    } finally {
+      this.worker.terminate();
+    }
   }
 }
