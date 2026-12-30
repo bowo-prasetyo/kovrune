@@ -213,6 +213,10 @@ Still open for the slice:
   - "What is blockchains?" with Wikipedia ticked: one search (5 results), one read of "Blockchain", and an answer whose one quote verified and whose sentence the quote fully backs.
   - The same laptop ran Qwen3.5-4B at 5.5 tokens/s with llama.cpp, and Qwen3.5-2B at 8.4. So for integrated Intel graphics the device step keeps recommending the local server. Its wording now says browser models work but run slowly there, and that the GPU stopped responding once, instead of "too slow or gave broken output", which described wllama in M0.
   - The device step and the user guide no longer say the browser path has never answered a question on a real GPU.
+- **The browser benchmark on the same laptop, Qwen3.5-4B q4f16** (Edge 159, harness 0.116.0–0.117.0, 30 December 2026). The self-check passed at about 4 tokens/s, and the first research tasks passed with every action valid (about 2.5 minutes each). Then the 4B model would not run for long:
+  - Windows reset the GPU three times in about 20 minutes of work: during the third task, during a self-check, and during the second task of a later run while the screen locked. The runner kept the finished tasks each time.
+  - On continuing the run, Windows itself stopped responding during the self-check, twice in a row, and had to be restarted.
+  - So on integrated Intel graphics the model step now selects and recommends Qwen3.5-2B, and warns under Qwen3.5-4B that it froze Windows in testing (`src/app/device.ts`, `INTEL_4B_FREEZES`). The device step's reason says the same. The browser benchmark's quality figures still need a machine with a dedicated GPU or Apple silicon ([AI/ML audit, F1](ai-ml-audit.md#f1-high-the-browser-path-has-no-quality-measurement)).
 
 Known limitation: WebLLM fetches its compiled model libraries from the `main` branch of `mlc-ai/binary-mlc-llm-libs` on GitHub, and model weights from the `main` revision on Hugging Face. Pinning both to fixed revisions belongs with the M2 build and hosting work. Done in M2 slice 1: both are pinned and every file is checked against its SHA-256 ([design §3.4](design.md#34-catalog-entries-and-downloads)).
 
