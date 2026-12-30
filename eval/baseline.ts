@@ -27,8 +27,11 @@ const { values } = parseArgs({ options: { json: { type: "boolean" }, results: { 
 const MIN_COVERAGE = 0.9;
 /** The most of a run's answers that may have lost quotes verified when recorded. */
 const MAX_STALE = 0.05;
-/** Ablations recorded next to a run at the same version (a note, an outline text or the cache turned off). */
-const ABLATION = /(^|-)no(note|setext|cache|slot)(-|$)|-base-/;
+/**
+ * Ablations recorded next to a run at the same version (a note, an outline text or the cache turned off),
+ * and runs of a quantization other than the app's (`-pure-`: every tensor 4-bit, to compare with WebLLM).
+ */
+const ABLATION = /(^|-)no(note|setext|cache|slot)(-|$)|-base-|-pure-/;
 
 const MODELS: Record<string, string> = { "qwen3.5-2b": "Qwen3.5-2B", "qwen3.5-4b": "Qwen3.5-4B" };
 const modelOf = (id: string) => MODELS[id.replace(/-q4km$/, "")];
