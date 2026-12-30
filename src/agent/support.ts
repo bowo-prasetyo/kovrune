@@ -1209,7 +1209,9 @@ export function sentenceSupport(
   scope?: string,
 ): SentenceSupport {
   // Only verified quotes back sentences, and of those that leave words out, only those that leave out few.
-  const verified = evidence.filter((e) => e.verified && (e.elidedWords ?? 0) <= MAX_BACKING_ELIDED_WORDS);
+  // A quote that hyphenates a word differently from its source ("resign" for "re-sign") backs none:
+  // the difference can change the meaning (evidence.ts, CheckedEvidence.hyphenation).
+  const verified = evidence.filter((e) => e.verified && (e.elidedWords ?? 0) <= MAX_BACKING_ELIDED_WORDS && !e.hyphenation);
   const quoteWords = contentWords(verified.map((e) => e.quote).join(" "));
   const subjectWords = contentWords(verified.map((e) => titleFor(e.docId) ?? "").join(" "));
   const quoted = [...new Set(verified.flatMap((e) => [...numbers(e.quote), ...numbers(titleFor(e.docId) ?? "")]))];

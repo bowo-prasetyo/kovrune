@@ -30,7 +30,10 @@ export const BROWSER_MODELS: BrowserModel[] = [
   {
     key: "qwen3.5-4b",
     label: "Qwen3.5-4B",
-    description: "Recommended. Answered 86% of the research test questions with verified quotes.",
+    // The figures are from llama.cpp (GGUF Q4_K_M); WebLLM runs another quantization, kernels and grammar
+    // engine, and has not been measured (docs/ai-ml-audit.md, F1).
+    description:
+      "Recommended. With a local model server it answered 86% of the research test questions with verified quotes. In the browser it has not been measured yet.",
     downloadMB: 2390,
     f16: { modelId: "Qwen3.5-4B-q4f16_1-MLC", vramMB: 3868 },
     f32: { modelId: "Qwen3.5-4B-q4f32_1-MLC", vramMB: 4680 },
@@ -49,7 +52,7 @@ export const BROWSER_MODELS: BrowserModel[] = [
     key: "qwen3.5-0.8b",
     label: "Qwen3.5-0.8B",
     experimental: true,
-    description: "Experimental, the weakest model: check every answer. For devices with too little memory for Qwen3.5-2B. In testing, about 1 in 5 of its answers labelled Quotes found were wrong.",
+    description: "Experimental, the weakest model: check every answer. For devices with too little memory for Qwen3.5-2B. In testing with a local model server, about 1 in 5 of its answers labelled Quotes found were wrong.",
     downloadMB: 443,
     f16: { modelId: "Qwen3.5-0.8B-q4f16_1-MLC", vramMB: 1629 },
     f32: { modelId: "Qwen3.5-0.8B-q4f32_1-MLC", vramMB: 1894 },

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { answerStatus, checkEvidence, closestPassage, normalizeForMatch } from "../src/agent/evidence.ts";
+import { sentenceSupport } from "../src/agent/support.ts";
 import { ResearchLibrary } from "../src/agent/research.ts";
 import { chunkDocument, isHeadingLike, parentId } from "../src/documents/chunk.ts";
 import { detectKind, extractText, htmlToText, joinHyphenatedLines, type PdfJsLike } from "../src/documents/extract.ts";
@@ -199,6 +200,30 @@ describe("evidence check", () => {
     assert.equal(check(quote, "We confirm the finan-\ncial statements were audited.").verified, true, "line-end hyphen");
     assert.equal(check("a well-known result", "This is a well-\nknown result.").verified, true, "hyphenated word broken at its hyphen");
     assert.equal(check("the finance statements were audited", "We confirm the finan-\ncial statements were audited.").verified, false);
+  });
+
+  it("marks a quote whose hyphens differ from the source's, and lets it back no sentence", () => {
+    const source = "The board asked the chair to re-sign the contract before the vote.";
+    const strict = check("asked the chair to re-sign the contract", source);
+    assert.equal(strict.verified, true);
+    assert.equal(strict.hyphenation, undefined, "hyphens as in the source");
+    const loose = check("asked the chair to resign the contract", source);
+    assert.equal(loose.verified, true, "still found: only the hyphen differs");
+    assert.deepEqual(loose.hyphenation, [["resign", "re-sign"]]);
+    const added = check("the co-op bought a new building", "Last year the coop bought a new building.");
+    assert.deepEqual(added.hyphenation, [["co-op", "coop"]]);
+    assert.equal(sentenceSupport("The chair was asked to resign the contract.", [loose]).sentences.some((s) => s.backed), false);
+    // A PDF's line-end break is not a difference, either way round.
+    for (const [quote, text] of [
+      ["the financial statements were audited", "We confirm the finan-\ncial statements were audited."],
+      ["a well-known result", "This is a well-\nknown result."],
+      ["a well-known result", "This is a well- known result."],
+      ["the pre-existing rules still apply", "the pre-existing rules still apply"],
+    ]) {
+      const c = check(quote!, text!);
+      assert.equal(c.verified, true, quote);
+      assert.equal(c.hyphenation, undefined, `${quote} in ${JSON.stringify(text)}`);
+    }
   });
 
   it("normalizes dashes and non-breaking spaces", () => {

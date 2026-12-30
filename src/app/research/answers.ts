@@ -185,6 +185,9 @@ export function answerToMarkdown(answer: SavedAnswer): string {
           ? `[${citation.title}](${citation.url}) (${citation.source}, retrieved ${citation.retrievedAt.slice(0, 10)})`
           : `${libraryReference(answer, item.docId)}${item.context?.pages ? `, ${quotePages(answer, item)}` : ""}`;
         lines.push(`${i + 1}. ${item.verified ? "✓" : "✗"} ${where}`, "", `   > ${oneLine(item.quote)}`, "");
+      if (item.verified && item.hyphenation?.length) {
+        lines.push(`   Note: the source hyphenates differently: ${item.hyphenation.map(([q, s]) => `"${q}" is "${s}" in the source`).join("; ")}.`, "");
+      }
         if (!item.verified && item.reason) lines.push(`   Problem: ${item.reason}.`, "");
       });
     }

@@ -93,6 +93,17 @@ export function ResultView({ answer, live = false }: { answer: SavedAnswer; live
                   <MathText text={item.quote} />
                 </blockquote>
                 {item.context && <InContext context={item.context} />}
+                {item.verified && item.hyphenation && item.hyphenation.length > 0 && (
+                  <span className="reason">
+                    Note: the source hyphenates differently:{" "}
+                    {item.hyphenation.map(([quoted, source], j) => (
+                      <span key={j}>
+                        {j > 0 && "; "}“{quoted}” is “{source}” in the source
+                      </span>
+                    ))}
+                    . This can change the meaning, so the quote backs no sentence of the answer.
+                  </span>
+                )}
                 {!item.verified && item.reason && <span className="reason">Problem: {item.reason}.</span>}
                 {!item.verified && item.parts && (
                   <div className="quote-parts">

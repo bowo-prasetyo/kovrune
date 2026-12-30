@@ -650,6 +650,10 @@ Slice 5 of [report mode](../../docs/report-mode.md). After the last section, `wr
 
 A synthesis that quotes, or one that only lists what the sections found, sentence by sentence, would be easier to back. Plans that fit the sources would help too, since the introduction follows the plan.
 
+### Hyphens in quotes are compared as written (harness 0.115.0, 30 December 2026)
+
+The quote check used to drop every hyphen between letters, so "resign" was found in a source that says "re-sign", and "coop" in one that says "co-op", with nothing to show the difference. Such a quote is now found only after a strict match fails, where hyphens count except at a line end ("finan-\ncial" is still "financial", and "well-\nknown" still "well-known"). It then shows the differing words under the quote and backs no sentence, the way a quote that leaves out many words backs none. No model behaviour changes. `bench:rescore --labels` over all 212 recorded reports in `eval/results` (7,986 answers) gives the same label for every answer before and after the change.
+
 ### The report suite on 0.114.0, judged against the adoption bar (29 November 2026)
 
 The first run since 0.55.0, as [`docs/report-mode.md`](../../docs/report-mode.md#adoption-bar) asks before any planner change is judged against report mode's adoption bar (R6). Same llama.cpp commit and portable build (`fae9ac5`, `-DGGML_NATIVE=OFF`, AVX2; built without its web UI, which this commit can no longer download), same model files (the 2B file's SHA-256 matches the recorded `aaf42c8b…`), 4,096 tokens, as the app plans (blind), on a 4-core Xeon @ 2.10GHz ([4B](../results/reports-0.114-qwen3.5-4b-q4km.json), [2B](../results/reports-0.114-qwen3.5-2b-q4km.json)). `npm run bench:reportbar` judges a run against the bar.

@@ -22,6 +22,13 @@ export interface CheckedEvidence extends EvidenceItem {
   context?: QuoteContext;
   /** For a verified quote that leaves words out ("..."): the most words it leaves out in one place. */
   elidedWords?: number;
+  /**
+   * For a quote found only once hyphens between letters are ignored: the words it hyphenates differently from
+   * the source, as [as quoted, as in the source]. "resign" for "re-sign" or "coop" for "co-op" can change the
+   * meaning, so such a quote is shown with a note and backs no sentence (support.ts); a PDF's word broken
+   * at a line end ("finan-\ncial") is not a difference.
+   */
+  hyphenation?: Array<[quoted: string, source: string]>;
   /** For a verified quote inside a proof: the statement it proves ("Theorem 4.1", chunk.ts proofAt). */
   proof?: string;
   /**
@@ -93,7 +100,22 @@ export const LITERAL_BREAKS = /\\[nrt]/g;
  * With `keepCase`, letters keep their case: the sentence check reads units from it, where "mW" and "MW"
  * are a milliwatt and a megawatt (support.ts).
  */
-export function normalizeForMatch(text: string, { keepCase = false }: { keepCase?: boolean } = {}): string {
+export function normalizeForMatch(
+  text: string,
+  {
+    keepCase = false,
+    hyphens = "ignore",
+  }: {
+    keepCase?: boolean;
+    /**
+     * Hyphens between letters. "ignore" (the default) drops them, with any line break after them. "join"
+     * drops only a hyphen with a line break or space after it, a word broken at a line end, and keeps the
+     * others; "keep" keeps them all, without the line break. Together "join" and "keep" tell "re-sign"
+     * from "resign" while a PDF's "finan-\ncial" still reads as "financial" and "well-\nknown" as "well-known".
+     */
+    hyphens?: "ignore" | "join" | "keep";
+  } = {},
+): string {
   const compatible = barsAsMinus(text)
     .replace(LITERAL_BREAKS, " ")
     // A digit under a bar is a minus and the digit, as crystallographers type it: "Fm3̄m" is "Fm-3m" (harness 0.107.0).
@@ -126,7 +148,7 @@ export function normalizeForMatch(text: string, { keepCase = false }: { keepCase
     .replace(/(?<=\p{Nd})·(?=\p{Nd})/gu, ".")
     // A hyphen between letters is ignored, with any line break after it, so "financial" matches a
     // PDF's "finan-\ncial" or "finan-cial", and "JSON- schema" (a quote of a line break) matches "JSON-schema".
-    .replace(/(\p{L})-\s*(?=\p{L})/gu, "$1")
+    .replace(...HYPHEN_RULES[hyphens])
     .replace(/ /g, " ")
     // Markdown emphasis and code marks are formatting, not words: models quoting "**Apps on
     // device**" or "`llama-server`" drop them (field suite, issue #35).
@@ -168,6 +190,37 @@ function stripEdgePunctuation(text: string): string {
   return text.replace(/^[\s"'.,;:…\[\]-]+|[\s"'.,;:…\[\]-]+$/g, "");
 }
 
+/** What normalizeForMatch does with a hyphen between letters, for each `hyphens` option. */
+const HYPHEN_RULES: Record<"ignore" | "join" | "keep", [RegExp, string]> = {
+  ignore: [/(\p{L})-\s*(?=\p{L})/gu, "$1"],
+  join: [/(\p{L})-\s+(?=\p{L})/gu, "$1"],
+  keep: [/(\p{L})-\s+(?=\p{L})/gu, "$1-"],
+};
+
+/**
+ * Whether a quote is in the text with its hyphens as written: the PDF line-end forms ("finan-\ncial", "well-\nknown")
+ * match either way, but "resign" does not match "re-sign", nor "coop" "co-op".
+ */
+function matchesHyphenated(quote: string, text: string): boolean {
+  const found = (t: string, q: string) => q.length > 0 && (containsWords(t, q) || containsElided(t, q) >= 0);
+  const quotes = (["keep", "join"] as const).map((hyphens) => stripEdgePunctuation(normalizeForMatch(quote, { hyphens })));
+  const texts = (["join", "keep"] as const).map((hyphens) => normalizeForMatch(text, { hyphens }));
+  return quotes.some((q) => texts.some((t) => found(t, q)));
+}
+
+/** The words a quote hyphenates differently from the source passage it was found in, as [quoted, in the source]. */
+function hyphenationPairs(quote: string, passage: string): Array<[string, string]> {
+  const words = (s: string) => normalizeForMatch(s, { hyphens: "keep" }).split(" ").map(stripEdgePunctuation).filter(Boolean);
+  const key = (word: string) => word.replace(/-/g, "");
+  const inSource = new Map(words(passage).map((word) => [key(word), word]));
+  const pairs = new Map<string, [string, string]>();
+  for (const word of words(quote)) {
+    const source = inSource.get(key(word));
+    if (source !== undefined && source !== word) pairs.set(word, [word, source]);
+  }
+  return [...pairs.values()].slice(0, 3);
+}
+
 /**
  * Checks each quote against its document. `resolveText` returns the full text
  * for a document or chunk ID, or undefined when the ID does not exist;
@@ -196,7 +249,15 @@ export function checkEvidence(
     const elidedWords = containsWords(normalized, quote) ? undefined : containsElided(normalized, quote);
     if (elidedWords === undefined || elidedWords >= 0) {
       const context = quoteContext(item.quote, text, resolvePageStarts(item.docId));
-      return { ...item, verified: true, ...(context ? { context } : {}), ...(elidedWords !== undefined ? { elidedWords } : {}) };
+      // Found only with hyphens ignored: say which words differ (CheckedEvidence.hyphenation).
+      const hyphenation = matchesHyphenated(item.quote, text) ? undefined : hyphenationPairs(item.quote, context?.passage ?? text);
+      return {
+        ...item,
+        verified: true,
+        ...(context ? { context } : {}),
+        ...(elidedWords !== undefined ? { elidedWords } : {}),
+        ...(hyphenation ? { hyphenation } : {}),
+      };
     }
     // LaTeX math quoted in another form, read as math (mathRead).
     if (hasMath(text) && (hasMath(item.quote) || /[\t\b\f][A-Za-z]/.test(item.quote) || /\p{Script=Greek}/u.test(item.quote))) {
