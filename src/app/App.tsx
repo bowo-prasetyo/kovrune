@@ -21,6 +21,7 @@ import {
 } from "./settings.ts";
 import { BrowserModelStep } from "./steps/BrowserModelStep.tsx";
 import { DeviceStep } from "./steps/DeviceStep.tsx";
+import { ApiKeyPrompt } from "./steps/ApiKeyPrompt.tsx";
 import { ServerStep } from "./steps/ServerStep.tsx";
 import { TestStep } from "./steps/TestStep.tsx";
 
@@ -100,6 +101,9 @@ export function App() {
     if (shownStep.current !== "research" && step === "research") window.scrollTo(0, researchScroll.current);
     shownStep.current = step;
   }, [step]);
+
+  // A server whose API key was not remembered asks for it before research (settings.ts).
+  const keyMissing = active?.path === "local-server" && !!active.apiKeyMissing;
 
   const openAnswer = view.answerId ? answers.records.find((a) => a.id === view.answerId) : undefined;
   useEffect(() => {
@@ -232,8 +236,23 @@ export function App() {
           }}
         />
       )}
-      {step === "answers" && active && <AnswersScreen history={answers} answerId={view.answerId} navigate={navigate} />}
-      {(step === "research" || step === "answers") && active && (
+      {(step === "research" || step === "answers") && active?.path === "local-server" && active.apiKeyMissing && (
+        <ApiKeyPrompt
+          settings={active}
+          onKey={(withKey) => {
+            saveSettings(withKey);
+            setSaved(withKey);
+            setDraft(withKey);
+          }}
+          onChangeSetup={() => {
+            saveDraft(active);
+            setChangingSetup(true);
+            location.assign(base);
+          }}
+        />
+      )}
+      {step === "answers" && active && !keyMissing && <AnswersScreen history={answers} answerId={view.answerId} navigate={navigate} />}
+      {(step === "research" || step === "answers") && active && !keyMissing && (
         <div className="research-view" hidden={step !== "research"}>
           <ResearchScreen
             settings={active}

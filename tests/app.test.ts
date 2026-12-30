@@ -8,7 +8,7 @@ import { accessState, addressSpaceOf, describeBlockedAccess } from "../src/app/l
 import { describeConnectionError, describeMissingModel, describeServerTimeout, modelLabel, SERVER_PRESETS } from "../src/app/servers.ts";
 import { CRASH_RECOVERY } from "../src/app/help.ts";
 import { slowModelAdvice } from "../src/app/models.ts";
-import { answerTimeTip, describeLastTest, parseSettings } from "../src/app/settings.ts";
+import { answerTimeTip, describeLastTest, parseSettings, storedForm } from "../src/app/settings.ts";
 import { formatDateTime } from "../src/app/locale.ts";
 import { listModels, LocalEndpointModel } from "../src/models/local-endpoint.ts";
 
@@ -206,8 +206,28 @@ describe("slow model advice", () => {
 describe("API key for a model server", () => {
   const saved = { path: "local-server", serverKind: "llama.cpp", baseUrl: "http://192.168.1.20:8080/v1", model: "qwen", contextLength: 4096 };
 
-  it("is saved with the setup, and an empty one is left out", () => {
-    assert.deepEqual(parseSettings(JSON.stringify({ ...saved, apiKey: "s3cret" })), { ...saved, apiKey: "s3cret" });
+  it("is kept only for the tab unless remembered, and a key saved before that stays remembered", () => {
+    const server = { ...saved, path: "local-server" as const, serverKind: "llama.cpp" as const };
+    // Not remembered: the saved form has no key, only that the server needs one.
+    const tabOnly = storedForm({ ...server, apiKey: "s3cret", rememberKey: false });
+    assert.equal(JSON.stringify(tabOnly).includes("s3cret"), false);
+    assert.deepEqual(parseSettings(JSON.stringify(tabOnly)), { ...saved, apiKeyMissing: true });
+    // Remembered: saved and read back.
+    const remembered = storedForm({ ...server, apiKey: "s3cret", rememberKey: true });
+    assert.deepEqual(parseSettings(JSON.stringify(remembered)), { ...saved, apiKey: "s3cret", rememberKey: true });
+    // A still-missing key stays missing when the setup is saved again (a model re-test).
+    assert.deepEqual(parseSettings(JSON.stringify(storedForm({ ...server, apiKeyMissing: true }))), { ...saved, apiKeyMissing: true });
+    assert.deepEqual(storedForm(server), server, "no key: nothing about one");
+    // Saved by an earlier version, which always saved the key.
+    assert.deepEqual(parseSettings(JSON.stringify({ ...saved, apiKey: "s3cret" })), { ...saved, apiKey: "s3cret", rememberKey: true });
+  });
+
+  it("uses localhost for a saved [::1] address, and drops a setup whose address a policy can't name", () => {
+    assert.equal((parseSettings(JSON.stringify({ ...saved, baseUrl: "http://[::1]:8080/v1" })) as { baseUrl: string }).baseUrl, "http://localhost:8080/v1");
+    assert.equal(parseSettings(JSON.stringify({ ...saved, baseUrl: "http://[fd00::5]:8080/v1" })), undefined);
+  });
+
+  it("an empty or malformed key is left out", () => {
     assert.equal("apiKey" in parseSettings(JSON.stringify({ ...saved, apiKey: "" }))!, false);
     assert.equal("apiKey" in parseSettings(JSON.stringify({ ...saved, apiKey: 42 }))!, false);
   });

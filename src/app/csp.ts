@@ -65,22 +65,46 @@ export function contentSecurityPolicy(): string {
 }
 
 /**
- * The policy that limits connections to the known hosts and the saved setup's model
- * server, if any. Undefined when the server's address can't be written in a policy
- * (an IPv6 address such as http://[::1]:8080); the base policy then stays alone.
+ * The server's origin as a policy can name it, or undefined when it can't: a policy has no way to
+ * write an IPv6 address such as http://[::1]:8080, nor an address that is not http or https.
  */
-export function connectionPolicy(serverUrl?: string): string | undefined {
-  const sources = ["'self'", ...CONNECT_HOSTS];
-  if (serverUrl) {
-    let origin: string;
-    try {
-      origin = new URL(serverUrl).origin;
-    } catch {
-      return undefined;
-    }
-    if (!/^https?:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(origin)) return undefined;
-    sources.push(origin);
+export function policySource(serverUrl: string): string | undefined {
+  let origin: string;
+  try {
+    origin = new URL(serverUrl).origin;
+  } catch {
+    return undefined;
   }
+  return /^https?:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(origin) ? origin : undefined;
+}
+
+/**
+ * The address with an IPv6 loopback host ("[::1]") written as "localhost", which a policy can name
+ * and which browsers resolve to both ::1 and 127.0.0.1, so a server listening on ::1 is still reached.
+ * Any other address is returned as it is.
+ */
+export function loopbackAsLocalhost(serverUrl: string): string {
+  try {
+    const url = new URL(serverUrl);
+    if (url.hostname !== "[::1]") return serverUrl;
+    url.hostname = "localhost";
+    // URL adds a "/" to a bare origin; keep the address as it was typed.
+    return /^[a-z]+:\/\/[^/]+$/i.test(serverUrl.trim()) ? url.origin : url.href;
+  } catch {
+    return serverUrl;
+  }
+}
+
+/**
+ * The policy that limits connections to the known hosts and the saved setup's model server, if any.
+ * A server whose address a policy can't name is left out, so the page can't reach it: the limit holds
+ * rather than falling back to the base policy, which allows any http and https address. Setup refuses
+ * such addresses, and settings saved with one are dropped (settings.ts), so this is a last line.
+ */
+export function connectionPolicy(serverUrl?: string): string {
+  const sources = ["'self'", ...CONNECT_HOSTS];
+  const server = serverUrl ? policySource(serverUrl) : undefined;
+  if (server) sources.push(server);
   return `connect-src ${sources.join(" ")}`;
 }
 
@@ -88,8 +112,8 @@ let restricted = false;
 
 /** Adds the connection policy to the page, once. */
 export function restrictConnections(serverUrl: string | undefined, doc: Document = document): void {
+  if (restricted) return;
   const policy = connectionPolicy(serverUrl);
-  if (restricted || !policy) return;
   const meta = doc.createElement("meta");
   meta.httpEquiv = "Content-Security-Policy";
   meta.content = policy;
