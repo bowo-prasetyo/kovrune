@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { prebuiltAppConfig } from "@mlc-ai/web-llm";
-import { connectionPolicy, contentSecurityPolicy, CSP_DIRECTIVES, headersFile } from "../src/app/csp.ts";
+import { connectionPolicy, contentSecurityPolicy, CSP_DIRECTIVES, headersFile, loopbackAsLocalhost } from "../src/app/csp.ts";
 import { pinnedAppConfig } from "../src/models/pinned.ts";
 
 /**
@@ -72,10 +72,21 @@ describe("content security policy", () => {
     assert.equal(allows(connectionPolicy(undefined)!, "http://127.0.0.1:8080/v1"), false, "browser path: no model server");
   });
 
-  it("leaves connections alone when the server address can't be written in a policy", () => {
-    assert.equal(connectionPolicy("http://[::1]:8080/v1"), undefined);
-    assert.equal(connectionPolicy("not a url"), undefined);
+  it("keeps the limit, without the server, when the server address can't be written in a policy", () => {
+    // The base policy allows any http and https address; falling back to it would lift the limit.
+    for (const url of ["http://[::1]:8080/v1", "http://[fd00::5]:8080/v1", "not a url"]) {
+      assert.equal(connectionPolicy(url), connectionPolicy(), url);
+      assert.equal(allows(connectionPolicy(url), "http://evil.example.com/x"), false, url);
+    }
     assert.equal(connectionPolicy("http://localhost:11434/v1"), `${connectionPolicy()} http://localhost:11434`);
+  });
+
+  it("writes an IPv6 loopback address as localhost, and leaves other addresses as typed", () => {
+    assert.equal(loopbackAsLocalhost("http://[::1]:8080/v1"), "http://localhost:8080/v1");
+    assert.equal(loopbackAsLocalhost("http://[::1]:8080"), "http://localhost:8080");
+    assert.equal(loopbackAsLocalhost("http://[fd00::5]:8080/v1"), "http://[fd00::5]:8080/v1");
+    assert.equal(loopbackAsLocalhost("http://127.0.0.1:8080/v1"), "http://127.0.0.1:8080/v1");
+    assert.equal(loopbackAsLocalhost("not a url"), "not a url");
   });
 
   it("sends the same policy as a header where the host allows, and stops framing", () => {

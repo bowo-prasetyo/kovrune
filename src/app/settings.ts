@@ -2,6 +2,7 @@
 // saved separately (research/store.ts); tasks are not persisted until M2.
 
 import { browserModelFor } from "../models/catalog.ts";
+import { loopbackAsLocalhost, policySource } from "./csp.ts";
 import { APP_LOCALE } from "./locale.ts";
 import { MIN_CONTEXT_LENGTH, SERVER_PRESETS, type ServerKind } from "./servers.ts";
 
@@ -22,6 +23,13 @@ export interface ServerSettings {
   contextLength: number;
   /** For a server started with an API key (llama.cpp's --api-key); sent with every request. */
   apiKey?: string;
+  /**
+   * Whether the API key is saved in this browser for later visits. Off by default: the key is then kept
+   * for this tab only (sessionStorage), and asked for again in a new one (apiKeyMissing).
+   */
+  rememberKey?: boolean;
+  /** The server needs an API key that was not remembered and has not been given in this tab. */
+  apiKeyMissing?: boolean;
   lastTest?: LastTest;
 }
 
@@ -39,6 +47,8 @@ export type Settings = ServerSettings | BrowserSettings;
 export const BROWSER_CONTEXT_LENGTH = 4096;
 
 const KEY = "kovrune.settings.v1";
+/** An API key that is not remembered: kept for this tab only. */
+const SESSION_API_KEY = "kovrune.apiKey";
 
 /** Validates stored settings; anything malformed is treated as absent. */
 function parseLastTest(value: unknown): { lastTest?: LastTest } {
@@ -51,7 +61,10 @@ function parseLastTest(value: unknown): { lastTest?: LastTest } {
 export function parseSettings(raw: string | null): Settings | undefined {
   if (!raw) return undefined;
   try {
-    const value = JSON.parse(raw) as Partial<Omit<ServerSettings, "path"> & Omit<BrowserSettings, "path">> & { path?: string };
+    const value = JSON.parse(raw) as Partial<Omit<ServerSettings, "path"> & Omit<BrowserSettings, "path">> & {
+      path?: string;
+      apiKeyNotSaved?: boolean;
+    };
     if (value.path === "browser") {
       return typeof value.modelId === "string" && browserModelFor(value.modelId)
         ? { path: "browser", modelId: value.modelId, contextLength: BROWSER_CONTEXT_LENGTH, ...parseLastTest(value.lastTest) }
@@ -67,14 +80,21 @@ export function parseSettings(raw: string | null): Settings | undefined {
       typeof value.contextLength === "number" &&
       value.contextLength >= MIN_CONTEXT_LENGTH
     ) {
-      const { serverKind, baseUrl, model, contextLength, apiKey } = value as Omit<ServerSettings, "path">;
+      const { serverKind, model, contextLength, apiKey } = value as Omit<ServerSettings, "path">;
+      // An IPv6 loopback address is used as "localhost", which the page's connection policy can name (csp.ts).
+      // Any other address a policy can't name is dropped, so the setup asks for one it can.
+      const baseUrl = loopbackAsLocalhost(value.baseUrl);
+      if (!policySource(baseUrl)) return undefined;
+      const key = typeof apiKey === "string" && apiKey ? apiKey : undefined;
       return {
         path: "local-server",
         serverKind,
         baseUrl,
         model,
         contextLength,
-        ...(typeof apiKey === "string" && apiKey ? { apiKey } : {}),
+        // A key saved before keys could be kept for one tab only was saved by choice: it stays remembered.
+        ...(key ? { apiKey: key, rememberKey: value.rememberKey ?? true } : {}),
+        ...(!key && value.apiKeyNotSaved ? { apiKeyMissing: true } : {}),
         ...parseLastTest(value.lastTest),
       };
     }
@@ -86,21 +106,57 @@ export function parseSettings(raw: string | null): Settings | undefined {
 
 export function loadSettings(): Settings | undefined {
   try {
-    return parseSettings(localStorage.getItem(KEY));
+    const settings = parseSettings(localStorage.getItem(KEY));
+    return settings?.path === "local-server" && settings.apiKeyMissing ? withSessionKey(settings) : settings;
   } catch {
     return undefined;
   }
 }
 
+/** Settings whose API key is not remembered, with the key given earlier in this tab, if any. */
+function withSessionKey(settings: ServerSettings): ServerSettings {
+  let key: string | null = null;
+  try {
+    key = sessionStorage.getItem(SESSION_API_KEY);
+  } catch {
+    // Asked for again.
+  }
+  if (!key) return settings;
+  const { apiKeyMissing: _, ...rest } = settings;
+  return { ...rest, apiKey: key, rememberKey: false };
+}
+
+/**
+ * What is written to localStorage: the settings, without an API key that is not to be remembered.
+ * Such a key goes to sessionStorage, and the saved settings say only that the server needs one.
+ */
+export function storedForm(settings: Settings): Record<string, unknown> {
+  if (settings.path !== "local-server") return { ...settings };
+  const { apiKey, rememberKey, apiKeyMissing, ...rest } = settings;
+  if (apiKey && rememberKey) return { ...rest, apiKey, rememberKey: true };
+  return apiKey || apiKeyMissing ? { ...rest, apiKeyNotSaved: true } : rest;
+}
+
 export function saveSettings(settings: Settings): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(settings));
+    localStorage.setItem(KEY, JSON.stringify(storedForm(settings)));
   } catch {
     // Storage can be unavailable (private windows, blocked site data); settings then last for this visit only.
+  }
+  try {
+    if (settings.path === "local-server" && settings.apiKey && !settings.rememberKey) sessionStorage.setItem(SESSION_API_KEY, settings.apiKey);
+    else sessionStorage.removeItem(SESSION_API_KEY);
+  } catch {
+    // The key is then asked for again after a reload.
   }
 }
 
 export function clearSettings(): void {
+  try {
+    sessionStorage.removeItem(SESSION_API_KEY);
+  } catch {
+    // Nothing to clear.
+  }
   try {
     localStorage.removeItem(KEY);
   } catch {
