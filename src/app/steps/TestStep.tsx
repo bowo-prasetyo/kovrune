@@ -105,8 +105,8 @@ export function TestStep({
         </p>
       )}
 
-      {state.phase === "done" && state.result.passed && slowModelAdvice(settings, state.result.maxResearchTaskMinutes) && (
-        <p className="warning">{slowModelAdvice(settings, state.result.maxResearchTaskMinutes)}</p>
+      {state.phase === "done" && state.result.passed && slowModelAdvice(settings, state.result.maxResearchTaskMinutes, load.integratedIntel) && (
+        <p className="warning">{slowModelAdvice(settings, state.result.maxResearchTaskMinutes, load.integratedIntel)}</p>
       )}
 
       {state.phase === "done" && !state.result.passed && settings.path === "browser" && (

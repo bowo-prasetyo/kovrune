@@ -27,7 +27,7 @@ export function ResearchScreen({
 }) {
   const load = useModelLoad(settings);
   const server = useServerStatus(settings);
-  const caution = modelCaution(settings);
+  const caution = modelCaution(settings, load.integratedIntel);
   return (
     <>
       <div className="setup-summary">

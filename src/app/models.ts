@@ -3,6 +3,7 @@
 // first download) and shared by the model test and the research screen.
 
 import { BROWSER_MODELS, browserModelFor, STANDARD_BROWSER_MODELS } from "../models/catalog.ts";
+import { knownIntegratedIntel } from "./device.ts";
 import { LocalEndpointModel } from "../models/local-endpoint.ts";
 import type { LanguageModel } from "../models/types.ts";
 import { isQuotaError } from "./research/store.ts";
@@ -131,14 +132,19 @@ export const SLOW_TASK_MINUTES = 10;
  * The usual cause on laptops is other programs using the memory and processor the model
  * needs (seen with large spreadsheets open: a third of the measured speed).
  */
-export function slowModelAdvice(settings: Settings, maxTaskMinutes: number): string | undefined {
+export function slowModelAdvice(settings: Settings, maxTaskMinutes: number, integratedIntel = knownIntegratedIntel()): string | undefined {
   if (maxTaskMinutes <= SLOW_TASK_MINUTES) return undefined;
   const advice = [
     `At this speed a research question can take up to ${Math.round(maxTaskMinutes)} minutes.`,
     "Programs that use a lot of memory or processor, such as large spreadsheets or many browser tabs, slow the model down: close them and press Test again.",
   ];
   const name = settings.path === "browser" ? (browserModelFor(settings.modelId)?.model.key ?? "") : settings.model;
-  if (/4b/i.test(name)) {
+  if (settings.path === "browser" && integratedIntel) {
+    // Qwen3.5-2B is no way out here: it stopped the GPU on such graphics too (device.ts, INTEL_2B_HANGS).
+    advice.push(
+      "Or use a local model server: on a laptop with integrated Intel graphics it ran Qwen3.5-4B at 5.5 tokens/s, against about 3 in the browser, and Qwen3.5-2B at 8.4 (Set up llama.cpp in the user guide).",
+    );
+  } else if (/4b/i.test(name)) {
     advice.push(
       settings.path === "browser"
         ? "Or choose Qwen3.5-2B, which is about twice as fast."
@@ -167,7 +173,7 @@ export function describeSetup(settings: Settings): string {
  * questions its documents do not answer (the target is 2 in 3), its check of its own answers said
  * yes to 3 of the 4 wrong ones it was asked about, and 13 of its 41 short answers were wrong.
  */
-export function modelCaution(settings: Settings): string | undefined {
+export function modelCaution(settings: Settings, integratedIntel = knownIntegratedIntel()): string | undefined {
   const id = settings.path === "browser" ? settings.modelId : settings.model;
   // The experimental model (docs/m0-benchmark.md, "A smaller model"): about 1 in 5 of its answers
   // labelled Quotes found were wrong, against 1 in 15 for Qwen3.5-2B.
@@ -176,9 +182,14 @@ export function modelCaution(settings: Settings): string | undefined {
   }
   if (!/qwen3\.5[-_:]2b(?![\p{L}\p{N}])/iu.test(id)) return undefined;
   // In the browser on integrated Intel graphics, Qwen3.5-4B is warned against too (device.ts, INTEL_4B_FREEZES),
-  // so the advice names the server there; the caution doesn't know the device, so it says which devices.
-  const where = settings.path === "browser" ? "; on integrated Intel graphics, run it with a local model server" : "";
-  return `Qwen3.5-2B is faster, but its answers are wrong more often, even with real quotes, and it sometimes answers questions your documents don't answer. Read the quoted passages before relying on an answer, or use Qwen3.5-4B when accuracy matters${where}.`;
+  // so the advice names the server there. Before the GPU is known, it says which devices.
+  const where =
+    settings.path !== "browser" || integratedIntel === false
+      ? " when accuracy matters"
+      : integratedIntel
+        ? " with a local model server when accuracy matters"
+        : " when accuracy matters; on integrated Intel graphics, run it with a local model server";
+  return `Qwen3.5-2B is faster, but its answers are wrong more often, even with real quotes, and it sometimes answers questions your documents don't answer. Read the quoted passages before relying on an answer, or use Qwen3.5-4B${where}.`;
 }
 
 /** Whether a model is already in the browser's cache, and how much storage is free. */
@@ -256,28 +267,33 @@ export async function askToKeepData(): Promise<boolean> {
 }
 
 /**
- * What to do after the GPU device was lost. The lighter standard model is suggested when there is one.
- * After the lightest standard model, a local model server on the same computer comes first: on the
- * class 1 laptop it ran both standard models where the browser lost the GPU (device.ts, INTEL_2B_HANGS).
- * The experimental model is mentioned after it, and another computer only for devices that can't run
- * a server, such as phones.
+ * What to do after the GPU device was lost. The lighter standard model is suggested when there is one,
+ * except on integrated Intel graphics, where it stopped the GPU too (device.ts, INTEL_2B_HANGS). Without
+ * a lighter model to suggest, a local model server on the same computer comes first: on the class 1
+ * laptop it ran both standard models where the browser lost the GPU. The experimental model is mentioned
+ * after it, and another computer only for devices that can't run a server, such as phones (not on
+ * integrated Intel graphics, which are in computers).
  */
-function gpuLostAdvice(modelId: string, windows: boolean): string {
+function gpuLostAdvice(modelId: string, windows: boolean, integratedIntel: boolean | undefined): string {
   const model = browserModelFor(modelId)?.model;
   const index = model ? STANDARD_BROWSER_MODELS.indexOf(model) : -1;
-  const lighter = index >= 0 && index < STANDARD_BROWSER_MODELS.length - 1 ? STANDARD_BROWSER_MODELS[index + 1] : undefined;
-  const experimental = index === STANDARD_BROWSER_MODELS.length - 1 ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
+  const next = index >= 0 && index < STANDARD_BROWSER_MODELS.length - 1 ? STANDARD_BROWSER_MODELS[index + 1] : undefined;
+  const lighter = integratedIntel ? undefined : next;
+  const experimental = index >= 0 && !lighter ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
   const label = model?.label ?? "the model";
   return (
     "The GPU stopped responding or ran out of memory, so the model was unloaded. " +
     (windows ? "On Windows this shows in the console as DXGI_ERROR_DEVICE_HUNG: the GPU took too long and the graphics driver was reset. " : "") +
     (lighter
       ? `Close other tabs and programs and try again, or use the lighter model, ${lighter.label}. On integrated graphics a local model server usually works better.`
-      : `Close other tabs and programs and try again. If it fails the same way again, this device cannot run ${label} in the browser. On a computer, use a local model server on it instead: on a laptop where ${label} stopped the GPU in the browser, a local server ran it without trouble (see the user guide).` +
+      : `Close other tabs and programs and try again. If it fails the same way again, this device cannot run ${label} in the browser.` +
+        (next ? ` On integrated Intel graphics, ${next.label} stopped the GPU in testing too.` : "") +
+        (integratedIntel ? " Use a local model server on this computer instead" : " On a computer, use a local model server on it instead") +
+        `: on a laptop where ${label} stopped the GPU in the browser, a local server ran it without trouble (see the user guide).` +
         (experimental
           ? ` The experimental ${experimental.label} may still run in the browser, but its answers are wrong more often: check every one.`
           : "") +
-        " On a phone, use a model server on another computer.")
+        (integratedIntel ? "" : " On a phone, use a model server on another computer."))
   );
 }
 
@@ -291,11 +307,11 @@ function onWindows(): boolean {
  * A user-facing explanation for a failed model call or load. `windows` says whether to name the
  * Windows driver error; by default, whether this browser runs on Windows.
  */
-export function describeModelError(error: unknown, settings: Settings, windows = onWindows()): string {
+export function describeModelError(error: unknown, settings: Settings, windows = onWindows(), integratedIntel = knownIntegratedIntel()): string {
   if (settings.path === "local-server") return describeConnectionError(error, settings.baseUrl);
   const message = error instanceof Error ? error.message : String(error);
   if (/device.*lost|out of memory|OOM|allocation/i.test(message)) {
-    return gpuLostAdvice(settings.modelId, windows);
+    return gpuLostAdvice(settings.modelId, windows, integratedIntel);
   }
   if (isQuotaError(error)) {
     return "The browser has no more storage for this site, so the model could not be stored. Free disk space, or delete a model or documents you don't need (under Storage and backup on the research screen), and try again.";

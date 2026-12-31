@@ -11,6 +11,8 @@ import {
   isDiscreteIntel,
   isIntegratedIntel,
   INTEL_2B_HANGS,
+  detectCapabilities,
+  knownIntegratedIntel,
   tooLittleMemory,
   type DeviceCapabilities,
 } from "../src/app/device.ts";
@@ -83,6 +85,29 @@ describe("browser compatibility check", () => {
     assert.match(INTEL_2B_HANGS, /four times in a row, twice freezing Windows[\s\S]*local model server/);
     assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /passed the model test \(13\.8 tokens\/s\)[\s\S]*only once/);
     assert.doesNotMatch(checkBrowserModel(capable, qwen4b).warnings.join(), /froze/);
+  });
+
+  it("remembers the last GPU detection for advice shown after setup", async () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis.navigator, "gpu");
+    const fake = (vendor: string, architecture: string) =>
+      Object.defineProperty(globalThis.navigator, "gpu", {
+        configurable: true,
+        value: { requestAdapter: async () => ({ info: { vendor, architecture }, features: { has: () => true }, limits: { maxBufferSize: 2 ** 31 } }) },
+      });
+    try {
+      fake("intel", "gen-12lp");
+      await detectCapabilities();
+      assert.equal(knownIntegratedIntel(), true);
+      fake("intel", "xe-2hpg");
+      await detectCapabilities();
+      assert.equal(knownIntegratedIntel(), false);
+      Object.defineProperty(globalThis.navigator, "gpu", { configurable: true, value: { requestAdapter: async () => null } });
+      await detectCapabilities();
+      assert.equal(knownIntegratedIntel(), undefined);
+    } finally {
+      if (original) Object.defineProperty(globalThis.navigator, "gpu", original);
+      else delete (globalThis.navigator as { gpu?: unknown }).gpu;
+    }
   });
 
   it("tells integrated Intel graphics from discrete Arc cards by WebGPU's architecture", () => {
@@ -166,6 +191,10 @@ describe("browser settings", () => {
     assert.match(modelCaution({ path: "browser", modelId: "Qwen3.5-2B-q4f16_1-MLC", contextLength: 4096 })!, /wrong more often/);
     // In the browser, the 4B is suggested with the integrated Intel caveat, as Kovrune warns against it there.
     assert.match(modelCaution({ path: "browser", modelId: "Qwen3.5-2B-q4f16_1-MLC", contextLength: 4096 })!, /use Qwen3\.5-4B when accuracy matters; on integrated Intel graphics, run it with a local model server\.$/);
+    // Once the GPU is known, the caution says only what applies to it.
+    const b2 = { path: "browser", modelId: "Qwen3.5-2B-q4f16_1-MLC", contextLength: 4096 } as const;
+    assert.match(modelCaution(b2, true)!, /or use Qwen3\.5-4B with a local model server when accuracy matters\.$/);
+    assert.match(modelCaution(b2, false)!, /or use Qwen3\.5-4B when accuracy matters\.$/);
     assert.match(
       modelCaution({ path: "local-server", serverKind: "llama.cpp", baseUrl: "http://127.0.0.1:8080/v1", model: "Qwen3.5-2B-Q4_K_M.gguf", contextLength: 4096 })!,
       /Qwen3\.5-4B when accuracy matters/,
@@ -274,6 +303,17 @@ describe("WebLLM adapter", () => {
     const after2b = describeModelError(lost, { ...settings, modelId: "Qwen3.5-2B-q4f16_1-MLC" });
     assert.match(after2b, /local server ran it without trouble[\s\S]*The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\./);
     assert.doesNotMatch(describeModelError(lost, { ...settings, modelId: "Qwen3.5-0.8B-q4f16_1-MLC" }), /experimental/);
+    // On integrated Intel graphics, the 2B stopped the GPU too: after the 4B it is not suggested, and the
+    // advice is the local server, then the experimental model; there is no phone line, as these are computers.
+    const intel4b = describeModelError(lost, settings, true, true);
+    assert.doesNotMatch(intel4b, /lighter model/);
+    assert.match(intel4b, /cannot run Qwen3\.5-4B in the browser\. On integrated Intel graphics, Qwen3\.5-2B stopped the GPU in testing too\. Use a local model server on this computer instead: on a laptop where Qwen3\.5-4B stopped the GPU in the browser, a local server ran it without trouble \(see the user guide\)\. The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\.$/);
+    const intel2b = describeModelError(lost, { ...settings, modelId: "Qwen3.5-2B-q4f16_1-MLC" }, true, true);
+    assert.match(intel2b, /Use a local model server on this computer instead[\s\S]*experimental Qwen3\.5-0\.8B/);
+    assert.doesNotMatch(intel2b, /phone|stopped the GPU in testing too/);
+    // Another GPU keeps the lighter model; an undetected one gets the same as before.
+    assert.match(describeModelError(lost, settings, true, false), /use the lighter model, Qwen3\.5-2B\./);
+    assert.equal(describeModelError(lost, settings, true, undefined), describeModelError(lost, settings, true));
     // Unloading a model whose GPU was lost fails on freed objects; it is ignored, and the worker still ends.
     let terminated = 0;
     const worker = { terminate: () => terminated++ } as unknown as Worker;
