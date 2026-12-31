@@ -172,10 +172,13 @@ export function modelCaution(settings: Settings): string | undefined {
   // The experimental model (docs/m0-benchmark.md, "A smaller model"): about 1 in 5 of its answers
   // labelled Quotes found were wrong, against 1 in 15 for Qwen3.5-2B.
   if (/qwen3\.5[-_:]0\.8b(?![\p{L}\p{N}])/iu.test(id)) {
-    return "Qwen3.5-0.8B is experimental and the weakest model: about 1 in 5 of its answers labelled Quotes found were wrong in testing. Check every answer against its quoted passages, and use a larger model on another computer when accuracy matters.";
+    return "Qwen3.5-0.8B is experimental and the weakest model: about 1 in 5 of its answers labelled Quotes found were wrong in testing. Check every answer against its quoted passages, and when accuracy matters use a larger model with a local model server, on this computer or, from a phone, on another one.";
   }
   if (!/qwen3\.5[-_:]2b(?![\p{L}\p{N}])/iu.test(id)) return undefined;
-  return "Qwen3.5-2B is faster, but its answers are wrong more often, even with real quotes, and it sometimes answers questions your documents don't answer. Read the quoted passages before relying on an answer, or use Qwen3.5-4B when accuracy matters.";
+  // In the browser on integrated Intel graphics, Qwen3.5-4B is warned against too (device.ts, INTEL_4B_FREEZES),
+  // so the advice names the server there; the caution doesn't know the device, so it says which devices.
+  const where = settings.path === "browser" ? "; on integrated Intel graphics, run it with a local model server" : "";
+  return `Qwen3.5-2B is faster, but its answers are wrong more often, even with real quotes, and it sometimes answers questions your documents don't answer. Read the quoted passages before relying on an answer, or use Qwen3.5-4B when accuracy matters${where}.`;
 }
 
 /** Whether a model is already in the browser's cache, and how much storage is free. */

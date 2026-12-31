@@ -91,7 +91,7 @@ export function experimentalFallback(caps: DeviceCapabilities): BrowserModel | u
 
 /** Shown when an experimental model is chosen, and in the user guide's words. */
 export function experimentalWarning(model: BrowserModel): string {
-  return `${model.label} is experimental and the weakest model: it answers fewer questions correctly than Qwen3.5-2B, and in testing about 1 in 5 of its answers labelled Quotes found were wrong. Check every answer against its quoted passages. A model server on another computer gives better answers.`;
+  return `${model.label} is experimental and the weakest model: it answers fewer questions correctly than Qwen3.5-2B, and in testing about 1 in 5 of its answers labelled Quotes found were wrong. Check every answer against its quoted passages. A local model server gives better answers, on this computer or, from a device that can't run one, such as a phone, on another computer.`;
 }
 
 /** What to do on a device with too little memory for the browser models. */
