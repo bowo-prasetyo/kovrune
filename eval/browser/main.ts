@@ -8,7 +8,6 @@ import { describeSelfCheck, runSelfCheck, type SelfCheckResult } from "../../src
 import { ResearchLibrary } from "../../src/agent/research.ts";
 import { loadBrowserPdfJs } from "../../src/documents/pdf-browser.ts";
 import { corpus } from "../tasks/corpus.ts";
-import { prefillChunkFor } from "../../src/models/prefill-chunk.ts";
 import { loadPdfDocuments } from "../tasks/pdf.ts";
 import { clearRun, keepScreenOn, loadRun, saveRun, type SavedRun } from "./progress.ts";
 import { HARNESS_VERSION, type TaskResult } from "../harness/benchmark.ts";
@@ -31,7 +30,7 @@ export interface BrowserRunOptions {
   model: string;
   contextLength: number;
   gpuLayers?: number;
-  /** WebLLM's prompt chunk in tokens; unset keeps the model library's (prefill-chunk.ts). */
+  /** WebLLM's prompt chunk in tokens, for experiments; unset keeps the model library's 1,024 (webllm-patch.ts). */
   prefillChunk?: number;
   hardwareClass: string;
   notes?: string;
@@ -325,14 +324,9 @@ $("download").addEventListener("click", () => lastReport && download(lastReport)
 
 populateCandidates();
 void offerSavedRun();
-// The Run button is enabled once the GPU is known, so a run can't start before the prompt chunk is filled in.
+// The Run button is enabled once the GPU is known, so the page shows what a run will record before it starts.
 void detectHardware()
-  .then((hw) => {
-    $("environment").textContent = JSON.stringify(hw, null, 2);
-    // The app's choice for this GPU (prefill-chunk.ts); the field can be changed or cleared before a run.
-    const chunk = prefillChunkFor((hw.webgpu as { vendor?: string; architecture?: string } | undefined) ?? {});
-    if (chunk) $<HTMLInputElement>("prefill-chunk").value = String(chunk);
-  })
+  .then((hw) => ($("environment").textContent = JSON.stringify(hw, null, 2)))
   .finally(() => {
     hardwareKnown = true;
     updateRunButton();

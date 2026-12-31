@@ -9,10 +9,12 @@
 //
 // 2. Prompt chunk. WebLLM reads a prompt in chunks of the size its model library was compiled for
 //    (1,024 tokens for the Qwen3.5 libraries), taken from the library's metadata: the
-//    `prefill_chunk_size` in a model's config is ignored. Each chunk is one long piece of GPU work,
-//    and Windows resets the graphics driver when one takes about 2 seconds (INTEL_PREFILL_CHUNK,
-//    prefill-chunk.ts). The patch lets the config lower the chunk, never raise it: the compiled
-//    kernels take any length up to their own, as the last chunk of every prompt already does.
+//    `prefill_chunk_size` in a model's config is ignored. The patch lets the config lower the chunk,
+//    never raise it: the compiled kernels take any length up to their own, as the last chunk of
+//    every prompt already does. From 0.122.0 to 0.123.0 the app read prompts 256 tokens at a time on
+//    integrated Intel graphics, in case shorter GPU steps kept Windows from resetting the driver;
+//    the class 1 laptop's GPU stopped with 256 too (docs/m0-benchmark.md, harness 0.124.0), so the
+//    app keeps the library's chunk, and only the benchmark page offers a smaller one, for experiments.
 //
 // Moving to WebLLM 0.2.89 itself is not done: on a software GPU its memory grew without limit from
 // the first prompt, where 0.2.85's did not (docs/m0-benchmark.md, harness 0.122.0).

@@ -2,8 +2,6 @@
 // browser model is loaded once per page visit (from the browser's cache after the
 // first download) and shared by the model test and the research screen.
 
-import { detectCapabilities } from "./device.ts";
-import { prefillChunkFor } from "../models/prefill-chunk.ts";
 import { BROWSER_MODELS, browserModelFor, STANDARD_BROWSER_MODELS } from "../models/catalog.ts";
 import { LocalEndpointModel } from "../models/local-endpoint.ts";
 import type { LanguageModel } from "../models/types.ts";
@@ -73,11 +71,10 @@ export function loadBrowserModel(
     releaseBrowserModel();
     const downloadMB = browserModelFor(modelId)?.model.downloadMB ?? 0;
     const entry: LoadedBrowserModel = { modelId, listeners: new Set(), promise: undefined! };
-    entry.promise = Promise.all([import("../models/webllm.ts"), detectCapabilities()]).then(([{ loadWebLLMModel }, caps]) =>
+    entry.promise = import("../models/webllm.ts").then(({ loadWebLLMModel }) =>
       loadWebLLMModel({
         modelId,
         contextLength,
-        prefillChunk: prefillChunkFor(caps),
         onProgress: (report) => {
           entry.last = describeLoadProgress(report, downloadMB);
           for (const listener of entry.listeners) listener(entry.last);
