@@ -371,6 +371,22 @@ What the run shows:
 
 **WebLLM 0.2.89 stays out for now.** It would bring 0.2.87's Qwen3.5 fixes, which 0.121.0 already applies to 0.2.85, plus a new WebGPU runtime and recompiled model libraries. On the cloud container's software GPU (SwiftShader), `Qwen3.5-0.8B-q4f32_1-MLC` with a 26-token prompt answered in 777 s on 0.2.85 with Chromium at a peak of 4.3 GB, while on 0.2.89 Chromium's memory grew by about 130 MB a second from the first prompt until the container's limit stopped it at 13.5 GB, with the library's chunk or a 256-token one. A software GPU is not a real one, but on integrated graphics the GPU's memory is the computer's own, so 0.2.89 waits until it runs on a real GPU without that growth.
 
+#### Class 1 laptop, Qwen3.5-2B on a local llama.cpp server (harness 0.124.0)
+
+The same laptop as the browser runs above (Intel Core i5-1235U, 16 GB, Windows 11), now through llama.cpp server in WSL, which gave it 8 GB of memory. llama.cpp build 13863 (`13deddeab`), built portably (`-DGGML_NATIVE=OFF`, AVX2) so its figures compare with other machines; `Qwen3.5-2B-Q4_K_M.gguf` at revision `f6d5376b`, 4,096-token context, thinking off, constrained mode, the full set of 46 tasks, prompt cache off as in every run since 0.75.0 ([json](../eval/results/llamacpp-0.124-qwen3.5-2b-class1.json)).
+
+| Run | Research | Unanswerable | PDF | Coding | Valid actions | Decode tok/s | Median research task |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Laptop, llama.cpp, 0.124.0 | 15/22 | 4/8 | 3/4 | 5/12 | 100% research, unanswerable and PDF; 84.6% coding | 13.4 | 43.9 s |
+| Cloud CPU, llama.cpp, 0.118.0 (above) | 16/22 | 4/8 | 3/4 | not run | 100% | 11–12 | |
+
+What the run shows:
+
+- **The gate fails only on valid actions, and only in coding.** Research (68.2%), decode speed (13.4 tokens/s) and the median research task (43.9 s) pass. Four coding replies (`c01`, `c08`, `c11`, `c12`), each the task's first, started a `run_tests` call and repeated near-identical `console.log(...)` test lines until the 768-token limit cut the string, so their JSON was invalid. The app runs no coding tasks.
+- **Research quality matches the cloud runs.** One research task's difference from the 0.118.0 run is within what runs on different machines vary by ([why](../eval/field/README.md#runs-repeat-on-one-machine-not-across-machines)). The model said "not found" in 6 of its 34 final research, unanswerable and PDF answers, where the browser run never did.
+- **The 2B still answers what the documents don't say.** Half the unanswerable tasks failed with a near-miss from the right document: Harrow Labs' 40 employees for the Tessel Foundation's staff (`u01`), Brisk 1.4's release date for 1.3's (`u04`), the advisory's ID for its CVE (`u07`). Two wrong answers were labelled **Quotes found**: `r17` quoted the benchmark's original read figure, not the correction, and `p04` named the foundation's security team as the advisory's reporter.
+- **Reading the prompt takes most of a task's time.** Prompt processing ran at about 61 tokens/s, against 13.4 for writing, and the run reprocesses every prompt in full with the cache off. The app keeps llama.cpp's prompt cache, so its tasks take less time than these.
+
 ### A smaller model for low-memory devices (0.65.0)
 
 On an Android phone reporting 4 GB of memory (Arm Mali GPU), Qwen3.5-2B always failed near the end of loading. Qwen3.5-0.8B needs about 1.6 GB of GPU memory in the browser (0.4 GB download), so it fits. These runs measure what it costs in answer quality. Both models ran on the same 4-core cloud container, CPU only, with llama.cpp server, thinking off, 4,096-token context and constrained decoding, over the five research suites. Speeds are not representative of any hardware class.
