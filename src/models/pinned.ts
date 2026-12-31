@@ -103,11 +103,38 @@ function integrityOf(model: PinnedBrowserModel): ModelIntegrity {
   };
 }
 
-/** WebLLM's config with the catalog models pinned and checked; other models are left as they are. */
+/**
+ * Qwen3.5's end-of-turn tokens, `<|im_end|>` and `<|endoftext|>`. The mlc-chat-config.json of every
+ * Qwen3.5 model on mlc-ai still lists Qwen2's, 151643 and 151645, which in Qwen3.5's vocabulary are
+ * the words " 내용" and "หนัง". WebLLM ends a reply only on those, and its grammar lets a reply end
+ * only with them, so a model that wanted to end its turn was held to the JSON grammar's whitespace:
+ * in a run on integrated Intel graphics, Qwen3.5-2B wrote tabs until the length limit in 7 of 147
+ * replies, five times in a row on one task (docs/m0-benchmark.md, harness 0.121.0). WebLLM 0.2.89
+ * sets the same tokens in its prebuilt config.
+ */
+export const QWEN35_STOP_TOKEN_IDS = [248046, 248044];
+
+/** A Qwen3.5 record with its stop tokens set; others are left as they are. */
+function withStopTokens(record: ModelRecord): ModelRecord {
+  if (!/^Qwen3\.5-/.test(record.model_id)) return record;
+  return {
+    ...record,
+    overrides: {
+      ...record.overrides,
+      conv_config: { ...record.overrides?.conv_config, stop_token_ids: QWEN35_STOP_TOKEN_IDS },
+    },
+  };
+}
+
+/**
+ * WebLLM's config with the catalog models pinned and checked, and Qwen3.5's stop tokens set;
+ * other models are left as they are.
+ */
 export function pinnedAppConfig(prebuilt: AppConfig): AppConfig {
   return {
     ...prebuilt,
-    model_list: prebuilt.model_list.map((record): ModelRecord => {
+    model_list: prebuilt.model_list.map((prebuiltRecord): ModelRecord => {
+      const record = withStopTokens(prebuiltRecord);
       const model = pinnedModel(record.model_id);
       if (!model) return record;
       return {

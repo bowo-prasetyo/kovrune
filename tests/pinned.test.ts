@@ -12,6 +12,7 @@ import {
   isDownloaded,
   moveUnpinnedDownloads,
   pinnedAppConfig,
+  QWEN35_STOP_TOKEN_IDS,
   pinnedModel,
   sriFromHex,
   storedVerifiedFiles,
@@ -116,6 +117,19 @@ describe("pinned browser models", () => {
     }
     const other = (list: typeof config.model_list) => list.find((r) => r.model_id === "Llama-3.2-3B-Instruct-q4f16_1-MLC");
     assert.deepEqual(other(config.model_list), other(prebuiltAppConfig.model_list));
+  });
+
+  it("sets Qwen3.5's own stop tokens, keeping WebLLM's other overrides", () => {
+    const config = pinnedAppConfig(prebuiltAppConfig);
+    const qwen = config.model_list.filter((r) => r.model_id.startsWith("Qwen3.5-"));
+    assert.ok(qwen.length >= PINNED_BROWSER_MODELS.length);
+    for (const record of qwen) {
+      const before = prebuiltAppConfig.model_list.find((r) => r.model_id === record.model_id)!;
+      assert.deepEqual(record.overrides?.conv_config?.stop_token_ids, QWEN35_STOP_TOKEN_IDS, record.model_id);
+      assert.equal(record.overrides?.context_window_size, before.overrides?.context_window_size, record.model_id);
+    }
+    // WebLLM's prebuilt list is left as it is.
+    assert.equal(prebuiltAppConfig.model_list.find((r) => r.model_id.startsWith("Qwen3.5-"))!.overrides?.conv_config, undefined);
   });
 
   it("knows the URLs that unpinned downloads were stored under", () => {

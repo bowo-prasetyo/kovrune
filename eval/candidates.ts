@@ -21,6 +21,8 @@ export interface WllamaCandidate {
 
 export const webllmCandidates: WebLLMCandidate[] = [
   { runtime: "webllm", modelId: "Qwen3.5-2B-q4f16_1-MLC", vramMB: 2245, license: "apache-2.0" },
+  // 32-bit activations: tells whether 16-bit arithmetic causes the browser run's "found" bias (harness 0.121.0).
+  { runtime: "webllm", modelId: "Qwen3.5-2B-q4f32_1-MLC", vramMB: 2592, license: "apache-2.0" },
   { runtime: "webllm", modelId: "Llama-3.2-3B-Instruct-q4f16_1-MLC", vramMB: 2264, license: "llama3.2" },
   { runtime: "webllm", modelId: "Qwen3-4B-q4f16_1-MLC", vramMB: 3432, license: "apache-2.0" },
   { runtime: "webllm", modelId: "Phi-3.5-mini-instruct-q4f16_1-MLC", vramMB: 3672, license: "mit" },
