@@ -15,7 +15,7 @@
 //    kernels take any length up to their own, as the last chunk of every prompt already does.
 //
 // Moving to WebLLM 0.2.89 itself is not done: on a software GPU its memory grew without limit from
-// the first prompt, where 0.2.85's did not (docs/m0-benchmark.md, harness 0.121.0).
+// the first prompt, where 0.2.85's did not (docs/m0-benchmark.md, harness 0.122.0).
 //
 // Each patch is exact: if its code isn't found once (another WebLLM version), the build fails.
 
