@@ -1,7 +1,7 @@
 // WebLLM adapter: the primary in-browser LLM runtime (docs/design.md §3.2).
 // Inference runs in a dedicated worker so the UI stays responsive.
 
-import { CreateWebWorkerMLCEngine, IntegrityError, prebuiltAppConfig, type InitProgressReport, type WebWorkerMLCEngine } from "@mlc-ai/web-llm";
+import { CreateWebWorkerMLCEngine, IntegrityError, prebuiltAppConfig, type ChatOptions, type InitProgressReport, type WebWorkerMLCEngine } from "@mlc-ai/web-llm";
 import {
   deleteDownloads,
   filesToVerify,
@@ -35,6 +35,11 @@ export interface WebLLMOptions {
   /** A WebLLM prebuilt model ID, e.g. "Qwen3-4B-q4f16_1-MLC". */
   modelId: string;
   contextLength?: number;
+  /**
+   * Prompt tokens read in one GPU step, at most the model library's (1,024); unset keeps the
+   * library's. Applied by a patch to WebLLM (webllm-patch.ts); prefill-chunk.ts chooses it.
+   */
+  prefillChunk?: number;
   onProgress?: (report: InitProgressReport) => void;
 }
 
@@ -66,7 +71,8 @@ export async function loadWebLLMModel(options: WebLLMOptions): Promise<LanguageM
         worker,
         options.modelId,
         { appConfig: pinnedAppConfig(prebuiltAppConfig), initProgressCallback: options.onProgress },
-        { context_window_size: contextLength },
+        // prefill_chunk_size isn't in WebLLM's ChatOptions type, but reaches the model's config like the rest.
+        { context_window_size: contextLength, ...(options.prefillChunk ? { prefill_chunk_size: options.prefillChunk } : {}) } as ChatOptions,
       ),
       runnerFailed,
     ]);

@@ -1,14 +1,23 @@
-// A fix from a later WebLLM, applied to the pinned version when the app is built.
+// Changes to the pinned WebLLM (0.2.85), applied when the app is built.
 //
-// WebLLM 0.2.85 compiles a reply's JSON schema with XGrammar's defaults, which allow any amount of
-// whitespace between JSON tokens. A model that wants to end its reply before the JSON is complete
-// can then only write whitespace, and does until the length limit: seen with Qwen3.5-2B on
-// integrated Intel graphics, together with the wrong stop tokens that QWEN35_STOP_TOKEN_IDS
-// (pinned.ts) corrects. WebLLM 0.2.89 allows at most 16 whitespace characters between tokens; this
-// makes 0.2.85 do the same, with the same call. Moving to 0.2.89 itself would change the WebGPU
-// runtime and the model libraries, which need testing on real GPUs first.
+// 1. Grammar whitespace. WebLLM 0.2.85 compiles a reply's JSON schema with XGrammar's defaults,
+//    which allow any amount of whitespace between JSON tokens. A model that wants to end its reply
+//    before the JSON is complete can then only write whitespace, and does until the length limit:
+//    seen with Qwen3.5-2B on integrated Intel graphics, together with the wrong stop tokens that
+//    QWEN35_STOP_TOKEN_IDS (pinned.ts) corrects. WebLLM 0.2.89 allows at most 16 whitespace
+//    characters between tokens; this makes 0.2.85 do the same, with the same call.
 //
-// The patch is exact: if the line isn't found once (another WebLLM version), the build fails.
+// 2. Prompt chunk. WebLLM reads a prompt in chunks of the size its model library was compiled for
+//    (1,024 tokens for the Qwen3.5 libraries), taken from the library's metadata: the
+//    `prefill_chunk_size` in a model's config is ignored. Each chunk is one long piece of GPU work,
+//    and Windows resets the graphics driver when one takes about 2 seconds (INTEL_PREFILL_CHUNK,
+//    prefill-chunk.ts). The patch lets the config lower the chunk, never raise it: the compiled
+//    kernels take any length up to their own, as the last chunk of every prompt already does.
+//
+// Moving to WebLLM 0.2.89 itself is not done: on a software GPU its memory grew without limit from
+// the first prompt, where 0.2.85's did not (docs/m0-benchmark.md, harness 0.121.0).
+//
+// Each patch is exact: if its code isn't found once (another WebLLM version), the build fails.
 
 import type { Plugin } from "vite";
 
@@ -18,17 +27,39 @@ export const WEBLLM_MODULE = /[\\/]@mlc-ai[\\/]web-llm[\\/]lib[\\/]index\.js$/;
 /** The longest run of whitespace a reply's grammar allows between JSON tokens, as in WebLLM 0.2.89. */
 export const MAX_GRAMMAR_WHITESPACE = 16;
 
-const UNPATCHED = "this.grammarCompiler.compileJSONSchema(responseFormat.schema)";
-// compileJSONSchema(schema, anyWhitespace, indent, separators, strictMode, maxWhitespaceCnt)
-const PATCHED = `this.grammarCompiler.compileJSONSchema(responseFormat.schema, true, undefined, undefined, true, ${MAX_GRAMMAR_WHITESPACE})`;
+interface Patch {
+  name: string;
+  from: string;
+  to: string;
+}
 
-/** WebLLM's code with the whitespace limit. Throws unless the line to patch occurs exactly once. */
+export const PATCHES: Patch[] = [
+  {
+    name: "grammar line",
+    from: "this.grammarCompiler.compileJSONSchema(responseFormat.schema)",
+    // compileJSONSchema(schema, anyWhitespace, indent, separators, strictMode, maxWhitespaceCnt)
+    to: `this.grammarCompiler.compileJSONSchema(responseFormat.schema, true, undefined, undefined, true, ${MAX_GRAMMAR_WHITESPACE})`,
+  },
+  {
+    // In LLMChatPipeline's constructor, where `config` is the model's config with the engine's chat options.
+    name: "prefill chunk lines",
+    from: `this.prefillChunkSize = metadata.prefill_chunk_size;
+        log.info("Using prefillChunkSize: ", this.prefillChunkSize);`,
+    to: `this.prefillChunkSize = config.prefill_chunk_size > 0 ? Math.min(metadata.prefill_chunk_size, config.prefill_chunk_size) : metadata.prefill_chunk_size;
+        log.info("Using prefillChunkSize: ", this.prefillChunkSize);`,
+  },
+];
+
+/** WebLLM's code with every patch applied. Throws unless each patch's code occurs exactly once. */
 export function patchWebLLM(code: string): string {
-  const count = code.split(UNPATCHED).length - 1;
-  if (count !== 1) {
-    throw new Error(`webllm-patch: expected the grammar line once in WebLLM, found it ${count} times; check the patch for this WebLLM version`);
+  for (const patch of PATCHES) {
+    const count = code.split(patch.from).length - 1;
+    if (count !== 1) {
+      throw new Error(`webllm-patch: expected the ${patch.name} once in WebLLM, found ${count}; check the patch for this WebLLM version`);
+    }
+    code = code.replace(patch.from, patch.to);
   }
-  return code.replace(UNPATCHED, PATCHED);
+  return code;
 }
 
 /**

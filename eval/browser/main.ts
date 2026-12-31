@@ -8,6 +8,7 @@ import { describeSelfCheck, runSelfCheck, type SelfCheckResult } from "../../src
 import { ResearchLibrary } from "../../src/agent/research.ts";
 import { loadBrowserPdfJs } from "../../src/documents/pdf-browser.ts";
 import { corpus } from "../tasks/corpus.ts";
+import { INTEL_PREFILL_CHUNK } from "../../src/models/prefill-chunk.ts";
 import { loadPdfDocuments } from "../tasks/pdf.ts";
 import { clearRun, keepScreenOn, loadRun, saveRun, type SavedRun } from "./progress.ts";
 import { HARNESS_VERSION, type TaskResult } from "../harness/benchmark.ts";
@@ -30,6 +31,8 @@ export interface BrowserRunOptions {
   model: string;
   contextLength: number;
   gpuLayers?: number;
+  /** WebLLM's prompt chunk in tokens; unset keeps the model library's (prefill-chunk.ts). */
+  prefillChunk?: number;
   hardwareClass: string;
   notes?: string;
   /** Run the benchmark even when the post-load self-check fails. */
@@ -84,6 +87,7 @@ async function loadModel(options: BrowserRunOptions): Promise<LanguageModel> {
     return loadWebLLMModel({
       modelId: options.model,
       contextLength: options.contextLength,
+      prefillChunk: options.prefillChunk,
       onProgress: (report) => log(`[load] ${report.text}`),
     });
   }
@@ -172,7 +176,7 @@ async function runWithScreenOn(options: BrowserRunOptions, resume?: SavedRun): P
         modelId: options.model,
         contextLength: options.contextLength,
         hardwareClass: options.hardwareClass,
-        hardware: { ...hardware, loadSeconds, gpuLayers: options.gpuLayers ?? "all" },
+        hardware: { ...hardware, loadSeconds, gpuLayers: options.gpuLayers ?? "all", ...(options.runtime === "webllm" ? { prefillChunk: options.prefillChunk ?? "library" } : {}) },
         notes: options.notes,
       },
       onCall: (call, index) => log(formatCall(call, index)),
@@ -205,18 +209,21 @@ function populateCandidates() {
         }));
   for (const option of options) select.add(new Option(option.label, option.value));
   $("gpu-layers-label").hidden = runtime !== "wllama";
+  $("prefill-chunk-label").hidden = runtime !== "webllm";
 }
 
 function readForm(): BrowserRunOptions {
   const checked = (name: string) =>
     [...document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((el) => el.value);
   const gpuLayers = $<HTMLInputElement>("gpu-layers").value;
+  const prefillChunk = $<HTMLInputElement>("prefill-chunk").value;
   const tasks = $<HTMLInputElement>("tasks").value.trim();
   return {
     runtime: $<HTMLSelectElement>("runtime").value as BrowserRunOptions["runtime"],
     model: $<HTMLSelectElement>("candidate").value,
     contextLength: Number($<HTMLInputElement>("context").value),
     gpuLayers: gpuLayers === "" ? undefined : Number(gpuLayers),
+    prefillChunk: prefillChunk === "" ? undefined : Number(prefillChunk),
     hardwareClass: $<HTMLSelectElement>("hardware-class").value,
     notes: $<HTMLInputElement>("notes").value || undefined,
     ignoreSelfCheck: $<HTMLInputElement>("ignore-self-check").checked,
@@ -312,6 +319,11 @@ $("download").addEventListener("click", () => lastReport && download(lastReport)
 
 populateCandidates();
 void offerSavedRun();
-detectHardware().then((hw) => ($("environment").textContent = JSON.stringify(hw, null, 2)));
+detectHardware().then((hw) => {
+  $("environment").textContent = JSON.stringify(hw, null, 2);
+  // The app's choice for this GPU (prefill-chunk.ts); the field can be changed or cleared before a run.
+  const vendor = (hw.webgpu as { vendor?: string } | undefined)?.vendor;
+  if (vendor?.toLowerCase() === "intel") $<HTMLInputElement>("prefill-chunk").value = String(INTEL_PREFILL_CHUNK);
+});
 
 (window as unknown as { kovruneBench: unknown }).kovruneBench = { run, detectHardware };
