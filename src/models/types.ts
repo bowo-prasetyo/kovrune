@@ -50,6 +50,15 @@ export interface GenerationChunk {
   finishReason?: string;
 }
 
+/**
+ * A model that can no longer run, such as a WebLLM model whose GPU device was lost: every later call
+ * fails the same way until it is loaded again. Steps that carry on when a call fails (the answer
+ * checks, translation) pass this error on instead, so the answer isn't given as if they had run.
+ */
+export class ModelLostError extends Error {
+  override name = "ModelLostError";
+}
+
 export interface LanguageModel {
   readonly info: ModelInfo;
   generate(request: GenerationRequest): AsyncIterable<GenerationChunk>;

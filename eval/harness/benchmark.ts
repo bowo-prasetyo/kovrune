@@ -1,7 +1,7 @@
 // Runs suites against one loaded model and produces a report with the M0 gate result.
 
 import type { Completeness } from "../../src/agent/completeness.ts";
-import type { LanguageModel, Runtime } from "../../src/models/types.ts";
+import { ModelLostError, type LanguageModel, type Runtime } from "../../src/models/types.ts";
 import { codingTasks } from "../tasks/coding.ts";
 import { pdfTasks } from "../tasks/pdf.ts";
 import { researchTasks, type ResearchTask } from "../tasks/research.ts";
@@ -27,7 +27,7 @@ import { ReplayingModel, type RecordedCall } from "../../src/agent/replay.ts";
 import { wilson } from "./stats.ts";
 import { ALL_SUITES, baseLibrary, FIELD_SUITES, runCodingTask, runResearchTask, type SuiteName, type TaskRun } from "./suites.ts";
 
-export const HARNESS_VERSION = "0.118.0";
+export const HARNESS_VERSION = "0.120.0";
 
 /**
  * How much of each final answer a report keeps, as JSON. Before harness 0.47.0 it kept 600 characters,
@@ -482,7 +482,16 @@ export async function runBenchmark(options: {
     // Each task's replies are recorded, so a later change can be replayed against them (harness/replay.ts).
     let replies: RecordedCall[] = [];
     const recording = new ReplayingModel(model, { onRecord: (calls) => (replies = calls) });
-    const run = await item.run({ constrained: item.mode === "constrained" }, recording);
+    let run: Awaited<ReturnType<typeof item.run>>;
+    try {
+      run = await item.run({ constrained: item.mode === "constrained" }, recording);
+    } catch (error) {
+      // A step that keeps going after a failed call (an answer check, a translation) passes this one
+      // on: the task can't be finished, so the run stops as below.
+      if (!(error instanceof ModelLostError) || signal?.aborted) throw error;
+      stoppedBecause = `the model stopped working during ${item.mode} ${item.taskId}, which is left out`;
+      break;
+    }
     // A task interrupted by the abort is incomplete, so it is left out of the report.
     if (signal?.aborted) break;
     if (options.isBroken?.()) {

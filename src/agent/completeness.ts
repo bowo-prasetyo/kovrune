@@ -6,7 +6,7 @@
 // words of the answer that give it. Code then checks that every part has words the answer really
 // contains, compared as the cross-check compares (crosscheck.ts answersAgree).
 
-import { stripThinking, type LanguageModel } from "../models/types.ts";
+import { ModelLostError, stripThinking, type LanguageModel } from "../models/types.ts";
 import { answersAgree } from "./crosscheck.ts";
 
 /**
@@ -119,7 +119,7 @@ export async function checkCompleteness(options: {
       text += chunk.text;
     }
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (signal?.aborted || error instanceof ModelLostError) throw error;
     return { complete: false };
   }
   const parts = parseParts(text);
