@@ -268,18 +268,18 @@ export async function askToKeepData(): Promise<boolean> {
 
 /**
  * What to do after the GPU device was lost. The lighter standard model is suggested when there is one,
- * except on integrated Intel graphics, where it stopped the GPU too (device.ts, INTEL_2B_HANGS). Without
- * a lighter model to suggest, a local model server on the same computer comes first: on the class 1
- * laptop it ran both standard models where the browser lost the GPU. The experimental model is mentioned
- * after it, and another computer only for devices that can't run a server, such as phones (not on
- * integrated Intel graphics, which are in computers).
+ * except on integrated Intel graphics, where every browser model stopped the GPU in testing (device.ts,
+ * INTEL_2B_HANGS, INTEL_08B_HANGS). Without a lighter model to suggest, a local model server on the same
+ * computer comes first: on the class 1 laptop it ran both standard models where the browser lost the GPU
+ * (the experimental model was not tried there with a server). Elsewhere the experimental model is
+ * mentioned after it, and another computer only for devices that can't run a server, such as phones.
  */
 function gpuLostAdvice(modelId: string, windows: boolean, integratedIntel: boolean | undefined): string {
   const model = browserModelFor(modelId)?.model;
   const index = model ? STANDARD_BROWSER_MODELS.indexOf(model) : -1;
   const next = index >= 0 && index < STANDARD_BROWSER_MODELS.length - 1 ? STANDARD_BROWSER_MODELS[index + 1] : undefined;
   const lighter = integratedIntel ? undefined : next;
-  const experimental = index >= 0 && !lighter ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
+  const experimental = index >= 0 && !lighter && !integratedIntel ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
   const label = model?.label ?? "the model";
   return (
     "The GPU stopped responding or ran out of memory, so the model was unloaded. " +
@@ -287,9 +287,9 @@ function gpuLostAdvice(modelId: string, windows: boolean, integratedIntel: boole
     (lighter
       ? `Close other tabs and programs and try again, or use the lighter model, ${lighter.label}. On integrated graphics a local model server usually works better.`
       : `Close other tabs and programs and try again. If it fails the same way again, this device cannot run ${label} in the browser.` +
-        (next ? ` On integrated Intel graphics, ${next.label} stopped the GPU in testing too.` : "") +
+        (integratedIntel ? " On integrated Intel graphics, every browser model stopped the GPU in testing." : "") +
         (integratedIntel ? " Use a local model server on this computer instead" : " On a computer, use a local model server on it instead") +
-        `: on a laptop where ${label} stopped the GPU in the browser, a local server ran it without trouble (see the user guide).` +
+        ": on a laptop where the browser lost the GPU, a local server ran Qwen3.5-2B and Qwen3.5-4B without trouble (see the user guide)." +
         (experimental
           ? ` The experimental ${experimental.label} may still run in the browser, but its answers are wrong more often: check every one.`
           : "") +
@@ -307,12 +307,22 @@ function onWindows(): boolean {
  * A user-facing explanation for a failed model call or load. `windows` says whether to name the
  * Windows driver error; by default, whether this browser runs on Windows.
  */
+/**
+ * WebLLM's error when the browser gives no GPU adapter. Kovrune offers the browser path only where WebGPU was
+ * found, so this means the browser has stopped the site from using the GPU: Chrome and Edge do so after the
+ * GPU was reset several times (seen on the class 1 laptop, docs/m0-benchmark.md), until they are restarted.
+ * WebLLM's own text says the computer may have no GPU and points to a compatibility chart, which misleads.
+ */
+export const GPU_BLOCKED_MESSAGE =
+  "The browser did not let this site use the GPU. Browsers do this after the GPU has stopped responding several times, until they are restarted: close every browser window, open the browser again and press Test again. If the GPU keeps stopping, use a local model server on this computer instead (see the user guide).";
+
 export function describeModelError(error: unknown, settings: Settings, windows = onWindows(), integratedIntel = knownIntegratedIntel()): string {
   if (settings.path === "local-server") return describeConnectionError(error, settings.baseUrl);
   const message = error instanceof Error ? error.message : String(error);
   if (/device.*lost|out of memory|OOM|allocation/i.test(message)) {
     return gpuLostAdvice(settings.modelId, windows, integratedIntel);
   }
+  if (/Unable to find a compatible GPU/i.test(message)) return GPU_BLOCKED_MESSAGE;
   if (isQuotaError(error)) {
     return "The browser has no more storage for this site, so the model could not be stored. Free disk space, or delete a model or documents you don't need (under Storage and backup on the research screen), and try again.";
   }

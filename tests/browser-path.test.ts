@@ -16,7 +16,7 @@ import {
   tooLittleMemory,
   type DeviceCapabilities,
 } from "../src/app/device.ts";
-import { describeLoadProgress, describeModelError, describeSetup, modelCaution, stalledLoadHint } from "../src/app/models.ts";
+import { describeLoadProgress, describeModelError, GPU_BLOCKED_MESSAGE, describeSetup, modelCaution, stalledLoadHint } from "../src/app/models.ts";
 import { parseSettings } from "../src/app/settings.ts";
 import { BROWSER_MODELS, browserModelFor, DEFAULT_BROWSER_MODEL, STANDARD_BROWSER_MODELS } from "../src/models/catalog.ts";
 
@@ -83,7 +83,7 @@ describe("browser compatibility check", () => {
     assert.doesNotMatch(checkBrowserModel(intel, qwen4b).warnings.join(), /Choose Qwen3\.5-2B/);
     assert.deepEqual(checkBrowserModel(intel, qwen2b).warnings, [INTEL_2B_HANGS]);
     assert.match(INTEL_2B_HANGS, /four times in a row, twice freezing Windows[\s\S]*local model server/);
-    assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /passed the model test \(13\.8 tokens\/s\)[\s\S]*only once/);
+    assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /^Not recommended on integrated Intel graphics\. In testing on such a laptop, this model passed the model test once in Edge and once in Chrome, and each time made the GPU stop responding at the next one[\s\S]*Use a local model server/);
     assert.doesNotMatch(checkBrowserModel(capable, qwen4b).warnings.join(), /froze/);
   });
 
@@ -301,16 +301,24 @@ describe("WebLLM adapter", () => {
     }
     // After the 2B, the experimental 0.8B is mentioned, with its caution; after the 0.8B itself, it is not.
     const after2b = describeModelError(lost, { ...settings, modelId: "Qwen3.5-2B-q4f16_1-MLC" });
-    assert.match(after2b, /local server ran it without trouble[\s\S]*The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\./);
+    // The evidence is what was measured: a server ran the 2B and the 4B there, never the 0.8B.
+    assert.match(after2b, /: on a laptop where the browser lost the GPU, a local server ran Qwen3\.5-2B and Qwen3\.5-4B without trouble \(see the user guide\)\. The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\./);
     assert.doesNotMatch(describeModelError(lost, { ...settings, modelId: "Qwen3.5-0.8B-q4f16_1-MLC" }), /experimental/);
-    // On integrated Intel graphics, the 2B stopped the GPU too: after the 4B it is not suggested, and the
-    // advice is the local server, then the experimental model; there is no phone line, as these are computers.
+    // On integrated Intel graphics every browser model stopped the GPU: no other browser model is suggested,
+    // only the local server; there is no phone line, as these are computers.
     const intel4b = describeModelError(lost, settings, true, true);
-    assert.doesNotMatch(intel4b, /lighter model/);
-    assert.match(intel4b, /cannot run Qwen3\.5-4B in the browser\. On integrated Intel graphics, Qwen3\.5-2B stopped the GPU in testing too\. Use a local model server on this computer instead: on a laptop where Qwen3\.5-4B stopped the GPU in the browser, a local server ran it without trouble \(see the user guide\)\. The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\.$/);
-    const intel2b = describeModelError(lost, { ...settings, modelId: "Qwen3.5-2B-q4f16_1-MLC" }, true, true);
-    assert.match(intel2b, /Use a local model server on this computer instead[\s\S]*experimental Qwen3\.5-0\.8B/);
-    assert.doesNotMatch(intel2b, /phone|stopped the GPU in testing too/);
+    assert.match(intel4b, /cannot run Qwen3\.5-4B in the browser\. On integrated Intel graphics, every browser model stopped the GPU in testing\. Use a local model server on this computer instead: on a laptop where the browser lost the GPU, a local server ran Qwen3\.5-2B and Qwen3\.5-4B without trouble \(see the user guide\)\.$/);
+    for (const modelId of ["Qwen3.5-2B-q4f16_1-MLC", "Qwen3.5-0.8B-q4f16_1-MLC"]) {
+      const intel = describeModelError(lost, { ...settings, modelId }, true, true);
+      assert.match(intel, /every browser model stopped the GPU in testing\. Use a local model server on this computer instead/);
+      assert.doesNotMatch(intel, /lighter model|experimental|phone|ran Qwen3\.5-0\.8B/);
+    }
+    // After repeated resets the browser gives the site no GPU; WebLLM's text (no GPU, see a chart) misleads there.
+    const blocked = new Error("Unable to find a compatible GPU. This issue might be because your computer doesn't have a GPU, or your system settings are not configured properly.");
+    const advice = describeModelError(blocked, settings, true, true);
+    assert.equal(advice, GPU_BLOCKED_MESSAGE);
+    assert.match(advice, /did not let this site use the GPU[\s\S]*close every browser window, open the browser again and press Test again[\s\S]*local model server/);
+    assert.doesNotMatch(advice, /webgpureport|doesn't have a GPU/);
     // Another GPU keeps the lighter model; an undetected one gets the same as before.
     assert.match(describeModelError(lost, settings, true, false), /use the lighter model, Qwen3\.5-2B\./);
     assert.equal(describeModelError(lost, settings, true, undefined), describeModelError(lost, settings, true));
