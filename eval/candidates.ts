@@ -20,6 +20,8 @@ export interface WllamaCandidate {
 }
 
 export const webllmCandidates: WebLLMCandidate[] = [
+  // The app's experimental model: on the class 1 laptop it passed the model test where both standard models lost the GPU.
+  { runtime: "webllm", modelId: "Qwen3.5-0.8B-q4f16_1-MLC", vramMB: 1629, license: "apache-2.0" },
   { runtime: "webllm", modelId: "Qwen3.5-2B-q4f16_1-MLC", vramMB: 2245, license: "apache-2.0" },
   // 32-bit activations: tells whether 16-bit arithmetic causes the browser run's "found" bias (harness 0.121.0).
   { runtime: "webllm", modelId: "Qwen3.5-2B-q4f32_1-MLC", vramMB: 2592, license: "apache-2.0" },
