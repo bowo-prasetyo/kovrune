@@ -7,6 +7,10 @@ import {
   experimentalWarning,
   recommendBrowserModel,
   recommendPath,
+  recommendsBrowserModel,
+  isDiscreteIntel,
+  isIntegratedIntel,
+  INTEL_2B_HANGS,
   tooLittleMemory,
   type DeviceCapabilities,
 } from "../src/app/device.ts";
@@ -57,7 +61,7 @@ describe("browser compatibility check", () => {
   });
 
   it("warns on Intel graphics, untested GPUs and low memory, leaving the decision to the model test", () => {
-    assert.match(checkBrowserModel({ ...capable, vendor: "intel" }, qwen2b).warnings.join(), /Intel/);
+    assert.match(checkBrowserModel({ ...capable, vendor: "intel" }, qwen2b).warnings.join(), /integrated Intel graphics/);
     assert.match(checkBrowserModel({ ...capable, vendor: "google" }, qwen2b).warnings.join(), /not been tested/);
     assert.match(checkBrowserModel({ ...capable, ramGiB: 4 }, qwen4b).warnings.join(), /may fail to load/);
     assert.equal(checkBrowserModel({ ...capable, vendor: "intel" }, qwen2b).problems.length, 0);
@@ -67,11 +71,34 @@ describe("browser compatibility check", () => {
     assert.equal(recommendBrowserModel(capable).key, "qwen3.5-4b");
     assert.equal(recommendBrowserModel({ ...capable, ramGiB: 8 }).key, "qwen3.5-2b");
     assert.equal(recommendBrowserModel({ ...capable, ramGiB: undefined }).key, "qwen3.5-4b");
-    // On integrated Intel graphics the 4B model froze Windows in testing: the 2B is selected, and the 4B warned about.
-    assert.equal(recommendBrowserModel({ ...capable, vendor: "intel", ramGiB: 16 }).key, "qwen3.5-2b");
-    assert.match(checkBrowserModel({ ...capable, vendor: "intel" }, qwen4b).warnings.join(), /froze Windows/);
-    assert.doesNotMatch(checkBrowserModel({ ...capable, vendor: "intel" }, qwen2b).warnings.join(), /froze Windows/);
+    // On integrated Intel graphics both standard models stopped the GPU in testing: the 2B, which did so
+    // less often, is selected first, but neither is marked recommended, and each is warned about.
+    const intel = { ...capable, vendor: "intel", architecture: "gen-12lp", ramGiB: 16 };
+    assert.equal(recommendBrowserModel(intel).key, "qwen3.5-2b");
+    assert.equal(recommendsBrowserModel(intel), false);
+    assert.equal(recommendsBrowserModel(capable), true);
+    assert.match(checkBrowserModel(intel, qwen4b).warnings.join(), /froze Windows[\s\S]*Use a local model server/);
+    assert.doesNotMatch(checkBrowserModel(intel, qwen4b).warnings.join(), /Choose Qwen3\.5-2B/);
+    assert.deepEqual(checkBrowserModel(intel, qwen2b).warnings, [INTEL_2B_HANGS]);
+    assert.match(INTEL_2B_HANGS, /four times in a row, twice freezing Windows[\s\S]*local model server/);
+    assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /passed the model test \(13\.8 tokens\/s\)[\s\S]*only once/);
     assert.doesNotMatch(checkBrowserModel(capable, qwen4b).warnings.join(), /froze/);
+  });
+
+  it("tells integrated Intel graphics from discrete Arc cards by WebGPU's architecture", () => {
+    for (const architecture of ["gen-9", "gen-11", "gen-12lp", "xe-lpg", "xe-2lpg", "xe-3lpg", "xe-3lpg-xs", "", undefined]) {
+      assert.equal(isIntegratedIntel({ vendor: "intel", architecture }), true, String(architecture));
+    }
+    assert.equal(isIntegratedIntel({ vendor: "Intel", architecture: "gen-12lp" }), true);
+    for (const architecture of ["gen-12hp", "xe-2hpg", "XE-2HPG"]) {
+      assert.equal(isDiscreteIntel(architecture), true, architecture);
+      assert.equal(isIntegratedIntel({ vendor: "intel", architecture }), false, architecture);
+    }
+    for (const vendor of ["nvidia", "amd", "apple", "google", "", undefined]) assert.equal(isIntegratedIntel({ vendor, architecture: "gen-12lp" }), false);
+    // A discrete Arc card is untested, so it gets the generic warning and keeps the badge rules of other GPUs.
+    const arc = { ...capable, vendor: "intel", architecture: "xe-2hpg" };
+    assert.match(checkBrowserModel(arc, qwen2b).warnings.join(), /not been tested/);
+    assert.equal(recommendBrowserModel(arc).key, "qwen3.5-4b");
   });
 
   it("recommends a model server on another computer when even the lighter model won't fit (Android phone, 4 GB)", () => {
@@ -231,11 +258,18 @@ describe("WebLLM adapter", () => {
     assert.doesNotMatch(describeModelError(lost, settings, false), /Windows|DXGI/);
     assert.match(describeModelError(lost, settings, false), /^The GPU stopped responding or ran out of memory, so the model was unloaded\. Close other tabs/);
     // With the lightest standard model, or the experimental one, there is no lighter model to suggest.
+    // A local server on the same computer comes first; another computer only for a phone.
     for (const modelId of ["Qwen3.5-2B-q4f16_1-MLC", "Qwen3.5-0.8B-q4f16_1-MLC"]) {
       const advice = describeModelError(lost, { ...settings, modelId });
       assert.doesNotMatch(advice, /lighter model/);
-      assert.match(advice, /If it fails the same way every time, this device cannot run Qwen3\.5-(2B|0\.8B) in the browser: use a model server on another computer/);
+      assert.match(advice, /Close other tabs and programs and try again\. If it fails the same way again, this device cannot run Qwen3\.5-(2B|0\.8B) in the browser\. On a computer, use a local model server on it instead/);
+      assert.match(advice, /On a phone, use a model server on another computer\.$/);
+      assert.ok(advice.indexOf("local model server") < advice.indexOf("another computer"));
     }
+    // After the 2B, the experimental 0.8B is mentioned, with its caution; after the 0.8B itself, it is not.
+    const after2b = describeModelError(lost, { ...settings, modelId: "Qwen3.5-2B-q4f16_1-MLC" });
+    assert.match(after2b, /local server ran it without trouble[\s\S]*The experimental Qwen3\.5-0\.8B may still run in the browser, but its answers are wrong more often: check every one\./);
+    assert.doesNotMatch(describeModelError(lost, { ...settings, modelId: "Qwen3.5-0.8B-q4f16_1-MLC" }), /experimental/);
     // Unloading a model whose GPU was lost fails on freed objects; it is ignored, and the worker still ends.
     let terminated = 0;
     const worker = { terminate: () => terminated++ } as unknown as Worker;

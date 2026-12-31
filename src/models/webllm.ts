@@ -37,7 +37,7 @@ export interface WebLLMOptions {
   contextLength?: number;
   /**
    * Prompt tokens read in one GPU step, at most the model library's (1,024); unset keeps the
-   * library's. Applied by a patch to WebLLM (webllm-patch.ts); prefill-chunk.ts chooses it.
+   * library's. Applied by a patch to WebLLM (webllm-patch.ts). Only the benchmark page sets it, for experiments.
    */
   prefillChunk?: number;
   onProgress?: (report: InitProgressReport) => void;
@@ -105,7 +105,7 @@ export async function loadWebLLMModel(options: WebLLMOptions): Promise<LanguageM
 /**
  * What a generation fails with once the GPU device is lost. WebLLM then unloads the model
  * in its worker, and the request in flight fails with whatever touched the freed memory
- * first: on the class 1 laptop (Intel Iris Xe, Windows) the driver reset with
+ * first: on the class 1 laptop (Intel UHD Graphics, Windows) the driver reset with
  * DXGI_ERROR_DEVICE_HUNG and the model test showed "BindingError: Cannot pass deleted
  * object as a pointer of type GrammarMatcher". Later requests fail with "Model not loaded".
  * On an Android phone (Arm Mali, 4 GB) running Qwen3.5-0.8B, the first answer failed with

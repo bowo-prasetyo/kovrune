@@ -31,6 +31,25 @@ export const MIN_BUFFER_MIB = 1024;
 
 const CAPABLE_VENDORS = new Set(["apple", "nvidia", "amd"]);
 
+/**
+ * Whether WebGPU's architecture names a discrete Intel GPU. Chromium reports Intel GPUs as
+ * "gen-9", "gen-11", "gen-12lp", "xe-lpg", "xe-2lpg", "xe-3lpg" (integrated: "lp" for low power)
+ * and "gen-12hp", "xe-2hpg" (Arc A- and B-series cards: "hp" for high performance). The one
+ * discrete card reported as "gen-12lp", Iris Xe MAX, is as slow as integrated Xe.
+ */
+export function isDiscreteIntel(architecture: string | undefined): boolean {
+  return /hp/i.test(architecture ?? "");
+}
+
+/**
+ * Integrated Intel graphics, where both standard browser models made the GPU stop responding in
+ * testing (INTEL_4B_FREEZES, INTEL_2B_HANGS). An Intel GPU that reports no architecture counts as
+ * integrated. Discrete Arc cards are not tested, like other GPUs outside CAPABLE_VENDORS.
+ */
+export function isIntegratedIntel(caps: Pick<DeviceCapabilities, "vendor" | "architecture">): boolean {
+  return caps.vendor?.toLowerCase() === "intel" && !isDiscreteIntel(caps.architecture);
+}
+
 /** Decimal gigabytes, as Hugging Face and most download dialogs show sizes. */
 const gb = (mb: number) => `${(mb / 1000).toFixed(1)} GB`;
 
@@ -98,11 +117,11 @@ export function recommendPath(caps: DeviceCapabilities): Recommendation {
     };
   }
   const vendor = caps.vendor?.toLowerCase() ?? "";
-  if (vendor === "intel") {
+  if (isIntegratedIntel(caps)) {
     return {
       path: "local-server",
-      // Measured on an Intel Iris Xe laptop (16 GB), docs/m1-plan.md slice 3.
-      reason: "Integrated Intel graphics: in testing, browser models worked but ran slowly on this kind of GPU (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and under the larger model the GPU reset several times and twice froze Windows until a restart.",
+      // Measured on the class 1 laptop (Intel UHD Graphics, gen-12lp, 16 GB), docs/m0-benchmark.md.
+      reason: "Integrated Intel graphics: in testing on such a laptop, browser models ran slowly (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and both Qwen3.5-4B and Qwen3.5-2B made the GPU stop responding, several times freezing Windows until a restart. A local server ran the same models there without trouble.",
     };
   }
   if (!CAPABLE_VENDORS.has(vendor)) {
@@ -145,21 +164,40 @@ export async function detectCapabilities(): Promise<DeviceCapabilities> {
 
 /**
  * The browser model to select first: the lighter one on devices reporting 8 GB of memory or less, and on
- * integrated Intel graphics, where Qwen3.5-4B froze Windows (INTEL_4B_FREEZES). It is shown as
- * recommended only when it fits (tooLittleMemory).
+ * integrated Intel graphics, where Qwen3.5-4B froze Windows more often (INTEL_4B_FREEZES). It is shown as
+ * recommended only when it fits (tooLittleMemory) and not on integrated Intel graphics
+ * (recommendsBrowserModel), where the 2B fails too (INTEL_2B_HANGS).
  */
 export function recommendBrowserModel(caps: DeviceCapabilities): BrowserModel {
-  const lighter = (caps.ramGiB !== undefined && caps.ramGiB <= 8) || caps.vendor?.toLowerCase() === "intel";
+  const lighter = (caps.ramGiB !== undefined && caps.ramGiB <= 8) || isIntegratedIntel(caps);
   return lighter ? STANDARD_BROWSER_MODELS[1]! : STANDARD_BROWSER_MODELS[0]!;
 }
 
+/** Whether the model step may mark recommendBrowserModel's choice "recommended for this device". */
+export function recommendsBrowserModel(caps: DeviceCapabilities): boolean {
+  return !tooLittleMemory(caps) && !isIntegratedIntel(caps);
+}
+
 /**
- * Measured on the class 1 laptop (Intel Iris Xe, 16 GB, Windows, Edge 159), 30 December 2026: in the
- * browser benchmark, Qwen3.5-4B's GPU was reset by Windows three times in about 20 minutes of work, and
- * then twice in a row Windows stopped responding during the self-check and had to be restarted (docs/m1-plan.md).
+ * Measured on the class 1 laptop (Intel UHD Graphics, gen-12lp, 16 GB, Windows, Edge 159), 30 December 2026:
+ * in the browser benchmark, Qwen3.5-4B's GPU was reset by Windows three times in about 20 minutes of work,
+ * and then twice in a row Windows stopped responding during the self-check and had to be restarted
+ * (docs/m1-plan.md).
  */
 export const INTEL_4B_FREEZES =
-  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model made the graphics driver reset several times and twice froze Windows completely, which needed a restart. Choose Qwen3.5-2B, or use a local model server, which ran this model without trouble on the same laptop.";
+  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model made the graphics driver reset several times and twice froze Windows completely, which needed a restart. Use a local model server, which ran this model without trouble on the same laptop.";
+
+/**
+ * Measured on the same laptop, 30 and 31 December 2026: Qwen3.5-2B ran 34 benchmark tasks without a reset
+ * once, then made the GPU stop at the self-check's first prompt four times in a row, twice with WebLLM's
+ * prompt chunk at 1,024 tokens and twice at 256; Windows froze twice and recovered twice (docs/m0-benchmark.md).
+ */
+export const INTEL_2B_HANGS =
+  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model once ran for half an hour, then made the GPU stop responding at the model test's first answer four times in a row, twice freezing Windows until a restart. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop.";
+
+/** Measured on the same laptop, 31 December 2026: the model test passed once, at 13.8 tokens/s. */
+export const INTEL_08B_ONCE =
+  "On integrated Intel graphics: in testing on such a laptop, this model passed the model test (13.8 tokens/s) where Qwen3.5-2B and Qwen3.5-4B made the GPU stop responding. It was tried there only once, so the screen may still freeze. A local model server is the safer choice, and gives better answers.";
 
 export interface StorageInfo {
   /** Free browser storage for this site, in MB. */
@@ -199,11 +237,9 @@ export function checkBrowserModel(caps: DeviceCapabilities, model: BrowserModel,
     );
   }
   const vendor = caps.vendor?.toLowerCase() ?? "";
-  if (vendor === "intel" && model.key === STANDARD_BROWSER_MODELS[0]!.key) {
-    warnings.push(INTEL_4B_FREEZES);
-  } else if (vendor === "intel") {
+  if (isIntegratedIntel(caps)) {
     warnings.push(
-      "On integrated Intel graphics, browser models ran slowly in testing (Qwen3.5-4B at about 3 tokens/s, so a question can take up to half an hour). The model test will show the speed here. If the screen freezes or the GPU stops responding, use a local model server.",
+      model.key === STANDARD_BROWSER_MODELS[0]!.key ? INTEL_4B_FREEZES : model.key === STANDARD_BROWSER_MODELS[1]!.key ? INTEL_2B_HANGS : INTEL_08B_ONCE,
     );
   } else if (!CAPABLE_VENDORS.has(vendor)) {
     warnings.push("The browser path has not been tested on this GPU. The model test will show whether it works here.");
