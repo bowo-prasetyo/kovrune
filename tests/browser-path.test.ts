@@ -83,7 +83,7 @@ describe("browser compatibility check", () => {
     assert.doesNotMatch(checkBrowserModel(intel, qwen4b).warnings.join(), /Choose Qwen3\.5-2B/);
     assert.deepEqual(checkBrowserModel(intel, qwen2b).warnings, [INTEL_2B_HANGS]);
     assert.match(INTEL_2B_HANGS, /four times in a row, twice freezing Windows[\s\S]*local model server/);
-    assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /^Not recommended on integrated Intel graphics\. In testing on such a laptop, this model passed the model test once, then made the GPU stop responding at the next one[\s\S]*Use a local model server/);
+    assert.match(checkBrowserModel(intel, qwen08b).warnings.join(), /^Not recommended on integrated Intel graphics\. In testing on such a laptop, this model passed the model test once in Edge and once in Chrome, and each time made the GPU stop responding at the next one[\s\S]*Use a local model server/);
     assert.doesNotMatch(checkBrowserModel(capable, qwen4b).warnings.join(), /froze/);
   });
 

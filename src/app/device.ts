@@ -212,11 +212,12 @@ export const INTEL_2B_HANGS =
   "Not recommended on integrated Intel graphics. In testing on such a laptop, this model once ran for half an hour, then made the GPU stop responding at the model test's first answer four times in a row, twice freezing Windows until a restart. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop.";
 
 /**
- * Measured on the same laptop, 31 December 2026: the model test passed once, at 13.8 tokens/s, then the
- * next one lost the GPU (DXGI_ERROR_DEVICE_HUNG), and Windows recovered (docs/m0-benchmark.md).
+ * Measured on the same laptop, 31 December 2026: the model test passed once in Edge (13.8 tokens/s) and
+ * once in Chrome (13.9 tokens/s), and each time the next one lost the GPU (DXGI_ERROR_DEVICE_HUNG);
+ * Windows recovered both times (docs/m0-benchmark.md).
  */
 export const INTEL_08B_HANGS =
-  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model passed the model test once, then made the GPU stop responding at the next one, as Qwen3.5-2B and Qwen3.5-4B did. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop, and gives better answers.";
+  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model passed the model test once in Edge and once in Chrome, and each time made the GPU stop responding at the next one, as Qwen3.5-2B and Qwen3.5-4B did. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop, and gives better answers.";
 
 export interface StorageInfo {
   /** Free browser storage for this site, in MB. */
