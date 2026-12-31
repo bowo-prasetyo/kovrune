@@ -140,7 +140,23 @@ interface GpuAdapterLike {
 }
 
 /** Reads capabilities from the browser. Never throws; missing WebGPU is reported as such. */
+/** The last detection, for advice shown after setup, where the GPU is not detected again (knownIntegratedIntel). */
+let known: DeviceCapabilities | undefined;
+
+/**
+ * Whether the last detection found integrated Intel graphics, or undefined before any detection or
+ * without WebGPU. Messages use it to leave out a browser model that failed on such graphics in testing.
+ */
+export function knownIntegratedIntel(): boolean | undefined {
+  return known?.webgpu ? isIntegratedIntel(known) : undefined;
+}
+
 export async function detectCapabilities(): Promise<DeviceCapabilities> {
+  known = await detectNow();
+  return known;
+}
+
+async function detectNow(): Promise<DeviceCapabilities> {
   const nav = navigator as Navigator & {
     gpu?: { requestAdapter(): Promise<GpuAdapterLike | null> };
     deviceMemory?: number;

@@ -209,6 +209,19 @@ describe("slow model advice", () => {
     assert.match(browser, /choose Qwen3\.5-2B/);
     assert.doesNotMatch(browser, /WSL/);
   });
+
+  it("suggests a local server, not Qwen3.5-2B, in the browser on integrated Intel graphics, where the 2B stopped the GPU too", () => {
+    const b4 = { path: "browser", modelId: "Qwen3.5-4B-q4f16_1-MLC", contextLength: 4096 } as const;
+    const intel = slowModelAdvice(b4, 15, true)!;
+    assert.doesNotMatch(intel, /choose Qwen3\.5-2B/);
+    assert.match(intel, /Or use a local model server: on a laptop with integrated Intel graphics it ran Qwen3\.5-4B at 5\.5 tokens\/s, against about 3 in the browser, and Qwen3\.5-2B at 8\.4 \(Set up llama\.cpp in the user guide\)\.$/);
+    // The 2B in the browser on such graphics gets the same advice.
+    assert.match(slowModelAdvice({ ...b4, modelId: "Qwen3.5-2B-q4f16_1-MLC" }, 12, true)!, /Or use a local model server/);
+    // Other GPUs, and an undetected one, keep the 2B suggestion; a local server is unaffected by the GPU.
+    assert.match(slowModelAdvice(b4, 15, false)!, /choose Qwen3\.5-2B/);
+    assert.match(slowModelAdvice(b4, 15, undefined)!, /choose Qwen3\.5-2B/);
+    assert.match(slowModelAdvice({ ...server, model: "Qwen3.5-4B-Q4_K_M.gguf" }, 24.2, true)!, /switch the server to Qwen3\.5-2B/);
+  });
 });
 
 describe("API key for a model server", () => {
