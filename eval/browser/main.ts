@@ -245,9 +245,14 @@ function download(report: Report) {
 }
 
 let lastReport: Report | undefined;
+/** Whether the GPU is detected (and the prompt chunk filled in), and whether a run is going: Run waits for the first and not the second. */
+let hardwareKnown = false;
+let running = false;
+const updateRunButton = () => ($<HTMLButtonElement>("run").disabled = !hardwareKnown || running);
 
 async function start(options: BrowserRunOptions, resume?: SavedRun) {
-  $<HTMLButtonElement>("run").disabled = true;
+  running = true;
+  updateRunButton();
   $<HTMLButtonElement>("stop").disabled = false;
   $("saved").hidden = true;
   $("log").textContent = "";
@@ -258,7 +263,8 @@ async function start(options: BrowserRunOptions, resume?: SavedRun) {
   } catch (error) {
     log(`Error: ${error instanceof Error ? error.message : String(error)}`);
   } finally {
-    $<HTMLButtonElement>("run").disabled = false;
+    running = false;
+    updateRunButton();
     $<HTMLButtonElement>("stop").disabled = true;
   }
 }
@@ -319,11 +325,17 @@ $("download").addEventListener("click", () => lastReport && download(lastReport)
 
 populateCandidates();
 void offerSavedRun();
-detectHardware().then((hw) => {
-  $("environment").textContent = JSON.stringify(hw, null, 2);
-  // The app's choice for this GPU (prefill-chunk.ts); the field can be changed or cleared before a run.
-  const chunk = prefillChunkFor((hw.webgpu as { vendor?: string; architecture?: string } | undefined) ?? {});
-  if (chunk) $<HTMLInputElement>("prefill-chunk").value = String(chunk);
-});
+// The Run button is enabled once the GPU is known, so a run can't start before the prompt chunk is filled in.
+void detectHardware()
+  .then((hw) => {
+    $("environment").textContent = JSON.stringify(hw, null, 2);
+    // The app's choice for this GPU (prefill-chunk.ts); the field can be changed or cleared before a run.
+    const chunk = prefillChunkFor((hw.webgpu as { vendor?: string; architecture?: string } | undefined) ?? {});
+    if (chunk) $<HTMLInputElement>("prefill-chunk").value = String(chunk);
+  })
+  .finally(() => {
+    hardwareKnown = true;
+    updateRunButton();
+  });
 
 (window as unknown as { kovruneBench: unknown }).kovruneBench = { run, detectHardware };

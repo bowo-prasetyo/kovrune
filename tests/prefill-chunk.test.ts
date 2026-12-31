@@ -30,6 +30,18 @@ describe("prompt chunk by GPU", () => {
     assert.equal(prefillChunkFor({}), undefined);
   });
 
+  it("enables the benchmark page's Run button only once the GPU is detected", async () => {
+    const html = await readFile(new URL("../eval/browser/index.html", import.meta.url), "utf8");
+    assert.match(html, /<button id="run" disabled>/);
+    const bench = await readFile(new URL("../eval/browser/main.ts", import.meta.url), "utf8");
+    assert.match(bench, /const updateRunButton = \(\) => \(\$<HTMLButtonElement>\("run"\)\.disabled = !hardwareKnown \|\| running\);/);
+    // The chunk is filled in before Run is enabled.
+    const fill = bench.indexOf('$<HTMLInputElement>("prefill-chunk").value = String(chunk)');
+    const known = bench.indexOf("hardwareKnown = true;");
+    assert.ok(fill > 0 && known > fill);
+    assert.doesNotMatch(bench, /\$<HTMLButtonElement>\("run"\)\.disabled = false/);
+  });
+
   it("is passed to WebLLM by the app and the benchmark page", async () => {
     const loader = await readFile(new URL("../src/models/webllm.ts", import.meta.url), "utf8");
     assert.match(loader, /prefill_chunk_size: options\.prefillChunk/);
