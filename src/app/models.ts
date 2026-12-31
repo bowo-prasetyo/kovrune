@@ -253,19 +253,28 @@ export async function askToKeepData(): Promise<boolean> {
 }
 
 /**
- * What to do after the GPU device was lost. The lighter model is suggested only when there is a
- * standard one lighter than the model in use; with the lightest, the way out is another computer.
+ * What to do after the GPU device was lost. The lighter standard model is suggested when there is one.
+ * After the lightest standard model, a local model server on the same computer comes first: on the
+ * class 1 laptop it ran both standard models where the browser lost the GPU (device.ts, INTEL_2B_HANGS).
+ * The experimental model is mentioned after it, and another computer only for devices that can't run
+ * a server, such as phones.
  */
 function gpuLostAdvice(modelId: string, windows: boolean): string {
   const model = browserModelFor(modelId)?.model;
   const index = model ? STANDARD_BROWSER_MODELS.indexOf(model) : -1;
   const lighter = index >= 0 && index < STANDARD_BROWSER_MODELS.length - 1 ? STANDARD_BROWSER_MODELS[index + 1] : undefined;
+  const experimental = index === STANDARD_BROWSER_MODELS.length - 1 ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
+  const label = model?.label ?? "the model";
   return (
     "The GPU stopped responding or ran out of memory, so the model was unloaded. " +
     (windows ? "On Windows this shows in the console as DXGI_ERROR_DEVICE_HUNG: the GPU took too long and the graphics driver was reset. " : "") +
     (lighter
       ? `Close other tabs and programs and try again, or use the lighter model, ${lighter.label}. On integrated graphics a local model server usually works better.`
-      : `Close other tabs and programs and try again. If it fails the same way every time, this device cannot run ${model?.label ?? "the model"} in the browser: use a model server on another computer (see the user guide).`)
+      : `Close other tabs and programs and try again. If it fails the same way again, this device cannot run ${label} in the browser. On a computer, use a local model server on it instead: on a laptop where ${label} stopped the GPU in the browser, a local server ran it without trouble (see the user guide).` +
+        (experimental
+          ? ` The experimental ${experimental.label} may still run in the browser, but its answers are wrong more often: check every one.`
+          : "") +
+        " On a phone, use a model server on another computer.")
   );
 }
 

@@ -8,6 +8,7 @@ import {
   OTHER_COMPUTER_HELP,
   OTHER_COMPUTER_SECTION,
   recommendBrowserModel,
+  recommendsBrowserModel,
   tooLittleMemory,
   type DeviceCapabilities,
   type StorageInfo,
@@ -35,7 +36,9 @@ export function BrowserModelStep({
   const [storage, setStorage] = useState<Record<string, StorageInfo>>({});
   const [refresh, setRefresh] = useState(0);
   const recommended = recommendBrowserModel(caps);
-  // Not "recommended" when even the lighter model is unlikely to fit: the warning below says so.
+  // Not "recommended" when even the lighter model is unlikely to fit, or on integrated Intel
+  // graphics, where both standard models failed: the warnings below say so.
+  const badge = recommendsBrowserModel(caps);
   const lowMemory = tooLittleMemory(caps);
   const fallback = experimentalFallback(caps);
 
@@ -66,7 +69,7 @@ export function BrowserModelStep({
             <label key={model.key} className="choice">
               <input type="radio" name="model" checked={chosen.key === model.key} onChange={() => setChosen(model)} />
               <strong>{model.label}</strong>
-              {model.key === recommended.key && !lowMemory && <span className="badge supported">recommended for this device</span>}
+              {model.key === recommended.key && badge && <span className="badge supported">recommended for this device</span>}
               {model.experimental && <span className="badge experimental">experimental</span>}
               {storage[model.key]?.downloaded && <span className="badge">downloaded</span>}
               <span className="hint">
