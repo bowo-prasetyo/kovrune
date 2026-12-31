@@ -16,7 +16,7 @@ import {
   tooLittleMemory,
   type DeviceCapabilities,
 } from "../src/app/device.ts";
-import { describeLoadProgress, describeModelError, describeSetup, modelCaution, stalledLoadHint } from "../src/app/models.ts";
+import { describeLoadProgress, describeModelError, GPU_BLOCKED_MESSAGE, describeSetup, modelCaution, stalledLoadHint } from "../src/app/models.ts";
 import { parseSettings } from "../src/app/settings.ts";
 import { BROWSER_MODELS, browserModelFor, DEFAULT_BROWSER_MODEL, STANDARD_BROWSER_MODELS } from "../src/models/catalog.ts";
 
@@ -313,6 +313,12 @@ describe("WebLLM adapter", () => {
       assert.match(intel, /every browser model stopped the GPU in testing\. Use a local model server on this computer instead/);
       assert.doesNotMatch(intel, /lighter model|experimental|phone|ran Qwen3\.5-0\.8B/);
     }
+    // After repeated resets the browser gives the site no GPU; WebLLM's text (no GPU, see a chart) misleads there.
+    const blocked = new Error("Unable to find a compatible GPU. This issue might be because your computer doesn't have a GPU, or your system settings are not configured properly.");
+    const advice = describeModelError(blocked, settings, true, true);
+    assert.equal(advice, GPU_BLOCKED_MESSAGE);
+    assert.match(advice, /did not let this site use the GPU[\s\S]*close every browser window, open the browser again and press Test again[\s\S]*local model server/);
+    assert.doesNotMatch(advice, /webgpureport|doesn't have a GPU/);
     // Another GPU keeps the lighter model; an undetected one gets the same as before.
     assert.match(describeModelError(lost, settings, true, false), /use the lighter model, Qwen3\.5-2B\./);
     assert.equal(describeModelError(lost, settings, true, undefined), describeModelError(lost, settings, true));

@@ -82,13 +82,13 @@ export function TestStep({
         </p>
       )}
 
-      {state.phase === "error" && (
+      {ready && state.phase === "error" && (
         <p className="error" role="alert">
           {state.message}
         </p>
       )}
 
-      {state.phase === "done" && (
+      {ready && state.phase === "done" && (
         <div className={state.result.passed ? "callout" : "error"} role="status">
           <strong>{state.result.passed ? "The model works with Kovrune." : "The model test failed."}</strong>
           <ul>
@@ -99,24 +99,24 @@ export function TestStep({
         </div>
       )}
 
-      {state.phase === "done" && state.context?.note && (
+      {ready && state.phase === "done" && state.context?.note && (
         <p className={state.context.contextLength > settings.contextLength ? "hint" : "warning"} role="status">
           {state.context.note}
         </p>
       )}
 
-      {state.phase === "done" && state.result.passed && slowModelAdvice(settings, state.result.maxResearchTaskMinutes, load.integratedIntel) && (
+      {ready && state.phase === "done" && state.result.passed && slowModelAdvice(settings, state.result.maxResearchTaskMinutes, load.integratedIntel) && (
         <p className="warning">{slowModelAdvice(settings, state.result.maxResearchTaskMinutes, load.integratedIntel)}</p>
       )}
 
-      {state.phase === "done" && !state.result.passed && settings.path === "browser" && (
+      {ready && state.phase === "done" && !state.result.passed && settings.path === "browser" && (
         <p className="warning">
           If the model gave garbled output, this GPU may not run browser models correctly. A local model server runs the
           same model on the CPU instead.
         </p>
       )}
 
-      {state.phase === "done" && state.result.passed && experimental && (
+      {ready && state.phase === "done" && state.result.passed && experimental && (
         <p className="warning">
           {settings.path === "local-server" && SERVER_PRESETS[settings.serverKind].label} passed the test but is
           experimental. If research tasks repeat the same step, switch to llama.cpp server.
@@ -125,11 +125,13 @@ export function TestStep({
 
       <div className="actions">
         <button onClick={onBack}>Back</button>
-        {(state.phase === "done" || state.phase === "error") && (
+        {ready && (state.phase === "done" || state.phase === "error") && (
           <button
             onClick={() => {
               // After a lost GPU the model is loaded again, with its progress shown; the test
-              // then starts once loading is done. Otherwise only the test runs again.
+              // then starts once loading is done. Otherwise only the test runs again. Either way the
+              // last result goes, so a new failure is never shown beside the old one.
+              setState({ phase: "waiting" });
               if (browserModelLost()) load.retry();
               else setAttempt((n) => n + 1);
             }}
@@ -137,7 +139,7 @@ export function TestStep({
             Test again
           </button>
         )}
-        {state.phase === "done" && state.result.passed && !state.context?.tooSmall && (
+        {ready && state.phase === "done" && state.result.passed && !state.context?.tooSmall && (
           <button className="primary" onClick={() => onPassed(state.result, state.context?.contextLength)}>
             Save and continue
           </button>

@@ -307,12 +307,22 @@ function onWindows(): boolean {
  * A user-facing explanation for a failed model call or load. `windows` says whether to name the
  * Windows driver error; by default, whether this browser runs on Windows.
  */
+/**
+ * WebLLM's error when the browser gives no GPU adapter. Kovrune offers the browser path only where WebGPU was
+ * found, so this means the browser has stopped the site from using the GPU: Chrome and Edge do so after the
+ * GPU was reset several times (seen on the class 1 laptop, docs/m0-benchmark.md), until they are restarted.
+ * WebLLM's own text says the computer may have no GPU and points to a compatibility chart, which misleads.
+ */
+export const GPU_BLOCKED_MESSAGE =
+  "The browser did not let this site use the GPU. Browsers do this after the GPU has stopped responding several times, until they are restarted: close every browser window, open the browser again and press Test again. If the GPU keeps stopping, use a local model server on this computer instead (see the user guide).";
+
 export function describeModelError(error: unknown, settings: Settings, windows = onWindows(), integratedIntel = knownIntegratedIntel()): string {
   if (settings.path === "local-server") return describeConnectionError(error, settings.baseUrl);
   const message = error instanceof Error ? error.message : String(error);
   if (/device.*lost|out of memory|OOM|allocation/i.test(message)) {
     return gpuLostAdvice(settings.modelId, windows, integratedIntel);
   }
+  if (/Unable to find a compatible GPU/i.test(message)) return GPU_BLOCKED_MESSAGE;
   if (isQuotaError(error)) {
     return "The browser has no more storage for this site, so the model could not be stored. Free disk space, or delete a model or documents you don't need (under Storage and backup on the research screen), and try again.";
   }
