@@ -268,18 +268,18 @@ export async function askToKeepData(): Promise<boolean> {
 
 /**
  * What to do after the GPU device was lost. The lighter standard model is suggested when there is one,
- * except on integrated Intel graphics, where it stopped the GPU too (device.ts, INTEL_2B_HANGS). Without
- * a lighter model to suggest, a local model server on the same computer comes first: on the class 1
- * laptop it ran both standard models where the browser lost the GPU. The experimental model is mentioned
- * after it, and another computer only for devices that can't run a server, such as phones (not on
- * integrated Intel graphics, which are in computers).
+ * except on integrated Intel graphics, where every browser model stopped the GPU in testing (device.ts,
+ * INTEL_2B_HANGS, INTEL_08B_HANGS). Without a lighter model to suggest, a local model server on the same
+ * computer comes first: on the class 1 laptop it ran both standard models where the browser lost the GPU
+ * (the experimental model was not tried there with a server). Elsewhere the experimental model is
+ * mentioned after it, and another computer only for devices that can't run a server, such as phones.
  */
 function gpuLostAdvice(modelId: string, windows: boolean, integratedIntel: boolean | undefined): string {
   const model = browserModelFor(modelId)?.model;
   const index = model ? STANDARD_BROWSER_MODELS.indexOf(model) : -1;
   const next = index >= 0 && index < STANDARD_BROWSER_MODELS.length - 1 ? STANDARD_BROWSER_MODELS[index + 1] : undefined;
   const lighter = integratedIntel ? undefined : next;
-  const experimental = index >= 0 && !lighter ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
+  const experimental = index >= 0 && !lighter && !integratedIntel ? BROWSER_MODELS.find((m) => m.experimental) : undefined;
   const label = model?.label ?? "the model";
   return (
     "The GPU stopped responding or ran out of memory, so the model was unloaded. " +
@@ -287,9 +287,9 @@ function gpuLostAdvice(modelId: string, windows: boolean, integratedIntel: boole
     (lighter
       ? `Close other tabs and programs and try again, or use the lighter model, ${lighter.label}. On integrated graphics a local model server usually works better.`
       : `Close other tabs and programs and try again. If it fails the same way again, this device cannot run ${label} in the browser.` +
-        (next ? ` On integrated Intel graphics, ${next.label} stopped the GPU in testing too.` : "") +
+        (integratedIntel ? " On integrated Intel graphics, every browser model stopped the GPU in testing." : "") +
         (integratedIntel ? " Use a local model server on this computer instead" : " On a computer, use a local model server on it instead") +
-        `: on a laptop where ${label} stopped the GPU in the browser, a local server ran it without trouble (see the user guide).` +
+        ": on a laptop where the browser lost the GPU, a local server ran Qwen3.5-2B and Qwen3.5-4B without trouble (see the user guide)." +
         (experimental
           ? ` The experimental ${experimental.label} may still run in the browser, but its answers are wrong more often: check every one.`
           : "") +

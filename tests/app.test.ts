@@ -25,10 +25,10 @@ describe("device advisor", () => {
   });
 
   it("says browser models ran slowly and stopped the GPU on integrated Intel graphics (gen-12lp)", () => {
-    // The owner's laptop ran the 4B at 3 tokens/s in the browser, against 5.5 with llama.cpp, and both standard models stopped its GPU.
+    // The owner's laptop ran the 4B at 3 tokens/s in the browser, against 5.5 with llama.cpp, and all three browser models stopped its GPU.
     const advice = recommendPath({ webgpu: true, shaderF16: true, vendor: "intel", architecture: "gen-12lp", maxBufferMiB: 2048 });
     assert.equal(advice.path, "local-server");
-    assert.match(advice.reason, /ran slowly[\s\S]*3 tokens\/s[\s\S]*5\.5 with a local server[\s\S]*both Qwen3\.5-4B and Qwen3\.5-2B made the GPU stop responding/);
+    assert.match(advice.reason, /ran slowly[\s\S]*3 tokens\/s[\s\S]*5\.5 with a local server[\s\S]*all three browser models made the GPU stop responding[\s\S]*A local server ran Qwen3\.5-4B and Qwen3\.5-2B there without trouble\./);
     assert.doesNotMatch(advice.reason, /broken output/);
   });
 

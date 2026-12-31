@@ -121,7 +121,7 @@ export function recommendPath(caps: DeviceCapabilities): Recommendation {
     return {
       path: "local-server",
       // Measured on the class 1 laptop (Intel UHD Graphics, gen-12lp, 16 GB), docs/m0-benchmark.md.
-      reason: "Integrated Intel graphics: in testing on such a laptop, browser models ran slowly (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and both Qwen3.5-4B and Qwen3.5-2B made the GPU stop responding, several times freezing Windows until a restart. A local server ran the same models there without trouble.",
+      reason: "Integrated Intel graphics: in testing on such a laptop, browser models ran slowly (Qwen3.5-4B at about 3 tokens/s, against 5.5 with a local server), and all three browser models made the GPU stop responding, Qwen3.5-4B and Qwen3.5-2B several times freezing Windows until a restart. A local server ran Qwen3.5-4B and Qwen3.5-2B there without trouble.",
     };
   }
   if (!CAPABLE_VENDORS.has(vendor)) {
@@ -211,9 +211,12 @@ export const INTEL_4B_FREEZES =
 export const INTEL_2B_HANGS =
   "Not recommended on integrated Intel graphics. In testing on such a laptop, this model once ran for half an hour, then made the GPU stop responding at the model test's first answer four times in a row, twice freezing Windows until a restart. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop.";
 
-/** Measured on the same laptop, 31 December 2026: the model test passed once, at 13.8 tokens/s. */
-export const INTEL_08B_ONCE =
-  "On integrated Intel graphics: in testing on such a laptop, this model passed the model test (13.8 tokens/s) where Qwen3.5-2B and Qwen3.5-4B made the GPU stop responding. It was tried there only once, so the screen may still freeze. A local model server is the safer choice, and gives better answers.";
+/**
+ * Measured on the same laptop, 31 December 2026: the model test passed once, at 13.8 tokens/s, then the
+ * next one lost the GPU (DXGI_ERROR_DEVICE_HUNG), and Windows recovered (docs/m0-benchmark.md).
+ */
+export const INTEL_08B_HANGS =
+  "Not recommended on integrated Intel graphics. In testing on such a laptop, this model passed the model test once, then made the GPU stop responding at the next one, as Qwen3.5-2B and Qwen3.5-4B did. Use a local model server, which ran Qwen3.5-2B and Qwen3.5-4B without trouble on the same laptop, and gives better answers.";
 
 export interface StorageInfo {
   /** Free browser storage for this site, in MB. */
@@ -255,7 +258,7 @@ export function checkBrowserModel(caps: DeviceCapabilities, model: BrowserModel,
   const vendor = caps.vendor?.toLowerCase() ?? "";
   if (isIntegratedIntel(caps)) {
     warnings.push(
-      model.key === STANDARD_BROWSER_MODELS[0]!.key ? INTEL_4B_FREEZES : model.key === STANDARD_BROWSER_MODELS[1]!.key ? INTEL_2B_HANGS : INTEL_08B_ONCE,
+      model.key === STANDARD_BROWSER_MODELS[0]!.key ? INTEL_4B_FREEZES : model.key === STANDARD_BROWSER_MODELS[1]!.key ? INTEL_2B_HANGS : INTEL_08B_HANGS,
     );
   } else if (!CAPABLE_VENDORS.has(vendor)) {
     warnings.push("The browser path has not been tested on this GPU. The model test will show whether it works here.");
