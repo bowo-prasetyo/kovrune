@@ -77,7 +77,7 @@ export function loadBrowserModel(
       loadWebLLMModel({
         modelId,
         contextLength,
-        prefillChunk: prefillChunkFor(caps.vendor),
+        prefillChunk: prefillChunkFor(caps),
         onProgress: (report) => {
           entry.last = describeLoadProgress(report, downloadMB);
           for (const listener of entry.listeners) listener(entry.last);
