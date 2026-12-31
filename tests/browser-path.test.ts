@@ -125,6 +125,8 @@ describe("browser compatibility check", () => {
     assert.match(advice.reason, /another computer[\s\S]*experimental Qwen3\.5-0\.8B, which needs about 1\.6 GB\. It may not run either \(on a 4 GB Android phone it loaded, then the GPU stopped at its first answer\)[\s\S]*check every one/);
     assert.deepEqual(checkBrowserModel(phone, qwen08b).warnings.filter((w) => /may fail to load/.test(w)), []);
     assert.match(experimentalWarning(qwen08b), /experimental and the weakest model[\s\S]*Check every answer/);
+    // A local server comes first, as on the laptop where it ran both standard models; another computer only for a phone.
+    assert.match(experimentalWarning(qwen08b), /A local model server gives better answers, on this computer or, from a device that can't run one, such as a phone, on another computer\.$/);
     // Its 32-bit version (1.9 GB) fits 4 GB too. Not mentioned where a standard model fits, nor where
     // even it does not (3 GB).
     assert.equal(experimentalFallback({ ...phone, shaderF16: false })?.key, "qwen3.5-0.8b");
@@ -162,6 +164,8 @@ describe("browser settings", () => {
     assert.equal(describeSetup({ path: "browser", modelId: "Qwen3.5-2B-q4f32_1-MLC", contextLength: 4096 }), "Qwen3.5-2B (32-bit) in this browser");
     // Qwen3.5-2B's answers need more checking (docs/ai-ml-audit.md §1); 4B's get no caution.
     assert.match(modelCaution({ path: "browser", modelId: "Qwen3.5-2B-q4f16_1-MLC", contextLength: 4096 })!, /wrong more often/);
+    // In the browser, the 4B is suggested with the integrated Intel caveat, as Kovrune warns against it there.
+    assert.match(modelCaution({ path: "browser", modelId: "Qwen3.5-2B-q4f16_1-MLC", contextLength: 4096 })!, /use Qwen3\.5-4B when accuracy matters; on integrated Intel graphics, run it with a local model server\.$/);
     assert.match(
       modelCaution({ path: "local-server", serverKind: "llama.cpp", baseUrl: "http://127.0.0.1:8080/v1", model: "Qwen3.5-2B-Q4_K_M.gguf", contextLength: 4096 })!,
       /Qwen3\.5-4B when accuracy matters/,
