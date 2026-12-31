@@ -12,7 +12,21 @@
  */
 export const INTEL_PREFILL_CHUNK = 256;
 
-/** The prompt chunk for a GPU vendor: smaller on integrated Intel graphics, else the model library's own. */
-export function prefillChunkFor(vendor: string | undefined): number | undefined {
-  return vendor?.toLowerCase() === "intel" ? INTEL_PREFILL_CHUNK : undefined;
+/**
+ * Whether WebGPU's architecture names a discrete Intel GPU. Chromium reports Intel GPUs as
+ * "gen-9", "gen-11", "gen-12lp", "xe-lpg", "xe-2lpg", "xe-3lpg" (integrated: "lp" for low power)
+ * and "gen-12hp", "xe-2hpg" (Arc A- and B-series cards: "hp" for high performance). The one
+ * discrete card reported as "gen-12lp", Iris Xe MAX, is as slow as integrated Xe.
+ */
+export function isDiscreteIntel(architecture: string | undefined): boolean {
+  return /hp/i.test(architecture ?? "");
+}
+
+/**
+ * The prompt chunk for a GPU: smaller on integrated Intel graphics, else the model library's own.
+ * An Intel GPU whose architecture isn't reported counts as integrated: a smaller chunk costs some
+ * prefill speed, a driver reset can cost a restart.
+ */
+export function prefillChunkFor(gpu: { vendor?: string; architecture?: string }): number | undefined {
+  return gpu.vendor?.toLowerCase() === "intel" && !isDiscreteIntel(gpu.architecture) ? INTEL_PREFILL_CHUNK : undefined;
 }

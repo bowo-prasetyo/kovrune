@@ -8,7 +8,7 @@ import { describeSelfCheck, runSelfCheck, type SelfCheckResult } from "../../src
 import { ResearchLibrary } from "../../src/agent/research.ts";
 import { loadBrowserPdfJs } from "../../src/documents/pdf-browser.ts";
 import { corpus } from "../tasks/corpus.ts";
-import { INTEL_PREFILL_CHUNK } from "../../src/models/prefill-chunk.ts";
+import { prefillChunkFor } from "../../src/models/prefill-chunk.ts";
 import { loadPdfDocuments } from "../tasks/pdf.ts";
 import { clearRun, keepScreenOn, loadRun, saveRun, type SavedRun } from "./progress.ts";
 import { HARNESS_VERSION, type TaskResult } from "../harness/benchmark.ts";
@@ -322,8 +322,8 @@ void offerSavedRun();
 detectHardware().then((hw) => {
   $("environment").textContent = JSON.stringify(hw, null, 2);
   // The app's choice for this GPU (prefill-chunk.ts); the field can be changed or cleared before a run.
-  const vendor = (hw.webgpu as { vendor?: string } | undefined)?.vendor;
-  if (vendor?.toLowerCase() === "intel") $<HTMLInputElement>("prefill-chunk").value = String(INTEL_PREFILL_CHUNK);
+  const chunk = prefillChunkFor((hw.webgpu as { vendor?: string; architecture?: string } | undefined) ?? {});
+  if (chunk) $<HTMLInputElement>("prefill-chunk").value = String(chunk);
 });
 
 (window as unknown as { kovruneBench: unknown }).kovruneBench = { run, detectHardware };
