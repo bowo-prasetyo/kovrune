@@ -184,8 +184,10 @@ async function runWithScreenOn(options: BrowserRunOptions, resume?: SavedRun): P
         results.push(r);
         saveRun({ ...saved, results: [...results], total }).catch((error) => log(`Couldn't save progress in this browser: ${String(error)}`));
       },
+      onFailed: (f) => log(`${f.mode} ${f.taskId}: ERROR, left out (${f.error})`),
     });
     if (report.stoppedBecause) log(`Stopped: ${report.stoppedBecause}. Reload the page to continue the run with the model loaded again.`);
+    else if (report.failed?.length) log(`${report.failed.length} task runs failed with an error and are left out; continue the run to run them again.`);
     else if (!report.complete) log(`Stopped early. The report includes the ${report.results.length} completed task runs; the page can continue the run later.`);
     $("summary").textContent = formatReport(report);
     return report;

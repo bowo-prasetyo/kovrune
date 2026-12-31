@@ -184,6 +184,8 @@ Wait for `listening on http://127.0.0.1:8080`, and leave the terminal open while
 
 If the server fails to start or the computer becomes very slow with the bigger model, close other programs, especially browser tabs, and try again.
 
+**With 8 GB of memory or less, add `--cache-ram 0`.** This includes WSL, which by default gets half the computer's memory. Recent llama.cpp versions keep earlier prompts in memory to reuse them, which can take several GB. On a laptop whose WSL had 8 GB, that memory grew over 20-odd questions with Qwen3.5-4B until Linux stopped the server. Before it stopped, answers came about ten times slower. The option turns that store off; the server still reuses the conversation it is working on. If your llama.cpp says the option is unknown, it doesn't have the store and doesn't need it.
+
 #### Connect Kovrune
 
 In the app: **Use a local model server** → keep the address `http://127.0.0.1:8080/v1` → **Connect** → **Test this model**.
@@ -518,6 +520,7 @@ Interview transcripts, field notes and survey data are often covered by an ethic
 | **Connect** says it couldn't reach the server | The server isn't running, listens only inside WSL, or uses another port | Start it; with WSL, add `--host 0.0.0.0`. If Windows still can't reach WSL, use the address from `hostname -I` in WSL |
 | **Connect** fails on the preview site but works with `npm run dev`. The browser console (F12) shows "Permission was denied for this request to access the `loopback` address space" | The browser blocked the web page from reaching servers on your computer | Icon left of the address bar → **Site settings** → **Apps on device**: **Allow**, then reload. **Local network access** is not the one. Safari may block it entirely; use Chrome or Edge |
 | **Connect** to a server on another computer fails | The server listens only on its own computer, its firewall blocks the port, or the browser blocked the request | Start it with `--host 0.0.0.0` and allow port 8080 in its firewall. On the preview site, use its IP address or `.local` name and set **Local network access** to **Allow** ([how](#use-a-model-server-on-another-computer)) |
+| Answers get much slower over a session, then the server's terminal shows `Killed` | The computer, or WSL, ran out of memory, and Linux stopped the server: recent llama.cpp versions keep earlier prompts in memory | Start the server again with `--cache-ram 0` added. In WSL you can also give it more memory: add `memory=12GB` under `[wsl2]` in `.wslconfig` in your Windows user folder, then run `wsl --shutdown` |
 | "The server is running but reports no models" | The server has no model loaded | Start llama.cpp server with `-m` and the path to your model file; with Ollama, download a model first (`ollama pull`) |
 | "The server gives each request only … tokens of context" | The server was started with a small `-c`, or with `-np` above 1, which splits the context | Restart it with `-c 4096 -np 1`, then test again |
 | After the model test, a note says Ollama runs the model with less context than you set, or didn't say how much | Ollama's default context is smaller than Kovrune needs, and Ollama cuts longer prompts without saying so | Start Ollama with `OLLAMA_CONTEXT_LENGTH=4096` or more, then test again |

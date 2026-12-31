@@ -144,6 +144,7 @@ const report = await runBenchmark({
     const outcome = HELD_OUT_SUITES.has(result.suite) ? "held out" : result.passed ? "PASS" : "FAIL";
     console.log(`[${done}/${total}] ${result.mode} ${result.taskId}: ${outcome} (${(result.wallMs / 1000).toFixed(1)} s)`);
   },
+  onFailed: (failed) => console.log(`${failed.mode} ${failed.taskId}: ERROR, left out (${failed.error})`),
 });
 
 console.log(`\n${formatReport(report)}`);

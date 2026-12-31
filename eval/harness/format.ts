@@ -10,7 +10,11 @@ export function formatReport(report: Report): string {
   const lines = [
     `### ${env.modelId} (${env.runtime}, hardware class ${env.hardwareClass})`,
     "",
-    `Run: ${scope}, ${done} task runs${report.complete ? "" : " — **stopped early, partial results**"}.`,
+    `Run: ${scope}, ${done} task runs${report.complete ? "" : " — **incomplete, partial results**"}.`,
+    ...(report.stoppedBecause ? [`Stopped: ${report.stoppedBecause}.`] : []),
+    ...(report.failed?.length
+      ? [`Left out after an error from the model or its server: ${report.failed.map((f) => `${f.taskId} (${f.error})`).join(", ")}.`]
+      : []),
     ...(report.selfCheck
       ? [`Self-check: ${report.selfCheck.passed ? "passed" : "failed"}, ${report.selfCheck.decodeTokensPerSecond} tokens/s.`]
       : []),

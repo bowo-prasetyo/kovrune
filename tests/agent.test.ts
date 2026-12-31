@@ -576,6 +576,63 @@ describe("benchmark", () => {
     assert.equal(second.stoppedBecause, undefined);
   });
 
+  it("leaves out a task whose model call failed, and the report is not complete", async () => {
+    const maintainer = final(true, "Tessel Foundation", [MAINTAINER_QUOTE]);
+    const scripted = new ScriptedModel([maintainer, maintainer]);
+    let calls = 0;
+    // The server refuses the first call (r01), then answers again for r02.
+    const model: LanguageModel = {
+      ...scripted,
+      info: scripted.info,
+      supportsConstrainedDecoding: () => true,
+      dispose: async () => {},
+      generate: (request) => {
+        if (++calls === 1) throw new Error("fetch failed");
+        return scripted.generate(request);
+      },
+    };
+    const failures: string[] = [];
+    const report = await runBenchmark({
+      model,
+      runner: new NodeCodeRunner(),
+      environment: { runtime: "scripted", modelId: "scripted", contextLength: 4096, hardwareClass: "other", hardware: {} },
+      config: { suites: ["research"], modes: ["constrained"], taskIds: ["r01-lumen-maintainer", "r02-lumen-license"] },
+      onFailed: (f) => failures.push(f.taskId),
+    });
+    assert.deepEqual(report.results.map((r) => r.taskId), ["r02-lumen-license"]);
+    assert.deepEqual(report.failed, [{ mode: "constrained", taskId: "r01-lumen-maintainer", error: "fetch failed" }]);
+    assert.deepEqual(failures, ["r01-lumen-maintainer"]);
+    assert.equal(report.complete, false);
+    assert.equal(report.stoppedBecause, undefined);
+    assert.equal(report.summary[0]!.tasks, 1);
+    assert.match(formatReport(report), /incomplete[\s\S]*Left out after an error from the model or its server: r01-lumen-maintainer \(fetch failed\)/);
+  });
+
+  it("stops when tasks in a row fail with an error, as when the server was killed", async () => {
+    let calls = 0;
+    const model: LanguageModel = {
+      ...new ScriptedModel([]),
+      info: new ScriptedModel([]).info,
+      supportsConstrainedDecoding: () => true,
+      dispose: async () => {},
+      generate: () => {
+        calls++;
+        throw new Error("fetch failed");
+      },
+    };
+    const report = await runBenchmark({
+      model,
+      runner: new NodeCodeRunner(),
+      environment: { runtime: "scripted", modelId: "scripted", contextLength: 4096, hardwareClass: "other", hardware: {} },
+      config: { suites: ["research"], modes: ["constrained"], taskIds: ["r01-lumen-maintainer", "r02-lumen-license", "r03-advisory-affected"] },
+    });
+    assert.equal(calls, 2);
+    assert.deepEqual(report.results, []);
+    assert.deepEqual(report.failed!.map((f) => f.taskId), ["r01-lumen-maintainer", "r02-lumen-license"]);
+    assert.equal(report.complete, false);
+    assert.match(report.stoppedBecause!, /2 tasks in a row failed with an error \(last: fetch failed\)/);
+  });
+
   it("stops without the task whose answer check found the model lost", async () => {
     const maintainer = final(true, "LumenDB is maintained by the Tessel Foundation.", [MAINTAINER_QUOTE]);
     const scripted = new ScriptedModel([maintainer, maintainer]);
