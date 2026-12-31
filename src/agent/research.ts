@@ -4,7 +4,7 @@
 
 import { chunkDocument, parentId } from "../documents/chunk.ts";
 import { documentLanguages } from "../documents/languages.ts";
-import { stripThinking, type LanguageModel } from "../models/types.ts";
+import { ModelLostError, stripThinking, type LanguageModel } from "../models/types.ts";
 import { SourceSession, type Citation } from "../sources/session.ts";
 import type { OpenSource } from "../sources/types.ts";
 import { createResearchTools, researchSystem, type ResearchFinal, type Translate } from "../tools/research.ts";
@@ -234,7 +234,7 @@ async function translateTerms(model: LanguageModel, query: string, language: str
       text += chunk.text;
     }
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (signal?.aborted || error instanceof ModelLostError) throw error;
     return undefined;
   }
   const line = stripThinking(text).split("\n").map((l) => l.trim()).find(Boolean);

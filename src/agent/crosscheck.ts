@@ -4,7 +4,7 @@
 // shown only the question and the passages and asked for the answer it reads in them, and code compares
 // that with the answer given, with the sentence check's rules for words and numbers (support.ts).
 
-import { stripThinking, type LanguageModel } from "../models/types.ts";
+import { ModelLostError, stripThinking, type LanguageModel } from "../models/types.ts";
 import { quoteHas, type CheckedEvidence } from "./evidence.ts";
 import { mainScript } from "../documents/scripts.ts";
 import { quotedPassages, reviewsShortAnswers } from "./review.ts";
@@ -138,7 +138,7 @@ export async function crossCheckAnswer(options: {
       if (chunk.finishReason) finishReason = chunk.finishReason;
     }
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (signal?.aborted || error instanceof ModelLostError) throw error;
     return { agrees: false, failed: true };
   }
   const extracted = parseExtracted(text);

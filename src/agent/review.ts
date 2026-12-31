@@ -4,7 +4,7 @@
 // an answer is labelled "Quotes found", the model reads the question, the answer and the quoted
 // passages, and says whether the passages state what the answer says.
 
-import { stripThinking, type LanguageModel } from "../models/types.ts";
+import { ModelLostError, stripThinking, type LanguageModel } from "../models/types.ts";
 import type { CheckedEvidence } from "./evidence.ts";
 
 /**
@@ -112,7 +112,7 @@ export async function reviewAnswer(options: {
       text += chunk.text;
     }
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (signal?.aborted || error instanceof ModelLostError) throw error;
     return "unclear";
   }
   return parseVerdict(text) ?? "unclear";
