@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { GenerationRequest, LanguageModel } from "../src/models/types.ts";
+import { ModelLostError, type GenerationRequest, type LanguageModel } from "../src/models/types.ts";
 import { z } from "zod";
 import { contextOverflow, estimateTokens, extractJson, runAgent } from "../src/agent/agent.ts";
 import { evaluateGate, falseReassurance, QUICK_TASK_IDS, runBenchmark, summarize, type TaskResult } from "../eval/harness/benchmark.ts";
@@ -9,7 +9,10 @@ import { labelledQuotesFound } from "../src/agent/support.ts";
 import { describeSelfCheck, retriesRepeatedSearch, runSelfCheck } from "../src/agent/self-check.ts";
 import { loadNodePdfLibrary } from "../eval/harness/pdf-node.ts";
 import { NodeCodeRunner } from "../eval/harness/sandbox.ts";
-import { RESEARCH_LIMITS, ResearchLibrary, runResearch } from "../src/agent/research.ts";
+import { RESEARCH_LIMITS, ResearchLibrary, runResearch, translator } from "../src/agent/research.ts";
+import { reviewAnswer } from "../src/agent/review.ts";
+import { crossCheckAnswer } from "../src/agent/crosscheck.ts";
+import { checkCompleteness } from "../src/agent/completeness.ts";
 import { baseLibrary, normalizeCode, runCodingTask, runResearchTask } from "../eval/harness/suites.ts";
 import { DocumentIndex, stem } from "../src/tools/search.ts";
 import { chunkDocument } from "../src/documents/chunk.ts";
@@ -573,6 +576,33 @@ describe("benchmark", () => {
     assert.equal(second.stoppedBecause, undefined);
   });
 
+  it("stops without the task whose answer check found the model lost", async () => {
+    const maintainer = final(true, "LumenDB is maintained by the Tessel Foundation.", [MAINTAINER_QUOTE]);
+    const scripted = new ScriptedModel([maintainer, maintainer]);
+    let calls = 0;
+    // The GPU is lost at the third call, the model's own check of the answer (agent/review.ts).
+    const model: LanguageModel = {
+      ...scripted,
+      info: scripted.info,
+      supportsConstrainedDecoding: () => true,
+      dispose: async () => {},
+      generate: (request) => {
+        if (++calls === 3) throw new ModelLostError("The GPU device was lost");
+        return scripted.generate(request);
+      },
+    };
+    const report = await runBenchmark({
+      model,
+      runner: new NodeCodeRunner(),
+      environment: { runtime: "scripted", modelId: "scripted", contextLength: 4096, hardwareClass: "other", hardware: {} },
+      config: { suites: ["research"], modes: ["constrained"], taskIds: ["r01-lumen-maintainer", "r02-lumen-license"] },
+    });
+    assert.equal(calls, 3);
+    assert.deepEqual(report.results, []);
+    assert.equal(report.complete, false);
+    assert.match(report.stoppedBecause!, /r01-lumen-maintainer, which is left out/);
+  });
+
   it("counts wrong answers labelled Quotes found as false reassurance", async () => {
     const model = new ScriptedModel([
       // Each answer is given twice: the first is sent back to read what it quotes (read before answering).
@@ -942,5 +972,34 @@ describe("a prompt the server refuses as too long (harness 0.66.0)", () => {
   it("reads the sizes from llama.cpp's message, and nothing from other errors", () => {
     assert.deepEqual(contextOverflow(refusal(4111)), { prompt: 4111, context: 4096 });
     assert.equal(contextOverflow(new Error("Endpoint returned 500: internal error")), undefined);
+  });
+});
+
+describe("a lost model", () => {
+  const failingWith = (error: Error): LanguageModel => ({
+    info: { id: "test", runtime: "scripted", contextLength: 4096 },
+    supportsConstrainedDecoding: () => true,
+    dispose: async () => {},
+    generate: () => {
+      throw error;
+    },
+  });
+  const evidence = [{ docId: "lumen-overview", quote: "maintained by the Tessel Foundation", verified: true }];
+  const checks = (model: LanguageModel) => [
+    reviewAnswer({ model, question: "Who maintains LumenDB?", answer: "The Tessel Foundation.", evidence, titleFor: () => "LumenDB" }),
+    crossCheckAnswer({ model, question: "Who maintains LumenDB?", answer: "The Tessel Foundation.", evidence, titleFor: () => "LumenDB" }),
+    checkCompleteness({ model, question: "Who maintains LumenDB?", answer: "The Tessel Foundation." }),
+    translator(model)("LumenDB maintainer", "German"),
+  ];
+
+  it("ends the answer checks and translation, which carry on after other failed calls", async () => {
+    for (const check of checks(failingWith(new ModelLostError("The GPU device was lost")))) {
+      await assert.rejects(check, ModelLostError);
+    }
+    const [review, crossCheck, completeness, translation] = await Promise.all(checks(failingWith(new Error("HTTP 500"))));
+    assert.equal(review, "unclear");
+    assert.deepEqual(crossCheck, { agrees: false, failed: true });
+    assert.deepEqual(completeness, { complete: false });
+    assert.equal(translation, undefined);
   });
 });

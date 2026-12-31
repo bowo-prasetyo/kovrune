@@ -109,7 +109,7 @@ function integrityOf(model: PinnedBrowserModel): ModelIntegrity {
  * the words " 내용" and "หนัง". WebLLM ends a reply only on those, and its grammar lets a reply end
  * only with them, so a model that wanted to end its turn was held to the JSON grammar's whitespace:
  * in a run on integrated Intel graphics, Qwen3.5-2B wrote tabs until the length limit in 7 of 147
- * replies, five times in a row on one task (docs/m0-benchmark.md, harness 0.119.0). WebLLM 0.2.89
+ * replies, five times in a row on one task (docs/m0-benchmark.md, harness 0.121.0). WebLLM 0.2.89
  * sets the same tokens in its prebuilt config.
  */
 export const QWEN35_STOP_TOKEN_IDS = [248046, 248044];
