@@ -387,6 +387,22 @@ What the run shows:
 - **The 2B still answers what the documents don't say.** Half the unanswerable tasks failed with a near-miss from the right document: Harrow Labs' 40 employees for the Tessel Foundation's staff (`u01`), Brisk 1.4's release date for 1.3's (`u04`), the advisory's ID for its CVE (`u07`). Two wrong answers were labelled **Quotes found**: `r17` quoted the benchmark's original read figure, not the correction, and `p04` named the foundation's security team as the advisory's reporter.
 - **Reading the prompt takes most of a task's time.** Prompt processing ran at about 61 tokens/s, against 13.4 for writing, and the run reprocesses every prompt in full with the cache off. The app keeps llama.cpp's prompt cache, so its tasks take less time than these.
 
+#### Class 1 laptop, Qwen3.5-4B on a local llama.cpp server (harness 0.124.0)
+
+The same laptop, build, flags and settings as the 2B run above, with `Qwen3.5-4B-Q4_K_M.gguf` at revision `e87f1764`, all 46 tasks in constrained mode, in two parts merged into one report ([json](../eval/results/llamacpp-0.124-qwen3.5-4b-class1.json); the report's notes say how).
+
+| Run | Research | Unanswerable | PDF | Coding | Valid actions | Decode tok/s | Median research task |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4B, laptop, llama.cpp | **19/22** | **8/8** | **4/4** | 7/12 | 100% | 6.4 (2.4 as recorded) | 133 s |
+| 2B, laptop, llama.cpp (above) | 15/22 | 4/8 | 3/4 | 5/12 | 84.6% | 13.4 | 44 s |
+
+What the run shows:
+
+- **The 4B passes every quality criterion, as well as any run recorded.** It got research 86.4% with 100% valid actions in every suite, the same research, unanswerable and PDF results as its 0.75.0 cloud baseline (`field-0.75-baseline-qwen3.5-4b-q4km.json`). It declined all eight unanswerable questions and the three unanswerable research tasks, each with `"found": false` and an answer saying what the documents lack. Those are the questions where the 2B gave a near-miss from the wrong passage. One of its 17 answers labelled **Quotes found** was wrong (`r19`). Its coding replies were all valid JSON: the 2B's runaway test lines did not happen. Five of the twelve programs failed their tests.
+- **It is too slow on this laptop for the gate:** about 6.4 tokens/s and a median research task of 133 s, against 10 tokens/s and 60 s. Answers there take two to three times as long as the 2B's.
+- **The recorded decode figure, 2.4 tokens/s, is lower than the model's speed.** The first part ran out of memory: after `r18`, writing slowed from about 6.3 to 0.5 tokens/s while reading prompts stayed near 18, and Linux killed llama-server during `u02`. The slowdown is in the research figures (`r19`–`r22`); the median task time barely moves, as those were four of the longest tasks. The 24 tasks that then failed on server errors are left out. They are replaced by the second part, which ran with `--cache-ram 0` at a steady 6.4 tokens/s.
+- **Two likely causes add up to running out of memory.** This llama.cpp keeps processed prompts in RAM for reuse, even when a request asks not to use the cache, and WSL had 8 GB of the laptop's 16 GB. The 4B's prompts take about twice the 2B's memory, on top of its 2.6 GB model file. `--cache-ram 0` turns that store off.
+
 ### A smaller model for low-memory devices (0.65.0)
 
 On an Android phone reporting 4 GB of memory (Arm Mali GPU), Qwen3.5-2B always failed near the end of loading. Qwen3.5-0.8B needs about 1.6 GB of GPU memory in the browser (0.4 GB download), so it fits. These runs measure what it costs in answer quality. Both models ran on the same 4-core cloud container, CPU only, with llama.cpp server, thinking off, 4,096-token context and constrained decoding, over the five research suites. Speeds are not representative of any hardware class.
