@@ -179,7 +179,8 @@ describe("WebLLM adapter", () => {
     // Class 1 laptop (Intel Iris Xe, Windows): the driver reset with DXGI_ERROR_DEVICE_HUNG during the
     // model test, WebLLM unloaded the model, and the test showed "BindingError: Cannot pass deleted
     // object as a pointer of type GrammarMatcher".
-    const { WebLLMModel } = await import("../src/models/webllm.ts");
+    const { GPU_LOST_MESSAGE, WebLLMModel } = await import("../src/models/webllm.ts");
+    const { ModelLostError } = await import("../src/models/types.ts");
     const failing = (message: string) => ({
       chat: {
         completions: {
@@ -207,6 +208,22 @@ describe("WebLLM adapter", () => {
       })().catch((e) => e);
       assert.equal(model.lost, true);
       assert.match(describeModelError(error, settings, true), /^The GPU stopped responding or ran out of memory, so the model was unloaded\. On Windows[\s\S]*DXGI_ERROR_DEVICE_HUNG/);
+    }
+    // Once lost, a model sends no more requests: each call fails at once, the same way.
+    let requests = 0;
+    const engine = failing("Model not loaded before trying to complete ChatCompletionRequest.") as { chat: { completions: { create: (...a: unknown[]) => unknown } } };
+    const create = engine.chat.completions.create;
+    engine.chat.completions.create = (...a: unknown[]) => (requests++, create(...a));
+    const unloaded = new WebLLMModel(engine as never, {} as Worker, { id: "Qwen3.5-2B-q4f16_1-MLC", runtime: "webllm", contextLength: 4096 });
+    const call = () => (async () => {
+      for await (const _ of unloaded.generate({ messages: [], maxTokens: 8 }));
+    })().catch((e) => e);
+    const first = await call();
+    const second = await call();
+    assert.equal(requests, 1);
+    for (const error of [first, second]) {
+      assert.ok(error instanceof ModelLostError);
+      assert.equal(error.message, GPU_LOST_MESSAGE);
     }
     const lost = new Error("The GPU device was lost (the graphics driver reset or ran out of memory), so the model was unloaded");
     assert.match(describeModelError(lost, settings), /use the lighter model, Qwen3\.5-2B\./);

@@ -12,7 +12,7 @@ import {
   verifyDownloads,
   type CachedFile,
 } from "./pinned.ts";
-import type { GenerationChunk, GenerationRequest, LanguageModel, ModelInfo } from "./types.ts";
+import { ModelLostError, type GenerationChunk, type GenerationRequest, type LanguageModel, type ModelInfo } from "./types.ts";
 
 /** Progress text while the downloaded files are checked; the app's progress line recognises it. */
 export const CHECKING_DOWNLOAD = "Checking the downloaded files";
@@ -108,6 +108,9 @@ export async function loadWebLLMModel(options: WebLLMOptions): Promise<LanguageM
  * On the same Intel laptop, a benchmark run's third task failed with "BindingError: GrammarMatcher
  * instance already deleted" after the same driver reset.
  */
+/** What a generation on a lost GPU fails with; "device lost" is what describeModelError recognises. */
+export const GPU_LOST_MESSAGE = "The GPU device was lost (the graphics driver reset or ran out of memory), so the model was unloaded";
+
 const GPU_LOST = /deleted object|instance already deleted|Device was lost|device.{0,20}lost|Model not loaded|Instance reference no longer exists/i;
 
 export class WebLLMModel implements LanguageModel {
@@ -130,6 +133,8 @@ export class WebLLMModel implements LanguageModel {
   async *generate(request: GenerationRequest): AsyncIterable<GenerationChunk> {
     const { signal } = request;
     signal?.throwIfAborted();
+    // WebLLM unloaded the model when the GPU was lost: a request can only fail, so none is sent.
+    if (this.lost) throw new ModelLostError(GPU_LOST_MESSAGE);
     // A stop must not wait for the engine: on a slow GPU the next token can be minutes away.
     // The engine is interrupted and winds down in its worker.
     let onAbort = () => {};
@@ -178,8 +183,8 @@ export class WebLLMModel implements LanguageModel {
     } catch (error) {
       if (signal?.aborted || !GPU_LOST.test(String(error))) throw error;
       this.lost = true;
-      // "device lost" is what describeModelError recognises; the original error is kept for the console.
-      throw new Error("The GPU device was lost (the graphics driver reset or ran out of memory), so the model was unloaded", { cause: error });
+      // The original error is kept for the console.
+      throw new ModelLostError(GPU_LOST_MESSAGE, { cause: error });
     } finally {
       signal?.removeEventListener("abort", onAbort);
     }
