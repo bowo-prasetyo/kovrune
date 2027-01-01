@@ -6,7 +6,7 @@ An open-source, local-first research app: answers about the user's own documents
 
 | | |
 | --- | --- |
-| Status | Draft, revision 5.2 (the freeze until the first users decided, positioning and metrics corrected, milestones shown as built or accepted; see §0) |
+| Status | Draft, revision 5.3 (the freeze lifted; the usability sessions opportunistic, off the critical path; see §0) |
 | License | MPL-2.0 (see [`LICENSE`](../LICENSE)) |
 | Scope of this document | Product definition, architecture, security model, and roadmap |
 
@@ -15,6 +15,12 @@ Today, a user opens Kovrune in a browser, picks a compatible model from Hugging 
 ---
 
 ## 0. Revision notes
+
+**Revision 5.3** (1 January 2027) lifts the freeze of revision 5.2 (decided by the owner). Recruiting 3–5 participants with the right hardware and backgrounds is slow, and development should not stall while it goes on. It changes no principle and no acceptance criterion:
+- **The freeze is lifted** (§1.4, §12): new features, sources, fields, modes and screen changes may be built and merged again.
+- **The usability sessions are opportunistic** (§12): run as participants become available, at the latest in the beta phase once the product is feature complete. The 31 January 2027 date is withdrawn.
+- **The interim gate** (§12): a change is merged when CI passes and the owner has tested it. The measured-change rule (§11) still applies to everything the model is shown.
+- **M1 stays built, not accepted**: criteria 1 and 5 still need the sessions, and criterion 2 the class 2 run.
 
 **Revision 5.2** (1 December 2026) follows a product audit of strategy and roadmap. Its main finding: the roadmap names people as the bottleneck, but its rules for what to build until they are reached were still proposals, and about 210 pull requests were merged while the usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)) and the class 2 run ([issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9)) did not move. It changes no milestone or principle:
 - **The freeze is decided** (§1.4, §12): until three usability sessions are run and written up, no new source, field or mode is added, and work is limited to defects, measurement and review findings. The sessions have a target date, 19 December 2026. The order after M1 is decided too.
@@ -106,7 +112,7 @@ People who won't use a terminal are **not** the first audience. They could use o
 
 **Primary job to be done:** "Help me answer a question, or write a short report, from my own documents and open scholarly sources, using a model I control, with quotes I can check." A report is built from checked answers, one per section ([`report-mode.md`](report-mode.md)).
 
-**Field checks.** The checks behind the labels were first written for general technical text. In November 2026, audits for mathematics, chemistry, the social sciences and materials science, and suites for clinical, engineering, laboratory, physics and computer-science documents, added what those fields need: units and their prefixes, formulas and theorem numbering, chemical names and formulas, statistics written without a leading zero, values tied to their property, and tables kept in columns. These serve the first audience as a whole: a technical researcher's documents are in one field or another, and a check that misses a field's way of writing gives false reassurance there. They are not a decision to specialise. **Until the usability test (§12), no new field or source is added** (decided by the owner, revision 5.2): which fields matter next should come from the people who use Kovrune, not from audits.
+**Field checks.** The checks behind the labels were first written for general technical text. In November 2026, audits for mathematics, chemistry, the social sciences and materials science, and suites for clinical, engineering, laboratory, physics and computer-science documents, added what those fields need: units and their prefixes, formulas and theorem numbering, chemical names and formulas, statistics written without a leading zero, values tied to their property, and tables kept in columns. These serve the first audience as a whole: a technical researcher's documents are in one field or another, and a check that misses a field's way of writing gives false reassurance there. They are not a decision to specialise. Revision 5.2 held back new fields and sources until the usability test; revision 5.3 lifted that (§12). Which fields matter next should still come, where it can, from the people who use Kovrune, not from audits.
 
 A second job, "help me work on a codebase", is the target of the coding agent (M2.5) and is not part of the current product.
 
@@ -707,19 +713,17 @@ A release does not claim that a model, browser, network feature, or security pro
 | | Status | Waits on |
 | --- | --- | --- |
 | **M0** | Provisional go (§12, M0) | A class 2 browser run ([issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9)), open since 24 October |
-| **M1** | **Built, not accepted.** All four slices built and checked live on the class 1 laptop; acceptance criteria 2 (browser, class 2) and 5 (usability) are not met | The usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)), open since 25 October, and the class 2 run |
+| **M1** | **Built, not accepted.** All four slices built and checked live on the class 1 laptop; acceptance criteria 2 (browser, class 2) and 5 (usability) are not met | The usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)) and the class 2 run, both opportunistic since revision 5.3 (below) |
 | **M2** | **Accepted (1 January 2027).** Pinned downloads, resume, storage and backup, reproducible signed builds, Cloudflare Pages. The owner tested release v0.2.1 on the class 1 laptop, and all three acceptance criteria were met ([below](#m2--persistence-and-release-hardening)) | — |
 | **P0 research quality** ([`p0-research-quality.md`](p0-research-quality.md)) | Five of six acceptance items done | The class 2 run |
 | **Report mode** | Experimental in the app: its reports give the facts of 9 of 23 expected sections. The plan screen's source hint, which did not predict which sections fail, is no longer shown | A planner that sees the sources: re-run on 0.114.0, reports still meet none of B1, B3 and B4 of the agreed [adoption bar](report-mode.md#measured-against-the-bar-01140-29-november-2026) (R6) |
-| **M2.5, M3** | On hold, as planned | M2.5: what usability participants ask for. M3: the Circles interviews, run with the usability sessions |
+| **M2.5, M3** | On hold, as planned | M2.5: a decision to build it. M3: the Circles interviews, run with the usability sessions when they happen |
 
-**Building is not the bottleneck; people are.** Since M1 was built, the harness went from 0.36.0 to 0.110.0 while no one from the first audience used the product. **The next step is the usability test**, with the Circles interview after it. It needs nothing more to be built: the protocol, the results sheet and the invitations are ready ([`usability-test.md`](usability-test.md), [`tester-invitation.md`](tester-invitation.md)).
-
-**The freeze** (decided by the owner, revision 5.2). Until three usability sessions have run and are written up in [`m1-plan.md`](m1-plan.md#slice-4-open-sources-and-polish-built-usability-test-pending), with a target date of **19 December 2026**:
-- **Allowed:** fixing defects, measurement, the findings of reviews and of the sessions themselves, and work on recruiting and running them.
-- **Not added:** new sources, new fields (checks or suites), new modes, and new work on report mode, which stays experimental ([`report-mode.md`](report-mode.md#adoption-bar)).
-- **If the date passes** without three sessions, the freeze stays, and the owner records in this section why the sessions did not happen and the next date.
-- **19 December 2026 passed without sessions** (recorded 1 January 2027). No participants were recruited. The time went to testing the browser path on the class 1 laptop, where every browser model stopped the GPU, to benchmark runs on a local llama.cpp server, and to release v0.2.1 and the M2 release test. **The next date is 31 January 2027.** The preview site is the build for the sessions, and changes that alter what's on screen are held until the last one.
+**Development goes on while participants are recruited** (decided by the owner, revision 5.3). Revision 5.2 froze new work until three usability sessions had run, with target dates of 19 December 2026 and then 31 January 2027; no participants were recruited by the first. Recruiting people with the right hardware and backgrounds is slow, so the freeze is lifted:
+- **Usability sessions are opportunistic.** They are run as participants become available, with the protocol, results sheet and invitations as they are ([`usability-test.md`](usability-test.md), [`tester-invitation.md`](tester-invitation.md)), and at the latest in the beta phase, once the product is feature complete. They have no date, and they are off the critical path: nothing waits for them except M1's acceptance.
+- **Interim gate.** A change, a new feature or screen change included, is merged when CI passes (unit tests, typecheck, the reproducible build and the way-of-working check) and the owner has tested it on the class 1 laptop. Changes to what the model is shown still need a measurement before they are merged (§11); that rule, and the false reassurance figure it reports, is the quality gate for answers until users judge them.
+- **What this gate can't show.** The owner isn't a new user, so their testing can't tell whether setup and the answer labels come across without help. That is what the sessions are for, and M1 stays **built, not accepted** until they are run.
+- **The owner's pilot** (1 January 2027) ran the session on the class 1 laptop and is recorded in [`m1-plan.md`](m1-plan.md#pilot-the-owner-1-january-2027-not-counted), not counted.
 
 **Accepted, not just built.** A milestone is **accepted** only when every acceptance criterion is met, the ones that need people included. Until then it is shown as **built, not accepted**, however complete the build.
 
@@ -733,7 +737,7 @@ So each estimate below has two parts. **Build** is Claude's work: implementation
 
 | Milestone | Build | Waits on | Elapsed |
 | --- | --- | --- | --- |
-| M1 (rest) | Fixes from the usability findings | Recruiting and running 3–5 usability sessions; a class 2 run | 2–4 weeks |
+| M1 (rest) | Fixes from the usability findings | Recruiting and running 3–5 usability sessions; a class 2 run. Opportunistic since revision 5.3 | Open |
 | M2 | 1–2 weeks. Saved documents and answers, and Stop, came in M1. Built: pinned, verified downloads (slice 1); resuming interrupted questions (slice 2); storage management and backup (slice 3); reproducible builds and CSP (slice 4); Cloudflare Pages hosting and signed releases (slice 5); the first signed release, v0.1.0, published 2 November 2026. Accepted 1 January 2027, after the owner tested v0.2.1 on the laptop | Owner: choosing the hosting (§7.4), holding the signing keys, testing a release on the laptop | 3–5 weeks |
 | M2.5 | 3–5 weeks: Pyodide and QuickJS sandboxes, coding tasks in the evaluation set | A decision to build it (below) | Not scheduled |
 | M3 | 3–4 weeks: identities, invitations, WebRTC transport, signaling | The go/no-go below; then a real circle of 2–5 people to test with, and a signaling server someone runs | 6–10 weeks after a go |
@@ -745,7 +749,7 @@ The main risk to these numbers is the wait for people, not the build. Two things
 **Order after M1 (decided by the owner, revision 5.2):**
 1. **M2 next.** Every later milestone needs hosting, signed builds and storage that survives.
 2. **M3 only after a go** from the [Circles interviews](circles-interviews.md#m3-go-or-no-go) (below).
-3. **M2.5 on hold.** The product is positioned around research ([issue #28](https://github.com/bowo-prasetyo/kovrune/issues/28), §1.4). Decide on the coding agent after M2, from what usability participants ask for, rather than building it ahead of demand.
+3. **M2.5 on hold.** The product is positioned around research ([issue #28](https://github.com/bowo-prasetyo/kovrune/issues/28), §1.4). Decide on the coding agent after M2, from what users, including usability participants when there are some, ask for, rather than building it ahead of demand.
 
 ### M0 — Benchmark gate (2–3 weeks)
 

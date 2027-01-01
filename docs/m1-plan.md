@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | In progress: slices 1, 2 done; slice 3 waits on a class 2 run; slice 4 built and checked live on class 1, waiting on the usability test. See [Progress](#progress) |
+| Status | In progress: slices 1, 2 done; slice 3 waits on a class 2 run; slice 4 built and checked live on class 1, waiting on the usability test, which is opportunistic since [`design.md` §12](design.md#12-roadmap) revision 5.3. See [Progress](#progress) |
 | Depends on | M0 provisional go ([`m0-benchmark.md`](m0-benchmark.md#m0-status)) |
 | Team | Project owner (decisions, reviews, laptop testing) and Claude (implementation, tests, benchmark runs, docs) |
 
@@ -441,7 +441,7 @@ Checked in the container, with Wikipedia and OpenAlex mocked (five results each)
   - The app now checks this permission when a connection from the public site fails, and names **Apps on device** in its message. The user guide's troubleshooting table has the console error.
   - The site also has an icon now, which ends a harmless `favicon.ico` 404.
 
-Still open for the slice: run the usability test (owner), using [`usability-test.md`](usability-test.md) and the invitation in [`tester-invitation.md`](tester-invitation.md). Wikipedia and OpenAlex are confirmed working live.
+Still open for the slice: run the usability test (owner), as participants become available (opportunistic since design revision 5.3; at the latest in the beta phase), using [`usability-test.md`](usability-test.md) and the invitation in [`tester-invitation.md`](tester-invitation.md). Wikipedia and OpenAlex are confirmed working live.
 
 ## Acceptance
 
