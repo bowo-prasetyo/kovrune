@@ -163,7 +163,7 @@ For automation, the page exposes `window.kovruneBench.run(options)`, which retur
 ```bash
 # A portable llama.cpp build: AVX2 and FMA, nothing tuned to this CPU
 cmake -B build -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target llama-server -j
+cmake --build build --target llama-server -j 4   # a plain -j can run out of memory in WSL
 
 # llama.cpp server, with thinking disabled for Qwen3 / Qwen3.5 models
 llama-server -m Qwen3.5-2B-Q4_K_M.gguf -c 4096 -np 1 --jinja --port 8080

@@ -719,6 +719,7 @@ A release does not claim that a model, browser, network feature, or security pro
 - **Allowed:** fixing defects, measurement, the findings of reviews and of the sessions themselves, and work on recruiting and running them.
 - **Not added:** new sources, new fields (checks or suites), new modes, and new work on report mode, which stays experimental ([`report-mode.md`](report-mode.md#adoption-bar)).
 - **If the date passes** without three sessions, the freeze stays, and the owner records in this section why the sessions did not happen and the next date.
+- **19 December 2026 passed without sessions** (recorded 1 January 2027). No participants were recruited. The time went to testing the browser path on the class 1 laptop, where every browser model stopped the GPU, to benchmark runs on a local llama.cpp server, and to release v0.2.1 and the M2 release test. **The next date is 31 January 2027.** The preview site is the build for the sessions, and changes that alter what's on screen are held until the last one.
 
 **Accepted, not just built.** A milestone is **accepted** only when every acceptance criterion is met, the ones that need people included. Until then it is shown as **built, not accepted**, however complete the build.
 
