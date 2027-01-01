@@ -246,6 +246,19 @@ Known limitation: WebLLM fetches its compiled model libraries from the `main` br
   - troubleshooting.
 - **Usability test.** [`usability-test.md`](usability-test.md) has the protocol, tasks, questions and results sheet for 3–5 participants.
 
+#### Pilot (the owner, 1 January 2027; not counted)
+
+Before recruiting, the owner ran the session on the class 1 laptop. It doesn't count toward acceptance criteria 1 or 5: the owner isn't a new user, already had llama.cpp installed, and knew the PDF. It checked that the session build works end to end on the preview site, and rehearsed the results sheet.
+
+- **Setup:** preview build 0d3de28, Qwen3.5-4B on llama.cpp (portable build 13863), 6.5 tokens/s, other programs open. Chrome showed the **Apps on device** prompt at **Connect**, and its wording was clear. No errors.
+- **Task 4** ("What is Reversteem?", a 22-page white paper): **Needs checking**, 2 of 4 sentences quoted. The answer is correct, including the two unquoted sentences, which the model read elsewhere in the paper.
+- **Task 5** ("What is OpenAlex?"): **Not found in your sources**, a correct refusal. The model read the one weak match before refusing, as the guard requires.
+- **Task 6** ("What is the Steem blockchain?", with Wikipedia): first **Not found**, because the language next to **Wikipedia** had defaulted to the browser's, Japanese, and the owner didn't notice it. With **English**, **Needs checking**: correct, and the closest passages back both ⚠ sentences. The owner named the language setting the most confusing moment: [#279](https://github.com/bowo-prasetyo/kovrune/issues/279), held until after the sessions.
+- **False reassurance:** 0 of 0; no answer was labelled **Backed by quotes**.
+- **The owner's answers:** **Needs checking** means "check the closest passages", and they opened **Why** and compared them. Documents and questions stay in the browser. They would use it for real work.
+
+Nothing needed fixing before the first session.
+
 The cloud container's network policy blocks `en.wikipedia.org` and `api.openalex.org`, so the adapters were first unit-tested against responses shaped like the documented APIs.
 
 #### First live checks (class 1, Qwen3.5-2B)
