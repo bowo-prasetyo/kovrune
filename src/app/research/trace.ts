@@ -149,7 +149,7 @@ export const LABEL_TIERS: Record<Exclude<LabelSeverity, "none">, { headline: str
   },
   danger: {
     headline: "Not backed",
-    summary: "Quotes are missing, or not in the sources they cite, so nothing backs this answer. Treat it as unchecked.",
+    summary: "Quotes are missing, or at least one is not in the source it cites, so the answer isn't backed as written, even where other quotes are real. Treat it as unchecked.",
   },
 };
 
