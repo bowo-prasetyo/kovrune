@@ -261,3 +261,41 @@ Every suite, as printed by `npm run bench:baseline`:
 | lab | Qwen3.5-4B | 0.84.0, `names-0.87-lab-qwen3.5-4b-q4km.json` | 32 of 32 | 27 | 0 of 16 (0.0%) | 0 of 16 (0.0%) |
 | labholdout | Qwen3.5-2B | 0.78.0, `baseline-0.78-holdouts-qwen3.5-2b-q4km.json` | 11 of 11 | 10 | 1 of 9 (11.1%) | 1 of 9 (11.1%) |
 | labholdout | Qwen3.5-4B | 0.78.0, `baseline-0.78-holdouts-qwen3.5-4b-q4km.json` | 11 of 11 | 10 | 0 of 8 (0.0%) | 0 of 8 (0.0%) |
+
+## Qwen3.5-2B's false reassurance, by cause (1 January 2027)
+
+At harness 0.127.0, `npm run bench:baseline` gave Qwen3.5-2B 23 wrong answers among the 156 it labels **Quotes found** (14.7%); Qwen3.5-4B 14 of 335 (4.2%). Each of the 23 was read against its task. In all 23 every quote is word for word in its source, the model's review said yes, and its completeness check said the answer gives every part: the 2B's own checks let each one through.
+
+| Cause | Answers | Examples |
+| --- | --- | --- |
+| A question asking for two things, with one part missing or wrong | 9 | "from and to" answered with only the new KM; computation *and* communication savings answered with one figure; where the model comes from answered "the browser" |
+| The right passage, read wrongly | 7 | "MAP1B overexpression" where the quote says knockdown rescued the neurons; a benchmark figure a later correction replaced; a range over eleven products given as one catalyst's result |
+| The direction without the number asked for | 2 | "SBP was reduced", without 2.5 mmHg |
+| An answer to a question the sources can't answer | 2 | Asked which university Ada Lovelace graduated from, her full name |
+| An answer to another question | 2 | Asked who reported the advisory, "the security team" |
+| Arguably right | 1 | "7" for a number needed to treat, where the task wants "was 7" |
+
+**Rules tried on the recorded answers** (wrong answers caught, of 23; right answers that lose the label, of 133):
+
+| Rule | Caught | Right lost | 2B false reassurance |
+| --- | --- | --- | --- |
+| Code counts the parts a question asks for, and the completeness check listed fewer | 2 | 0 | 13.6% |
+| The answer gives one of two numbers a quote pairs ("from A to B", "A and B") | 3 | 2 (and 11 of 4B's) | 13.2% |
+| Any "and" in the question | 14 | 28 | 7.9% |
+| **A question that asks for more than one thing (harness 0.128.0)** | **11** | **20** | **9.6%** |
+
+The last is the rule of 0.128.0 (`asksSeveralParts`, `src/agent/completeness.ts`): for the models the completeness check is asked about (Qwen3.5-2B), an answer to a question that asks for more than one thing is labelled **Quotes found, answer not confirmed** (the verdict **Needs checking**), whatever the checks say. It finds a second question after "and", "from and to", two things asked of one subject, a comparison, and one thing asked of two subjects; an "and" inside a name or a condition ("root and squash vegetables", "in Kenya and Malawi") asks for nothing more. "Any and" catches more only by such accidents.
+
+| Model | False reassurance, all | Open suites | Held-out suites |
+| --- | --- | --- | --- |
+| Qwen3.5-2B, 0.127.0 | 23 of 156 (14.7%) | 17 of 108 (15.7%) | 6 of 48 (12.5%) |
+| **Qwen3.5-2B, 0.128.0** | **12 of 125 (9.6%)** | **8 of 85 (9.4%)** | **4 of 40 (10.0%)** |
+| Qwen3.5-4B, both | 14 of 335 (4.2%) | 11 of 238 (4.6%) | 3 of 97 (3.1%) |
+
+**What it costs, and what it can't show.**
+
+- **Right answers:** 20 of the 2B's 133 right labelled answers (15%) lose **Backed by quotes**. They keep their quotes; the verdict asks the reader to check each part.
+- **Fitted to these answers:** the patterns were written while reading these 23, held-out suites included, so 9.6% is what the rule does on the answers it was made from. A fresh Qwen3.5-2B run is the test of it.
+- **Old answers:** only 2 of the 23 come from a run at 0.124.0; the others from 0.48.0 to 0.94.0.
+- **Not reached:** misreadings, missing numbers and answers to unanswerable questions (13 of the 23) are one-part answers, which this rule does not touch; 12 wrong answers stay labelled.
+- **English only:** the patterns read English questions; a question in another language is labelled as before.

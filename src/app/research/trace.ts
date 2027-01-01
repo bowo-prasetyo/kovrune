@@ -183,6 +183,7 @@ export function describeStatus(
     review?: ReviewVerdict;
     crossCheck?: CrossCheck;
     completeness?: Completeness;
+    severalParts?: true;
   },
 ): { label: string; detail: string; tone: AnswerStatus; severity: LabelSeverity } {
   const found = evidence.filter((e) => e.verified).length;
@@ -259,6 +260,17 @@ export function describeStatus(
           detail: `Every quote below is word for word in the source it cites, but asked which parts of your question the answer gives, the model ${
             support.completeness.parts ? `found one it leaves out${missing ? `: "${missing}"` : ""}` : "gave no clear reply"
           }. Check that the answer covers everything you asked.`,
+          tone: "unverified",
+          severity: "check",
+        };
+      }
+      // Every quote is found, and the checks confirm the answer, but the question asks for more than one
+      // thing and the model is one whose checks pass answers that give one part (completeness.ts asksSeveralParts).
+      if (support?.severalParts && support.review === "yes" && !crossCheckRejects(support.crossCheck) && reviewAsked(status, evidence, support)) {
+        return {
+          label: "Quotes found, answer not confirmed",
+          detail:
+            "Every quote below is word for word in the source it cites, but your question asks for more than one thing. With this model, answers to such questions often give only one of them, or get one wrong, even when its own checks pass. Check that the answer gives each part, and that a quote backs each.",
           tone: "unverified",
           severity: "check",
         };

@@ -21,6 +21,37 @@ export function checksCompleteness(modelId: string): boolean {
   return /qwen3\.5[-_:]2b(?![\p{L}\p{N}])/iu.test(modelId);
 }
 
+/** One word of a question, as the patterns of asksSeveralParts see it: names such as "[Ru(bpy)3](PF6)2" included. */
+const WORD = String.raw`[\p{L}\p{N}()\[\]%.,'’-]+`;
+/**
+ * The ways a question asks for more than one thing (asksSeveralParts): a second question after "and"
+ * ("…, and which button frees the space?"), "from and to", two things asked of one subject ("what
+ * yield and enantiomeric ratio did", "what were the efficiency and the THD"), a comparison, and one
+ * thing asked of two subjects ("what yields did A and B give", "what IC50 values … for A and B").
+ * "and" inside a name or a condition ("root and squash vegetables") asks for nothing more.
+ */
+const SEVERAL_PARTS = [
+  /,?\s+and\s+(?:then\s+)?(?:what|which|who|whom|whose|where|when|how|why|whether|in which|under which|after how many|with what|by how much|for how long|on what|at what)\b/iu,
+  /\bfrom and to\b/iu,
+  new RegExp(String.raw`\b(?:what|which)\s+(?:${WORD}\s+){1,3}and\s+(?:the\s+)?(?:${WORD}\s+){0,3}(?:did|does|do|was|were|is|are|had|has)\b`, "iu"),
+  new RegExp(String.raw`\b(?:what|which)\s+(?:were|are|was|is)\s+(?:the\s+)?${WORD}(?:\s+${WORD}){0,2}\s+and\s+(?:the\s+)?${WORD}`, "iu"),
+  /^\s*compare\b/iu,
+  new RegExp(String.raw`\b(?:did|do|does)\s+(?:${WORD}\s+){1,3}and\s+(?:${WORD}\s+){1,3}(?:give|show|yield|reach|produce|achieve)\b`, "iu"),
+  new RegExp(String.raw`\b(?:values|rates|yields|levels|sizes|concentrations)\s+(?:${WORD}\s+){0,4}(?:for|of|did)\s+${WORD}\s+and\s+${WORD}`, "iu"),
+];
+
+/**
+ * Whether an English question asks for more than one thing, found by code, not by the model
+ * (harness 0.128.0). Qwen3.5-2B's own checks pass its answers to such questions when it answers one
+ * part, or one part wrongly: in its recorded answers labelled Quotes found, 11 of the 23 wrong ones
+ * answer a question this finds, and its completeness check said each was complete. So for the models
+ * whose answers the completeness check is asked about (checksCompleteness), an answer to such a
+ * question is not labelled Quotes found (support.ts labelledQuotesFound): the reader checks each part.
+ */
+export function asksSeveralParts(question: string): boolean {
+  return SEVERAL_PARTS.some((pattern) => pattern.test(question));
+}
+
 export const COMPLETENESS_SYSTEM = "You compare an answer with the question it answers. Judge only what the answer says, not whether it is true.";
 
 /** The prompt: the question and the answer, without the passages. */

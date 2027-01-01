@@ -83,6 +83,13 @@ export interface SentenceSupport {
    * not asked.
    */
   completeness?: Completeness;
+  /**
+   * For the models whose answers the completeness check is asked about (completeness.ts
+   * checksCompleteness), when the question asks for more than one thing (asksSeveralParts, harness
+   * 0.128.0): such an answer is not labelled "Quotes found", as these models' checks pass answers that
+   * give one part, or one part wrongly. Absent otherwise.
+   */
+  severalParts?: true;
 }
 
 /** Sentences with fewer content words than this are not judged. */
@@ -1771,9 +1778,9 @@ export function crossCheckIncomplete(check: CrossCheck | undefined): boolean {
 export function labelledQuotesFound(
   status: AnswerStatus | "no-answer",
   evidence: Array<{ verified: boolean }>,
-  support?: { judged: number; backed: number; review?: ReviewVerdict; crossCheck?: CrossCheck; completeness?: Completeness; contradicted?: { passage: string }; offQuestion?: string; otherProof?: { asked: string; quoted: string } },
+  support?: { judged: number; backed: number; review?: ReviewVerdict; crossCheck?: CrossCheck; completeness?: Completeness; contradicted?: { passage: string }; offQuestion?: string; otherProof?: { asked: string; quoted: string }; severalParts?: true },
 ): boolean {
-  if (support?.contradicted || support?.offQuestion || support?.otherProof) return false;
+  if (support?.contradicted || support?.offQuestion || support?.otherProof || support?.severalParts) return false;
   if (support?.review) {
     return support.review === "yes" && !crossCheckRejects(support.crossCheck) && support.completeness?.complete !== false && reviewAsked(status, evidence, support);
   }
