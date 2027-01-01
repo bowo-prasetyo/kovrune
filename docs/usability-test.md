@@ -19,12 +19,14 @@ Each person brings a PDF of their own (a report, manual or paper with selectable
 
 Invitation texts, in English and Japanese, are in [`tester-invitation.md`](tester-invitation.md).
 
+**When.** The sessions are run as participants become available, and at the latest in the beta phase, once the product is feature complete ([`design.md` §12](design.md#12-roadmap), revision 5.3). They have no deadline. Development continues meanwhile, so sessions may run on different builds.
+
 ## Session
 
 Each session takes about 45 minutes, in person or over a screen share. One moderator also takes notes.
 
 **Before the first session:**
-- **Keep the build the same for every session.** Each merge to `main` redeploys the preview, so hold changes that alter what's on screen until the last session. Record the commit shown at the bottom of the page on each results sheet.
+- **Record the build.** Development continues between sessions, so the preview may change from one session to the next. Record the commit shown at the bottom of the page on each results sheet, and compare sessions on different builds with care, above all where a screen they use changed in between.
 
 **Before each session:**
 - **Start fresh.** On a computer used for an earlier session, clear the site's data first: icon left of the address bar → **Site settings** → **Delete data**. This removes the previous participant's setup, documents and answers, and any downloaded model. Don't use a guest or private window instead: there the browser saves nothing, so documents, answers and interrupted questions don't survive a reload, and the page says so.
