@@ -313,7 +313,7 @@ Every answer gets one of three verdicts, or none when there is no answer:
 | --- | --- | --- | --- |
 | ✓ | **Backed by quotes** | Every quote is word for word in its source, and every check passed | Check that the quotes answer what you asked. Real quotes don't prove a right answer |
 | ⚠ | **Needs checking** | The quotes are real, but a check could not confirm that they back the whole answer | Compare the answer with the quotes before relying on it. **Why** says which check |
-| ✗ | **Not backed** | Quotes are missing, or not in the sources they cite | Treat the answer as unchecked |
+| ✗ | **Not backed** | Quotes are missing, or at least one is not in the source it cites (the others may be real) | Treat the answer as unchecked |
 | – | **Not found in your sources** | The model found no answer in what it searched | Often the right answer. If you expected one, ask with words from the document, or tick more sources |
 
 ### Why: the precise labels
