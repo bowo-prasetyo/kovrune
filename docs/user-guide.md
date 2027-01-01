@@ -134,8 +134,10 @@ cd ~
 git clone https://github.com/ggml-org/llama.cpp.git
 cd llama.cpp
 cmake -B build
-cmake --build build --config Release -j
+cmake --build build --config Release -j 4
 ```
+
+`-j 4` compiles four files at a time. Don't leave the number out: a plain `-j` starts as many compilers as it can, and in WSL, which gets only part of the computer's memory, the build then stops partway with `Killed` or "fatal error: Killed signal terminated program cc1plus". If that happens, run the same command again with `-j 2`; it carries on where it stopped.
 
 The server is then at `~/llama.cpp/build/bin/llama-server`. `libssl-dev` gives it HTTPS support. Without it, the `-hf` download option fails with "HTTPS is not supported", and you'll need to download the model yourself as below.
 
