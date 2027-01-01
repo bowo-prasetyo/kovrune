@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { recommendPath } from "../src/app/device.ts";
 import { INSTRUMENTS_URL, isPublicHttpsPage } from "../src/app/build-info.ts";
 import { accessState, addressSpaceOf, describeBlockedAccess } from "../src/app/local-access.ts";
-import { describeConnectionError, describeMissingModel, describeServerTimeout, modelLabel, SERVER_PRESETS } from "../src/app/servers.ts";
+import { describeConnectionError, describeMissingModel, describeServerTimeout, modelLabel, SERVER_PRESETS, statusAfterCheck } from "../src/app/servers.ts";
 import { CRASH_RECOVERY } from "../src/app/help.ts";
 import { slowModelAdvice } from "../src/app/models.ts";
 import { answerTimeTip, describeLastTest, parseSettings, storedForm } from "../src/app/settings.ts";
@@ -291,6 +291,28 @@ describe("API key for a model server", () => {
       `The model server at ${saved.baseUrl} is busy or unavailable (503: Service Unavailable). Check its terminal, then try again.`,
     );
     assert.equal(describeConnectionError(new Error("Endpoint returned 503: "), saved.baseUrl), `The model server at ${saved.baseUrl} is busy or unavailable (503). Check its terminal, then try again.`);
+  });
+});
+
+describe("the server status line", () => {
+  const ok = { state: "ok" } as const;
+  const down = { found: "unreachable", message: "Couldn't reach it." } as const;
+  const slow = { found: "timeout", message: "It didn't answer within 5 seconds." } as const;
+
+  it("turns from connected to not ready as soon as a quiet check can't reach the server", () => {
+    // The M2 release test: Server connected stayed after llama.cpp was stopped.
+    assert.deepEqual(statusAfterCheck(ok, down, true), { state: "problem", message: "Couldn't reach it." });
+    assert.deepEqual(statusAfterCheck(ok, { found: "missing", message: "No model." }, true), { state: "problem", message: "No model." });
+  });
+
+  it("keeps connected when only a quiet check is slow, but reports a slow check the user asked for", () => {
+    assert.equal(statusAfterCheck(ok, slow, true), ok, "a busy laptop can be slow to list its models");
+    assert.deepEqual(statusAfterCheck(ok, slow, false), { state: "problem", message: slow.message });
+    assert.deepEqual(statusAfterCheck({ state: "checking" }, slow, true), { state: "problem", message: slow.message }, "never connected");
+  });
+
+  it("turns back to connected when the server answers again", () => {
+    assert.deepEqual(statusAfterCheck({ state: "problem", message: "x" }, { found: "ok" }, true), ok);
   });
 });
 

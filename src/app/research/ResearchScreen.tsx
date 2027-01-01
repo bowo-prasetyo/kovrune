@@ -57,7 +57,7 @@ export function ResearchScreen({
       {server.status?.state === "problem" && (
         <div className="warning server-problem" role="alert">
           <p>{server.status.message}</p>
-          <p className="hint">Questions will fail until the server answers. Kovrune checks again when you come back to this tab.</p>
+          <p className="hint">Questions will fail until the server answers. Kovrune checks again every 30 seconds, and when you come back to this tab.</p>
           <div className="actions">
             <button onClick={server.recheck}>Check again</button>
           </div>

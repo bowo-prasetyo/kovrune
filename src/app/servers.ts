@@ -187,6 +187,30 @@ function contextFromOllama(reported: number | undefined, typed: number): { conte
 /** How long the research screen waits for the model server to list its models before calling it unreachable. */
 export const SERVER_CHECK_SECONDS = 5;
 
+/** How often the research screen checks the server again while its tab is visible (useServerStatus). */
+export const SERVER_RECHECK_SECONDS = 30;
+
+export type ServerStatus =
+  | { state: "checking" }
+  | { state: "ok" }
+  /** The server didn't answer, or answered without this setup's model. */
+  | { state: "problem"; message: string };
+
+/** What one check of the server found. */
+export type ServerCheck = { found: "ok" } | { found: "missing" | "timeout" | "unreachable"; message: string };
+
+/**
+ * The status after a check. A quiet check (one the user didn't ask for: on coming back to the tab, or the
+ * periodic one) that times out keeps a connected status: a laptop answering a question can be slow to list
+ * its models, and calling it "not ready" then would be a false alarm. A refused connection or a missing
+ * model is reported at once, quiet or not.
+ */
+export function statusAfterCheck(previous: ServerStatus | undefined, check: ServerCheck, quiet: boolean): ServerStatus {
+  if (check.found === "ok") return { state: "ok" };
+  if (quiet && check.found === "timeout" && previous?.state === "ok") return previous;
+  return { state: "problem", message: check.message };
+}
+
 /**
  * What to say when a saved setup's server answers but no longer offers its model (llama.cpp
  * restarted with another file, or the model removed from Ollama), or undefined when it does.
