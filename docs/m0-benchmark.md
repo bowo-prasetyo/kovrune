@@ -6,16 +6,34 @@ M0 decides whether models small enough to run in a browser can do Kovrune's agen
 
 **Decision: provisional go (browser-first, with the local-server path as a first-class option).** Quality and native speed are measured; browser speed on class 2 is estimated, not yet measured. The provisional go becomes final, or is reversed, after the [class 2 confirmation run](#class-2-confirmation-run) early in M1.
 
-| Question | Answer so far | Evidence |
+The table and findings below are the evidence the decision was made on, in October 2026 with harness 0.3.0. They are kept as they were, so the figures that later notes compare with stay in place. Later measurements, summarised [after the findings](#since-the-m0-decision), don't change the decision; the class 2 run is still what confirms or reverses it.
+
+| Question | Answer at the M0 decision | Evidence |
 | --- | --- | --- |
 | **Quality:** can a browser-sized model do the tasks? | **Yes, with Qwen3.5-4B** (research 73%, coding 67%, 100% valid actions). Qwen3.5-2B is one task short (59%). | [Quality results](#quality-native-runs) |
 | **Native speed:** is it fast enough outside the browser? | **Yes, even on class 1.** Qwen3.5-2B on an 8 GB laptop through llama.cpp server: 10.6 tokens/s, 20 s median research task. | [Field notes](#field-notes-not-gate-results) |
 | **Browser speed:** is it fast enough in the browser on class 2? | **Expected yes, not measured.** Estimated 13–25 tokens/s on 16 GB Apple Silicon and more on mid-range GPUs, against a gate of 10. Needs a WebLLM run of `Qwen3.5-4B-q4f16_1-MLC` on a class 2 machine. | [Browser speed estimate](#browser-speed-estimate-class-2) |
 
-Two cross-cutting findings so far:
+Two cross-cutting findings at the M0 decision:
 
-- **The browser build is the bottleneck on class 1.** On the same laptop and model file, native llama.cpp generated about 7× faster than wllama in the browser, and finished a research task in about 20 s instead of 770 s. M1 should treat the local-server path as a primary option for machines like this, not an extra.
-- **No candidate refuses unanswerable questions reliably** (1 correct refusal out of 9 across three models). M1 needs an explicit mitigation rather than relying on the model.
+- **The browser build was the bottleneck on class 1.** On the same laptop and model file, native llama.cpp generated about 7× faster than wllama in the browser, and finished a research task in about 20 s instead of 770 s. M1 should treat the local-server path as a primary option for machines like this, not an extra.
+  - *Since then:* this held for wllama, which the finding measured. WebLLM on a newer class 1 laptop's GPU ran Qwen3.5-2B about as fast as the app's model test measured llama.cpp there (8.5 tokens/s against 8.4; the benchmark's portable llama.cpp build later reached 13.4). There, its problem was stability, not speed: all three browser models later stopped that GPU ([field note](#class-1-laptop-qwen35-2b-in-the-browser-harness-01180)). The local-server path is a first-class option, as the finding asked.
+- **No candidate refused unanswerable questions reliably** (1 correct refusal out of 9 across three models). M1 needs an explicit mitigation rather than relying on the model.
+  - *Since then:* M1 built that mitigation into the agent: answers must quote their sources, and the agent reads what a search found before it may conclude the sources lack an answer. On harness 0.124.0, Qwen3.5-4B declined all 8 questions of the unanswerable suite and the 3 unanswerable research tasks; Qwen3.5-2B declined 4 of the 8 and 2 of the 3 ([2B](#class-1-laptop-qwen35-2b-on-a-local-llamacpp-server-harness-01240), [4B](#class-1-laptop-qwen35-4b-on-a-local-llamacpp-server-harness-01240)).
+
+### Since the M0 decision
+
+Later measurements with the same model files, on today's agent. They are field notes, not a new gate result:
+
+- **Quality on today's agent is higher with the same models.** On a class 1 laptop (Intel Core i5-1235U) through llama.cpp, harness 0.124.0:
+  - **Qwen3.5-4B** meets every quality criterion: research 86.4% (19/22), unanswerable 8/8, PDF 4/4, coding 7/12, 100% valid actions. Its 0.75.0 run on a cloud CPU had the same research, unanswerable and PDF results.
+  - **Qwen3.5-2B** scores research 68.2% (15/22), unanswerable 4/8, PDF 3/4, coding 5/12. Its valid action rate, 84.6%, fails the gate because of four coding replies cut off at the length limit. Research, unanswerable and PDF replies were all valid.
+  - The gains come from the agent's changes since 0.3.0, not from the runtime: the 0.3.0 figures above were llama.cpp runs too.
+- **Native speed depends on the model on class 1.** Today's tasks make more model calls (answer checks, reviews) than 0.3.0's:
+  - **The 2B** passes the speed criteria at 13.4 tokens/s and a 44 s median research task.
+  - **The 4B** fails them at about 6.4 tokens/s and a 133 s median.
+  - The table's 10.6 tokens/s and 20 s were measured on an older laptop (Intel Core i5-8250U) with the 8-task Quick set.
+- **Browser speed on class 2 is still not measured,** and that run still decides M0. The one complete browser run on a real GPU so far is on class 1 integrated graphics ([field note](#class-1-laptop-qwen35-2b-in-the-browser-harness-01180)).
 
 ## What is measured
 
