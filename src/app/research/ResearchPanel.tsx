@@ -27,6 +27,7 @@ import {
   saveSourcePrefs,
   validFromYear,
   WIKIPEDIA_LANGUAGES,
+  wikipediaLanguageName,
   type SourcePrefs,
 } from "./sources.ts";
 import { OPENALEX_FIELDS, OPENALEX_VENUES } from "../../sources/openalex.ts";
@@ -151,6 +152,7 @@ export function ResearchPanel({
     const library = new ResearchLibrary(usable.map(({ id, title, text, pageStarts }) => ({ id, title, text, pageStarts })));
     const titleFor = (docId: string) => library.documentFor(docId)?.title;
     const sources = openSourcesFor(prefs);
+    const wikiName = wikipediaLanguageName(prefs.language);
     const sections: SavedAnswer[] = [];
     let written: Synthesis | undefined;
     const save = (extra: { unfinished?: boolean; stopped?: boolean }) => {
@@ -191,8 +193,8 @@ export function ResearchPanel({
           model,
           sources,
           signal: abort.signal,
-          onCall: (call: CallRecord) => step(describeCall(call, titleFor)),
-          onResult: (call: CallRecord, index: number) => step(describeCall(call, titleFor), index - 1),
+          onCall: (call: CallRecord) => step(describeCall(call, titleFor, wikiName)),
+          onResult: (call: CallRecord, index: number) => step(describeCall(call, titleFor, wikiName), index - 1),
           onReview: () => step(REVIEW_STEP),
         });
         if (abort.signal.aborted) break;
@@ -244,6 +246,7 @@ export function ResearchPanel({
     pending.save(task);
     const library = new ResearchLibrary(documents.map(({ id, title, text, pageStarts }) => ({ id, title, text, pageStarts })));
     const titleFor = (id: string) => library.documentFor(id)?.title;
+    const wikiName = wikipediaLanguageName(taskPrefs.language);
     const steps: string[] = [];
     let calls: RecordedCall[] = [];
     let model: ReplayingModel | undefined;
@@ -263,12 +266,12 @@ export function ResearchPanel({
         sources: openSourcesFor(taskPrefs),
         signal: abort.signal,
         onCall: (call: CallRecord) => {
-          steps.push(describeCall(call, titleFor));
+          steps.push(describeCall(call, titleFor, wikiName));
           progress();
         },
         // A search's step is shown as it starts, and gets its result count once it has run.
         onResult: (call: CallRecord, index: number) => {
-          steps[index - 1] = describeCall(call, titleFor);
+          steps[index - 1] = describeCall(call, titleFor, wikiName);
           progress();
         },
         onReview: () => {

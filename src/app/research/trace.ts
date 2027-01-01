@@ -50,7 +50,12 @@ export function unquotedNote(support: { sentences?: Array<{ backed?: boolean; in
 /** The trace step for the model's own check of its answer (agent/review.ts). */
 export const REVIEW_STEP = "Checking that the quoted passages back the answer";
 
-export function describeCall(call: CallRecord, titleFor: (docId: string) => string | undefined): string {
+/**
+ * The step line for one agent call. `wikipediaLanguage` names the Wikipedia edition searched (e.g. "日本語"):
+ * it defaults to the browser's language, and in the owner's pilot an English question searched Japanese
+ * Wikipedia unnoticed and got a wrong refusal (issue #279), so the search line says which edition it was.
+ */
+export function describeCall(call: CallRecord, titleFor: (docId: string) => string | undefined, wikipediaLanguage?: string): string {
   if (!call.valid) {
     return call.cutOff
       ? "The model's reply was cut off at the length limit; asking again with more room."
@@ -61,7 +66,7 @@ export function describeCall(call: CallRecord, titleFor: (docId: string) => stri
     case "search":
       return `Searching your documents for “${String(args.query ?? "")}”${found(call.resultCount, "document")}`;
     case "search_wikipedia":
-      return `Searching Wikipedia for “${String(args.query ?? "")}”${call.failed ? ": failed" : found(call.resultCount, "result")}`;
+      return `Searching Wikipedia${wikipediaLanguage ? ` (${wikipediaLanguage})` : ""} for “${String(args.query ?? "")}”${call.failed ? ": failed" : found(call.resultCount, "result")}`;
     case "search_openalex":
       return `Searching OpenAlex for “${String(args.query ?? "")}”${call.failed ? ": failed" : found(call.resultCount, "result")}`;
     case "search_arxiv":

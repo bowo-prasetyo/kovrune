@@ -194,3 +194,8 @@ export const WIKIPEDIA_LANGUAGES: Array<[string, string]> = [
   ["pt", "Português"],
   ["ru", "Русский"],
 ];
+
+/** The name the language picker shows for a Wikipedia edition ("日本語" for "ja"), or the code itself. */
+export function wikipediaLanguageName(code: string): string {
+  return WIKIPEDIA_LANGUAGES.find(([c]) => c === code)?.[1] ?? code;
+}
