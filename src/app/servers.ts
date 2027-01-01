@@ -74,7 +74,33 @@ export function describeConnectionError(
   if (/returned 40[13]\b/.test(message)) {
     return `${baseUrl} refused the request (${message.match(/returned (40[13])/)![1]}): it needs an API key, or the one entered is wrong. Enter the key the server was started with (llama.cpp: --api-key) under API key.`;
   }
+  // llama.cpp answers 503 while it loads the model, and to a request that arrives as it is stopped (Ctrl+C).
+  // In the M2 release test, stopping it mid-question showed its JSON as it came:
+  // 'Endpoint returned 503: {"error":{"code":503,"message":"server is shutting down",...}}'.
+  if (/returned 503\b/.test(message)) {
+    const said = serverMessage(message);
+    if (/shutting down/i.test(said ?? "")) {
+      return "The model server stopped while answering. Start it again, then try again: a question it interrupted can be continued where it stopped.";
+    }
+    if (/loading/i.test(said ?? "")) {
+      return "The model server is still loading the model. Wait until its terminal says \"listening on\" (or the model has loaded), then try again.";
+    }
+    return `The model server at ${baseUrl} is busy or unavailable (503${said ? `: ${said}` : ""}). Check its terminal, then try again.`;
+  }
   return message;
+}
+
+/** The message in a server's JSON error body ('{"error":{"message":"…"}}' or '{"error":"…"}'), if it has one. */
+function serverMessage(errorText: string): string | undefined {
+  const body = errorText.slice(errorText.indexOf("{"));
+  try {
+    const parsed = JSON.parse(body) as { error?: string | { message?: unknown }; message?: unknown };
+    const text = typeof parsed.error === "string" ? parsed.error : (parsed.error?.message ?? parsed.message);
+    return typeof text === "string" && text.trim() ? text.trim().slice(0, 200) : undefined;
+  } catch {
+    const plain = errorText.replace(/^.*?returned 503:\s*/s, "").trim();
+    return plain ? plain.slice(0, 200) : undefined;
+  }
 }
 
 /**

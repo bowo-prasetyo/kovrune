@@ -271,6 +271,27 @@ describe("API key for a model server", () => {
     const message = describeConnectionError(new Error('Server returned 401: {"error":{"message":"Invalid API Key"}}'), saved.baseUrl);
     assert.match(message, /refused the request \(401\).*needs an API key.*--api-key/);
   });
+
+  it("explains a 503 from a server that is stopping, loading or busy", () => {
+    // The M2 release test: llama.cpp stopped with Ctrl+C mid-question showed its JSON as it came.
+    const stopping = describeConnectionError(
+      new Error('Endpoint returned 503: {"error":{"code":503,"message":"server is shutting down","type":"unavailable_error"}}'),
+      saved.baseUrl,
+    );
+    assert.match(stopping, /^The model server stopped while answering\. Start it again, then try again/);
+    assert.doesNotMatch(stopping, /\{|unavailable_error/);
+    const loading = describeConnectionError(new Error('Endpoint returned 503: {"error":{"code":503,"message":"Loading model","type":"unavailable_error"}}'), saved.baseUrl);
+    assert.match(loading, /still loading the model.*listening on/);
+    assert.equal(
+      describeConnectionError(new Error('Endpoint returned 503: {"error":"Model is busy"}'), saved.baseUrl),
+      `The model server at ${saved.baseUrl} is busy or unavailable (503: Model is busy). Check its terminal, then try again.`,
+    );
+    assert.equal(
+      describeConnectionError(new Error("Endpoint returned 503: Service Unavailable"), saved.baseUrl),
+      `The model server at ${saved.baseUrl} is busy or unavailable (503: Service Unavailable). Check its terminal, then try again.`,
+    );
+    assert.equal(describeConnectionError(new Error("Endpoint returned 503: "), saved.baseUrl), `The model server at ${saved.baseUrl} is busy or unavailable (503). Check its terminal, then try again.`);
+  });
 });
 
 describe("the last model test", () => {
