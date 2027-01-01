@@ -280,7 +280,7 @@ What each open source covers, and how much of it Kovrune reads, is in [Open sour
 - **Ask again from the start** puts the question back in the box; **Discard** forgets it.
 - If a document the question searched has been removed, or you changed the model setup, it can only be asked again.
 
-**Is the model server running?** With a local model server, the line above your documents says **Server connected**, or **Server not ready** with the reason: the server can't be reached, didn't answer within 5 seconds, or no longer offers the model your setup was tested with. Start the server, or start it with that model, and press **Check again**; Kovrune also checks again when you come back to its tab.
+**Is the model server running?** With a local model server, the line above your documents says **Server connected**, or **Server not ready** with the reason: the server can't be reached, didn't answer within 5 seconds, or no longer offers the model your setup was tested with. Start the server, or start it with that model, and press **Check again**; Kovrune also checks again every 30 seconds while its tab is open, and when you come back to it, so the line changes to **Server not ready** soon after the server stops.
 
 If the model server stops answering in the middle of a question, start it again and press **Continue from step N** under the error. **Stop** discards the question's progress.
 

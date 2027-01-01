@@ -788,7 +788,7 @@ IndexedDB persistence, checkpoints, cancellation, storage management and backup,
 Findings, none of which blocks acceptance:
 - One-line numbered lists in an answer got false ⚠ marks, and the **Not backed** summary said "nothing backs this answer" when 3 of 4 quotes were found: fixed in harness 0.127.0 ([bowo-prasetyo/kovrune#276](https://github.com/bowo-prasetyo/kovrune/pull/276)).
 - Two of Qwen3.5-2B's answers were labelled **Backed by quotes** with a clause no quote had, and one answered a different question (how to add a parameter, asked how to create an action): the 2B's known false reassurance (14.7% on recorded runs), for the usability sessions to watch.
-- A stopped model server shows its raw reply (`Endpoint returned 503: {…}`), and **Server connected** stays until the tab is revisited.
+- A stopped model server shows its raw reply (`Endpoint returned 503: {…}`), and **Server connected** stays until the tab is revisited. Both fixed after acceptance: the 503 is explained in plain words ([bowo-prasetyo/kovrune#284](https://github.com/bowo-prasetyo/kovrune/pull/284)), and the server is checked every 30 seconds and on coming back to the tab.
 
 **Checkpoints (slice 2):** a research question saves the model's replies after every step, with a fingerprint of the conversation each one answered (`src/agent/replay.ts`). To resume, the question runs again from the start with the saved replies standing in for the model: the tools rebuild their state, and the real model takes over at the first step without a saved reply, or where the conversation differs. A question resumes only with the same documents and model setup; otherwise it can be asked again.
 
