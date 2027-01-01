@@ -27,7 +27,7 @@ import { ReplayingModel, type RecordedCall } from "../../src/agent/replay.ts";
 import { wilson } from "./stats.ts";
 import { ALL_SUITES, baseLibrary, FIELD_SUITES, runCodingTask, runResearchTask, type SuiteName, type TaskRun } from "./suites.ts";
 
-export const HARNESS_VERSION = "0.124.0";
+export const HARNESS_VERSION = "0.125.0";
 
 /**
  * How much of each final answer a report keeps, as JSON. Before harness 0.47.0 it kept 600 characters,
@@ -197,13 +197,30 @@ export interface GateResult {
   criteria: GateCriterion[];
 }
 
+export interface FailedTask {
+  mode: Mode;
+  taskId: string;
+  error: string;
+}
+
+/** After this many tasks in a row fail with an error, the server is taken to have stopped, and the run stops. */
+export const MAX_FAILURES_IN_A_ROW = 2;
+
 export interface Report {
   harnessVersion: string;
   createdAt: string;
-  /** False when the run was stopped early; the interrupted task is not included. */
+  /**
+   * False when the run was stopped early or a task failed with an error (see failed): the interrupted
+   * or failed tasks are not included.
+   */
   complete: boolean;
-  /** Why the run stopped early, when it was not stopped by hand (runBenchmark's isBroken). */
+  /** Why the run stopped early, when it was not stopped by hand (runBenchmark's isBroken, or failures in a row). */
   stoppedBecause?: string;
+  /**
+   * Tasks whose run ended with an error from the model or its server (a refused connection, a server
+   * that was killed), left out of results and summary: they measure the setup, not the model.
+   */
+  failed?: FailedTask[];
   /**
    * For a run continued after an interruption (eval/browser): how many task runs came from the earlier
    * sessions. Their speeds were measured in another session, with the model loaded again.
@@ -419,6 +436,8 @@ export async function runBenchmark(options: {
    * each task: the task that saw it is left out, since it failed for the device and not the model, and the run stops.
    */
   isBroken?: () => boolean;
+  /** Called for each task left out because its run ended with an error (Report.failed). */
+  onFailed?: (failed: FailedTask, failures: number) => void;
 }): Promise<Report> {
   const { model, config, runner, signal, onCall } = options;
   const ids = selectedTaskIds(config);
@@ -464,6 +483,8 @@ export async function runBenchmark(options: {
   const results: TaskResult[] = [...(options.previous ?? [])];
   const done = new Set(results.map((r) => `${r.mode}:${r.taskId}`));
   let stoppedBecause: string | undefined;
+  const failed: FailedTask[] = [];
+  let failuresInRow = 0;
 
   const queue = config.modes.flatMap((mode) => [
     ...researchSuites.flatMap(({ suite, tasks, library }) =>
@@ -498,17 +519,31 @@ export async function runBenchmark(options: {
       stoppedBecause = `the model stopped working during ${item.mode} ${item.taskId}, which is left out`;
       break;
     }
-    results.push({ ...toResult(run, item.mode, performance.now() - started), replies });
-    options.onResult?.(results.at(-1)!, results.length, total);
+    const result: TaskResult = { ...toResult(run, item.mode, performance.now() - started), replies };
+    if (result.stopReason === "error") {
+      // An error from the model or its server says nothing about the model's answers: the task is left
+      // out, so a continued run (previous) runs it again, and the report can't be complete.
+      failed.push({ mode: item.mode, taskId: item.taskId, error: result.error ?? "unknown error" });
+      options.onFailed?.(failed.at(-1)!, failed.length);
+      if (++failuresInRow >= MAX_FAILURES_IN_A_ROW) {
+        stoppedBecause = `${failuresInRow} tasks in a row failed with an error (last: ${failed.at(-1)!.error}), so the model or its server has likely stopped`;
+        break;
+      }
+      continue;
+    }
+    failuresInRow = 0;
+    results.push(result);
+    options.onResult?.(result, results.length, total);
   }
 
-  const complete = results.length === total;
+  const complete = results.length === total && failed.length === 0;
   const summary = summarize(results);
   return {
     harnessVersion: HARNESS_VERSION,
     createdAt: new Date().toISOString(),
     complete,
     ...(stoppedBecause ? { stoppedBecause } : {}),
+    ...(failed.length ? { failed } : {}),
     ...(options.previous?.length ? { resumedWith: options.previous.length } : {}),
     environment: options.environment,
     config,
