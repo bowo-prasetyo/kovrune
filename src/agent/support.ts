@@ -1086,7 +1086,8 @@ export function sameWord(a: string, b: string): boolean {
 export function splitSentences(answer: string): string[] {
   const sentences: string[] = [];
   // "。", "！", "？" and the Devanagari danda "।" end a sentence with or without a space after them.
-  const boundary = /(?<!(?:^|\n)\s*\p{N}+)[.!?]+["”’')\]]*\s+(?=[\p{Lu}"“‘'(\[])|[。！？।]+[」』）"”’)\]]*\s*|\n\s*/gu;
+  const boundary =
+    /(?<!(?:^|\n)\s*\p{N}+|[.!?:]\s+\p{N}{1,2})[.!?]+["”’')\]]*\s+(?=[\p{Lu}"“‘'(\[])|[.!?:]+["”’')\]]*\s+(?=\p{N}{1,2}[.)]\s+[\p{Lu}"“‘'(\[])|[。！？।]+[」』）"”’)\]]*\s*|\n\s*/gu;
   let start = 0;
   for (const match of answer.matchAll(boundary)) {
     const end = match.index + match[0].length;

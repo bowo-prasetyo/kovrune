@@ -30,6 +30,16 @@ describe("sentence splitting", () => {
       "1. Open the Papyrus perspective.\n",
       "2. Create a project",
     ]);
+    // A numbered list written on one line starts each sentence with its own number, not the next one's:
+    // "… menu). 2." gave every step a number no quote has, so a preview user's answer read 1 of 7 backed.
+    assert.deepEqual(splitSentences("To make one: 1. Open the Papyrus perspective. 2. Create a project. 3. Add a diagram."), [
+      "To make one: ",
+      "1. Open the Papyrus perspective. ",
+      "2. Create a project. ",
+      "3. Add a diagram.",
+    ]);
+    // A year or a section number ending a sentence is not a list marker.
+    assert.deepEqual(splitSentences("It shipped in 2024. 3 bugs were fixed."), ["It shipped in 2024. 3 bugs were fixed."]);
   });
 
   it("ends a sentence at a straight apostrophe closing a quotation", () => {
