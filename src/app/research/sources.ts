@@ -16,10 +16,11 @@ import { createOpenAlex, OPENALEX_FIELDS, OPENALEX_VENUES } from "../../sources/
 import { createPatents } from "../../sources/patents.ts";
 import type { OpenSource } from "../../sources/types.ts";
 import { createWikipedia, isWikipediaLanguage } from "../../sources/wikipedia.ts";
+import { MATCH_QUESTION } from "./wikipedia-language.ts";
 
 export interface SourcePrefs {
   wikipedia: boolean;
-  /** Wikipedia language edition, e.g. "en" or "ja". */
+  /** Wikipedia language edition, e.g. "en" or "ja", or MATCH_QUESTION ("auto") for the question's language (wikipedia-language.ts). */
   language: string;
   openalex: boolean;
   /** arXiv preprints, found through DataCite and read whole from their PDFs. */
@@ -83,14 +84,25 @@ export function defaultLanguage(browserLanguage: string | undefined): string {
   return isWikipediaLanguage(code) ? code : "en";
 }
 
+/**
+ * The saved language. The browser's language was the default until issue #279 and was saved with the other
+ * choices, so a saved language equal to it can't be told from a choice: it becomes "Match the question",
+ * the new default. Any other language was chosen, and is kept.
+ */
+function savedLanguage(value: unknown, browserLanguage: string | undefined): string {
+  if (value === MATCH_QUESTION) return MATCH_QUESTION;
+  if (typeof value !== "string" || !isWikipediaLanguage(value) || value === defaultLanguage(browserLanguage)) return MATCH_QUESTION;
+  return value;
+}
+
 export function parseSourcePrefs(raw: string | null, browserLanguage?: string): SourcePrefs {
-  const defaults: SourcePrefs = { wikipedia: false, language: defaultLanguage(browserLanguage), openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" };
+  const defaults: SourcePrefs = { wikipedia: false, language: MATCH_QUESTION, openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" };
   try {
     const value = JSON.parse(raw ?? "null") as Partial<SourcePrefs> | null;
     if (!value) return defaults;
     return {
       wikipedia: value.wikipedia === true,
-      language: typeof value.language === "string" && isWikipediaLanguage(value.language) ? value.language : defaults.language,
+      language: savedLanguage(value.language, browserLanguage),
       openalex: value.openalex === true,
       arxiv: value.arxiv === true,
       ...(parseArxivSubjects(typeof value.arxivSubjects === "string" ? value.arxivSubjects : "").length ? { arxivSubjects: parseArxivSubjects(value.arxivSubjects).join(", ") } : {}),
@@ -147,7 +159,8 @@ export function openSourcesFor(prefs: SourcePrefs): OpenSource[] {
   // A conference paper's arXiv version is looked up by its title on DataCite, which the arXiv source searches already.
   const findArxiv = arxiv ? (title: string, signal?: AbortSignal) => findArxivByTitle(fetch, title, signal) : undefined;
   return [
-    ...(prefs.wikipedia ? [createWikipedia(prefs.language)] : []),
+    // Callers resolve "Match the question" with the question (resolveWikipediaLanguage); English if one did not.
+    ...(prefs.wikipedia ? [createWikipedia(prefs.language === MATCH_QUESTION ? "en" : prefs.language)] : []),
     ...(prefs.openalex ? [createOpenAlex(fetch, prefs.openalexKey, filters, { arxiv, europepmc, zenodo, findArxiv }, { followCitations: prefs.openalexFollowCitations === true })] : []),
     ...(arxiv ? [arxiv] : []),
     ...(prefs.datacite ? [createDataCite({ extractPdf })] : []),

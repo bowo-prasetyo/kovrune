@@ -34,6 +34,7 @@ import { OPENALEX_FIELDS, OPENALEX_VENUES } from "../../sources/openalex.ts";
 import { parseArxivSubjects } from "../../sources/arxiv.ts";
 import { describeProgress, resumability, TASK_ID, type SavedTask } from "./tasks.ts";
 import { describeCall, REVIEW_STEP } from "./trace.ts";
+import { MATCH_QUESTION, resolveWikipediaLanguage } from "./wikipedia-language.ts";
 import { usePendingTask } from "./usePendingTask.ts";
 import type { SavedRecords } from "./useSavedDocuments.ts";
 
@@ -151,8 +152,10 @@ export function ResearchPanel({
     const id = `${Date.parse(askedAt).toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const library = new ResearchLibrary(usable.map(({ id, title, text, pageStarts }) => ({ id, title, text, pageStarts })));
     const titleFor = (docId: string) => library.documentFor(docId)?.title;
-    const sources = openSourcesFor(prefs);
-    const wikiName = wikipediaLanguageName(prefs.language);
+    // The report's sections search the edition of the request's language (or the one chosen).
+    const wikiLanguage = resolveWikipediaLanguage(prefs.language, request, navigator.language);
+    const sources = openSourcesFor({ ...prefs, language: wikiLanguage });
+    const wikiName = wikipediaLanguageName(wikiLanguage);
     const sections: SavedAnswer[] = [];
     let written: Synthesis | undefined;
     const save = (extra: { unfinished?: boolean; stopped?: boolean }) => {
@@ -246,7 +249,9 @@ export function ResearchPanel({
     pending.save(task);
     const library = new ResearchLibrary(documents.map(({ id, title, text, pageStarts }) => ({ id, title, text, pageStarts })));
     const titleFor = (id: string) => library.documentFor(id)?.title;
-    const wikiName = wikipediaLanguageName(taskPrefs.language);
+    // A resumed task resolves "Match the question" from the same question, so it searches the same edition.
+    const wikiLanguage = resolveWikipediaLanguage(taskPrefs.language, task.question, navigator.language);
+    const wikiName = wikipediaLanguageName(wikiLanguage);
     const steps: string[] = [];
     let calls: RecordedCall[] = [];
     let model: ReplayingModel | undefined;
@@ -263,7 +268,7 @@ export function ResearchPanel({
         question: task.question,
         library,
         model,
-        sources: openSourcesFor(taskPrefs),
+        sources: openSourcesFor({ ...taskPrefs, language: wikiLanguage }),
         signal: abort.signal,
         onCall: (call: CallRecord) => {
           steps.push(describeCall(call, titleFor, wikiName));
@@ -390,10 +395,12 @@ export function ResearchPanel({
               <label className="inline">
                 Language{" "}
                 <select value={prefs.language} disabled={running} onChange={(e) => updatePrefs({ language: e.target.value })}>
-                  {(WIKIPEDIA_LANGUAGES.some(([code]) => code === prefs.language)
-                    ? WIKIPEDIA_LANGUAGES
-                    : [[prefs.language, prefs.language] as [string, string], ...WIKIPEDIA_LANGUAGES]
-                  ).map(([code, name]) => (
+                  {[
+                    [MATCH_QUESTION, "Match the question"] as [string, string],
+                    ...(prefs.language === MATCH_QUESTION || WIKIPEDIA_LANGUAGES.some(([code]) => code === prefs.language)
+                      ? WIKIPEDIA_LANGUAGES
+                      : [[prefs.language, prefs.language] as [string, string], ...WIKIPEDIA_LANGUAGES]),
+                  ].map(([code, name]) => (
                     <option key={code} value={code}>
                       {name}
                     </option>
