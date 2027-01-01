@@ -77,6 +77,13 @@ echo "bowo-prasetyo namespaces=\"kovrune-release\" $(cut -d' ' -f1,2 ~/.ssh/kovr
 
 The `.pub` file is public and safe to share; never share or commit the file without `.pub`.
 
+**Key changes.** Each release is checked against `release-signers` as of its own tag, so replacing a key doesn't affect releases already signed: check an older release with the `release-signers` of its tag, as [Check a release yourself](#check-a-release-yourself) does after `git checkout`.
+
+| From | Key (SHA256 fingerprint) | Why it changed |
+| --- | --- | --- |
+| v0.1.0 | `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC099…` | — |
+| v0.2.1 | `SHA256:JvEyd3EosCegi99GpXHuT8R727VbXL6oA7CN6RlgMZE` | The first key stayed on a laptop the owner no longer has, without a backup. It signs no later release. v0.2.0 was tagged but never published, because it expected the first key |
+
 **For each release,** after the release workflow has made the draft:
 
 ```bash
