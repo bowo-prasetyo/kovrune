@@ -11,7 +11,7 @@ import { createResearchTools, researchSystem, type ResearchFinal, type Translate
 import { DocumentIndex, type SourceDocument } from "../tools/search.ts";
 import { runAgent, type AgentRun, type CallRecord } from "./agent.ts";
 import { answerStatus, checkEvidence, type AnswerStatus, type CheckedEvidence } from "./evidence.ts";
-import { checkCompleteness, checksCompleteness } from "./completeness.ts";
+import { asksSeveralParts, checkCompleteness, checksCompleteness } from "./completeness.ts";
 import { crossCheckAnswer, crossChecksAnswers } from "./crosscheck.ts";
 import { reviewAnswer, reviewsShortAnswers } from "./review.ts";
 import { closestPassages, contradictedSupport, crossCheckRejects, inSourceSupport, reviewAsked, sentenceSupport, wordChecksPass, type SentenceSupport } from "./support.ts";
@@ -202,6 +202,9 @@ export async function runResearch(options: {
       });
     }
   }
+  // For the same models, an answer to a question that asks for more than one thing is not labelled
+  // Quotes found, whatever the checks say: they pass answers that give one part, or one part wrongly.
+  if (support && checksCompleteness(options.model.info.id) && asksSeveralParts(options.question)) support.severalParts = true;
   return { status, final, evidence, support, citations, sourceErrors: sourceErrors(), agent };
 }
 

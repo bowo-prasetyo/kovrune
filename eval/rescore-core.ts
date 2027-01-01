@@ -4,6 +4,7 @@
 import { checkEvidence, answerStatus, type EvidenceItem } from "../src/agent/evidence.ts";
 import { withoutPartLabels, type ResearchLibrary } from "../src/agent/research.ts";
 import { reviewsShortAnswers, type ReviewVerdict } from "../src/agent/review.ts";
+import { asksSeveralParts, checksCompleteness } from "../src/agent/completeness.ts";
 import { contradictedSupport, labelledQuotesFound, reviewAsked, sentenceSupport, wordChecksPass } from "../src/agent/support.ts";
 import type { Report, TaskResult } from "./harness/benchmark.ts";
 import { scoreResearch } from "./harness/scoring.ts";
@@ -119,10 +120,12 @@ export function rescoreResult(report: Report, result: TaskResult, suites: Rescor
   const review = asked ? (result.support?.review as ReviewVerdict | undefined) : undefined;
   const crossCheck = result.support?.crossCheck;
   const completeness = result.support?.completeness;
+  // The two-part rule of 0.128.0 (completeness.ts asksSeveralParts) depends only on the question and the model.
+  const severalParts = checksCompleteness(report.environment.modelId) && asksSeveralParts(task.question) ? { severalParts: true as const } : {};
   const labelled = labelledQuotesFound(
     status,
     evidence,
-    review ? { ...support, review, ...(crossCheck ? { crossCheck } : {}), ...(completeness ? { completeness } : {}) } : support,
+    review ? { ...support, review, ...(crossCheck ? { crossCheck } : {}), ...(completeness ? { completeness } : {}), ...severalParts } : { ...support, ...severalParts },
   );
   const passed = scoreResearch(task, { status, final: { ...final, answer }, evidence, citations: {}, sourceErrors: [], agent: undefined! }, library).passed;
   return { passed, labelled, support, status };
