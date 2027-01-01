@@ -4,6 +4,7 @@ import type { CallRecord } from "../src/agent/agent.ts";
 import { documentId, formatBytes } from "../src/app/research/library.ts";
 import { describeCall, describeNoAnswer, describeStatus } from "../src/app/research/trace.ts";
 import { withoutPartLabels } from "../src/agent/research.ts";
+import { MATCH_QUESTION, resolveWikipediaLanguage } from "../src/app/research/wikipedia-language.ts";
 import { anyOpenSource, defaultLanguage, wikipediaLanguageName, MORE_SOURCES, moreSourcesTicked, openSourceNames, openSourcesFor, parseSourcePrefs, patentsReady } from "../src/app/research/sources.ts";
 
 const call = (fields: Partial<CallRecord>): CallRecord => ({
@@ -115,16 +116,24 @@ describe("answer status and cleanup", () => {
 });
 
 describe("open source preferences", () => {
-  it("are off by default, with Wikipedia in the browser's language", () => {
-    assert.deepEqual(parseSourcePrefs(null, "ja-JP"), { wikipedia: false, language: "ja", openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" });
-    assert.equal(parseSourcePrefs(null, undefined).language, "en");
+  it("are off by default, with Wikipedia matching the question's language", () => {
+    assert.deepEqual(parseSourcePrefs(null, "ja-JP"), { wikipedia: false, language: MATCH_QUESTION, openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" });
+    assert.equal(parseSourcePrefs(null, undefined).language, MATCH_QUESTION);
     assert.equal(defaultLanguage("zh-Hant-TW"), "zh");
+  });
+
+  it("turn a saved browser-language default into Match the question, and keep a chosen language", () => {
+    // Until #279 the browser's language was the default, and it was saved with every other choice.
+    assert.equal(parseSourcePrefs('{"wikipedia":true,"language":"ja"}', "ja-JP").language, MATCH_QUESTION, "the old default");
+    assert.equal(parseSourcePrefs('{"wikipedia":true,"language":"en"}', "ja-JP").language, "en", "chosen: not the browser's");
+    assert.equal(parseSourcePrefs('{"wikipedia":true,"language":"de"}', "en-US").language, "de");
+    assert.equal(parseSourcePrefs('{"wikipedia":true,"language":"auto"}', "en-US").language, MATCH_QUESTION);
   });
 
   it("ignore malformed or unsafe stored values", () => {
     assert.deepEqual(parseSourcePrefs('{"wikipedia":"yes","language":"evil.com/x","openalex":true,"arxiv":1,"openalexKey":42}', "en-US"), {
       wikipedia: false,
-      language: "en",
+      language: MATCH_QUESTION,
       openalex: true,
       arxiv: false,
       datacite: false,
@@ -135,9 +144,28 @@ describe("open source preferences", () => {
     assert.equal(parseSourcePrefs("{not json", "en").wikipedia, false);
   });
 
+  it("searches the Wikipedia edition of the question's language with Match the question", () => {
+    const r = (question: string, browser?: string) => resolveWikipediaLanguage(MATCH_QUESTION, question, browser);
+    // The pilot (#279): an English question on a Japanese browser searched Japanese Wikipedia.
+    assert.equal(r("What is the Steem blockchain?", "ja-JP"), "en");
+    assert.equal(r("Steem blockchain", "ja-JP"), "en", "too short to tell: not the browser's non-Latin edition");
+    assert.equal(r("Steem blockchain", "de-DE"), "de", "too short to tell: the browser's Latin-script edition");
+    assert.equal(r("Steemブロックチェーンとは何ですか", "en-US"), "ja");
+    assert.equal(r("量子力学", "ja-JP"), "ja", "kanji only: Japanese on a Japanese browser");
+    assert.equal(r("量子力学是什么", "en-US"), "zh");
+    assert.equal(r("양자역학이란 무엇인가", "en-US"), "ko");
+    assert.equal(r("Qu'est-ce que la mécanique quantique et comment est-elle née ?", "en-US"), "fr");
+    assert.equal(r("Что такое квантовая механика?", "uk-UA"), "uk", "Cyrillic: the browser's Cyrillic edition");
+    assert.equal(r("Что такое квантовая механика?", "en-US"), "ru");
+    assert.equal(r("1987", "ko-KR"), "ko", "no letters: the browser's");
+    assert.equal(r("1987"), "en");
+    assert.equal(resolveWikipediaLanguage("ja", "What is the Steem blockchain?", "en-US"), "ja", "a chosen language is kept");
+  });
+
   it("create only the chosen sources", () => {
     const none = { wikipedia: false, language: "en", openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" };
     assert.deepEqual(openSourcesFor({ ...none, wikipedia: true, language: "ja" }).map((s) => s.label), ["Wikipedia (ja)"]);
+    assert.deepEqual(openSourcesFor({ ...none, wikipedia: true, language: MATCH_QUESTION }).map((s) => s.label), ["Wikipedia"], "unresolved: English");
     assert.deepEqual(openSourcesFor({ ...none, openalex: true }).map((s) => s.name), ["openalex"]);
     assert.deepEqual(openSourcesFor({ ...none, arxiv: true }).map((s) => s.label), ["arXiv"]);
     assert.deepEqual(openSourcesFor({ ...none, wikipedia: true, openalex: true, arxiv: true }).map((s) => s.name), ["wikipedia", "openalex", "arxiv"]);
@@ -147,7 +175,7 @@ describe("open source preferences", () => {
   });
 
   it("search patents only when ticked with both the EPO key and secret", () => {
-    const none = { wikipedia: false, language: "en", openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" };
+    const none = { wikipedia: false, language: MATCH_QUESTION, openalex: false, arxiv: false, datacite: false, europepmc: false, openalexKey: "" };
     const ready = { ...none, patents: true, epoKey: "k", epoSecret: "s" };
     assert.deepEqual(openSourcesFor(ready).map((s) => s.name), ["patents"]);
     assert.deepEqual(openSourceNames(ready), ["EPO patents"]);

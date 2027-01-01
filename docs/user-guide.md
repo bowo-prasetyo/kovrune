@@ -261,7 +261,7 @@ Tips:
 
 - **Three choices are shown:** your documents, **Wikipedia** and **OpenAlex**. The eight others (arXiv, DataCite, Europe PMC, INSPIRE-HEP, PubChem, Alexandria, ChemRxiv and EPO patents) are under **More sources**, which opens by itself once one of them is ticked.
 - **Your documents come first:** the model reads what it finds in them before it may search the others.
-- **With any open source ticked,** you can ask questions without adding documents. Wikipedia is searched in the language you choose next to it. It starts as your browser's language, so check it when you ask in another: the steps name the edition searched, for example **Searching Wikipedia (日本語) for …**.
+- **With any open source ticked,** you can ask questions without adding documents. Wikipedia is searched in the language you choose next to it. It starts as **Match the question**: a question in English searches English Wikipedia, one in Japanese Japanese Wikipedia, and so on. When a short question doesn't show its language (for example "Steem blockchain"), your browser's language decides if it uses the same alphabet, else English. The steps name the edition searched, for example **Searching Wikipedia (日本語) for …**; choose a language to always search that edition.
 - **Every source you tick is searched** before the answer, and the answer combines them: your documents for what is specific to them, the others for background and what your documents don't cover. Each quote names its source.
 - **Each ticked source adds a step or two,** so an answer takes a little longer. Leave them unticked for answers from your documents only.
 - **Combining sources works best with Qwen3.5-4B.** Qwen3.5-2B often answers from one source only.
