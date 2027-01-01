@@ -702,13 +702,13 @@ A release does not claim that a model, browser, network feature, or security pro
 
 ## 12. Roadmap
 
-### Where things stand (1 December 2026)
+### Where things stand (1 December 2026; M2 row 1 January 2027)
 
 | | Status | Waits on |
 | --- | --- | --- |
 | **M0** | Provisional go (§12, M0) | A class 2 browser run ([issue #9](https://github.com/bowo-prasetyo/kovrune/issues/9)), open since 24 October |
 | **M1** | **Built, not accepted.** All four slices built and checked live on the class 1 laptop; acceptance criteria 2 (browser, class 2) and 5 (usability) are not met | The usability test ([issue #29](https://github.com/bowo-prasetyo/kovrune/issues/29)), open since 25 October, and the class 2 run |
-| **M2** | **Built, not accepted:** pinned downloads, resume, storage and backup, reproducible signed builds, Cloudflare Pages; v0.1.0 published 2 November | The owner testing a release on the laptop, open since 2 November |
+| **M2** | **Accepted (1 January 2027).** Pinned downloads, resume, storage and backup, reproducible signed builds, Cloudflare Pages. The owner tested release v0.2.1 on the class 1 laptop, and all three acceptance criteria were met ([below](#m2--persistence-and-release-hardening)) | — |
 | **P0 research quality** ([`p0-research-quality.md`](p0-research-quality.md)) | Five of six acceptance items done | The class 2 run |
 | **Report mode** | Experimental in the app: its reports give the facts of 9 of 23 expected sections. The plan screen's source hint, which did not predict which sections fail, is no longer shown | A planner that sees the sources: re-run on 0.114.0, reports still meet none of B1, B3 and B4 of the agreed [adoption bar](report-mode.md#measured-against-the-bar-01140-29-november-2026) (R6) |
 | **M2.5, M3** | On hold, as planned | M2.5: what usability participants ask for. M3: the Circles interviews, run with the usability sessions |
@@ -733,7 +733,7 @@ So each estimate below has two parts. **Build** is Claude's work: implementation
 | Milestone | Build | Waits on | Elapsed |
 | --- | --- | --- | --- |
 | M1 (rest) | Fixes from the usability findings | Recruiting and running 3–5 usability sessions; a class 2 run | 2–4 weeks |
-| M2 | 1–2 weeks. Saved documents and answers, and Stop, came in M1. Built: pinned, verified downloads (slice 1); resuming interrupted questions (slice 2); storage management and backup (slice 3); reproducible builds and CSP (slice 4); Cloudflare Pages hosting and signed releases (slice 5); the first signed release, v0.1.0, published 2 November 2026. Left: the owner testing a release on the laptop | Owner: choosing the hosting (§7.4), holding the signing keys, testing a release on the laptop | 3–5 weeks |
+| M2 | 1–2 weeks. Saved documents and answers, and Stop, came in M1. Built: pinned, verified downloads (slice 1); resuming interrupted questions (slice 2); storage management and backup (slice 3); reproducible builds and CSP (slice 4); Cloudflare Pages hosting and signed releases (slice 5); the first signed release, v0.1.0, published 2 November 2026. Accepted 1 January 2027, after the owner tested v0.2.1 on the laptop | Owner: choosing the hosting (§7.4), holding the signing keys, testing a release on the laptop | 3–5 weeks |
 | M2.5 | 3–5 weeks: Pyodide and QuickJS sandboxes, coding tasks in the evaluation set | A decision to build it (below) | Not scheduled |
 | M3 | 3–4 weeks: identities, invitations, WebRTC transport, signaling | The go/no-go below; then a real circle of 2–5 people to test with, and a signaling server someone runs | 6–10 weeks after a go |
 | M4 | 4–6 weeks | M3 findings; relays operated by the owner or the circles | Re-plan after M3 |
@@ -774,6 +774,16 @@ Adjusted after M0 (full plan in [`m1-plan.md`](m1-plan.md)):
 IndexedDB persistence, checkpoints, cancellation, storage management and backup, pinned and verified model downloads (§3.4), reproducible signed builds, CSP, and the hosting setup from §7.4, which replaces the GitHub Pages preview.
 
 **Acceptance:** interrupted tasks resume where possible; storage failures and eviction are handled gracefully; a release can be rebuilt bit-for-bit from its tag.
+
+**Accepted (1 January 2027).** The owner tested release [v0.2.1](https://github.com/bowo-prasetyo/kovrune/releases/tag/v0.2.1) on the class 1 laptop (Intel Core i5-1235U, 16 GB, Windows 11 with WSL), serving the build they had made themselves and running Qwen3.5-2B on a local llama.cpp server:
+- **Rebuilt bit for bit from its tag:** the owner's rebuild in WSL matched all 13 files of CI's `SHA256SUMS`, they signed it, and the release signature workflow passed. The signing key was replaced first, because the first one stayed on a laptop the owner no longer has ([`releases.md`](releases.md#sign-a-release-owner)); v0.2.0 was tagged but never published.
+- **Interrupted tasks resume:** a question interrupted by a page reload showed as **Interrupted** and finished with 4 steps restored; one interrupted by stopping the model server finished from **Continue from step 4**, with 3 steps restored.
+- **Storage failures and eviction:** an encrypted backup restored the document and all four answers into an empty browser (a private window), which is how a user recovers after the browser clears Kovrune's data. The storage panel showed the space used and warned that storage was not protected. A full disk was not tested live; unit tests cover the quota message and the retries.
+
+Findings, none of which blocks acceptance:
+- One-line numbered lists in an answer got false ⚠ marks, and the **Not backed** summary said "nothing backs this answer" when 3 of 4 quotes were found: fixed in harness 0.127.0 ([bowo-prasetyo/kovrune#276](https://github.com/bowo-prasetyo/kovrune/pull/276)).
+- Two of Qwen3.5-2B's answers were labelled **Backed by quotes** with a clause no quote had, and one answered a different question (how to add a parameter, asked how to create an action): the 2B's known false reassurance (14.7% on recorded runs), for the usability sessions to watch.
+- A stopped model server shows its raw reply (`Endpoint returned 503: {…}`), and **Server connected** stays until the tab is revisited.
 
 **Checkpoints (slice 2):** a research question saves the model's replies after every step, with a fingerprint of the conversation each one answered (`src/agent/replay.ts`). To resume, the question runs again from the start with the saved replies standing in for the model: the tools rebuild their state, and the real model takes over at the first step without a saved reply, or where the conversation differs. A question resumes only with the same documents and model setup; otherwise it can be asked again.
 
