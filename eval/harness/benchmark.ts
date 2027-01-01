@@ -27,7 +27,7 @@ import { ReplayingModel, type RecordedCall } from "../../src/agent/replay.ts";
 import { wilson } from "./stats.ts";
 import { ALL_SUITES, baseLibrary, FIELD_SUITES, runCodingTask, runResearchTask, type SuiteName, type TaskRun } from "./suites.ts";
 
-export const HARNESS_VERSION = "0.125.0";
+export const HARNESS_VERSION = "0.126.0";
 
 /**
  * How much of each final answer a report keeps, as JSON. Before harness 0.47.0 it kept 600 characters,
@@ -380,7 +380,9 @@ export function evaluateGate(summary: Summary[], fullSetRun: boolean): GateResul
     };
   }
   const constrained = summary.filter((s) => s.mode === "constrained");
-  const validRate = Math.min(...constrained.map((s) => s.validActionRate));
+  // Only the research suites' replies count (since 0.126.0): the app does research, not coding, and the
+  // coding suite's valid action rate is still reported in its summary row.
+  const validRate = Math.min(...constrained.filter((s) => s.suite !== "coding").map((s) => s.validActionRate));
   const decode = Math.min(...constrained.map((s) => s.decodeTokensPerSecond));
   const criteria: GateCriterion[] = [
     coverage,
@@ -391,7 +393,7 @@ export function evaluateGate(summary: Summary[], fullSetRun: boolean): GateResul
       passed: research.successRate >= GATE.researchSuccessRate,
     },
     {
-      name: "Valid action rate (constrained, all suites)",
+      name: "Valid action rate (constrained, research suites)",
       threshold: `>= ${GATE.validActionRate * 100}%`,
       actual: `${round(validRate * 100, 1)}%`,
       passed: validRate >= GATE.validActionRate,

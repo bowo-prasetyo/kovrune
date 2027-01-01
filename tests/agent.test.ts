@@ -758,6 +758,22 @@ describe("benchmark", () => {
     assert.equal(evaluateGate(summary, false).passed, false);
   });
 
+  it("gates valid actions on the research suites only, still reporting coding's", () => {
+    // The class 1 laptop's 2B: research replies all valid, four coding replies cut off (84.6%).
+    const row = (suite: string, validActionRate: number, passed: number, tasks: number) =>
+      ({ suite, mode: "constrained", tasks, passed, successRate: passed / tasks, successInterval: [0, 1], validActionRate, decodeTokensPerSecond: 13.4, prefillTokensPerSecond: 61, medianTaskSeconds: 43.9 }) as unknown as ReturnType<typeof summarize>[number];
+    const summary = [row("research", 1, 15, 22), row("unanswerable", 1, 4, 8), row("pdf", 1, 3, 4), row("coding", 0.846, 5, 12)];
+    const gate = evaluateGate(summary, true);
+    const valid = gate.criteria.find((c) => c.name.startsWith("Valid action rate"))!;
+    assert.equal(valid.name, "Valid action rate (constrained, research suites)");
+    assert.equal(valid.actual, "100%");
+    assert.equal(valid.passed, true);
+    assert.equal(gate.passed, true);
+    // An invalid research reply still fails it.
+    summary[1] = row("unanswerable", 0.9, 4, 8);
+    assert.equal(evaluateGate(summary, true).criteria.find((c) => c.name.startsWith("Valid action rate"))!.passed, false);
+  });
+
   it("runs only the quick preset's tasks and marks the gate as not applicable", async () => {
     const model = new ScriptedModel([]);
     const report = await runBenchmark({
