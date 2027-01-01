@@ -4,7 +4,7 @@ import type { CallRecord } from "../src/agent/agent.ts";
 import { documentId, formatBytes } from "../src/app/research/library.ts";
 import { describeCall, describeNoAnswer, describeStatus } from "../src/app/research/trace.ts";
 import { withoutPartLabels } from "../src/agent/research.ts";
-import { anyOpenSource, defaultLanguage, MORE_SOURCES, moreSourcesTicked, openSourceNames, openSourcesFor, parseSourcePrefs, patentsReady } from "../src/app/research/sources.ts";
+import { anyOpenSource, defaultLanguage, wikipediaLanguageName, MORE_SOURCES, moreSourcesTicked, openSourceNames, openSourcesFor, parseSourcePrefs, patentsReady } from "../src/app/research/sources.ts";
 
 const call = (fields: Partial<CallRecord>): CallRecord => ({
   valid: true,
@@ -165,6 +165,19 @@ describe("open source preferences", () => {
     assert.equal(parseSourcePrefs('{"patents":"yes","epoKey":42}', "en").patents, undefined);
     assert.equal(describeCall(call({ tool: "search_patents", args: { query: "totem pole" } }), () => undefined), "Searching EPO patents for “totem pole”");
     assert.equal(describeCall(call({ tool: "read", args: { docId: "patents:EP4560905A1#2" } }), () => undefined), "Reading patent EP4560905A1 (part 2)");
+  });
+
+  it("names the Wikipedia edition in the search line", () => {
+    // Owner's pilot (issue #279): a Japanese browser made an English question search Japanese Wikipedia,
+    // and nothing on screen said so.
+    const search = (language?: string, resultCount?: number) =>
+      describeCall(call({ tool: "search_wikipedia", args: { query: "Steem blockchain" }, resultCount }), () => undefined, language);
+    assert.equal(search("日本語", 4), "Searching Wikipedia (日本語) for “Steem blockchain”: 4 results");
+    assert.equal(search("English"), "Searching Wikipedia (English) for “Steem blockchain”", "while running");
+    assert.equal(search(), "Searching Wikipedia for “Steem blockchain”", "no edition given");
+    assert.equal(wikipediaLanguageName("ja"), "日本語");
+    assert.equal(wikipediaLanguageName("en"), "English");
+    assert.equal(wikipediaLanguageName("eo"), "eo", "an edition typed in, not in the list");
   });
 
   it("describe open-source steps in the trace", () => {
