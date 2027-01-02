@@ -16,6 +16,10 @@
 // The planner is given the field documents, as the app gives it the user's documents, and plans from
 // the request alone unless the source overview is on for the model (plansFromSources). --overview
 // shows it the overview whatever the model (harness 0.52.0).
+//
+// Every request sends "cache_prompt": false (harness 0.130.0), so a reply does not depend on the
+// requests before it and a report run alone repeats its part of a full run; --prompt-cache keeps the
+// cache on, faster but noisier to compare (eval/field/README.md#the-prompt-cache-makes-a-task-depend-on-the-tasks-before-it).
 
 import { readFile, writeFile } from "node:fs/promises";
 import { arch, cpus, platform, totalmem } from "node:os";
@@ -26,6 +30,7 @@ import { synthesisBacking, writeSynthesis, type Synthesis, type SynthesisSection
 import { labelledQuotesFound } from "../src/agent/support.ts";
 import { LocalEndpointModel } from "../src/models/local-endpoint.ts";
 import { HARNESS_VERSION } from "./harness/benchmark.ts";
+import { benchExtraBody } from "./harness/request.ts";
 import { loadFieldSuite } from "./harness/field.ts";
 import { describePrediction, predictFromCoverage, scoreReport, sumScores, type ReportScore, type WrittenSection } from "./harness/report-score.ts";
 import { reportHoldoutTasks, reportTasks, type ReportTask } from "./field/reports.ts";
@@ -42,6 +47,7 @@ const { values } = parseArgs({
     notes: { type: "string" },
     out: { type: "string" },
     overview: { type: "boolean" },
+    "prompt-cache": { type: "boolean", default: false },
     "long-reply-room": { type: "string" },
   },
 });
@@ -79,11 +85,13 @@ interface ReportRun {
   results: ReportResult[];
 }
 
+// The prompt cache is off unless --prompt-cache or --extra-body keeps it (harness 0.130.0), as in bench:endpoint.
+const extraBody = benchExtraBody(JSON.parse(values["extra-body"]), values["prompt-cache"]);
 const model = new LocalEndpointModel({
   baseUrl: values["base-url"],
   model: values.model,
   contextLength: Number(values.context),
-  extraBody: JSON.parse(values["extra-body"]),
+  extraBody,
 });
 const field = await loadFieldSuite();
 const suites = values.suites.split(",");
@@ -104,6 +112,7 @@ let run: ReportRun = {
     build: values.build,
     notes: values.notes,
     planner: values.overview ? "source overview" : "as the app plans",
+    extraBody,
   },
   results: [],
 };

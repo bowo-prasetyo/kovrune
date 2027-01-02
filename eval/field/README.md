@@ -724,6 +724,17 @@ The 0.128.0 privacy overview held six design passages and none of the user guide
 - **2B's wrong label** is a local-server section asking for the server's URL, answered "OpenAI-compatible HTTP adapter" from a verified design quote.
 - **The same prompt gave different plans.** The Ada Lovelace and roadmap overviews were identical in both versions. 4B's roadmap plan repeated and its Ada plan didn't (4 of 4 covered → 3 of 4); 2B's Ada plan repeated and its roadmap plan didn't. `bench:report` doesn't send `"cache_prompt": false`, which `bench:endpoint` has sent since 0.75.0 ([why](#the-prompt-cache-makes-a-task-depend-on-the-tasks-before-it)), so a plan can depend on the reports run before it. Changes of one or two sections between report runs are within that variation.
 
+### Report runs with the prompt cache off (0.130.0, 2 January 2027)
+
+The 0.129.0 run gave different plans for identical planning prompts (above). `bench:report` left llama-server's prompt cache on, and about half the section prompt tokens in every 0.128.0 and 0.129.0 run came from it (`cachedTokens`), although the server ran with `--cache-ram 0`, which only turns off its extra in-memory copy. From 0.130.0, `bench:report` sends `"cache_prompt": false`, as `bench:endpoint` does ([why](#the-prompt-cache-makes-a-task-depend-on-the-tasks-before-it)). It records what it added to every request, and `bench:reportbar` and the new `bench:reportsame` warn about a run that used the cache.
+
+**Repeat check, declared before the run** ([report-mode.md](../../docs/report-mode.md#measuring-it)). On both models, with `--overview` and the 0.128.0 set-up, restarting llama-server before each run:
+1. both suites;
+2. both suites again;
+3. `rp05-ada` alone, then `rp06-roadmap` alone.
+
+Runs repeat when run 2 is the same as run 1 in every plan and section, and each report of run 3 is the same as in run 1, on both models. New baselines wait on it.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).

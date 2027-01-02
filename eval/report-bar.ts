@@ -14,6 +14,7 @@
 
 import { readFile } from "node:fs/promises";
 import { reportHoldoutTasks, reportTasks } from "./field/reports.ts";
+import { reportUsedPromptCache, type RecordedReportRun } from "./harness/report-repeat.ts";
 import { scoreReport, sumScores, type WrittenSection } from "./harness/report-score.ts";
 
 const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
@@ -51,6 +52,8 @@ for (const file of files) {
   const b4 = open.written > 0 && open.unanswered / open.written <= 0.2;
   const gated = run.environment.modelId.replace(/-q4km$/, "") === "qwen3.5-4b";
 
+  const cache = reportUsedPromptCache(run as unknown as RecordedReportRun);
+  if (cache !== false) console.log(`\nWarning: ${file.split("/").pop()} ${cache ? "used" : "may have used"} the model server's prompt cache, so a report can depend on the ones run before it: compare it only with a run that did too.`);
   console.log(`\n${file.split("/").pop()} (harness ${run.harnessVersion}, ${run.environment.modelId}${gated ? "" : ": reported, not gated"}): ${open.reports} open and ${held.reports} held-out reports`);
   console.log("| # | Measure | Bar | Result | |");
   console.log("| --- | --- | --- | --- | --- |");

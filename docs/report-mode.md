@@ -67,6 +67,18 @@ A **report suite** over the field documents (`eval/field/`): 8–10 report reque
 
 The plan step can also be judged alone, cheaply, on the expected sections: does the plan cover them?
 
+**Runs that repeat (harness 0.130.0).** Report coverage swings on which sections the planner chooses, so a comparison counts only if the same code gives the same reports. Up to 0.129.0, `bench:report` left llama-server's prompt cache on, where `bench:endpoint` has turned it off since 0.75.0. In the 0.128.0 and 0.129.0 runs, about half the section prompt tokens came from the cache, despite `--cache-ram 0`, which only turns off the server's extra in-memory copy. And an unchanged planning prompt gave a different plan once an earlier report had changed ([below](#the-overview-spread-across-documents-harness-01290)). So:
+- `bench:report` sends `"cache_prompt": false` with every request and records what it added (`environment.extraBody`). `--prompt-cache` keeps the cache on.
+- `bench:reportbar` and `bench:reportsame` warn about a run that used the cache, which they can tell from its cached tokens. Such a run is compared only with one that did too, so every report run up to 0.129.0 is flagged.
+- `npm run bench:reportsame -- <run> <run>` says, report by report, whether two runs wrote the same plan and the same sections.
+
+**Repeat check, declared before the run (2 January 2027).** On 0.130.0, with the 0.128.0 set-up (llama.cpp `fae9ac5` built portably, the same Q4_K_M files, 4,096 tokens, `--cache-ram 0`), on Qwen3.5-4B and 2B, with `--overview` (the path with the most calls: translation, plan, sections, introduction and conclusion). llama-server is restarted before each run:
+1. both suites, in full;
+2. both suites again;
+3. Ada Lovelace (`rp05-ada`) alone, then the roadmap (`rp06-roadmap`) alone, each the fifth or sixth report in a full run.
+
+Runs repeat when, on both models, run 2 writes every plan and section of run 1 the same, and each report of run 3 is the same as in run 1. Until they do, no new baseline is run. If they do, the blind and overview baselines are run next on 0.130.0, for the next planner change.
+
 **Adopted when**, on Qwen3.5-4B, coverage and section accuracy reach agreed targets and false reassurance per section stays under 10%. The targets are to be set by the owner after a first baseline run. 2B is reported, not gated.
 
 ## Adoption bar
