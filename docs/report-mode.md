@@ -102,6 +102,58 @@ The re-run on the current harness, judged with `npm run bench:reportbar` ([resul
 
 **Not met: report mode stays experimental.** Coverage is the same as at 0.51.0, because the plan, written before the documents are read, still asks about what they don't hold. This run is the baseline a planner change is judged against, including B2's "not below a baseline on the same harness". Qwen3.5-2B, reported, not gated: 3 of 23, 6 of 9, none labelled, 7 of 22.
 
+### The source overview, measured again (harness 0.128.0)
+
+The source overview (`plansFromSources`, [below](#progress)) is the planner change measured first against the bar. The harness has moved from 0.114.0 to 0.128.0 since the baseline, and 0.127.0 and 0.128.0 change labels, so the blind baseline is run again on the same harness first, as B2 asks.
+
+**Adoption condition, declared before the run (2 January 2027).** On harness 0.128.0, llama.cpp `fae9ac5` built portably, the same Q4_K_M files, 4,096 tokens and `--cache-ram 0`, `bench:report` runs both suites on Qwen3.5-4B and 2B twice: as the app plans (blind, the baseline) and with `--overview`. The overview is kept for a model when, against that model's blind run:
+
+1. report coverage on `reports` rises;
+2. the `reportsholdout` coverage total does not fall;
+3. no more matched sections are labelled Quotes found without their facts, on both suites together, than in the blind run.
+
+Keeping it means switching `plansFromSources` on for that model, in a change with its own harness bump. Separately, `bench:reportbar` judges each run against the bar. The experimental label comes off only if the 4B overview run meets B1–B4, with the overview kept for 4B. Both blind runs are also compared with the 0.114.0 runs, to show what the versions between them changed.
+
+**Result: the overview passes the condition on both models, and the bar is still not met** ([results](../eval/field/README.md#the-source-overview-against-the-adoption-bar-01280-2-january-2027)).
+
+| 0.128.0 | B1 coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered |
+| --- | --- | --- | --- | --- |
+| 4B, blind | 8 of 23 (35%) ❌ | 6 of 9 ✅ | 1 of 3 ❌ | 9 of 18 (50%) ❌ |
+| **4B, overview** | **9 of 23 (39%)** ❌ | **6 of 9** ✅ | **0 of 5** ✅ | **2 of 22 (9%)** ✅ |
+| 2B, blind | 3 of 23 (13%) | 6 of 9 | none labelled | 3 of 22 (14%) |
+| 2B, overview | 6 of 23 (26%) | 6 of 9 | 0 of 2 | 3 of 18 (17%) |
+
+- **The condition is met on both models:** coverage rises (4B 8 → 9, 2B 3 → 6), the held-out totals hold at 6, and no more sections are labelled without their facts (4B 1 → 0, 2B 0 → 0).
+- **4B's gain is one section,** the size of the drift between the two blind runs: their open plans are identical, yet coverage went from 9 to 8 as answers changed. What the overview does clearly is end far fewer sections "not found" (B4 passes), which no version since 0.51.0 had done.
+- **B1 still fails:** 9 of 23 against 14. The plan now asks about 9 expected sections instead of 4, and the sections answer 9. The privacy overview again quoted only the design document, and the plan asked about peers and agents.
+
+Keeping it means switching `plansFromSources` on, a model-facing change with its own harness bump, which waits for the project owner.
+
+### The overview spread across documents (harness 0.129.0)
+
+Step 2, from the privacy report above, tried on this branch at `7e128af` and then reverted. `overviewSources` searched 12 passages for the request instead of 6. It showed 6, with no document giving more than 3 while another document has passages among the 12, and topped up from the held-back passages when no other document has any left. Documents took turns at the overview's 2,400 characters (`spreadAcrossDocuments`, `takingTurns`). The prompt, the translated passages and the rest of the planner were unchanged. On the open reports this added the user guide's privacy section ("clearing the site's data…") to the privacy overview, and the design document's passages to the local-server, reading-answers and MPL overviews. The Ada Lovelace and roadmap overviews were unchanged, with one matching document each. Search hits remain planning leads: each section is still researched, quote-checked and labelled as a question.
+
+**Adoption condition, declared before the run (2 January 2027).** With the set-up of the 0.128.0 runs, `bench:report --overview` runs both suites on Qwen3.5-4B and 2B on 0.129.0. The blind path is unchanged, so the 0.128.0 blind runs stay the baseline. The spread replaces the 0.128.0 overview when:
+
+1. report coverage on `reports` rises over the 0.128.0 overview run on at least one model, and falls on neither;
+2. the `reportsholdout` total falls on neither model;
+3. matched sections labelled Quotes found without their facts rise on neither model, over both suites.
+
+The bar is judged again with `bench:reportbar`. Whether `plansFromSources` is switched on stays the project owner's decision.
+
+**Result: not adopted** ([results](../eval/field/README.md#the-overview-spread-across-documents-0129-2-january-2027)). Against the 0.128.0 overview:
+
+| | B1 coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered |
+| --- | --- | --- | --- | --- |
+| 4B, 0.128.0 overview | 9 of 23 | 6 of 9 | 0 of 5 | 2 of 22 |
+| 4B, spread | **6 of 23** | **5 of 9** | **1 of 5** | 1 of 22 |
+| 2B, 0.128.0 overview | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 |
+| 2B, spread | 7 of 23 | 7 of 9 | **1 of 2** | 1 of 19 |
+
+All three parts fail on 4B, and part 3 fails on 2B too. The privacy overview did show the user guide's sentence, but 4B still planned from the design document: a section on "explicit sharing permissions" was labelled Quotes found while describing a roadmap feature as what Kovrune does, the 0.52.0 failure again. The spread is reverted, and `main` stays at harness 0.128.0.
+
+**The run also showed that plans don't repeat across runs.** The Ada Lovelace and roadmap overviews were identical in both versions, so the planner got the same prompt. Yet 4B's Ada plan and 2B's roadmap plan differ from 0.128.0. `bench:report` leaves llama-server's prompt cache on, where `bench:endpoint` has turned it off since 0.75.0, so a plan can depend on the reports run before it. A one- or two-section difference between two report runs is within that variation, so six open reports can't settle a planner change of this size.
+
 ## Slices
 
 Each slice is its own pull request, reviewed and tested on the class 1 laptop.

@@ -673,6 +673,57 @@ The first run since 0.55.0, as [`docs/report-mode.md`](../../docs/report-mode.md
 
 **Report mode stays experimental.** The clearest next step is unchanged: a planner that sees what the sources hold. The source overview (0.52.0) lifted 2B's coverage from 3 to 7 of 23, but left 4B's at 9 because search ranked the design's roadmap above the user guide; it is to be measured against this baseline and the bar.
 
+### The source overview against the adoption bar (0.128.0, 2 January 2027)
+
+**Adoption condition, declared before the run** ([report-mode.md](../../docs/report-mode.md#the-source-overview-measured-again-harness-01280)). On harness 0.128.0, with the build, model files, CPU type and context of the 0.114.0 runs and `--cache-ram 0`, both suites run on each model blind (the same-harness baseline) and with `--overview`. The overview is kept for a model when, against its blind run:
+1. report coverage on `reports` rises;
+2. the `reportsholdout` total does not fall;
+3. no more matched sections are labelled Quotes found without their facts, over both suites, than in the blind run.
+
+Each run is also judged against the bar with `bench:reportbar`.
+
+**Result** (llama.cpp `fae9ac5` built portably, the recorded Q4_K_M files, SHA-256 `00fe7986…` for 4B and `aaf42c8b…` for 2B, a 4-core Xeon @ 2.10GHz; blind: [4B](../results/reports-0.128-blind-qwen3.5-4b-q4km.json), [2B](../results/reports-0.128-blind-qwen3.5-2b-q4km.json); overview: [4B](../results/reports-0.128-overview-qwen3.5-4b-q4km.json), [2B](../results/reports-0.128-overview-qwen3.5-2b-q4km.json)):
+
+| | Sections, `reports` | B1 coverage | Plan coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered | Planning, all 9 | Sections, all 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4B, 0.114.0 blind | 18 | 9 of 23 | 4 of 23 | 6 of 9 | 1 of 3 | 8 of 18 | 164 s | 64 min |
+| 4B, blind | 18 | 8 of 23 | 4 of 23 | 6 of 9 | 1 of 3 | 9 of 18 | 141 s | 59 min |
+| **4B, overview** | 22 | **9 of 23** | 9 of 23 | 6 of 9 | **0 of 5** | **2 of 22** | 323 s | 48 min |
+| 2B, 0.114.0 blind | 22 | 3 of 23 | 2 of 23 | 6 of 9 | none | 7 of 22 | 109 s | 37 min |
+| 2B, blind | 22 | 3 of 23 | 2 of 23 | 6 of 9 | none | 3 of 22 | 98 s | 40 min |
+| **2B, overview** | 18 | **6 of 23** | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 | 137 s | 24 min |
+
+- **The condition holds on both models.** Against the same-harness blind run, coverage rises (4B 8 → 9, 2B 3 → 6), the held-out totals stay at 6, and labelled sections without their facts don't rise (4B 1 → 0, 2B none). By the condition, the overview is kept for both; switching `plansFromSources` on is a model-facing change of its own, left to the project owner.
+- **4B's gain is within the drift.** From 0.114.0 to 0.128.0 the open reports' plans are identical on both models, yet 4B's blind coverage moved from 9 to 8: a privacy section answered at 0.114.0 ended "not found". The overview's one-section gain over blind is that size. By report, it gains a reading-answers and an MPL section and loses a local-server one.
+- **What changes clearly is the plan.** The plan asks about 9 expected sections instead of 4 on 4B, and 6 instead of 2 on 2B. 4B's sections that end "not found" or without an answer fall from 9 of 18 to 2 of 22, so B4 passes, for the first time since the bar was set. B3 passes too, on five labelled sections, where 0.52.0's overview had two wrong.
+- **B1 is still far off:** 9 of 23 against 14. The sections now ask about what the documents hold, but the answers give the facts of only 9.
+- **The design document still crowds the overview.** For privacy, the search for the request found six passages, all from the design document; the user guide's were 6th and 9th. The plan asked how Kovrune transmits data "between agents" and delegates to "peers", and those sections match nothing expected. No section was labelled wrongly this time, but the report covers none of the four expected sections.
+- **2B now ends fewer blind sections "not found"** (3 of 22, from 7 at 0.114.0), with the same plans: the harness versions between them changed its answers.
+- **Time:** planning takes about twice as long with the overview (translation calls and a longer prompt), but sections take less, since fewer search until they give up.
+
+### The overview spread across documents (0.129.0, 2 January 2027)
+
+The 0.128.0 privacy overview held six design passages and none of the user guide, whose privacy section ranked 7th. On this branch at `7e128af`, `overviewSources` searched 12 passages and showed 6, at most 3 from one document while another has passages among the 12, topped up from the rest when none had. Documents took turns at the size budget ([report-mode.md](../../docs/report-mode.md#the-overview-spread-across-documents-harness-01290)). It was set from the open reports. The held-out requests, and which documents their 0.128.0 overviews showed, were printed once while looking into the privacy report, but no held-out passage or result was used to set it.
+
+**Adoption condition, declared before the run.** On 0.129.0, with the 0.128.0 set-up, `--overview` on both suites and models. The spread replaces the 0.128.0 overview when:
+1. report coverage on `reports` rises over the 0.128.0 overview on at least one model, and falls on neither;
+2. the `reportsholdout` total falls on neither;
+3. matched sections labelled Quotes found without their facts rise on neither, over both suites.
+
+**Result: not adopted** (same build, model files, CPU type and `--cache-ram 0` as the 0.128.0 runs; [4B](../results/reports-0.129-spread-qwen3.5-4b-q4km.json), [2B](../results/reports-0.129-spread-qwen3.5-2b-q4km.json)):
+
+| | Sections, `reports` | B1 coverage | Plan coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered | Planning, all 9 | Sections, all 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4B, 0.128.0 overview | 22 | 9 of 23 | 9 of 23 | 6 of 9 | 0 of 5 | 2 of 22 | 323 s | 48 min |
+| 4B, spread | 22 | **6 of 23** | 8 of 23 | **5 of 9** | **1 of 5** | 1 of 22 | 338 s | 54 min |
+| 2B, 0.128.0 overview | 18 | 6 of 23 | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 | 137 s | 24 min |
+| 2B, spread | 19 | 7 of 23 | 7 of 23 | 7 of 9 | **1 of 2** | 1 of 19 | 147 s | 23 min |
+
+- **All three parts fail on 4B:** coverage falls from 9 to 6, the held-out total from 6 to 5, and one section is labelled without its facts. On 2B coverage and the held-out total rise by one, but part 3 fails there too. The spread is reverted; `main` stays at 0.128.0.
+- **Showing the user guide didn't change what 4B asked about privacy.** Its privacy plan still asked about untrusted content, sharing permissions and protocols between agents, from the design document. The section on "explicit sharing permissions" was labelled Quotes found: it is faithful to the design, but it describes a roadmap feature ("asking before sending files… to any peer") as what Kovrune does, as two sections did at 0.52.0.
+- **2B's wrong label** is a local-server section asking for the server's URL, answered "OpenAI-compatible HTTP adapter" from a verified design quote.
+- **The same prompt gave different plans.** The Ada Lovelace and roadmap overviews were identical in both versions. 4B's roadmap plan repeated and its Ada plan didn't (4 of 4 covered → 3 of 4); 2B's Ada plan repeated and its roadmap plan didn't. `bench:report` doesn't send `"cache_prompt": false`, which `bench:endpoint` has sent since 0.75.0 ([why](#the-prompt-cache-makes-a-task-depend-on-the-tasks-before-it)), so a plan can depend on the reports run before it. Changes of one or two sections between report runs are within that variation.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).
