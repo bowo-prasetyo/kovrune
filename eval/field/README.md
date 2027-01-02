@@ -673,6 +673,15 @@ The first run since 0.55.0, as [`docs/report-mode.md`](../../docs/report-mode.md
 
 **Report mode stays experimental.** The clearest next step is unchanged: a planner that sees what the sources hold. The source overview (0.52.0) lifted 2B's coverage from 3 to 7 of 23, but left 4B's at 9 because search ranked the design's roadmap above the user guide; it is to be measured against this baseline and the bar.
 
+### The source overview against the adoption bar (0.128.0, 2 January 2027)
+
+**Adoption condition, declared before the run** ([report-mode.md](../../docs/report-mode.md#the-source-overview-measured-again-harness-01280)). On harness 0.128.0, with the build, model files, CPU type and context of the 0.114.0 runs and `--cache-ram 0`, both suites run on each model blind (the same-harness baseline) and with `--overview`. The overview is kept for a model when, against its blind run:
+1. report coverage on `reports` rises;
+2. the `reportsholdout` total does not fall;
+3. no more matched sections are labelled Quotes found without their facts, over both suites, than in the blind run.
+
+Each run is also judged against the bar with `bench:reportbar`.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).

@@ -102,6 +102,18 @@ The re-run on the current harness, judged with `npm run bench:reportbar` ([resul
 
 **Not met: report mode stays experimental.** Coverage is the same as at 0.51.0, because the plan, written before the documents are read, still asks about what they don't hold. This run is the baseline a planner change is judged against, including B2's "not below a baseline on the same harness". Qwen3.5-2B, reported, not gated: 3 of 23, 6 of 9, none labelled, 7 of 22.
 
+### The source overview, measured again (harness 0.128.0)
+
+The source overview (`plansFromSources`, [below](#progress)) is the planner change measured first against the bar. The harness has moved from 0.114.0 to 0.128.0 since the baseline, and 0.127.0 and 0.128.0 change labels, so the blind baseline is run again on the same harness first, as B2 asks.
+
+**Adoption condition, declared before the run (2 January 2027).** On harness 0.128.0, llama.cpp `fae9ac5` built portably, the same Q4_K_M files, 4,096 tokens and `--cache-ram 0`, `bench:report` runs both suites on Qwen3.5-4B and 2B twice: as the app plans (blind, the baseline) and with `--overview`. The overview is kept for a model when, against that model's blind run:
+
+1. report coverage on `reports` rises;
+2. the `reportsholdout` coverage total does not fall;
+3. no more matched sections are labelled Quotes found without their facts, on both suites together, than in the blind run.
+
+Keeping it means switching `plansFromSources` on for that model, in a change with its own harness bump. Separately, `bench:reportbar` judges each run against the bar. The experimental label comes off only if the 4B overview run meets B1–B4, with the overview kept for 4B. Both blind runs are also compared with the 0.114.0 runs, to show what the versions between them changed.
+
 ## Slices
 
 Each slice is its own pull request, reviewed and tested on the class 1 laptop.
