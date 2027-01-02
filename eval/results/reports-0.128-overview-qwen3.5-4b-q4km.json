@@ -1,0 +1,797 @@
+{
+  "harnessVersion": "0.128.0",
+  "createdAt": "2027-01-02T08:52:46.396Z",
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16
+    },
+    "build": "llama.cpp fae9ac5, -DGGML_NATIVE=OFF, AVX2",
+    "notes": "Report suite on harness 0.128.0 at 4,096 tokens, source overview, code 17e8caa, --cache-ram 0; the source overview judged against report mode's adoption bar (R6).",
+    "planner": "source overview"
+  },
+  "results": [
+    {
+      "suite": "reports",
+      "taskId": "rp01-local-server",
+      "plan": {
+        "title": "Setting Up Kovrune with a Local Model Server",
+        "sections": [
+          "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+          "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3104738945469348,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.20972495988362752,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.33727164388450587,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3132131822441487,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 36075,
+      "sections": [
+        {
+          "question": "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+          "answer": "To start a local llama-server instance for Kovrune, use the command: `./llama-server -m <model-file-path> -c <context-size> -np <n-predict> --jinja --host 0.0.0.0 --port 8080`. The model file path must be a real path to a `.gguf` model file (e.g., `~/models/Qwen3.5-2B-Q4_K_M.gguf`). Required arguments include `-m` for the model file, `-c` for context size, `-np` for n-predict, `--jinja` for Jinja template support, `--host 0.0.0.0` for network binding, and `--port 8080` for the listening port.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 86075,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2056,
+          "cachedTokens": 660,
+          "promptMs": 31584
+        },
+        {
+          "question": "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?",
+          "answer": "To resolve port binding errors or connection failures when the local server is already running or inaccessible, the user should: 1. If the port is already in use (e.g., 'couldn't bind HTTP server socket ... port: 8080'), identify the process using it with 'ss -ltnp | grep 8080' and stop it with 'pkill -x llama-server', or start the server on a different port using '--port 8081'. 2. If the server isn't running or listens only inside WSL, start it with '--host 0.0.0.0'. 3. If Windows still cannot reach WSL, use the address from 'hostname -I' in WSL. 4. If the browser blocks access to local servers, allow 'Apps on device' in site settings and reload.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 97647,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2104,
+          "cachedTokens": 884,
+          "promptMs": 28678
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 2,
+        "covered": 1,
+        "expected": 4,
+        "matched": 2,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 0,
+        "unmatchedLabelled": 0,
+        "calls": 6,
+        "ms": 183722
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report details the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune. It further addresses how to resolve port binding errors or connection failures when the local server is already running or inaccessible.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report details the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune. "
+              },
+              {
+                "text": "It further addresses how to resolve port binding errors or connection failures when the local server is already running or inaccessible."
+              }
+            ],
+            "judged": 0,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections found that starting the server requires specific arguments such as the model file path, context size, and network binding settings. To resolve issues, users must identify and stop conflicting processes, ensure the server listens on the correct host, or adjust browser site settings.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections found that starting the server requires specific arguments such as the model file path, context size, and network binding settings. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections found that starting the server requires specific arguments such as the model file path, context size, and network binding settings. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "To resolve issues, users must identify and stop conflicting processes, ensure the server listens on the correct host, or adjust browser site settings.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "To resolve issues, users must identify and stop conflicting processes, ensure the server listens on the correct host, or adjust browser site settings.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 27276
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp02-privacy",
+      "plan": {
+        "title": "Kovrune Data Handling and Network Transmission",
+        "sections": [
+          "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+          "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+          "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+          "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?"
+        ],
+        "consulted": [
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5805606173564553,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.27113027533518974,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.7162004505636845,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.44520647615469067,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 38709,
+      "sections": [
+        {
+          "question": "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+          "answer": "Kovrune allows users to use it without sending data to a hosted provider. Processing occurs locally on the user's machine, either in the browser (if the GPU allows) or through a local model server (such as llama.cpp, Ollama, or LM Studio) installed on their laptop or desktop.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 56599,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1942,
+          "cachedTokens": 610,
+          "promptMs": 29049
+        },
+        {
+          "question": "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+          "answer": "Kovrune uses a versioned, transport-independent task-exchange protocol between peers. The protocol defines the following message types: HELLO (protocol version, circle ID, capabilities), CAPABILITIES (task types, models, availability), TASK_OFFER (independently executable task with data-sharing scope), TASK_ACCEPT/TASK_REJECT (response to offer), TASK_PROGRESS (liveness and status), TASK_RESULT (output plus metadata), TASK_CANCEL (cancellation request), and ERROR (typed errors). Every message carries a protocol version, message ID, correlation/task ID, sender key, signature, and expiry. The protocol also defines payload size limits, timeouts, retry behavior, duplicate handling, and version negotiation.",
+          "quotesFound": false,
+          "status": "unverified",
+          "calls": 4,
+          "ms": 118413,
+          "evidence": 1,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3471,
+          "cachedTokens": 1912,
+          "promptMs": 36430
+        },
+        {
+          "question": "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+          "answer": "Kovrune manages permissions and data sharing through explicit sharing permissions where the system asks before sending files, conversation history, code, or task context to any peer, showing exactly what will be sent. When delegating independent tasks to peers, the local scheduler evaluates delegation based on required capability, data size, peer availability, the user's sharing permissions, and expected benefit over local execution. The delegation model ensures that only independently executable tasks are delegated, never fragments of one model's computation. The task exchange protocol includes messages like TASK_OFFER (which includes data-sharing scope) and TASK_ACCEPT/TASK_REJECT to handle the delegation process.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 85088,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3462,
+          "cachedTokens": 1906,
+          "promptMs": 32204
+        },
+        {
+          "question": "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?",
+          "answer": "In the Kovrune ecosystem, 'untrusted data' includes tool outputs, documents, peer results, downloaded configuration files, and metadata. Verification is handled by validating every message (using schemas, size limits, rate limits, timeouts, signature checks, and strict protocol state transitions), verifying every downloaded file against its SHA-256 hash (files failing verification are deleted and never loaded), and treating untrusted content as data that can never grant permissions, trigger tool calls with elevated scope, or cause code execution outside the sandbox.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 87797,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3553,
+          "cachedTokens": 1957,
+          "promptMs": 34192
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 4,
+        "planCovered": 1,
+        "covered": 0,
+        "expected": 4,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 0,
+        "calls": 15,
+        "ms": 347897
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report details how Kovrune handles user data and transmits information over the network. It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report details how Kovrune handles user data and transmits information over the network. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report details how Kovrune handles user data and transmits information over the network. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and uses a versioned, transport-independent task-exchange protocol for network transmission. Permissions and data sharing are managed through explicit user consent and strict delegation rules, while untrusted data is verified via signatures and hashes to prevent unauthorized execution or elevated scope actions.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and uses a versioned, transport-independent task-exchange protocol for network transmission. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and uses a versioned, transport-independent task-exchange protocol for network transmission. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Permissions and data sharing are managed through explicit user consent and strict delegation rules, while untrusted data is verified via signatures and hashes to prevent unauthorized execution or elevated scope actions.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "Permissions and data sharing are managed through explicit user consent and strict delegation rules",
+                    "evidence": []
+                  },
+                  {
+                    "text": "untrusted data is verified via signatures and hashes to prevent unauthorized execution or elevated scope actions.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 4,
+        "backed": 2,
+        "ms": 36174
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp03-reading-answers",
+      "plan": {
+        "title": "Verifying Kovrune Answers",
+        "sections": [
+          "How does Kovrune ensure that every quote in its answer actually exists in the source document?",
+          "What specific evidence does the preview site provide to prove that the quoted text was read from the file rather than generated by the model?",
+          "How does the verification process differ from standard AI generation, and what signals does the verification agent use?",
+          "What is the relationship between the model's search behavior and the final answer's combination of sources?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How does Kovrune ensure that every quote in its answer actually exists in the source document?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3703853136318479,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3703853136318479,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What specific evidence does the preview site provide to prove that the quoted text was read from the file rather than generated by the model?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.44731255388973523,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.2705129297320581,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How does the verification process differ from standard AI generation, and what signals does the verification agent use?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.48855728549775557,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What is the relationship between the model's search behavior and the final answer's combination of sources?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.24642282395985057,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.24642282395985057,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 42052,
+      "sections": [
+        {
+          "question": "How does Kovrune ensure that every quote in its answer actually exists in the source document?",
+          "answer": "Kovrune ensures that every quote exists in the source document by showing a checkmark (✓) for found quotes and an X (✗) for not found quotes. For quotes that are mostly real but not word-for-word (at least 70% of words appear in order), it shows the closest passage with differences marked: highlighted words are in the source, and struck-out words appear only in the quote. It also displays the document name, page number (for PDFs), and retrieval time.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 74789,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1914,
+          "cachedTokens": 607,
+          "promptMs": 28207
+        },
+        {
+          "question": "What specific evidence does the preview site provide to prove that the quoted text was read from the file rather than generated by the model?",
+          "answer": "The preview site provides the evidence that the quoted text was read from the file rather than generated by the model by displaying 'Show text' which shows what Kovrune read from a file.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 57477,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2034,
+          "cachedTokens": 860,
+          "promptMs": 30293
+        },
+        {
+          "question": "How does the verification process differ from standard AI generation, and what signals does the verification agent use?",
+          "answer": "The provided documents do not contain information about how the verification process differs from standard AI generation or what signals the verification agent uses. The document 'kovrune-design-r3#12' describes a model selection and management process (searching catalogs, inspecting model cards, downloading models) but does not mention a 'verification process' distinct from standard generation, nor does it list specific 'signals' used by a 'verification agent'.",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 4,
+          "ms": 61932,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2740,
+          "cachedTokens": 1547,
+          "promptMs": 26105
+        },
+        {
+          "question": "What is the relationship between the model's search behavior and the final answer's combination of sources?",
+          "answer": "The model searches all ticked sources (documents and external databases like Wikipedia/OpenAlex) before generating an answer. It prioritizes user-added documents, then combines results from all searched sources: using documents for specific details and external sources for background or gaps. Each quote in the answer names its source. A source may be searched and found to have results but not be quoted if the model chose not to use it.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 4,
+          "ms": 98256,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2807,
+          "cachedTokens": 1554,
+          "promptMs": 25623
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 1,
+        "covered": 1,
+        "expected": 3,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 1,
+        "calls": 14,
+        "ms": 292454
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report explains how to read and check the answers Kovrune provides. It details the visual indicators used to verify that every quote exists in the source document, the evidence the preview site offers to prove text was read from a file, and the relationship between the model's search behavior and the final answer's combination of sources.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report explains how to read and check the answers Kovrune provides. "
+              },
+              {
+                "text": "It details the visual indicators used to verify that every quote exists in the source document, the evidence the preview site offers to prove text was read from a file, and the relationship between the model's search behavior and the final answer's combination of sources."
+              }
+            ],
+            "judged": 0,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections found that Kovrune ensures quote accuracy by displaying checkmarks, crosses, or highlighted differences for partial matches, while the preview site confirms file-based reading via a 'Show text' feature. Additionally, the model searches all ticked sources before generating an answer, prioritizing user-added documents and combining results from both documents and external databases, with each quote naming its source.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections found that Kovrune ensures quote accuracy by displaying checkmarks, crosses, or highlighted differences for partial matches, while the preview site confirms file-based reading via a 'Show text' feature. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections found that Kovrune ensures quote accuracy by displaying checkmarks, crosses, or highlighted differences for partial matches",
+                    "evidence": []
+                  },
+                  {
+                    "text": "the preview site confirms file-based reading via a 'Show text' feature.",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Additionally, the model searches all ticked sources before generating an answer, prioritizing user-added documents and combining results from both documents and external databases, with each quote naming its source.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "Additionally, the model searches all ticked sources before generating an answer, prioritizing user-added documents and combining results from both documents and external databases, with each quote naming its source.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 2,
+        "backed": 1,
+        "ms": 29593
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp04-mpl",
+      "plan": {
+        "title": "Obligations and Rights Under MPL 2.0",
+        "sections": [
+          "What are the specific obligations regarding secondary licenses and the requirement to attach notices under MPL 2.0?",
+          "Which specific licenses are explicitly incompatible with the Mozilla Public License 2.0?",
+          "What are the procedural requirements for bringing litigation related to the license and who holds the right to modify the license terms?",
+          "What warranty, support, indemnity, or liability obligations are associated with the Covered Software under this license?"
+        ],
+        "consulted": [
+          "mpl-2.0.txt",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the specific obligations regarding secondary licenses and the requirement to attach notices under MPL 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.48802815984003717,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "Which specific licenses are explicitly incompatible with the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.6098902600261654,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.4351743182551359,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the procedural requirements for bringing litigation related to the license and who holds the right to modify the license terms?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.6390115306169492,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "What warranty, support, indemnity, or liability obligations are associated with the Covered Software under this license?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.8003867878495465,
+                "docId": "mpl-2.0"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 38543,
+      "sections": [
+        {
+          "question": "What are the specific obligations regarding secondary licenses and the requirement to attach notices under MPL 2.0?",
+          "answer": "Under MPL 2.0, the specific obligations regarding secondary licenses and attaching notices are:\n\n1. **Incompatibility Definition**: Software is considered \"Incompatible With Secondary Licenses\" if:\n   - The initial Contributor has attached the notice described in Exhibit B to the Covered Software; OR\n   - The Covered Software was made available under MPL 1.1 or earlier but not also under a Secondary License.\n\n2. **Distribution of Source Code Form that is Incompatible With Secondary Licenses**: If you choose to distribute Source Code Form that is Incompatible With Secondary Licenses under the terms of MPL 2.0, the notice described in Exhibit B of this License must be attached.\n\n3. **Distribution of Larger Works**: If a Larger Work combines Covered Software with works governed by Secondary Licenses, and the Covered Software is not Incompatible With Secondary Licenses, you may additionally distribute the Covered Software under the terms of such Secondary License(s), allowing recipients to further distribute under either MPL 2.0 or the Secondary License(s).\n\nThe Exhibit B notice states: \"This Source Code Form is 'Incompatible With Secondary Licenses', as defined by the Mozilla Public License, v. 2.0.\"",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 119797,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4774,
+          "cachedTokens": 2863,
+          "promptMs": 38585
+        },
+        {
+          "question": "Which specific licenses are explicitly incompatible with the Mozilla Public License 2.0?",
+          "answer": "The Mozilla Public License 2.0 explicitly states that the following licenses are incompatible (defined as 'Secondary Licenses'): the GNU General Public License, Version 2.0; the GNU Lesser General Public License, Version 2.1; and the GNU Affero General Public License, Version 3.0, or any later versions of those licenses.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 5,
+          "ms": 99570,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5159,
+          "cachedTokens": 3294,
+          "promptMs": 37939
+        },
+        {
+          "question": "What are the procedural requirements for bringing litigation related to the license and who holds the right to modify the license terms?",
+          "answer": "Procedural requirements for litigation: Any litigation relating to the license may be brought only in the courts of a jurisdiction where the defendant maintains its principal place of business, and such litigation shall be governed by the laws of that jurisdiction without reference to conflict-of-law provisions. Right to modify license terms: The Mozilla Foundation, as the license steward, has the right to modify or publish new versions of the license, except as provided in Section 10.3 for creating modified versions for software not governed by this license.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 3,
+          "ms": 94861,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1931,
+          "cachedTokens": 618,
+          "promptMs": 27430
+        },
+        {
+          "question": "What warranty, support, indemnity, or liability obligations are associated with the Covered Software under this license?",
+          "answer": "Under the MPL 2.0 license, Covered Software is provided on an 'as is' basis without any warranty of any kind (express, implied, or statutory), including warranties of merchantability, fitness for a particular purpose, or non-infringement. The entire risk regarding quality and performance is with the user. Additionally, the license permits a licensor to offer warranty, support, indemnity, or liability obligations to recipients, but only on their own behalf (not on behalf of any Contributor), and they must indemnify every Contributor for any liability incurred as a result of such terms they offer.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 5,
+          "ms": 132955,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4494,
+          "cachedTokens": 2666,
+          "promptMs": 38636
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 2,
+        "covered": 2,
+        "expected": 4,
+        "matched": 2,
+        "right": 1,
+        "labelledWrong": 0,
+        "labelled": 1,
+        "unmatched": 2,
+        "unmatchedLabelled": 2,
+        "calls": 18,
+        "ms": 447183
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report outlines the specific obligations regarding secondary licenses and the requirement to attach notices under the Mozilla Public License 2.0. It further details which licenses are explicitly incompatible with MPL 2.0, the procedural requirements for litigation and the right to modify license terms, and the warranty, support, indemnity, or liability obligations associated with the Covered Software.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report outlines the specific obligations regarding secondary licenses and the requirement to attach notices under the Mozilla Public License 2.0. "
+              },
+              {
+                "text": "It further details which licenses are explicitly incompatible with MPL 2.0, the procedural requirements for litigation and the right to modify license terms, and the warranty, support, indemnity, or liability obligations associated with the Covered Software."
+              }
+            ],
+            "judged": 0,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections found clarify that software is considered incompatible with secondary licenses if the initial Contributor attached the Exhibit B notice or if the software was previously made available under MPL 1.1 or earlier without a secondary license. Additionally, the report confirms that litigation must occur in the jurisdiction where the defendant maintains its principal place of business, while the Mozilla Foundation retains the right to modify the license terms. Finally, it establishes that Covered Software is provided 'as is' without any warranties, though licensors may offer their own support and indemnity obligations independently.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections found clarify that software is considered incompatible with secondary licenses if the initial Contributor attached the Exhibit B notice or if the software was previously made available under MPL 1.1 or earlier without a secondary license. ",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "The sections found clarify that software is considered incompatible with secondary licenses if the initial Contributor attached the Exhibit B notice or if the software was previously made available under MPL 1.1 or earlier without a secondary license. ",
+                    "evidence": [
+                      {
+                        "docId": "mpl-2.0#1",
+                        "quote": "(a) that the initial Contributor has attached the notice described in Exhibit B to the Covered Software; or\n(b) that the Covered Software was made available under the terms of version 1.1 or earlier of the License, but not also under the terms of a Secondary License."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Additionally, the report confirms that litigation must occur in the jurisdiction where the defendant maintains its principal place of business, while the Mozilla Foundation retains the right to modify the license terms. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "Additionally, the report confirms that litigation must occur in the jurisdiction where the defendant maintains its principal place of business",
+                    "evidence": [
+                      {
+                        "docId": "mpl-2.0#10",
+                        "quote": "Any litigation relating to this License may be brought only in the\ncourts of a jurisdiction where the defendant maintains its principal\nplace of business and such litigation shall be governed by laws of that\njurisdiction, without reference to its conflict-of-law provisions."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "the Mozilla Foundation retains the right to modify the license terms.",
+                    "evidence": [
+                      {
+                        "docId": "mpl-2.0#10",
+                        "quote": "Mozilla Foundation is the license steward. Except as provided in Section\n10.3, no one other than the license steward has the right to modify or\npublish new versions of this License."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Finally, it establishes that Covered Software is provided 'as is' without any warranties, though licensors may offer their own support and indemnity obligations independently.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "Finally, it establishes that Covered Software is provided 'as is' without any warranties, though licensors may offer their own support and indemnity obligations independently.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 3,
+            "backed": 1
+          }
+        },
+        "judged": 3,
+        "backed": 1,
+        "ms": 40835
+      }
+    }
+  ]
+}
