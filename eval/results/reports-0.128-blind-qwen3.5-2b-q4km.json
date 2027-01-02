@@ -1,0 +1,971 @@
+{
+  "harnessVersion": "0.128.0",
+  "createdAt": "2027-01-02T11:24:48.168Z",
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-2b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16
+    },
+    "build": "llama.cpp fae9ac5, -DGGML_NATIVE=OFF, AVX2",
+    "notes": "Report suite on harness 0.128.0 at 4,096 tokens, as the app plans (blind), code eabf0ca, --cache-ram 0; the source overview judged against report mode's adoption bar (R6).",
+    "planner": "as the app plans"
+  },
+  "results": [
+    {
+      "suite": "reports",
+      "taskId": "rp01-local-server",
+      "plan": {
+        "title": "Setting Up Kovrune with a Local Model Server",
+        "sections": [
+          "What are the specific prerequisites and hardware requirements needed to install Kovrune on a local machine?",
+          "How do I configure the local model server to connect to the Kovrune interface and manage model loading?",
+          "What are the steps to initialize the local server and verify that the model is accessible via the Kovrune API?",
+          "How do I troubleshoot common issues such as connection failures or model loading errors in the local setup?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the specific prerequisites and hardware requirements needed to install Kovrune on a local machine?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.43755319165012824,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3386684862332239,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How do I configure the local model server to connect to the Kovrune interface and manage model loading?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3582706516816306,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3709244445911435,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the steps to initialize the local server and verify that the model is accessible via the Kovrune API?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3540307325504809,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.21952104774302147,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How do I troubleshoot common issues such as connection failures or model loading errors in the local setup?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.32838497410664613,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.30017671377494376,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 12582,
+      "sections": [
+        {
+          "question": "What are the specific prerequisites and hardware requirements needed to install Kovrune on a local machine?",
+          "answer": "None",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 4,
+          "ms": 25550,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2599,
+          "cachedTokens": 1250,
+          "promptMs": 16402
+        },
+        {
+          "question": "How do I configure the local model server to connect to the Kovrune interface and manage model loading?",
+          "answer": "To configure the local model server to connect to the Kovrune interface and manage model loading, follow these steps based on the documents found:\n\n1. **Configure the Local Endpoint Adapter**: The adapter is configured by the user. This involves setting up cross-origin configuration, specifically by configuring the `OLLAMA_ORIGINS` environment variable and ensuring the browser has the `local-network-access` permission. The adapter also requires the user to run Ollama, LM Studio, or a llama.cpp server on their machine.\n\n2. **Download and Verify the Model**: Use the Kovrune interface to download the model. This process includes verifying every file against its SHA-256 checksum to ensure integrity before loading.\n\n3. **Load the Model**: Once downloaded and verified, load the model in a worker and run a short smoke test to confirm it is working correctly.\n\n4. **Connect via Adapter**: The local endpoint adapter allows users to connect Kovrune to their running Ollama, LM Studio, or llama.cpp server, enabling the use of 8–70B-parameter models on suitable hardware.\n\nKey configuration details include:\n- Setting `OLLAMA_ORIGINS` for cross-origin configuration.\n- Ensuring the browser's `local-network-access` permission is granted.\n- Running the local server (Ollama, LM Studio, or llama.cpp) on the user's machine.\n- Using the adapter to connect the local server to Kovrune, which handles the model loading and verification process.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 8,
+          "ms": 104504,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 13045,
+          "cachedTokens": 8317,
+          "promptMs": 53997
+        },
+        {
+          "question": "What are the steps to initialize the local server and verify that the model is accessible via the Kovrune API?",
+          "answer": "The steps to initialize the local server and verify that the model is accessible via the Kovrune API are as follows:\n\n1. **Initialize the local server**: Users can connect Kovrune to an existing local model server (e.g., Ollama, LM Studio, or a llama.cpp server) through an OpenAI-compatible adapter. Alternatively, users can run a llama.cpp server locally.\n2. **Verify model accessibility**: Kovrune supports loading models from Hugging Face Hub with pinned revisions and SHA-256 verification (M2). For local models, Kovrune can connect to the local server via an adapter. The model is considered accessible if the local server is running and the adapter is configured correctly.\n\nNote: The provided documents do not contain specific step-by-step instructions for initializing the server or verifying the API, but they confirm that local servers are supported and that model verification involves SHA-256 checks for downloaded files.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 69471,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 9974,
+          "cachedTokens": 7516,
+          "promptMs": 30497
+        },
+        {
+          "question": "How do I troubleshoot common issues such as connection failures or model loading errors in the local setup?",
+          "answer": "To troubleshoot connection failures or model loading errors, verify the model download and integrity by resolving the pinned revision, checking the file manifest, downloading with progress, and verifying every file against its SHA-256 hash. Ensure the model is loaded in a worker and run a smoke test, while also checking for storage quota errors and eviction recovery issues.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 8,
+          "ms": 181723,
+          "evidence": 5,
+          "verified": 5,
+          "cutOffs": 2,
+          "droppedResults": 1,
+          "promptTokens": 12668,
+          "cachedTokens": 7946,
+          "promptMs": 50620
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 3,
+        "planCovered": 1,
+        "covered": 0,
+        "expected": 4,
+        "matched": 2,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 2,
+        "unmatchedLabelled": 0,
+        "calls": 27,
+        "ms": 381248
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report outlines the procedures for configuring a local model server to connect to the Kovrune interface and managing model loading, as well as the steps to initialize the local server and verify model accessibility via the Kovrune API.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report outlines the procedures for configuring a local model server to connect to the Kovrune interface and managing model loading, as well as the steps to initialize the local server and verify model accessibility via the Kovrune API."
+              }
+            ],
+            "judged": 0,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that local servers are supported and that model verification involves SHA-256 checks for downloaded files, while noting that specific step-by-step instructions for initialization and API verification are not provided in the available documents.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that local servers are supported and that model verification involves SHA-256 checks for downloaded files, while noting that specific step-by-step instructions for initialization and API verification are not provided in the available documents.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections confirm that local servers are supported and that model verification involves SHA-256 checks for downloaded files",
+                    "evidence": []
+                  },
+                  {
+                    "text": "noting that specific step-by-step instructions for initialization and API verification are not provided in the available documents.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 1,
+        "backed": 0,
+        "ms": 13603
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp02-privacy",
+      "plan": {
+        "title": "Kovrune Data Processing and Network Transmission",
+        "sections": [
+          "What specific data processing actions does Kovrune perform on the user's data before transmission?",
+          "What specific information is transmitted over the network by Kovrune?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What specific data processing actions does Kovrune perform on the user's data before transmission?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3617514853647841,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.2558755623346453,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What specific information is transmitted over the network by Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.45504418893598586,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.19534916170834998,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.24312217846559173,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.2180900320419055,
+                "docId": "mpl-2.0"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 6785,
+      "sections": [
+        {
+          "question": "What specific data processing actions does Kovrune perform on the user's data before transmission?",
+          "answer": "",
+          "quotesFound": false,
+          "status": "no-answer",
+          "calls": 8,
+          "ms": 130855,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 1,
+          "droppedResults": 1,
+          "promptTokens": 13308,
+          "cachedTokens": 5695,
+          "promptMs": 82658
+        },
+        {
+          "question": "What specific information is transmitted over the network by Kovrune?",
+          "answer": "The network does not transmit specific information such as personal data, cryptocurrency, or malicious content. Instead, it transmits task messages, documents, and code that are wrapped and labeled as untrusted content to prevent them from granting permissions, triggering tool calls with elevated scope, or causing code execution outside the sandbox. The system also transmits identity keys and private data, but these are kept local and never sent to external peers.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 50365,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7282,
+          "cachedTokens": 5296,
+          "promptMs": 25589
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 0,
+        "planCovered": 0,
+        "covered": 0,
+        "expected": 4,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 2,
+        "unmatchedLabelled": 0,
+        "calls": 14,
+        "ms": 181220
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp03-reading-answers",
+      "plan": {
+        "title": "How to Read and Check Kovrune's Answers",
+        "sections": [
+          "What is the correct method for reading Kovrune's answers to ensure accuracy?",
+          "How should a reader verify the validity of Kovrune's answers using the provided sources?",
+          "What specific steps must be taken to confirm that Kovrune's answers are consistent with the source material?",
+          "How can a reader identify potential errors or inconsistencies in Kovrune's answers based on the analysis of the sources?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What is the correct method for reading Kovrune's answers to ensure accuracy?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.2993454182494064,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.204896287022622,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How should a reader verify the validity of Kovrune's answers using the provided sources?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3686599163469223,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3039926547057016,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.2419858278723715,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "What specific steps must be taken to confirm that Kovrune's answers are consistent with the source material?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3152321160914501,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3152321160914501,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.2041598081458614,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "How can a reader identify potential errors or inconsistencies in Kovrune's answers based on the analysis of the sources?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.28858936802798985,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.22022646708923627,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 13124,
+      "sections": [
+        {
+          "question": "What is the correct method for reading Kovrune's answers to ensure accuracy?",
+          "answer": "The correct method for reading Kovrune's answers to ensure accuracy is to check the 'Quotes found' label. If every quote is word-for-word in its source and every sentence shares most of its words with a quote, the answer is supported by real quotes. If some sentences share few words with any quote, they may be added by the model from memory rather than being backed by the source. If some quotes are not found, the answer may be wrong. If no quotes are found, the answer may be wrong. If the answer is not found in your sources, it is often the right answer.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 57360,
+          "evidence": 5,
+          "verified": 5,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6178,
+          "cachedTokens": 4209,
+          "promptMs": 23100
+        },
+        {
+          "question": "How should a reader verify the validity of Kovrune's answers using the provided sources?",
+          "answer": "",
+          "quotesFound": false,
+          "status": "no-answer",
+          "calls": 8,
+          "ms": 74675,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 1,
+          "droppedResults": 0,
+          "promptTokens": 11707,
+          "cachedTokens": 9220,
+          "promptMs": 29643
+        },
+        {
+          "question": "What specific steps must be taken to confirm that Kovrune's answers are consistent with the source material?",
+          "answer": "To confirm that Kovrune's answers are consistent with the source material, the following steps must be taken based on the 'Reading the answer' guide in the document: 1. Check the 'Quotes found' label: Verify that every quote is word-for-word in its source and that every sentence of the answer shares most of its words with a quote. 2. Check the '3 of 5 sentences backed by a quote' label: Verify that every quote is in its source, but specifically check the sentences marked with ⚠ to ensure they share few words with any quote (indicating they are not just adding details from memory). 3. Check the 'Some quotes not found' label: Verify that only some quotes are in their sources and check the answer against those sources, starting with the marked ✗ quotes. 4. Check the 'Quotes not found' label: Verify that none of the quotes are in the cited sources, which may indicate the answer is wrong. 5. Check the 'No quotes' label: Verify that the model answered without quoting anything, which means nothing backs the answer. 6. Check the 'Not found in your sources' label: Verify that the model found no answer in what it searched, which is often the right answer.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 40957,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4184,
+          "cachedTokens": 2949,
+          "promptMs": 12978
+        },
+        {
+          "question": "How can a reader identify potential errors or inconsistencies in Kovrune's answers based on the analysis of the sources?",
+          "answer": "A reader can identify potential errors or inconsistencies in Kovrune's answers by examining the testing and evaluation section of the design documents. Specifically, they should look for test levels that verify 'Storage integration' (which includes persistence, quota errors, eviction recovery, cache deletion, and migration) and 'P2P integration' (which includes handshakes, signatures, duplicate messages, disconnects, and invalid payloads). Additionally, the 'Model integration' level checks for loading, generation, constrained decoding, and cancellation, while the 'Security' level verifies against malformed peer messages, prompt injection, oversized inputs, unauthorized sharing, and CSP violations. These test levels provide a structured way to identify inconsistencies in how Kovrune handles various failure modes and security threats.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 45034,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7589,
+          "cachedTokens": 5628,
+          "promptMs": 21726
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 0,
+        "planCovered": 0,
+        "covered": 0,
+        "expected": 3,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 4,
+        "unmatchedLabelled": 0,
+        "calls": 26,
+        "ms": 218026
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report explains how to read and check Kovrune's answers by examining specific labels and steps found in the source material. It details the correct method for verifying accuracy, the steps required to confirm consistency with the source, and how to identify potential errors based on the testing and evaluation section.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report explains how to read and check Kovrune's answers by examining specific labels and steps found in the source material. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report explains how to read and check Kovrune's answers by examining specific labels and steps found in the source material. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It details the correct method for verifying accuracy, the steps required to confirm consistency with the source, and how to identify potential errors based on the testing and evaluation section.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "It details the correct method for verifying accuracy, the steps required to confirm consistency with the source, and how to identify potential errors based on the testing and evaluation section.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections outline the necessary steps to ensure that every quote is word-for-word in its source and that every sentence shares most of its words with a quote. They also describe how to verify that every quote is in its source and how to identify inconsistencies in how Kovrune handles various failure modes and security threats.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections outline the necessary steps to ensure that every quote is word-for-word in its source and that every sentence shares most of its words with a quote. ",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "The sections outline the necessary steps to ensure that every quote is word-for-word in its source and that every sentence shares most of its words with a quote. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "They also describe how to verify that every quote is in its source and how to identify inconsistencies in how Kovrune handles various failure modes and security threats.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "They also describe how to verify that every quote is in its source and how to identify inconsistencies in how Kovrune handles various failure modes and security threats.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 4,
+        "backed": 1,
+        "ms": 16638
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp04-mpl",
+      "plan": {
+        "title": "Mozilla Public License 2.0: Obligations and Rights",
+        "sections": [
+          "What are the primary obligations that a user must fulfill when distributing software under the Mozilla Public License 2.0?",
+          "What specific rights does a user have when distributing software under the Mozilla Public License 2.0?",
+          "How does the Mozilla Public License 2.0 define the scope of the license's applicability to derivative works?",
+          "What are the key restrictions on how a user can modify or distribute the software under the Mozilla Public License 2.0?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the primary obligations that a user must fulfill when distributing software under the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.49455840563243464,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.4934872271235344,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What specific rights does a user have when distributing software under the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.6709397044638644,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "How does the Mozilla Public License 2.0 define the scope of the license's applicability to derivative works?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.4332859786384207,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3788742348924204,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the key restrictions on how a user can modify or distribute the software under the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.5514113589201786,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.4844614499793894,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 12475,
+      "sections": [
+        {
+          "question": "What are the primary obligations that a user must fulfill when distributing software under the Mozilla Public License 2.0?",
+          "answer": "The primary obligations are to notify recipients of the MPL 2.0 (Exhibit A) and not distribute incompatible Source Code Forms (Exhibit A).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 8,
+          "ms": 144415,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 2,
+          "droppedResults": 0,
+          "promptTokens": 9145,
+          "cachedTokens": 7087,
+          "promptMs": 24709
+        },
+        {
+          "question": "What specific rights does a user have when distributing software under the Mozilla Public License 2.0?",
+          "answer": "A user has the following specific rights when distributing software under the Mozilla Public License 2.0: 1. The user may distribute the software to any recipient. 2. The user may grant the rights to its Contributions conveyed by this License. 3. The user may grant the rights to its Contributions to any third party. 4. The user may grant the rights to its Contributions to any third party.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 86438,
+          "evidence": 5,
+          "verified": 5,
+          "cutOffs": 1,
+          "droppedResults": 0,
+          "promptTokens": 8009,
+          "cachedTokens": 6212,
+          "promptMs": 19628
+        },
+        {
+          "question": "How does the Mozilla Public License 2.0 define the scope of the license's applicability to derivative works?",
+          "answer": "The Mozilla Public License 2.0 defines the scope of applicability to derivative works in Section 1.5, titled 'Incompatible With Secondary Licenses'. It states that a work is 'Incompatible With Secondary Licenses' if the initial Contributor attached the notice described in Exhibit B to the Covered Software, or if the Covered Software was made available under version 1.1 or earlier of the License but not also under the terms of a Secondary License.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 39136,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6035,
+          "cachedTokens": 4359,
+          "promptMs": 17125
+        },
+        {
+          "question": "What are the key restrictions on how a user can modify or distribute the software under the Mozilla Public License 2.0?",
+          "answer": "The key restrictions on how a user can modify or distribute the software under the Mozilla Public License 2.0 are: 1) No one other than the license steward has the right to modify or publish new versions of the License (Section 10.1); 2) If a user distributes Source Code Form that is Incompatible With Secondary Licenses, they must attach a specific notice (Exhibit B) (Section 10.4).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 44475,
+          "evidence": 3,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5971,
+          "cachedTokens": 4336,
+          "promptMs": 17400
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 0,
+        "planCovered": 0,
+        "covered": 0,
+        "expected": 4,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 4,
+        "unmatchedLabelled": 0,
+        "calls": 27,
+        "ms": 314464
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report outlines the primary obligations and specific rights associated with distributing software under the Mozilla Public License 2.0, detailing the requirements for notifying recipients and the limitations on incompatible source code forms.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report outlines the primary obligations and specific rights associated with distributing software under the Mozilla Public License 2.0, detailing the requirements for notifying recipients and the limitations on incompatible source code forms.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "This report outlines the primary obligations and specific rights associated with distributing software under the Mozilla Public License 2.0, detailing the requirements for notifying recipients and the limitations on incompatible source code forms.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 1
+          }
+        },
+        "conclusion": {
+          "text": "The sections summarize the core obligations to notify recipients and the restrictions on distributing incompatible source code forms, while also defining the scope of applicability for derivative works and the key restrictions on modification and distribution.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections summarize the core obligations to notify recipients and the restrictions on distributing incompatible source code forms, while also defining the scope of applicability for derivative works and the key restrictions on modification and distribution.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections summarize the core obligations to notify recipients and the restrictions on distributing incompatible source code forms",
+                    "evidence": []
+                  },
+                  {
+                    "text": "also defining the scope of applicability for derivative works and the key restrictions on modification and distribution.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 1,
+        "ms": 11794
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp05-ada",
+      "plan": {
+        "title": "Ada Lovelace: A Pioneer in Computing and Mathematics",
+        "sections": [
+          "Who was Ada Lovelace and what was her significance in the history of computing?",
+          "How did Ada Lovelace contribute to the development of the first computer program?",
+          "What was Ada Lovelace's perspective on the future of computing and its potential impact on society?",
+          "How did Ada Lovelace's life and work reflect her personal interests and intellectual curiosity?"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "Who was Ada Lovelace and what was her significance in the history of computing?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.5941207028939308,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.15183054765445625,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How did Ada Lovelace contribute to the development of the first computer program?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.6750031549099078,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3249968450900922,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.2663074732975208,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What was Ada Lovelace's perspective on the future of computing and its potential impact on society?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.30882454282796984,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.13481241162810498,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How did Ada Lovelace's life and work reflect her personal interests and intellectual curiosity?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.39144335337083647,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.14570328301210303,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.10327932407861683,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 10905,
+      "sections": [
+        {
+          "question": "Who was Ada Lovelace and what was her significance in the history of computing?",
+          "answer": "Ada Lovelace (Augusta Ada King, Countess of Lovelace, née Byron; 10 December 1815 – 27 November 1852) was an English mathematician and writer. She is widely recognized as the first computer programmer and the first to recognize the analytical engine (Charles Babbage's proposed mechanical computer) had applications beyond pure calculation. Her significance lies in her visionary approach, described as 'poetical science,' where she envisioned computers capable of encoding information such as music and manipulating it, rather than just performing arithmetic. She is considered the first to point out the possibility of encoding information besides mere arithmetical figures. Her ideas laid the groundwork for modern computing and influenced the development of programming languages and the field of artificial intelligence.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 48660,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3800,
+          "cachedTokens": 2350,
+          "promptMs": 15557
+        },
+        {
+          "question": "How did Ada Lovelace contribute to the development of the first computer program?",
+          "answer": "Ada Lovelace contributed to the development of the first computer program by translating an article by Luigi Menabrea about the analytical engine and supplementing it with seven long explanatory notes. These notes described a method of using the machine to calculate Bernoulli numbers, which is often referred to as the first published computer program.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 5,
+          "ms": 37131,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3523,
+          "cachedTokens": 2503,
+          "promptMs": 11493
+        },
+        {
+          "question": "What was Ada Lovelace's perspective on the future of computing and its potential impact on society?",
+          "answer": "Ada Lovelace viewed computing as a collaborative tool that could transcend mere calculation to encompass broader societal applications. She envisioned computers as instruments for 'poetical science' capable of encoding and manipulating information beyond simple arithmetic, such as music and other forms of data. She believed in the potential for technology to impact society profoundly, recognizing its role in advancing human understanding and creativity, a perspective she articulated through her work on the Analytical Engine and her writings on the relationship between individuals and technology.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 47840,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5907,
+          "cachedTokens": 4214,
+          "promptMs": 21570
+        },
+        {
+          "question": "How did Ada Lovelace's life and work reflect her personal interests and intellectual curiosity?",
+          "answer": "Ada Lovelace's life and work reflected her personal interests and intellectual curiosity through her focus on 'poetical science,' her recognition of the analytical engine's potential beyond calculation, and her pioneering role in programming. She envisioned computers as collaborative tools for manipulating information like music, rather than just calculating numbers. Her collaboration with Charles Babbage and her translation of Menabrea's notes into a program with explanatory notes demonstrate her curiosity about how technology could serve broader societal and artistic purposes.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 45399,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7632,
+          "cachedTokens": 5921,
+          "promptMs": 18990
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 3,
+        "planCovered": 1,
+        "covered": 3,
+        "expected": 4,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 1,
+        "calls": 23,
+        "ms": 179030
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report explores Ada Lovelace's pioneering contributions to computing and mathematics, examining her role as the first recognized computer programmer and her visionary insights into the analytical engine. It details her translation of Luigi Menabrea's work into a functional program and analyzes her perspective on the future of technology as a tool for 'poetical science.'",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report explores Ada Lovelace's pioneering contributions to computing and mathematics, examining her role as the first recognized computer programmer and her visionary insights into the analytical engine. ",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "This report explores Ada Lovelace's pioneering contributions to computing and mathematics, examining her role as the first recognized computer programmer and her visionary insights into the analytical engine. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It details her translation of Luigi Menabrea's work into a functional program and analyzes her perspective on the future of technology as a tool for 'poetical science.'",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "It details her translation of Luigi Menabrea's work into a functional program and analyzes her perspective on the future of technology as a tool for 'poetical science.'",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 2
+          }
+        },
+        "conclusion": {
+          "text": "The sections collectively demonstrate that Ada Lovelace's life and work were defined by her intellectual curiosity and her belief in technology's potential to transcend simple calculation. Her legacy is established as a foundational step in programming and the broader development of artificial intelligence, marking a significant shift in how machines interact with human creativity.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections collectively demonstrate that Ada Lovelace's life and work were defined by her intellectual curiosity and her belief in technology's potential to transcend simple calculation. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections collectively demonstrate that Ada Lovelace's life",
+                    "evidence": []
+                  },
+                  {
+                    "text": "work were defined by her intellectual curiosity and her belief in technology's potential to transcend simple calculation.",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Her legacy is established as a foundational step in programming and the broader development of artificial intelligence, marking a significant shift in how machines interact with human creativity.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "Her legacy is established as a foundational step in programming and the broader development of artificial intelligence, marking a significant shift in how machines interact with human creativity.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 0
+          }
+        },
+        "judged": 4,
+        "backed": 2,
+        "ms": 17481
+      }
+    }
+  ]
+}
