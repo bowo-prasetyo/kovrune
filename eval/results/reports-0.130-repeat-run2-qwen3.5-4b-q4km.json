@@ -1,0 +1,388 @@
+{
+  "harnessVersion": "0.130.0",
+  "createdAt": "2027-01-02T17:22:34.244Z",
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-4b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16
+    },
+    "build": "llama.cpp fae9ac5, -DGGML_NATIVE=OFF, AVX2",
+    "notes": "Repeat check on harness 0.130.0, prompt cache off, source overview, run2, code 61c8a73, --cache-ram 0, llama-server restarted before the run.",
+    "planner": "source overview",
+    "extraBody": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    }
+  },
+  "results": [
+    {
+      "suite": "reports",
+      "taskId": "rp01-local-server",
+      "plan": {
+        "title": "Setting Up Kovrune with a Local Model Server",
+        "sections": [
+          "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+          "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3104738945469348,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.20972495988362752,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.33727164388450587,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3132131822441487,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 43126,
+      "sections": [
+        {
+          "question": "What are the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune?",
+          "answer": "To start a local llama-server instance for Kovrune, use the command: ./llama-server -m <model-file-path> -c <context-size> -np <n-predict> --jinja --host 0.0.0.0 --port 8080. The model file path must be a real path to a .gguf model file (e.g., ~/models/Qwen3.5-2B-Q4_K_M.gguf).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 126736,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2056,
+          "cachedTokens": 0,
+          "promptMs": 61079
+        },
+        {
+          "question": "How should a user resolve port binding errors or connection failures when the local server is already running or inaccessible?",
+          "answer": "To resolve port binding errors or connection failures when the local server is already running or inaccessible, the user should:\n1. For port binding errors caused by another server using the port: Use `ss -ltnp | grep 8080` to identify it, then stop it with `pkill -x llama-server`, or start on another port (`--port 8081`).\n2. For connection failures where the server isn't running or listens only inside WSL: Start it with `--host 0.0.0.0`.\n3. If Windows still can't reach WSL: Use the address from `hostname -I` in WSL.\n4. For browser connection failures due to permission denied: Allow 'Apps on device' in Site settings and reload.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 233713,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 1,
+          "droppedResults": 0,
+          "promptTokens": 3453,
+          "cachedTokens": 0,
+          "promptMs": 98905
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 2,
+        "covered": 1,
+        "expected": 4,
+        "matched": 2,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 0,
+        "unmatchedLabelled": 0,
+        "calls": 7,
+        "ms": 360449
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report details the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune. It further addresses how to resolve port binding errors, connection failures, and browser permission issues when the local server is already running or inaccessible.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report details the specific command-line arguments and model file paths required to start a local llama-server instance for Kovrune. "
+              },
+              {
+                "text": "It further addresses how to resolve port binding errors, connection failures, and browser permission issues when the local server is already running or inaccessible.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "It further addresses how to resolve port binding errors, connection failures, and browser permission issues when the local server is already running or inaccessible.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections found that the server must be started with specific arguments including the model file path, context size, and host settings. Users can resolve connection issues by identifying conflicting processes, ensuring the server listens on 0.0.0.0, or adjusting browser site permissions.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections found that the server must be started with specific arguments including the model file path, context size, and host settings. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections found that the server must be started with specific arguments including the model file path, context size, and host settings. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Users can resolve connection issues by identifying conflicting processes, ensuring the server listens on 0.0.0.0, or adjusting browser site permissions.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "Users can resolve connection issues by identifying conflicting processes, ensuring the server listens on 0.0.0.0, or adjusting browser site permissions.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 0
+          }
+        },
+        "judged": 3,
+        "backed": 0,
+        "ms": 27947
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp02-privacy",
+      "plan": {
+        "title": "Kovrune Data Handling and Network Transmission",
+        "sections": [
+          "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+          "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+          "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+          "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?"
+        ],
+        "consulted": [
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5805606173564553,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.27113027533518974,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.7162004505636845,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.44520647615469067,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 41446,
+      "sections": [
+        {
+          "question": "Does Kovrune send user data to a hosted provider, and where does the processing occur?",
+          "answer": "Kovrune allows users to use it without sending data to a hosted provider. Processing occurs locally on the user's machine, either in the browser (if the GPU allows) or through a local model server (such as llama.cpp, Ollama, or LM Studio) installed on their laptop or desktop.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 86763,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1942,
+          "cachedTokens": 0,
+          "promptMs": 56411
+        },
+        {
+          "question": "What specific network protocols and mechanisms does Kovrune use to transmit data between agents?",
+          "answer": "Kovrune uses a versioned, transport-independent task-exchange protocol between peers. The protocol defines the following message types: HELLO (protocol version, circle ID, supported capabilities), CAPABILITIES (permitted task types, available models, current availability), TASK_OFFER (offer an independently executable task with its data-sharing scope), TASK_ACCEPT/TASK_REJECT (respond to an offer, optionally with a reason), TASK_PROGRESS (liveness and status for an accepted task), TASK_RESULT (output plus metadata including model used, tools used, checks run), TASK_CANCEL (request cancellation), and ERROR (typed error responses). Every message carries a protocol version, message ID, correlation/task ID, sender key, signature, and expiry. The protocol also defines payload size limits, timeouts, retry behavior, duplicate handling, and version negotiation.",
+          "quotesFound": false,
+          "status": "unverified",
+          "calls": 4,
+          "ms": 210224,
+          "evidence": 1,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3471,
+          "cachedTokens": 0,
+          "promptMs": 118198
+        },
+        {
+          "question": "How does Kovrune manage permissions and data sharing when delegating independent tasks to peers?",
+          "answer": "Kovrune manages permissions and data sharing through explicit sharing permissions where the system asks before sending files, conversation history, code, or task context to any peer, showing exactly what will be sent. When delegating independent tasks to peers, the local scheduler evaluates delegation based on required capability, data size, peer availability, the user's sharing permissions, and expected benefit over local execution. The delegation model ensures that only independently executable tasks are delegated, never fragments of one model's computation, and that untrusted content from peers is treated as data that cannot grant elevated permissions or cause code execution outside a sandbox.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 169569,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3462,
+          "cachedTokens": 0,
+          "promptMs": 113758
+        },
+        {
+          "question": "What types of content are considered 'untrusted data' within the Kovrune ecosystem, and how is verification handled?",
+          "answer": "In the Kovrune ecosystem, 'untrusted data' includes tool outputs, documents, and peer results. Verification is handled by wrapping and labeling this content as untrusted in prompts, ensuring it can never grant permissions, trigger tool calls with elevated scope, or cause code execution outside the sandbox. Additionally, every message is validated using schemas, size limits, rate limits, timeouts, signature checks, and strict protocol state transitions.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 106387,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 1969,
+          "cachedTokens": 0,
+          "promptMs": 66530
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 4,
+        "planCovered": 1,
+        "covered": 0,
+        "expected": 4,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 0,
+        "calls": 14,
+        "ms": 572943
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report details how Kovrune handles user data and transmits information over the network. It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report details how Kovrune handles user data and transmits information over the network. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report details how Kovrune handles user data and transmits information over the network. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "It covers whether data is sent to hosted providers, the specific protocols used for peer communication, the management of permissions during task delegation, and the handling of untrusted data within the ecosystem.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and utilizes a versioned, transport-independent task-exchange protocol for network transmission. Permissions and data sharing are managed through explicit user consent and strict delegation rules, while untrusted data is verified and isolated to prevent elevated permissions or unauthorized code execution.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and utilizes a versioned, transport-independent task-exchange protocol for network transmission. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections confirm that Kovrune processes data locally without sending it to hosted providers and utilizes a versioned, transport-independent task-exchange protocol for network transmission. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Permissions and data sharing are managed through explicit user consent and strict delegation rules, while untrusted data is verified and isolated to prevent elevated permissions or unauthorized code execution.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "Permissions and data sharing are managed through explicit user consent and strict delegation rules",
+                    "evidence": []
+                  },
+                  {
+                    "text": "untrusted data is verified and isolated to prevent elevated permissions or unauthorized code execution.",
+                    "evidence": [
+                      {
+                        "docId": "kovrune-design-r3#23",
+                        "quote": "Untrusted content is data: tool outputs, documents, and peer results are wrapped and labeled as untrusted content in prompts. They can never grant permissions, trigger tool calls with elevated scope, or cause code execution outside the sandbox."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 4,
+        "backed": 2,
+        "ms": 41148
+      }
+    }
+  ]
+}
