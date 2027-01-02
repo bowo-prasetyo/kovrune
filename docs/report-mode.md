@@ -114,6 +114,21 @@ The source overview (`plansFromSources`, [below](#progress)) is the planner chan
 
 Keeping it means switching `plansFromSources` on for that model, in a change with its own harness bump. Separately, `bench:reportbar` judges each run against the bar. The experimental label comes off only if the 4B overview run meets B1–B4, with the overview kept for 4B. Both blind runs are also compared with the 0.114.0 runs, to show what the versions between them changed.
 
+**Result: the overview passes the condition on both models, and the bar is still not met** ([results](../eval/field/README.md#the-source-overview-against-the-adoption-bar-01280-2-january-2027)).
+
+| 0.128.0 | B1 coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered |
+| --- | --- | --- | --- | --- |
+| 4B, blind | 8 of 23 (35%) ❌ | 6 of 9 ✅ | 1 of 3 ❌ | 9 of 18 (50%) ❌ |
+| **4B, overview** | **9 of 23 (39%)** ❌ | **6 of 9** ✅ | **0 of 5** ✅ | **2 of 22 (9%)** ✅ |
+| 2B, blind | 3 of 23 (13%) | 6 of 9 | none labelled | 3 of 22 (14%) |
+| 2B, overview | 6 of 23 (26%) | 6 of 9 | 0 of 2 | 3 of 18 (17%) |
+
+- **The condition is met on both models:** coverage rises (4B 8 → 9, 2B 3 → 6), the held-out totals hold at 6, and no more sections are labelled without their facts (4B 1 → 0, 2B 0 → 0).
+- **4B's gain is one section,** the size of the drift between the two blind runs: their open plans are identical, yet coverage went from 9 to 8 as answers changed. What the overview does clearly is end far fewer sections "not found" (B4 passes), which no version since 0.51.0 had done.
+- **B1 still fails:** 9 of 23 against 14. The plan now asks about 9 expected sections instead of 4, and the sections answer 9. The privacy overview again quoted only the design document, and the plan asked about peers and agents.
+
+Keeping it means switching `plansFromSources` on, a model-facing change with its own harness bump, which waits for the project owner.
+
 ## Slices
 
 Each slice is its own pull request, reviewed and tested on the class 1 laptop.

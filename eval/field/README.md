@@ -682,6 +682,25 @@ The first run since 0.55.0, as [`docs/report-mode.md`](../../docs/report-mode.md
 
 Each run is also judged against the bar with `bench:reportbar`.
 
+**Result** (llama.cpp `fae9ac5` built portably, the recorded Q4_K_M files, SHA-256 `00fe7986…` for 4B and `aaf42c8b…` for 2B, a 4-core Xeon @ 2.10GHz; blind: [4B](../results/reports-0.128-blind-qwen3.5-4b-q4km.json), [2B](../results/reports-0.128-blind-qwen3.5-2b-q4km.json); overview: [4B](../results/reports-0.128-overview-qwen3.5-4b-q4km.json), [2B](../results/reports-0.128-overview-qwen3.5-2b-q4km.json)):
+
+| | Sections, `reports` | B1 coverage | Plan coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered | Planning, all 9 | Sections, all 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4B, 0.114.0 blind | 18 | 9 of 23 | 4 of 23 | 6 of 9 | 1 of 3 | 8 of 18 | 164 s | 64 min |
+| 4B, blind | 18 | 8 of 23 | 4 of 23 | 6 of 9 | 1 of 3 | 9 of 18 | 141 s | 59 min |
+| **4B, overview** | 22 | **9 of 23** | 9 of 23 | 6 of 9 | **0 of 5** | **2 of 22** | 323 s | 48 min |
+| 2B, 0.114.0 blind | 22 | 3 of 23 | 2 of 23 | 6 of 9 | none | 7 of 22 | 109 s | 37 min |
+| 2B, blind | 22 | 3 of 23 | 2 of 23 | 6 of 9 | none | 3 of 22 | 98 s | 40 min |
+| **2B, overview** | 18 | **6 of 23** | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 | 137 s | 24 min |
+
+- **The condition holds on both models.** Against the same-harness blind run, coverage rises (4B 8 → 9, 2B 3 → 6), the held-out totals stay at 6, and labelled sections without their facts don't rise (4B 1 → 0, 2B none). By the condition, the overview is kept for both; switching `plansFromSources` on is a model-facing change of its own, left to the project owner.
+- **4B's gain is within the drift.** From 0.114.0 to 0.128.0 the open reports' plans are identical on both models, yet 4B's blind coverage moved from 9 to 8: a privacy section answered at 0.114.0 ended "not found". The overview's one-section gain over blind is that size. By report, it gains a reading-answers and an MPL section and loses a local-server one.
+- **What changes clearly is the plan.** The plan asks about 9 expected sections instead of 4 on 4B, and 6 instead of 2 on 2B. 4B's sections that end "not found" or without an answer fall from 9 of 18 to 2 of 22, so B4 passes, for the first time since the bar was set. B3 passes too, on five labelled sections, where 0.52.0's overview had two wrong.
+- **B1 is still far off:** 9 of 23 against 14. The sections now ask about what the documents hold, but the answers give the facts of only 9.
+- **The design document still crowds the overview.** For privacy, the search for the request found six passages, all from the design document; the user guide's were 6th and 9th. The plan asked how Kovrune transmits data "between agents" and delegates to "peers", and those sections match nothing expected. No section was labelled wrongly this time, but the report covers none of the four expected sections.
+- **2B now ends fewer blind sections "not found"** (3 of 22, from 7 at 0.114.0), with the same plans: the harness versions between them changed its answers.
+- **Time:** planning takes about twice as long with the overview (translation calls and a longer prompt), but sections take less, since fewer search until they give up.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).
