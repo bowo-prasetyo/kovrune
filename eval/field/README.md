@@ -703,12 +703,26 @@ Each run is also judged against the bar with `bench:reportbar`.
 
 ### The overview spread across documents (0.129.0, 2 January 2027)
 
-The 0.128.0 privacy overview held six design passages and none of the user guide, whose privacy section ranked 7th. `overviewSources` now searches 12 passages and shows 6, at most 3 from one document while another has passages among the 12, topped up from the rest when none has. Documents take turns at the size budget ([report-mode.md](../../docs/report-mode.md#the-overview-spread-across-documents-harness-01290)). It was set from the open reports. The held-out requests, and which documents their 0.128.0 overviews showed, were printed once while looking into the privacy report, but no held-out passage or result was used to set it.
+The 0.128.0 privacy overview held six design passages and none of the user guide, whose privacy section ranked 7th. On this branch at `7e128af`, `overviewSources` searched 12 passages and showed 6, at most 3 from one document while another has passages among the 12, topped up from the rest when none had. Documents took turns at the size budget ([report-mode.md](../../docs/report-mode.md#the-overview-spread-across-documents-harness-01290)). It was set from the open reports. The held-out requests, and which documents their 0.128.0 overviews showed, were printed once while looking into the privacy report, but no held-out passage or result was used to set it.
 
 **Adoption condition, declared before the run.** On 0.129.0, with the 0.128.0 set-up, `--overview` on both suites and models. The spread replaces the 0.128.0 overview when:
 1. report coverage on `reports` rises over the 0.128.0 overview on at least one model, and falls on neither;
 2. the `reportsholdout` total falls on neither;
 3. matched sections labelled Quotes found without their facts rise on neither, over both suites.
+
+**Result: not adopted** (same build, model files, CPU type and `--cache-ram 0` as the 0.128.0 runs; [4B](../results/reports-0.129-spread-qwen3.5-4b-q4km.json), [2B](../results/reports-0.129-spread-qwen3.5-2b-q4km.json)):
+
+| | Sections, `reports` | B1 coverage | Plan coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered | Planning, all 9 | Sections, all 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4B, 0.128.0 overview | 22 | 9 of 23 | 9 of 23 | 6 of 9 | 0 of 5 | 2 of 22 | 323 s | 48 min |
+| 4B, spread | 22 | **6 of 23** | 8 of 23 | **5 of 9** | **1 of 5** | 1 of 22 | 338 s | 54 min |
+| 2B, 0.128.0 overview | 18 | 6 of 23 | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 | 137 s | 24 min |
+| 2B, spread | 19 | 7 of 23 | 7 of 23 | 7 of 9 | **1 of 2** | 1 of 19 | 147 s | 23 min |
+
+- **All three parts fail on 4B:** coverage falls from 9 to 6, the held-out total from 6 to 5, and one section is labelled without its facts. On 2B coverage and the held-out total rise by one, but part 3 fails there too. The spread is reverted; `main` stays at 0.128.0.
+- **Showing the user guide didn't change what 4B asked about privacy.** Its privacy plan still asked about untrusted content, sharing permissions and protocols between agents, from the design document. The section on "explicit sharing permissions" was labelled Quotes found: it is faithful to the design, but it describes a roadmap feature ("asking before sending files… to any peer") as what Kovrune does, as two sections did at 0.52.0.
+- **2B's wrong label** is a local-server section asking for the server's URL, answered "OpenAI-compatible HTTP adapter" from a verified design quote.
+- **The same prompt gave different plans.** The Ada Lovelace and roadmap overviews were identical in both versions. 4B's roadmap plan repeated and its Ada plan didn't (4 of 4 covered → 3 of 4); 2B's Ada plan repeated and its roadmap plan didn't. `bench:report` doesn't send `"cache_prompt": false`, which `bench:endpoint` has sent since 0.75.0 ([why](#the-prompt-cache-makes-a-task-depend-on-the-tasks-before-it)), so a plan can depend on the reports run before it. Changes of one or two sections between report runs are within that variation.
 
 ### Single and double quote marks matched as one (re-scored)
 

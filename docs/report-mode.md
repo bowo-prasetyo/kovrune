@@ -131,7 +131,7 @@ Keeping it means switching `plansFromSources` on, a model-facing change with its
 
 ### The overview spread across documents (harness 0.129.0)
 
-Step 2, from the privacy report above. `overviewSources` now searches 12 passages for the request instead of 6. It shows 6, with no document giving more than 3 while another document has passages among the 12, and tops up from the held-back passages when no other document has any left. Documents take turns at the overview's 2,400 characters (`spreadAcrossDocuments`, `takingTurns` in `src/agent/report.ts`). The prompt, the translated passages and the rest of the planner are unchanged. On the open reports this adds the user guide's privacy section ("clearing the site's data…") to the privacy overview, and the design document's passages to the local-server, reading-answers and MPL overviews. The Ada Lovelace and roadmap overviews are unchanged, with one matching document each. Search hits remain planning leads: each section is still researched, quote-checked and labelled as a question.
+Step 2, from the privacy report above, tried on this branch at `7e128af` and then reverted. `overviewSources` searched 12 passages for the request instead of 6. It showed 6, with no document giving more than 3 while another document has passages among the 12, and topped up from the held-back passages when no other document has any left. Documents took turns at the overview's 2,400 characters (`spreadAcrossDocuments`, `takingTurns`). The prompt, the translated passages and the rest of the planner were unchanged. On the open reports this added the user guide's privacy section ("clearing the site's data…") to the privacy overview, and the design document's passages to the local-server, reading-answers and MPL overviews. The Ada Lovelace and roadmap overviews were unchanged, with one matching document each. Search hits remain planning leads: each section is still researched, quote-checked and labelled as a question.
 
 **Adoption condition, declared before the run (2 January 2027).** With the set-up of the 0.128.0 runs, `bench:report --overview` runs both suites on Qwen3.5-4B and 2B on 0.129.0. The blind path is unchanged, so the 0.128.0 blind runs stay the baseline. The spread replaces the 0.128.0 overview when:
 
@@ -140,6 +140,19 @@ Step 2, from the privacy report above. `overviewSources` now searches 12 passage
 3. matched sections labelled Quotes found without their facts rise on neither model, over both suites.
 
 The bar is judged again with `bench:reportbar`. Whether `plansFromSources` is switched on stays the project owner's decision.
+
+**Result: not adopted** ([results](../eval/field/README.md#the-overview-spread-across-documents-0129-2-january-2027)). Against the 0.128.0 overview:
+
+| | B1 coverage | B2 held-out | B3 labelled without facts | B4 "not found" or unanswered |
+| --- | --- | --- | --- | --- |
+| 4B, 0.128.0 overview | 9 of 23 | 6 of 9 | 0 of 5 | 2 of 22 |
+| 4B, spread | **6 of 23** | **5 of 9** | **1 of 5** | 1 of 22 |
+| 2B, 0.128.0 overview | 6 of 23 | 6 of 9 | 0 of 2 | 3 of 18 |
+| 2B, spread | 7 of 23 | 7 of 9 | **1 of 2** | 1 of 19 |
+
+All three parts fail on 4B, and part 3 fails on 2B too. The privacy overview did show the user guide's sentence, but 4B still planned from the design document: a section on "explicit sharing permissions" was labelled Quotes found while describing a roadmap feature as what Kovrune does, the 0.52.0 failure again. The spread is reverted, and `main` stays at harness 0.128.0.
+
+**The run also showed that plans don't repeat across runs.** The Ada Lovelace and roadmap overviews were identical in both versions, so the planner got the same prompt. Yet 4B's Ada plan and 2B's roadmap plan differ from 0.128.0. `bench:report` leaves llama-server's prompt cache on, where `bench:endpoint` has turned it off since 0.75.0, so a plan can depend on the reports run before it. A one- or two-section difference between two report runs is within that variation, so six open reports can't settle a planner change of this size.
 
 ## Slices
 

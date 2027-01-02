@@ -48,17 +48,8 @@ const REQUEST_WORDS = new Set(
   "write writing report reports short long brief detailed full overview summary summarize essay article piece words please give make create research nice according".split(" "),
 );
 
-/** Passages shown for the request, sentences kept from each, and the overview's size in characters (textWeight). */
+/** Passages searched for the request, sentences kept from each, and the overview's size in characters (textWeight). */
 export const OVERVIEW_PASSAGES = 6;
-/**
- * Passages searched for the request, and the most one document may give (harness 0.129.0). Six
- * passages taken in rank order let one long document fill the overview: for "what Kovrune does with my
- * data", all six came from the design document, whose roadmap the plan then asked about, and the user
- * guide's privacy section ranked 7th. So twelve are searched, and no document gives more than half
- * while another has passages among them.
- */
-export const OVERVIEW_SEARCHED = 12;
-export const OVERVIEW_PER_DOCUMENT = 3;
 export const OVERVIEW_SENTENCES = 3;
 export const OVERVIEW_CHARS = 2400;
 /** Passages added from each document language written in another script than the request. */
@@ -109,7 +100,7 @@ export interface SourceOverview {
 export async function overviewSources(library: ResearchLibrary, request: string, translate?: Translate): Promise<SourceOverview | undefined> {
   const { index } = library;
   const query = overviewQuery(request);
-  const hits = spreadAcrossDocuments(index.search(query, OVERVIEW_SEARCHED), (id) => library.documentFor(id)?.id ?? id).map((hit) => ({ id: hit.docId, query }));
+  const hits = index.search(query, OVERVIEW_PASSAGES).map((hit) => ({ id: hit.docId, query }));
   const script = mainScript(query)?.script;
   if (translate && script) {
     for (const language of library.languages.filter((l) => scriptOfLanguage(l) !== script)) {
@@ -129,8 +120,7 @@ export async function overviewSources(library: ResearchLibrary, request: string,
   }
   const byDocument = new Map<string, string[]>();
   let size = 0;
-  // Documents take turns at the size budget, so the first one's sentences cannot use it all.
-  for (const hit of takingTurns(hits, (hit) => library.documentFor(hit.id)?.id ?? hit.id)) {
+  for (const hit of hits) {
     const title = library.documentFor(hit.id)!.title;
     const kept = byDocument.get(title) ?? [];
     const sentences = index
@@ -152,39 +142,6 @@ export async function overviewSources(library: ResearchLibrary, request: string,
     text: [...byDocument].map(([title, sentences]) => [`From "${title}":`, ...sentences.map((s) => `- ${s}`)].join("\n")).join("\n"),
     documents: [...byDocument.keys()],
   };
-}
-
-/**
- * The passages the overview shows, from hits in rank order: OVERVIEW_PASSAGES in all, at most
- * OVERVIEW_PER_DOCUMENT from any one document while other documents have hits left, then the best of
- * those held back, so a library with one matching document still fills the overview. In rank order. A
- * retrieval lead for the planner only, never evidence that a source answers a section.
- */
-export function spreadAcrossDocuments<T extends { docId: string }>(hits: T[], documentOf: (docId: string) => string): T[] {
-  const taken = new Map<string, number>();
-  const shown = new Set<T>();
-  for (const hit of hits) {
-    if (shown.size >= OVERVIEW_PASSAGES) break;
-    const document = documentOf(hit.docId);
-    const count = taken.get(document) ?? 0;
-    if (count >= OVERVIEW_PER_DOCUMENT) continue;
-    taken.set(document, count + 1);
-    shown.add(hit);
-  }
-  for (const hit of hits) {
-    if (shown.size >= OVERVIEW_PASSAGES) break;
-    shown.add(hit);
-  }
-  return hits.filter((hit) => shown.has(hit));
-}
-
-/** Items reordered so that groups take turns, each group's own order kept: A1 B1 A2 B2 A3. */
-export function takingTurns<T>(items: T[], groupOf: (item: T) => string): T[] {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(groupOf(item), [...(groups.get(groupOf(item)) ?? []), item]);
-  const turns: T[] = [];
-  for (let round = 0; turns.length < items.length; round++) for (const group of groups.values()) if (group[round] !== undefined) turns.push(group[round]!);
-  return turns;
 }
 
 /**

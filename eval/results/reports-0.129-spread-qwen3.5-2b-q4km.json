@@ -1,0 +1,1678 @@
+{
+  "harnessVersion": "0.129.0",
+  "createdAt": "2027-01-02T13:46:26.911Z",
+  "environment": {
+    "runtime": "local-endpoint",
+    "modelId": "qwen3.5-2b-q4km",
+    "contextLength": 4096,
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "cpuCores": 4,
+      "memoryGb": 16
+    },
+    "build": "llama.cpp fae9ac5, -DGGML_NATIVE=OFF, AVX2",
+    "notes": "Report suite on harness 0.129.0 at 4,096 tokens, source overview spread across documents, code 7e128af, --cache-ram 0.",
+    "planner": "source overview"
+  },
+  "results": [
+    {
+      "suite": "reports",
+      "taskId": "rp01-local-server",
+      "plan": {
+        "title": "Setting Up Kovrune with a Local Model Server",
+        "sections": [
+          "How do I configure the local model server in Kovrune to run a specific model file?",
+          "What is the correct URL format to access the local model server for testing?",
+          "How does the local model server interact with the browser runtime in Kovrune?",
+          "What are the key security and authentication features enabled by the local model server?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How do I configure the local model server in Kovrune to run a specific model file?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5939421086509019,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.5300974635164838,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What is the correct URL format to access the local model server for testing?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5629598558528319,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.38128737498572857,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How does the local model server interact with the browser runtime in Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.48445210647709863,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.48445210647709863,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What are the key security and authentication features enabled by the local model server?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.32542909872088793,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 16937,
+      "sections": [
+        {
+          "question": "How do I configure the local model server in Kovrune to run a specific model file?",
+          "answer": "To configure the local model server in Kovrune to run a specific model file, you need to start the `llama-server` process from the build directory using the `-m` flag to specify the model file path. The command is: `./llama-server -m ~/models/your-model-file.gguf -c 4096 -np 1 --jinja --host 0.0.0.0 --port 8080`. After the server starts, you must switch the model in the Kovrune app to 'Use a local model server', connect to the server's address (default `http://127.0.0.1:8080/v1`), and test the model.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 42719,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4791,
+          "cachedTokens": 3146,
+          "promptMs": 17075
+        },
+        {
+          "question": "What is the correct URL format to access the local model server for testing?",
+          "answer": "OpenAI-compatible HTTP adapter",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 5,
+          "ms": 38865,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4818,
+          "cachedTokens": 3267,
+          "promptMs": 16185
+        },
+        {
+          "question": "How does the local model server interact with the browser runtime in Kovrune?",
+          "answer": "The local model server in Kovrune interacts with the browser runtime by using a local endpoint adapter (such as Ollama, LM Studio, or llama.cpp server) that runs on the user's own machine. This adapter allows the browser to connect to the local server to load and run larger models, while the browser runtime (WebLLM, MLC-compiled libraries, Transformers.js, or wllama) handles the actual execution of the model on the user's hardware.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 40654,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7121,
+          "cachedTokens": 4996,
+          "promptMs": 22075
+        },
+        {
+          "question": "What are the key security and authentication features enabled by the local model server?",
+          "answer": "",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 7,
+          "ms": 37930,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 9088,
+          "cachedTokens": 6923,
+          "promptMs": 26215
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 3,
+        "covered": 2,
+        "expected": 4,
+        "matched": 3,
+        "right": 0,
+        "labelledWrong": 1,
+        "labelled": 1,
+        "unmatched": 1,
+        "unmatchedLabelled": 0,
+        "calls": 23,
+        "ms": 160168
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report outlines the process of configuring the local model server within Kovrune to run a specific model file, details the correct URL format for accessing this server, and explains how the local server interacts with the browser runtime.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report outlines the process of configuring the local model server within Kovrune to run a specific model file, details the correct URL format for accessing this server, and explains how the local server interacts with the browser runtime.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report outlines the process of configuring the local model server within Kovrune to run a specific model file, details the correct URL format for accessing this server, and explains how the local server interacts with the browser runtime.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections describe the configuration steps, the required URL format, and the interaction mechanism between the local server and the browser runtime, providing a complete overview of the setup procedure.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections describe the configuration steps, the required URL format, and the interaction mechanism between the local server and the browser runtime, providing a complete overview of the setup procedure.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections describe the configuration steps, the required URL format, and the interaction mechanism between the local server and the browser runtime, providing a complete overview of the setup procedure.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 12344
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp02-privacy",
+      "plan": {
+        "title": "Kovrune Data Handling and Network Transmission",
+        "sections": [
+          "How does Kovrune handle data regarding local control and privacy?",
+          "What network protocols and mechanisms does Kovrune use to transmit data?"
+        ],
+        "consulted": [
+          "kovrune-design-r3.pdf",
+          "kovrune-user-guide.md"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How does Kovrune handle data regarding local control and privacy?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.46767354945490486,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What network protocols and mechanisms does Kovrune use to transmit data?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.32417283375075373,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 13759,
+      "sections": [
+        {
+          "question": "How does Kovrune handle data regarding local control and privacy?",
+          "answer": "Kovrune handles local control and privacy by ensuring that private data and tasks stay on the user's device unless the user explicitly authorizes sharing. The framework is designed to be decentralized, allowing users to choose compatible AI models locally rather than relying on a central AI inference service or a company-operated task broker.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 36094,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4494,
+          "cachedTokens": 2838,
+          "promptMs": 20190
+        },
+        {
+          "question": "What network protocols and mechanisms does Kovrune use to transmit data?",
+          "answer": "Kovrune uses a peer-to-peer (P2P) transport mechanism for transmitting data, specifically through a task broker and trust-based protocol. The design includes a P2P transport layer, circles, protocol definitions, and a task broker for coordination. It also employs a security model with validation, permissions, and identities to ensure secure data transmission.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 34099,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4529,
+          "cachedTokens": 3057,
+          "promptMs": 17647
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 0,
+        "covered": 0,
+        "expected": 4,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 2,
+        "unmatchedLabelled": 0,
+        "calls": 10,
+        "ms": 70193
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report examines how Kovrune manages local control and privacy, and what network protocols it employs to transmit data.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report examines how Kovrune manages local control and privacy, and what network protocols it employs to transmit data.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report examines how Kovrune manages local control and privacy, and what network protocols it employs to transmit data.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections indicate that Kovrune prioritizes local control by keeping data on the user's device unless explicitly shared, and it utilizes a peer-to-peer task broker with a security model to handle data transmission.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections indicate that Kovrune prioritizes local control by keeping data on the user's device unless explicitly shared, and it utilizes a peer-to-peer task broker with a security model to handle data transmission.",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "The sections indicate that Kovrune prioritizes local control by keeping data on the user's device unless explicitly shared, and it utilizes a peer-to-peer task broker with a security model to handle data transmission.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 1
+          }
+        },
+        "judged": 2,
+        "backed": 1,
+        "ms": 9360
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp03-reading-answers",
+      "plan": {
+        "title": "How to Read and Verify Kovrune's Answers",
+        "sections": [
+          "What is the mechanism by which Kovrune generates answers and ensures their accuracy against source documents?",
+          "How does Kovrune verify the authenticity of the quotes it includes in its answers?",
+          "What are the specific steps a user must follow to access and utilize Kovrune's features?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What is the mechanism by which Kovrune generates answers and ensures their accuracy against source documents?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.29791563576447594,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3348807229473129,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How does Kovrune verify the authenticity of the quotes it includes in its answers?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3758530040384273,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3758530040384273,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "What are the specific steps a user must follow to access and utilize Kovrune's features?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.31626598211487267,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.2552495177887125,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.2875786453512297,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 17531,
+      "sections": [
+        {
+          "question": "What is the mechanism by which Kovrune generates answers and ensures their accuracy against source documents?",
+          "answer": "Kovrune generates answers by reading documents locally and combining information from multiple sources (user-provided files, Wikipedia, OpenAlex) in a specific order: user documents first, then ticked sources, then others. It ensures accuracy by using a model (Qwen3.5-4B recommended for accuracy) that reads the user's documents before searching external sources, and it combines quotes from each source in the final answer. The mechanism relies on the model's ability to read files locally and prioritize user-provided documents while searching external sources for background information.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 53302,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7925,
+          "cachedTokens": 5648,
+          "promptMs": 26611
+        },
+        {
+          "question": "How does Kovrune verify the authenticity of the quotes it includes in its answers?",
+          "answer": "Kovrune verifies the authenticity of quotes by ensuring that every quote is word for word in its source and that every sentence of the answer shares most of its words with a quote. For quotes that are mostly real but not word for word (at least 70% of words appear in order), Kovrune shows the closest passage with differences marked. Kovrune also verifies that the document containing the quote is pinned to a fixed revision and that downloads are verified. Additionally, Kovrune displays a document's name and page number for PDF sources and links to the page for Wikipedia and OpenAlex sources. For a quote that is mostly real but not word for word, Kovrune shows the closest passage with the differences marked.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 51721,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5992,
+          "cachedTokens": 4353,
+          "promptMs": 19287
+        },
+        {
+          "question": "What are the specific steps a user must follow to access and utilize Kovrune's features?",
+          "answer": "To access and utilize Kovrune's features, a user must follow these specific steps:\n\n1. Open the browser console (F12) to check for permission errors related to the `loopback` address space.\n2. If the browser blocks the page from reaching the server, the user must grant permission for the site to access the device.\n3. This permission is called **Apps on device** (or \"Access other apps and services on this device\").\n4. If the browser does not ask for permission, the user must click the icon left of the address bar → **Site settings** → set **Apps on device** to **Allow**.\n5. Alternatively, if the permission was denied, the user can reload the page and ensure the server is on their own computer.\n6. For local network access (for other devices on the network), the user must set **Apps on device** to **Allow** in Site settings.\n7. For Ollama, the user must add the site to the `OLLAMA_ORIGINS` variable (e.g., `OLLAMA_ORIGINS=https://bowo-prasetyo.github.io`).\n\nNote: The provided documents do not contain instructions on how to *use* the features once the permission is granted, only how to *access* them (i.e., grant permissions).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 45785,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3467,
+          "cachedTokens": 2432,
+          "promptMs": 13680
+        }
+      ],
+      "score": {
+        "planned": 3,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 0,
+        "covered": 1,
+        "expected": 3,
+        "matched": 0,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 0,
+        "calls": 17,
+        "ms": 150808
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report explains how to read and verify the answers Kovrune provides, detailing the mechanism it uses to generate responses and the specific steps required to access its features.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report explains how to read and verify the answers Kovrune provides, detailing the mechanism it uses to generate responses and the specific steps required to access its features.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report explains how to read and verify the answers Kovrune provides, detailing the mechanism it uses to generate responses and the specific steps required to access its features.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that Kovrune combines user-provided documents with external sources in a specific order, verifies quotes by checking word-for-word matches and document pinning, and requires users to grant device permissions to access the necessary tools.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that Kovrune combines user-provided documents with external sources in a specific order, verifies quotes by checking word-for-word matches and document pinning, and requires users to grant device permissions to access the necessary tools.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections confirm that Kovrune combines user-provided documents with external sources in a specific order, verifies quotes by checking word-for-word matches and document pinning",
+                    "evidence": []
+                  },
+                  {
+                    "text": "requires users to grant device permissions to access the necessary tools.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 15414
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp04-mpl",
+      "plan": {
+        "title": "Mozilla Public License 2.0: Obligations and Rights",
+        "sections": [
+          "What specific notice and secondary license requirements must be attached to software distributed under the Mozilla Public License 2.0?",
+          "What are the primary rights granted to the recipient of software licensed under the Mozilla Public License 2.0?"
+        ],
+        "consulted": [
+          "mpl-2.0.txt",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What specific notice and secondary license requirements must be attached to software distributed under the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.7534355549422795,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.43582778166255365,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the primary rights granted to the recipient of software licensed under the Mozilla Public License 2.0?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.7417600932032941,
+                "docId": "mpl-2.0"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 14969,
+      "sections": [
+        {
+          "question": "What specific notice and secondary license requirements must be attached to software distributed under the Mozilla Public License 2.0?",
+          "answer": "The notice and secondary license requirements for software distributed under the Mozilla Public License 2.0 are as follows:\n\n1. **Notice Requirement**: If a contributor chooses to distribute Source Code Form that is 'Incompatible With Secondary Licenses' under the terms of MPL 2.0, they must attach the notice described in Exhibit B to the Covered Software.\n\n2. **Secondary License Requirement**: If the software was made available under version 1.1 or earlier of the License, it must also be distributed under the terms of a Secondary License.\n\n3. **Exhibit B Content**: The notice states that the Source Code Form is 'Incompatible With Secondary Licenses', as defined by the Mozilla Public License, v. 2.0.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 100868,
+          "evidence": 3,
+          "verified": 2,
+          "cutOffs": 1,
+          "droppedResults": 0,
+          "promptTokens": 7783,
+          "cachedTokens": 5751,
+          "promptMs": 26810
+        },
+        {
+          "question": "What are the primary rights granted to the recipient of software licensed under the Mozilla Public License 2.0?",
+          "answer": "The primary rights granted to the recipient of software licensed under the Mozilla Public License 2.0 include the right to use, copy, modify, distribute, and sublicense the Covered Software, as well as the right to patent claims of Contributors. The recipient also receives a non-exclusive, royalty-free, world-wide license to use the Covered Software and its Modifications, provided they do not infringe on any patent claims of Contributors.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 43088,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6605,
+          "cachedTokens": 4689,
+          "promptMs": 23322
+        }
+      ],
+      "score": {
+        "planned": 2,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 1,
+        "covered": 0,
+        "expected": 4,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 1,
+        "unmatchedLabelled": 0,
+        "calls": 13,
+        "ms": 143956
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report examines the obligations and rights associated with the Mozilla Public License 2.0, specifically focusing on the notice and secondary license requirements for incompatible source code forms, and the primary rights granted to recipients of the software.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report examines the obligations and rights associated with the Mozilla Public License 2.0, specifically focusing on the notice and secondary license requirements for incompatible source code forms, and the primary rights granted to recipients of the software.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report examines the obligations and rights associated with the Mozilla Public License 2.0, specifically focusing on the notice and secondary license requirements for incompatible source code forms, and the primary rights granted to recipients of the software.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The document outlines that contributors must attach a specific notice if their source code is incompatible with secondary licenses, and that recipients receive a non-exclusive, royalty-free, world-wide license to use the software and its modifications, provided they do not infringe on patent claims of contributors.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The document outlines that contributors must attach a specific notice if their source code is incompatible with secondary licenses, and that recipients receive a non-exclusive, royalty-free, world-wide license to use the software and its modifications, provided they do not infringe on patent claims of contributors.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The document outlines that contributors must attach a specific notice if their source code is incompatible with secondary licenses, and that recipients receive a non-exclusive, royalty-free, world-wide license to use the software and its modifications, provided they do not infringe on patent claims of contributors.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 12511
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp05-ada",
+      "plan": {
+        "title": "Ada Lovelace: A Mathematician and Early Computer Pioneer",
+        "sections": [
+          "Who was Ada Lovelace and what was her family background?",
+          "How did Ada Lovelace's mathematical talents lead to her collaboration with Charles Babbage?",
+          "What specific computing 'firsts' did Ada Lovelace credit to her collaboration with Babbage?",
+          "How is Ada Lovelace commemorated in modern society?"
+        ],
+        "consulted": [
+          "Ada Lovelace (Wikipedia, lead section).txt"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "Who was Ada Lovelace and what was her family background?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.5906707019385432,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.4093292980614569,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How did Ada Lovelace's mathematical talents lead to her collaboration with Charles Babbage?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 1,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.09494382754862388,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "Tour Eiffel (Wikipedia, lead section).txt",
+                "coverage": 0.09027572295046496,
+                "docId": "eiffel-tower-fr-lead"
+              }
+            ]
+          },
+          {
+            "question": "What specific computing 'firsts' did Ada Lovelace credit to her collaboration with Babbage?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.868109103104992,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.24278618829512594,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.1798235292966782,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          },
+          {
+            "question": "How is Ada Lovelace commemorated in modern society?",
+            "matches": [
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.7800562502758143,
+                "docId": "ada-lovelace-lead"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 20007,
+      "sections": [
+        {
+          "question": "Who was Ada Lovelace and what was her family background?",
+          "answer": "Ada Lovelace was an English mathematician and writer, born Augusta Ada King, Countess of Lovelace (née Byron) on December 10, 1815. Her family background was that she was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born and died when she was eight years old. She married William King in 1835, who was created Viscount Ockham and 1st Earl of Lovelace in 1838, making her the Countess of Lovelace. Ada was descended from the extinct Baron Lovelaces, which is why her husband's title was chosen for her.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 40312,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2075,
+          "cachedTokens": 726,
+          "promptMs": 15788
+        },
+        {
+          "question": "How did Ada Lovelace's mathematical talents lead to her collaboration with Charles Babbage?",
+          "answer": "Ada Lovelace's mathematical talents led to her collaboration with Charles Babbage because she recognized the analytical engine's potential for more than just calculation. At age 18, her mathematical skills led her to a long working relationship and friendship with Babbage, allowing them to discuss the machine's capabilities. She was the first to recognize the machine had applications beyond pure calculation and was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, which was a key aspect of her collaboration.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 49980,
+          "evidence": 4,
+          "verified": 4,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 7986,
+          "cachedTokens": 6174,
+          "promptMs": 20282
+        },
+        {
+          "question": "What specific computing 'firsts' did Ada Lovelace credit to her collaboration with Babbage?",
+          "answer": "Ada Lovelace credited several computing 'firsts' to her collaboration with Charles Babbage, including: 1) being the first to point out the possibility of encoding information besides mere arithmetical figures (such as music) and manipulating it with the machine; 2) being the first to envision computers capable of going beyond mere calculating or number-crunching; and 3) being the first to recognize the analytical engine as a Turing-complete general-purpose computer that anticipated the essential features of a modern electronic computer.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 44290,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4367,
+          "cachedTokens": 2995,
+          "promptMs": 16644
+        },
+        {
+          "question": "How is Ada Lovelace commemorated in modern society?",
+          "answer": "Ada Lovelace is commemorated in modern society through the naming of programming languages, roads, buildings, institutes, and programs; recognition of Babbage's analytical engine as a Turing-complete computer; and the establishment of educational programs and courses dedicated to her work. She is also honored with plaques, statues, paintings, and literary works.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 7,
+          "ms": 63703,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 8347,
+          "cachedTokens": 6510,
+          "promptMs": 23530
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 1,
+        "planCovered": 2,
+        "covered": 3,
+        "expected": 4,
+        "matched": 3,
+        "right": 1,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 1,
+        "unmatchedLabelled": 0,
+        "calls": 22,
+        "ms": 198285
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report explores the life and contributions of Ada Lovelace, focusing on her family background, her mathematical collaboration with Charles Babbage, and the specific computing 'firsts' she identified. It also examines how her work is commemorated in modern society.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report explores the life and contributions of Ada Lovelace, focusing on her family background, her mathematical collaboration with Charles Babbage, and the specific computing 'firsts' she identified. ",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report explores the life and contributions of Ada Lovelace, focusing on her family background, her mathematical collaboration with Charles Babbage, and the specific computing 'firsts' she identified. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "It also examines how her work is commemorated in modern society.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "It also examines how her work is commemorated in modern society.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections reveal that Ada Lovelace was a pioneering mathematician who recognized the analytical engine's potential for general-purpose computation and information encoding. Her legacy is defined by her foresight in anticipating the essential features of modern electronic computers and her lasting impact on the field of computing history.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections reveal that Ada Lovelace was a pioneering mathematician who recognized the analytical engine's potential for general-purpose computation and information encoding. ",
+                "backed": true,
+                "claims": [
+                  {
+                    "text": "The sections reveal that Ada Lovelace was a pioneering mathematician who recognized the analytical engine's potential for general-purpose computation and information encoding. ",
+                    "evidence": []
+                  }
+                ]
+              },
+              {
+                "text": "Her legacy is defined by her foresight in anticipating the essential features of modern electronic computers and her lasting impact on the field of computing history.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "Her legacy is defined by her foresight in anticipating the essential features of modern electronic computers and her lasting impact on the field of computing history.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 2,
+            "backed": 1
+          }
+        },
+        "judged": 4,
+        "backed": 1,
+        "ms": 15960
+      }
+    },
+    {
+      "suite": "reports",
+      "taskId": "rp06-roadmap",
+      "plan": {
+        "title": "Kovrune's Roadmap and Design Decisions",
+        "sections": [
+          "What is the core philosophy and structural approach of Kovrune's software design regarding protocol changes and versioning?",
+          "How does Kovrune handle user trust, authentication, and local decision-making?",
+          "What is the specific purpose and scope of the roadmap within Kovrune's architecture?",
+          "What are the licensing terms and distribution requirements for modifications to Kovrune's own files?"
+        ],
+        "consulted": [
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What is the core philosophy and structural approach of Kovrune's software design regarding protocol changes and versioning?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3752834362753205,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How does Kovrune handle user trust, authentication, and local decision-making?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.28071566545938065,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What is the specific purpose and scope of the roadmap within Kovrune's architecture?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.5164153003294965,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What are the licensing terms and distribution requirements for modifications to Kovrune's own files?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.663835883923179,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.6342547155472976,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 17418,
+      "sections": [
+        {
+          "question": "What is the core philosophy and structural approach of Kovrune's software design regarding protocol changes and versioning?",
+          "answer": "The core philosophy of Kovrune's software design is to provide a local-first, decentralized environment where users can run their own AI agents, choose their own models, and collaborate with trusted peers without relying on a centralized provider. The structural approach emphasizes transparency, versioned releases, and migration notes for breaking protocol changes. It prioritizes local usefulness and user control, with a roadmap for future features like software development agents and peer-to-peer collaboration, while maintaining a strict focus on security, licensing (MPL-2.0), and verification of sources and code execution.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 8,
+          "ms": 78902,
+          "evidence": 3,
+          "verified": 3,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 13112,
+          "cachedTokens": 9908,
+          "promptMs": 42595
+        },
+        {
+          "question": "How does Kovrune handle user trust, authentication, and local decision-making?",
+          "answer": "Kovrune handles user trust, authentication, and local decision-making through the following mechanisms:\n\n1. **Authentication**: Each peer generates a keypair locally and stores it in IndexedDB as a non-extractable WebCrypto key. This key authenticates messages, proving the sender's identity without revealing the content.\n\n2. **Local Trust Decisions**: Keys authenticate messages and support local trust decisions. A valid key proves who sent a message, not that its content is correct.\n\n3. **Local Identity**: No real-world identity, personal information, or cryptocurrency is required. Peer keys can be exported and backed up by the user; losing browser storage without a backup means creating a new identity.\n\n4. **Circle Membership**: A circle is a membership list signed by its members. Joining requires an invitation (a link or QR code carrying the inviter's public key and a one-time token).\n\n5. **Transparent Protocol Changes**: Kovrune handles breaking protocol changes transparently with versioned releases, ensuring users can adapt to changes without breaking their connections.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 50684,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4611,
+          "cachedTokens": 2976,
+          "promptMs": 17415
+        },
+        {
+          "question": "What is the specific purpose and scope of the roadmap within Kovrune's architecture?",
+          "answer": "The roadmap within Kovrune's architecture outlines the project's evolution from a simple local-first research app to a more complex system involving task exchange and peer collaboration. Specifically, the roadmap details the 'Task exchange protocol' (Section 6.4) and the 'Delegation model' (Section 6.5). The scope includes defining a versioned, transport-independent protocol for A2A (Agent2Agent) communication and job requests, using concepts like Nostr NIP-90. It also specifies that the local scheduler will decide whether to delegate independent tasks to peers, with distributed inference across browsers explicitly out of scope. The roadmap is positioned as a 'shipped research product' with future milestones on software and task exchange with peers.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 53776,
+          "evidence": 3,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6500,
+          "cachedTokens": 4501,
+          "promptMs": 21813
+        },
+        {
+          "question": "What are the licensing terms and distribution requirements for modifications to Kovrune's own files?",
+          "answer": "Kovrune's own files are subject to the MPL 2.0 license. Modifications to Kovrune's own files must be shared under the terms of MPL 2.0. If the modified code is incompatible with Secondary Licenses, the notice described in Exhibit B of the MPL 2.0 must be attached.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 42299,
+          "evidence": 2,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6572,
+          "cachedTokens": 4700,
+          "promptMs": 21710
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 4,
+        "planCovered": 1,
+        "covered": 1,
+        "expected": 4,
+        "matched": 1,
+        "right": 0,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 3,
+        "unmatchedLabelled": 0,
+        "calls": 25,
+        "ms": 225661
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report examines Kovrune's roadmap and the design decisions that shape its architecture, focusing on its core philosophy of local-first, decentralized software, the mechanisms for user trust and authentication, the specific scope of its Task exchange protocol, and the licensing terms governing its own files.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report examines Kovrune's roadmap and the design decisions that shape its architecture, focusing on its core philosophy of local-first, decentralized software, the mechanisms for user trust and authentication, the specific scope of its Task exchange protocol, and the licensing terms governing its own files.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report examines Kovrune's roadmap and the design decisions that shape its architecture, focusing on its core philosophy of local-first, decentralized software, the mechanisms for user trust and authentication, the specific scope of its Task exchange protocol, and the licensing terms governing its own files.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections collectively establish Kovrune as a research product prioritizing user control and transparency, with a roadmap that defines a versioned protocol for peer collaboration while maintaining strict adherence to the MPL 2.0 license for its own codebase.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections collectively establish Kovrune as a research product prioritizing user control and transparency, with a roadmap that defines a versioned protocol for peer collaboration while maintaining strict adherence to the MPL 2.0 license for its own codebase.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections collectively establish Kovrune as a research product prioritizing user control and transparency, with a roadmap that defines a versioned protocol for peer collaboration",
+                    "evidence": []
+                  },
+                  {
+                    "text": "maintaining strict adherence to the MPL 2.0 license for its own codebase.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 15170
+      }
+    },
+    {
+      "suite": "reportsholdout",
+      "taskId": "rx01-eiffel",
+      "plan": {
+        "title": "Construction and Height of the Eiffel Tower",
+        "sections": [
+          "Who built the Eiffel Tower and what was its initial name?",
+          "What is the current height of the Eiffel Tower?",
+          "How long did the construction take and what was the original height?",
+          "What is the Eiffel Tower's height at its original completion?"
+        ],
+        "consulted": [
+          "Tour Eiffel (Wikipedia, lead section).txt"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "Who built the Eiffel Tower and what was its initial name?",
+            "matches": [
+              {
+                "title": "Tour Eiffel (Wikipedia, lead section).txt",
+                "coverage": 0.22687197325191716,
+                "docId": "eiffel-tower-fr-lead"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.22687197325191716,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.25269965833875885,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.11483255128001411,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What is the current height of the Eiffel Tower?",
+            "matches": [
+              {
+                "title": "Tour Eiffel (Wikipedia, lead section).txt",
+                "coverage": 0.2328869028393005,
+                "docId": "eiffel-tower-fr-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.16443451419650248,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How long did the construction take and what was the original height?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.28783076653940176,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.14960320577537736,
+                "docId": "ada-lovelace-lead"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.14960320577537736,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "What is the Eiffel Tower's height at its original completion?",
+            "matches": [
+              {
+                "title": "Tour Eiffel (Wikipedia, lead section).txt",
+                "coverage": 0.20312713060730161,
+                "docId": "eiffel-tower-fr-lead"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.16170605026312893,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.20312713060730161,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.16170605026312893,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.020407073355960578,
+                "docId": "ada-lovelace-lead"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 13511,
+      "sections": [
+        {
+          "question": "Who built the Eiffel Tower and what was its initial name?",
+          "answer": "The Eiffel Tower was built by Gustave Eiffel and his collaborators, and its initial name was 'tour de 300 mètres' (300-meter tower).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 68746,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5034,
+          "cachedTokens": 1861,
+          "promptMs": 36320
+        },
+        {
+          "question": "What is the current height of the Eiffel Tower?",
+          "answer": "330 m",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 30063,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3183,
+          "cachedTokens": 1754,
+          "promptMs": 16252
+        },
+        {
+          "question": "How long did the construction take and what was the original height?",
+          "answer": "None",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 8,
+          "ms": 52841,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 9576,
+          "cachedTokens": 6264,
+          "promptMs": 36106
+        },
+        {
+          "question": "What is the Eiffel Tower's height at its original completion?",
+          "answer": "312 meters",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 4,
+          "ms": 28800,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 3317,
+          "cachedTokens": 1842,
+          "promptMs": 17792
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 2,
+        "covered": 1,
+        "expected": 3,
+        "matched": 4,
+        "right": 1,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 0,
+        "unmatchedLabelled": 0,
+        "calls": 21,
+        "ms": 180450
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report examines the construction and height of the Eiffel Tower, detailing the identity of its builders and the specific dimensions of its structure at different stages.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report examines the construction and height of the Eiffel Tower, detailing the identity of its builders and the specific dimensions of its structure at different stages.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report examines the construction and height of the Eiffel Tower, detailing the identity of its builders and the specific dimensions of its structure at different stages.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections indicate that the tower was constructed by Gustave Eiffel and his collaborators, with its initial name being 'tour de 300 mètres' and its height varying from 312 meters at completion to 330 meters at the present time.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections indicate that the tower was constructed by Gustave Eiffel and his collaborators, with its initial name being 'tour de 300 mètres' and its height varying from 312 meters at completion to 330 meters at the present time.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections indicate that the tower was constructed by Gustave Eiffel and his collaborators, with its initial name being 'tour de 300 mètres' and its height varying from 312 meters at completion to 330 meters at the present time.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 9071
+      }
+    },
+    {
+      "suite": "reportsholdout",
+      "taskId": "rx02-fuji",
+      "plan": {
+        "title": "Mount Fuji: Geology, Location, and World Heritage Status",
+        "sections": [
+          "What is Mount Fuji's geological classification and its status as a world cultural heritage site?",
+          "Which prefectures does Mount Fuji span, and what specific cultural designation was granted to it in 2013?",
+          "What are Mount Fuji's key natural features and its designation as a national park?"
+        ],
+        "consulted": [
+          "富士山 (Wikipedia, lead section).txt"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "What is Mount Fuji's geological classification and its status as a world cultural heritage site?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.07412586908918467,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.11455080466224649,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.10046803108358957,
+                "docId": "mpl-2.0"
+              }
+            ]
+          },
+          {
+            "question": "Which prefectures does Mount Fuji span, and what specific cultural designation was granted to it in 2013?",
+            "matches": [
+              {
+                "title": "mpl-2.0.txt",
+                "coverage": 0.08435413288887558,
+                "docId": "mpl-2.0"
+              },
+              {
+                "title": "富士山 (Wikipedia, lead section).txt",
+                "coverage": 0.09770781612345784,
+                "docId": "mount-fuji-ja-lead"
+              }
+            ]
+          },
+          {
+            "question": "What are Mount Fuji's key natural features and its designation as a national park?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.0893649768065711,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "Ada Lovelace (Wikipedia, lead section).txt",
+                "coverage": 0.0893649768065711,
+                "docId": "ada-lovelace-lead"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 14102,
+      "sections": [
+        {
+          "question": "What is Mount Fuji's geological classification and its status as a world cultural heritage site?",
+          "answer": "Mount Fuji is classified as a stratovolcano (玄武岩質成層火山) and is a world cultural heritage site. Its geological classification is a stratovolcano made of basalt, and its status as a world cultural heritage site was granted in 2013 (平成25年) 6月22日 as part of the 'Mount Fuji - A Source of Faith and Art' (富士山-信仰の対象と芸術の源泉).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 6,
+          "ms": 45163,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5599,
+          "cachedTokens": 3908,
+          "promptMs": 20432
+        },
+        {
+          "question": "Which prefectures does Mount Fuji span, and what specific cultural designation was granted to it in 2013?",
+          "answer": "Mount Fuji spans the prefectures of Yamanashi and Shizuoka. In 2013, it was designated as a World Heritage Site under the name 'Mount Fuji - A Source of Faith and an Artistic Treasure' (富士山 - 信仰の対象と芸術の源泉).",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 37104,
+          "evidence": 2,
+          "verified": 2,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4199,
+          "cachedTokens": 2842,
+          "promptMs": 14871
+        },
+        {
+          "question": "What are Mount Fuji's key natural features and its designation as a national park?",
+          "answer": "Mount Fuji's key natural features include being a stratified volcanic cone composed of basalt, with a height of 3775.56 meters and a summit elevation of 3776.12 meters. It is the highest peak in Japan and the only independent peak in the group of three sacred mountains (Sanin). It is designated as a national park (specifically as part of the Fuji-Kakurige-Izu National Park since 1936) and has been recognized as a Special Landmark (Special Historic Site) in 1952 and as a Cultural Property Group in 2013, with the designation 'Mount Fuji - A Source of Faith and an Artistic Treasure' as a World Heritage Site in 2013.",
+          "quotesFound": false,
+          "status": "unverified",
+          "calls": 6,
+          "ms": 47865,
+          "evidence": 1,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 5043,
+          "cachedTokens": 3551,
+          "promptMs": 16648
+        }
+      ],
+      "score": {
+        "planned": 3,
+        "fallback": false,
+        "joined": 3,
+        "planCovered": 2,
+        "covered": 3,
+        "expected": 3,
+        "matched": 2,
+        "right": 2,
+        "labelledWrong": 0,
+        "labelled": 0,
+        "unmatched": 1,
+        "unmatchedLabelled": 0,
+        "calls": 17,
+        "ms": 130132
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report examines Mount Fuji's geological classification as a stratovolcano composed of basalt, its location spanning the prefectures of Yamanashi and Shizuoka, and its designation as a World Heritage Site under the name 'Mount Fuji - A Source of Faith and an Artistic Treasure'.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report examines Mount Fuji's geological classification as a stratovolcano composed of basalt, its location spanning the prefectures of Yamanashi and Shizuoka, and its designation as a World Heritage Site under the name 'Mount Fuji - A Source of Faith and an Artistic Treasure'.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report examines Mount Fuji's geological classification as a stratovolcano composed of basalt, its location spanning the prefectures of Yamanashi and Shizuoka, and its designation as a World Heritage Site under the name 'Mount Fuji - A Source of Faith and an Artistic Treasure'.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections confirm that Mount Fuji is a stratovolcano made of basalt, a world cultural heritage site, and a national park, with its status as a world cultural heritage site granted in 2013.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections confirm that Mount Fuji is a stratovolcano made of basalt, a world cultural heritage site, and a national park, with its status as a world cultural heritage site granted in 2013.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections confirm that Mount Fuji is a stratovolcano made of basalt, a world cultural heritage site, and a national park, with its status as a world cultural heritage site granted in 2013.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 13802
+      }
+    },
+    {
+      "suite": "reportsholdout",
+      "taskId": "rx03-troubleshooting",
+      "plan": {
+        "title": "Troubleshooting Kovrune with llama.cpp",
+        "sections": [
+          "How to resolve the 'HTTPS is not supported' error when using the llama.cpp server in Kovrune?",
+          "How to identify and stop a conflicting llama-server process occupying port 8080?",
+          "How to configure the llama.cpp server to run on a different port if port 8080 is unavailable?",
+          "How to verify that the model file used is a valid GGUF model and not a test file?"
+        ],
+        "consulted": [
+          "kovrune-user-guide.md",
+          "kovrune-design-r3.pdf"
+        ],
+        "sectionCoverage": [
+          {
+            "question": "How to resolve the 'HTTPS is not supported' error when using the llama.cpp server in Kovrune?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.7844307861628498,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.7736950502237583,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How to identify and stop a conflicting llama-server process occupying port 8080?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.4933764836623224,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.1903505161874374,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How to configure the llama.cpp server to run on a different port if port 8080 is unavailable?",
+            "matches": [
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.6895750014967662,
+                "docId": "kovrune-user-guide"
+              },
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.3390397497442055,
+                "docId": "kovrune-design-r3"
+              }
+            ]
+          },
+          {
+            "question": "How to verify that the model file used is a valid GGUF model and not a test file?",
+            "matches": [
+              {
+                "title": "kovrune-design-r3.pdf",
+                "coverage": 0.6212021996862788,
+                "docId": "kovrune-design-r3"
+              },
+              {
+                "title": "kovrune-user-guide.md",
+                "coverage": 0.3853476603368831,
+                "docId": "kovrune-user-guide"
+              }
+            ]
+          }
+        ]
+      },
+      "planMs": 18547,
+      "sections": [
+        {
+          "question": "How to resolve the 'HTTPS is not supported' error when using the llama.cpp server in Kovrune?",
+          "answer": "To resolve the 'HTTPS is not supported' error when using the llama.cpp server in Kovrune, download the model using `curl` as described in the guide, or rebuild the system after installing `libssl-dev`.",
+          "quotesFound": true,
+          "status": "verified",
+          "calls": 6,
+          "ms": 51464,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 6180,
+          "cachedTokens": 4341,
+          "promptMs": 21350
+        },
+        {
+          "question": "How to identify and stop a conflicting llama-server process occupying port 8080?",
+          "answer": "To identify and stop a conflicting llama-server process occupying port 8080, first check which process is using the port using the command `ss -ltnp | grep 8080`. Then, stop the process by running `pkill -x llama-server`. Alternatively, you can start a new llama-server instance on a different port (e.g., `--port 8081`) and update the application to use that address.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 3,
+          "ms": 34795,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2175,
+          "cachedTokens": 706,
+          "promptMs": 16334
+        },
+        {
+          "question": "How to configure the llama.cpp server to run on a different port if port 8080 is unavailable?",
+          "answer": "None",
+          "quotesFound": false,
+          "status": "not-found",
+          "calls": 4,
+          "ms": 24615,
+          "evidence": 0,
+          "verified": 0,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 2740,
+          "cachedTokens": 1505,
+          "promptMs": 16181
+        },
+        {
+          "question": "How to verify that the model file used is a valid GGUF model and not a test file?",
+          "answer": "To verify that a GGUF model file is valid and not a test file, check the file's SHA-256 hash against the expected value. If the file fails verification, it is a test file.",
+          "quotesFound": false,
+          "status": "verified",
+          "calls": 5,
+          "ms": 35101,
+          "evidence": 1,
+          "verified": 1,
+          "cutOffs": 0,
+          "droppedResults": 0,
+          "promptTokens": 4576,
+          "cachedTokens": 3099,
+          "promptMs": 19297
+        }
+      ],
+      "score": {
+        "planned": 4,
+        "fallback": false,
+        "joined": 2,
+        "planCovered": 2,
+        "covered": 3,
+        "expected": 3,
+        "matched": 3,
+        "right": 2,
+        "labelledWrong": 0,
+        "labelled": 1,
+        "unmatched": 1,
+        "unmatchedLabelled": 0,
+        "calls": 18,
+        "ms": 145975
+      },
+      "synthesis": {
+        "introduction": {
+          "text": "This report addresses common issues encountered when setting up Kovrune with llama.cpp, specifically focusing on resolving HTTPS errors, managing conflicting server processes, and verifying model file integrity.",
+          "support": {
+            "sentences": [
+              {
+                "text": "This report addresses common issues encountered when setting up Kovrune with llama.cpp, specifically focusing on resolving HTTPS errors, managing conflicting server processes, and verifying model file integrity.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "This report addresses common issues encountered when setting up Kovrune with llama.cpp, specifically focusing on resolving HTTPS errors, managing conflicting server processes, and verifying model file integrity.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "conclusion": {
+          "text": "The sections outline methods to fix HTTPS errors by downloading models or rebuilding the system, identify and stop conflicting llama-server processes by checking and terminating specific ports, and verify model validity by comparing SHA-256 hashes against expected values.",
+          "support": {
+            "sentences": [
+              {
+                "text": "The sections outline methods to fix HTTPS errors by downloading models or rebuilding the system, identify and stop conflicting llama-server processes by checking and terminating specific ports, and verify model validity by comparing SHA-256 hashes against expected values.",
+                "backed": false,
+                "claims": [
+                  {
+                    "text": "The sections outline methods to fix HTTPS errors by downloading models or rebuilding the system, identify and stop conflicting llama-server processes by checking and terminating specific ports, and verify model validity by comparing SHA-256 hashes against expected values.",
+                    "evidence": []
+                  }
+                ]
+              }
+            ],
+            "judged": 1,
+            "backed": 0
+          }
+        },
+        "judged": 2,
+        "backed": 0,
+        "ms": 11255
+      }
+    }
+  ]
+}
