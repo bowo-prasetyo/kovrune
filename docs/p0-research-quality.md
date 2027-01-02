@@ -295,7 +295,23 @@ The last is the rule of 0.128.0 (`asksSeveralParts`, `src/agent/completeness.ts`
 **What it costs, and what it can't show.**
 
 - **Right answers:** 20 of the 2B's 133 right labelled answers (15%) lose **Backed by quotes**. They keep their quotes; the verdict asks the reader to check each part.
-- **Fitted to these answers:** the patterns were written while reading these 23, held-out suites included, so 9.6% is what the rule does on the answers it was made from. A fresh Qwen3.5-2B run is the test of it.
+- **Fitted to these answers:** the patterns were written while reading these 23, held-out suites included, so 9.6% is what the rule does on the answers it was made from. A fresh run tests it on new answers: [below](#the-fresh-run-2-january-2027).
 - **Old answers:** only 2 of the 23 come from a run at 0.124.0; the others from 0.48.0 to 0.94.0.
 - **Not reached:** misreadings, missing numbers and answers to unanswerable questions (13 of the 23) are one-part answers, which this rule does not touch; 12 wrong answers stay labelled.
 - **English only:** the patterns read English questions; a question in another language is labelled as before.
+
+### The fresh run (2 January 2027)
+
+Qwen3.5-2B ran again at harness 0.128.0 on the owner's class 1 laptop (llama.cpp, the same build and settings as its 0.124.0 run), on the eight suites its 23 wrong labelled answers came from: 163 tasks, recorded in `eval/results/llamacpp-0.128-qwen3.5-2b-class1.json`. The questions are the ones the rule was written from; the answers are new. Re-scored with and without the rule:
+
+| 163 fresh answers | Labelled Quotes found | Wrong among them |
+| --- | --- | --- |
+| Without the two-part rule | 60 | 10 (16.7%) |
+| **With it (what the app shows)** | **47** | **4 (8.5%)** |
+
+- **Caught:** 6 of the 10 wrong labelled answers, all half-answers or wrong parts of two-part questions: the KM "from and to" answered with one value, two learning rates given as the same, the pathogens without *Eimeria*, a yield range for one catalyst, the WSL address, and the WebLLM download.
+- **Cost:** 7 of the 50 right labelled answers (14%) lose the label, close to the 15% measured on the recorded answers.
+- **Still labelled and wrong (4):** the VCFedAdam savings with one of its two figures (the question, "reduce computation and communication overhead", is one the patterns don't find), a rate constant said to increase where the source shows it falling, a vaccine efficacy for the wrong age group, and "7" for a number needed to treat, which the task scores as wrong for want of "was 7".
+- **Repeatable:** part 2 answered the 11 labholdout tasks again after a server restart, word for word as part 1 did.
+
+With these answers in place of the old ones for the eight suites, `npm run bench:baseline` gives Qwen3.5-2B **8 of 124 (6.5%)**, open suites 6 of 86 (7.0%), held-out 2 of 38 (5.3%); Qwen3.5-4B is unchanged at 14 of 335 (4.2%). The other nine 2B suites still come from older runs.
