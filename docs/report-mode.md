@@ -129,6 +129,18 @@ Keeping it means switching `plansFromSources` on for that model, in a change wit
 
 Keeping it means switching `plansFromSources` on, a model-facing change with its own harness bump, which waits for the project owner.
 
+### The overview spread across documents (harness 0.129.0)
+
+Step 2, from the privacy report above. `overviewSources` now searches 12 passages for the request instead of 6. It shows 6, with no document giving more than 3 while another document has passages among the 12, and tops up from the held-back passages when no other document has any left. Documents take turns at the overview's 2,400 characters (`spreadAcrossDocuments`, `takingTurns` in `src/agent/report.ts`). The prompt, the translated passages and the rest of the planner are unchanged. On the open reports this adds the user guide's privacy section ("clearing the site's data…") to the privacy overview, and the design document's passages to the local-server, reading-answers and MPL overviews. The Ada Lovelace and roadmap overviews are unchanged, with one matching document each. Search hits remain planning leads: each section is still researched, quote-checked and labelled as a question.
+
+**Adoption condition, declared before the run (2 January 2027).** With the set-up of the 0.128.0 runs, `bench:report --overview` runs both suites on Qwen3.5-4B and 2B on 0.129.0. The blind path is unchanged, so the 0.128.0 blind runs stay the baseline. The spread replaces the 0.128.0 overview when:
+
+1. report coverage on `reports` rises over the 0.128.0 overview run on at least one model, and falls on neither;
+2. the `reportsholdout` total falls on neither model;
+3. matched sections labelled Quotes found without their facts rise on neither model, over both suites.
+
+The bar is judged again with `bench:reportbar`. Whether `plansFromSources` is switched on stays the project owner's decision.
+
 ## Slices
 
 Each slice is its own pull request, reviewed and tested on the class 1 laptop.

@@ -15,7 +15,7 @@
 //
 // The planner is given the field documents, as the app gives it the user's documents, and plans from
 // the request alone unless the source overview is on for the model (plansFromSources). --overview
-// shows it the overview whatever the model (harness 0.52.0).
+// shows it the overview whatever the model (harness 0.52.0), spread across documents from 0.129.0.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { arch, cpus, platform, totalmem } from "node:os";

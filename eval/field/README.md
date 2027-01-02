@@ -701,6 +701,15 @@ Each run is also judged against the bar with `bench:reportbar`.
 - **2B now ends fewer blind sections "not found"** (3 of 22, from 7 at 0.114.0), with the same plans: the harness versions between them changed its answers.
 - **Time:** planning takes about twice as long with the overview (translation calls and a longer prompt), but sections take less, since fewer search until they give up.
 
+### The overview spread across documents (0.129.0, 2 January 2027)
+
+The 0.128.0 privacy overview held six design passages and none of the user guide, whose privacy section ranked 7th. `overviewSources` now searches 12 passages and shows 6, at most 3 from one document while another has passages among the 12, topped up from the rest when none has. Documents take turns at the size budget ([report-mode.md](../../docs/report-mode.md#the-overview-spread-across-documents-harness-01290)). It was set from the open reports. The held-out requests, and which documents their 0.128.0 overviews showed, were printed once while looking into the privacy report, but no held-out passage or result was used to set it.
+
+**Adoption condition, declared before the run.** On 0.129.0, with the 0.128.0 set-up, `--overview` on both suites and models. The spread replaces the 0.128.0 overview when:
+1. report coverage on `reports` rises over the 0.128.0 overview on at least one model, and falls on neither;
+2. the `reportsholdout` total falls on neither;
+3. matched sections labelled Quotes found without their facts rise on neither, over both suites.
+
 ### Single and double quote marks matched as one (re-scored)
 
 Models write a passage's double quotes as single ones, since a double quote inside their JSON reply needs escaping. A preview user's report marked a real Wikipedia quote "not found" for that alone: 'a system for electronic transactions without relying on trust', which the article gives in double quotes. The quote check already treated curly and straight marks as the same. It now treats single and double marks as one too (`normalizeForMatch`).

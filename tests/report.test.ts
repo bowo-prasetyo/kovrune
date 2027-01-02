@@ -6,10 +6,14 @@ import {
   fallbackPlan,
   MAX_SECTIONS,
   OVERVIEW_CHARS,
+  OVERVIEW_PASSAGES,
+  OVERVIEW_PER_DOCUMENT,
   OVERVIEW_TRANSLATED_COVERAGE,
   overviewQuery,
   overviewSentence,
   overviewSources,
+  spreadAcrossDocuments,
+  takingTurns,
   parsePlan,
   planPrompt,
   planReport,
@@ -153,6 +157,41 @@ describe("report mode: the source overview", () => {
     assert.ok(library.index.search(partial).some((h) => h.docId === "fuji"), "search finds it");
     assert.ok(library.index.coverage("fuji", partial) < OVERVIEW_TRANSLATED_COVERAGE);
     assert.equal(await overviewSources(library, "Write a report on duties and rights.", async () => partial), undefined);
+  });
+
+  it("lets no document fill the overview while another has matching passages", () => {
+    const hits = ["a1", "a2", "a3", "a4", "a5", "a6", "b1", "a7", "b2", "c1"].map((docId) => ({ docId }));
+    const shown = spreadAcrossDocuments(hits, (id) => id[0]!).map((h) => h.docId);
+    assert.equal(shown.length, OVERVIEW_PASSAGES);
+    assert.equal(shown.filter((id) => id.startsWith("a")).length, OVERVIEW_PER_DOCUMENT);
+    assert.deepEqual(shown, ["a1", "a2", "a3", "b1", "b2", "c1"], "in rank order");
+    const one = spreadAcrossDocuments(["a1", "a2", "a3", "a4", "a5", "a6", "a7"].map((docId) => ({ docId })), (id) => id[0]!);
+    assert.deepEqual(one.map((h) => h.docId), ["a1", "a2", "a3", "a4", "a5", "a6"], "one matching document still fills it");
+    const two = spreadAcrossDocuments(["a1", "a2", "a3", "a4", "a5", "b1"].map((docId) => ({ docId })), (id) => id[0]!);
+    assert.deepEqual(two.map((h) => h.docId), ["a1", "a2", "a3", "a4", "a5", "b1"], "held-back passages fill what others cannot");
+    assert.deepEqual(takingTurns(["a1", "a2", "a3", "b1", "c1", "c2"], (id) => id[0]!), ["a1", "b1", "c1", "a2", "c2", "a3"]);
+  });
+
+  it("shows a shorter document's passages next to a long one that ranks above it", async () => {
+    const design = {
+      id: "design",
+      title: "Design.pdf",
+      text: Array.from(
+        { length: 16 },
+        (_, i) =>
+          `## Section ${i}\n\nPeers send data over the network to other peers, and data sharing over the network needs permission ${i}. ${"Circles of peers agree on tasks and results before any work starts. ".repeat(8)}`,
+      ).join("\n\n"),
+    };
+    const guide = {
+      id: "guide",
+      title: "Guide.md",
+      text: `Other network requests: clearing the site's data in the browser removes everything you added. ${"Models, answers and settings are kept in the browser until you remove them. ".repeat(6)}`,
+    };
+    const spread = new ResearchLibrary([design, guide]);
+    assert.ok(spread.index.search("data network", OVERVIEW_PASSAGES).every((h) => h.docId !== "guide"), "the guide ranks below six design passages");
+    const overview = await overviewSources(spread, "Write a report on what Kovrune does with my data and the network.");
+    assert.deepEqual(overview?.documents, ["Design.pdf", "Guide.md"]);
+    assert.match(overview!.text, /From "Guide.md":\n- clearing the site.s data in the browser/);
   });
 
   it("keeps the overview within its size", async () => {
